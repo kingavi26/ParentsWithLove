@@ -201,6 +201,10 @@ const ALLOWED_EDITABLE = {
   "sources-heading": { label: "Heading", maxLen: 120, group: "Research credibility" },
   "sources-subheading": { label: "Subheading", maxLen: 200, group: "Research credibility" },
   "sources-disclaimer": { label: "Logo disclaimer", maxLen: 220, group: "Research credibility" },
+  "instagram-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Instagram feed" },
+  "instagram-heading": { label: "Heading", maxLen: 120, group: "Instagram feed" },
+  "instagram-subheading": { label: "Subheading", maxLen: 200, group: "Instagram feed" },
+  "instagram-follow-btn": { label: "Follow button", maxLen: 40, group: "Instagram feed" },
 
   // Final CTA
   "final-cta-heading": { label: "Heading", maxLen: 120, group: "Final signup" },
@@ -228,7 +232,8 @@ const ALLOWED_REORDER_GROUPS = {
       { id: "how-it-works", label: "How it works (six steps)" },
       { id: "why-not-search", label: "Why not just search it" },
       { id: "privacy", label: "Privacy & safety" },
-      { id: "sources", label: "Research credibility" }
+      { id: "sources", label: "Research credibility" },
+      { id: "instagram", label: "Instagram feed (founder)" }
     ]
   },
   "feature-cards": {
@@ -272,6 +277,29 @@ function emptySettings() {
   return { theme: {}, content: {}, order: {}, hidden: [] };
 }
 
+// A saved order only lists the ids that existed when it was saved. When a
+// new item is added to a group later (e.g. the Instagram section), slot it
+// in right after its default predecessor instead of letting the frontend's
+// append-in-saved-order logic shove it to the top of the group — and drop
+// ids that no longer exist, so the admin reorder UI stays a valid
+// permutation.
+function normalizeOrder(order) {
+  const out = {};
+  Object.keys(order).forEach((group) => {
+    const def = ALLOWED_REORDER_GROUPS[group];
+    if (!def || !Array.isArray(order[group])) return;
+    const defaults = def.items.map((i) => i.id);
+    const result = order[group].filter((id, i, arr) => defaults.includes(id) && arr.indexOf(id) === i);
+    defaults.forEach((id, idx) => {
+      if (result.includes(id)) return;
+      const prev = defaults.slice(0, idx).reverse().find((p) => result.includes(p));
+      result.splice(prev ? result.indexOf(prev) + 1 : 0, 0, id);
+    });
+    out[group] = result;
+  });
+  return out;
+}
+
 function getDesignSettings() {
   const row = db.prepare("SELECT value FROM app_settings WHERE key = ?").get(LANDING_DESIGN_SETTINGS_KEY);
   if (!row || !row.value) return emptySettings();
@@ -280,7 +308,7 @@ function getDesignSettings() {
     return {
       theme: (parsed && typeof parsed.theme === "object" && parsed.theme) || {},
       content: (parsed && typeof parsed.content === "object" && parsed.content) || {},
-      order: (parsed && typeof parsed.order === "object" && parsed.order) || {},
+      order: normalizeOrder((parsed && typeof parsed.order === "object" && parsed.order) || {}),
       hidden: (parsed && Array.isArray(parsed.hidden) && parsed.hidden) || []
     };
   } catch (err) {

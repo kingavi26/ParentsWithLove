@@ -1029,3 +1029,107 @@ body.design-mode-active [data-reorder-group] > [data-reorder-id].is-drop-target 
   min-height: 1em;
   margin-top: 0.5rem;
 }
+
+/* ---------- Instagram feed (founder) ----------
+   Square-tile grid of the latest posts, each linking out to the post on
+   Instagram. Hidden entirely (.is-unavailable) until /api/instagram returns
+   posts, so the page never shows an empty box. Uses the page's own navy/
+   gold palette rather than Instagram's gradient branding. */
+
+.instagram-section.is-unavailable { display: none; }
+
+.ig-grid {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+.ig-tile a {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--surface-sunken);
+  box-shadow: var(--shadow);
+}
+.ig-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.ig-tile .ig-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #fff;
+  background: linear-gradient(to top, rgba(31, 53, 82, 0.88), rgba(31, 53, 82, 0) 70%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  overflow: hidden;
+}
+.ig-tile .ig-caption span {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ig-tile a:hover img,
+.ig-tile a:focus-visible img { transform: scale(1.04); }
+.ig-tile a:hover .ig-caption,
+.ig-tile a:focus-visible .ig-caption { opacity: 1; }
+.ig-tile a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ig-type {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 22px;
+  height: 22px;
+  color: #fff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.ig-follow { text-align: center; margin-top: 1.75rem; }
+.ig-follow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent-contrast);
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  border-radius: 3px;
+  padding: 0.8rem 1.35rem;
+  text-decoration: none;
+  transition: background 0.12s ease;
+}
+.ig-follow-btn:hover { background: color-mix(in srgb, var(--navy) 85%, black); }
+.ig-handle { font-weight: 400; opacity: 0.85; }
+.ig-handle:empty { display: none; }
+
+@media (max-width: 700px) {
+  .ig-grid { grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+  .ig-tile:nth-child(n + 7) { display: none; } /* keep two tidy rows */
+}
+@media (max-width: 420px) {
+  .ig-grid { grid-template-columns: repeat(2, 1fr); }
+  .ig-tile:nth-child(n + 5) { display: none; }
+}
+@media (hover: none) {
+  .ig-tile .ig-caption { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ig-tile img, .ig-tile .ig-caption { transition: none; }
+  .ig-tile a:hover img, .ig-tile a:focus-visible img { transform: none; }
+}

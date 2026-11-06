@@ -243,4 +243,87 @@
         /* Leave the fallback static copy already in the HTML in place. */
       });
   }
+
+  // ---------------- Instagram feed (founder) ----------------
+  // Server proxies everything (src/instagram.js) — the browser only sees
+  // same-origin image URLs and post permalinks. The section stays hidden
+  // (.is-unavailable) unless real posts come back.
+
+  var igSection = document.getElementById("instagram");
+  var igGrid = document.getElementById("ig-grid");
+  var SVG_NS = "http://www.w3.org/2000/svg";
+
+  function igTypeIcon(type) {
+    // Small corner badge: play triangle for videos/reels, stacked squares
+    // for carousels. Plain images get none.
+    if (type !== "VIDEO" && type !== "CAROUSEL_ALBUM") return null;
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "ig-type");
+    svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("fill", "currentColor");
+    path.setAttribute(
+      "d",
+      type === "VIDEO"
+        ? "M8 5.5v13l11-6.5z"
+        : "M7 3h11a3 3 0 0 1 3 3v11h-2V6a1 1 0 0 0-1-1H7zM3 8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+    );
+    svg.appendChild(path);
+    return svg;
+  }
+
+  if (igSection && igGrid) {
+    fetch("/api/instagram")
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        var posts = (data && data.posts) || [];
+        if (!data || !data.available || !posts.length) return;
+
+        posts.forEach(function (p) {
+          var li = document.createElement("li");
+          li.className = "ig-tile";
+          var a = document.createElement("a");
+          a.href = p.permalink;
+          a.target = "_blank";
+          a.rel = "noopener";
+          var label = (p.caption || "").split("\n")[0].slice(0, 120);
+          a.setAttribute("aria-label", "Instagram post" + (label ? ": " + label : "") + " (opens in a new tab)");
+
+          var img = document.createElement("img");
+          img.src = p.image;
+          img.alt = "";
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.onerror = function () { li.remove(); };
+          a.appendChild(img);
+
+          var icon = igTypeIcon(p.type);
+          if (icon) a.appendChild(icon);
+
+          if (p.caption) {
+            var cap = document.createElement("div");
+            cap.className = "ig-caption";
+            cap.setAttribute("aria-hidden", "true");
+            var span = document.createElement("span");
+            span.textContent = p.caption;
+            cap.appendChild(span);
+            a.appendChild(cap);
+          }
+
+          li.appendChild(a);
+          igGrid.appendChild(li);
+        });
+
+        var followBtn = document.getElementById("ig-follow-btn");
+        if (followBtn && data.profileUrl) followBtn.href = data.profileUrl;
+        var handle = document.getElementById("ig-handle");
+        if (handle && data.username) handle.textContent = "@" + data.username;
+
+        igSection.classList.remove("is-unavailable");
+      })
+      .catch(function () {
+        /* No feed — section stays hidden. */
+      });
+  }
 })();
