@@ -37,6 +37,7 @@ app.set("trust proxy", 1);
 
 initDb();
 require("./src/landing-design").migrateInstagramToBottom();
+require("./src/landing-design").migrateChatbotFirst();
 
 // Baseline HTTP security headers (X-Content-Type-Options, X-Frame-Options,
 // Strict-Transport-Security, Referrer-Policy, etc.), plus a Content-Security
