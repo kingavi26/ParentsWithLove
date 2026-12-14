@@ -221,6 +221,24 @@ function publicFeed(data) {
   };
 }
 
+function hostOf(url) {
+  try {
+    return new URL(url).host;
+  } catch (err) {
+    return "?";
+  }
+}
+
+function sniffImageType(buf) {
+  if (buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "image/jpeg";
+  if (buf.length > 8 && buf.slice(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "image/png";
+  if (buf.length > 12 && buf.toString("ascii", 0, 4) === "RIFF" && buf.toString("ascii", 8, 12) === "WEBP") return "image/webp";
+  if (buf.length > 12 && buf.toString("ascii", 4, 8) === "ftyp" && /^(heic|heix|mif1|avif)/.test(buf.toString("ascii", 8, 12))) {
+    return buf.toString("ascii", 8, 12) === "avif" ? "image/avif" : "image/heic";
+  }
+  return null;
+}
+
 async function getImage(id) {
   const data = await getFeed();
   const post = (data.posts || []).find((p) => p.id === id);
@@ -229,11 +247,20 @@ async function getImage(id) {
   const cached = imageCache.get(id);
   if (cached) return cached;
 
-  const res = await fetch(post._source, { signal: AbortSignal.timeout(10000) });
-  if (!res.ok) throw new Error(`image HTTP ${res.status}`);
-  const type = res.headers.get("content-type") || "image/jpeg";
-  if (!type.startsWith("image/")) throw new Error("not an image");
+  const res = await fetch(post._source, { signal: AbortSignal.timeout(15000) });
+  const header = res.headers.get("content-type") || "";
+  if (!res.ok) {
+    console.warn(`[instagram] image ${id} (${post.type}) failed: HTTP ${res.status} ${header} host=${hostOf(post._source)}`);
+    throw new Error(`image HTTP ${res.status}`);
+  }
   const buf = Buffer.from(await res.arrayBuffer());
+  // Instagram's CDN sometimes labels thumbnails as a generic file type, so
+  // trust the file's own bytes when the header doesn't say image/*.
+  const type = header.startsWith("image/") ? header : sniffImageType(buf);
+  if (!type) {
+    console.warn(`[instagram] image ${id} (${post.type}) failed: not an image (${header || "no content-type"}, ${buf.length} bytes) host=${hostOf(post._source)}`);
+    throw new Error("not an image");
+  }
   const entry = { type, buf };
   imageCache.set(id, entry);
   return entry;
