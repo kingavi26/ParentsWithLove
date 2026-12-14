@@ -22,7 +22,16 @@ const { db } = require("./db");
 // same-origin CSP intact, and Instagram's CDN URLs expire after a while,
 // whereas ours are re-resolved from the cached feed every hour.
 
+// Two kinds of token work:
+//  - Instagram User token ("IG..."), from the older "API setup with Instagram
+//    login". Uses graph.instagram.com/me and is refreshed every ~week.
+//  - System-user token ("EAA..."), from "API setup with Unified login" — the
+//    only setup Meta offers new apps since late 2026. Uses graph.facebook.com
+//    with the Instagram account's ID, and doesn't expire, so no refresh.
+//    Set INSTAGRAM_USER_ID to that account's ID; if it's missing we try to
+//    look it up from the token.
 const GRAPH = "https://graph.instagram.com";
+const FB_GRAPH = "https://graph.facebook.com";
 const TOKEN_KEY = "instagram_token";
 const FEED_TTL_MS = 60 * 60 * 1000; // re-fetch the feed hourly
 const REFRESH_EVERY_MS = 7 * 24 * 60 * 60 * 1000; // refresh token weekly
@@ -70,8 +79,12 @@ function isConfigured() {
   return Boolean(currentToken());
 }
 
-async function igGet(path, params) {
-  const url = new URL(GRAPH + path);
+function isFacebookToken(token) {
+  return /^EAA/.test(token);
+}
+
+async function igGet(path, params, host) {
+  const url = new URL((host || GRAPH) + path);
   Object.keys(params).forEach((k) => url.searchParams.set(k, params[k]));
   const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
   const body = await res.json().catch(() => ({}));
@@ -106,19 +119,41 @@ async function maybeRefreshToken(tok) {
   return tok.token;
 }
 
+const MEDIA_FIELDS = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp";
+
+// Unified-login tokens: find the Instagram account ID once (env var wins).
+let cachedUserId = null;
+async function facebookUserId(token) {
+  const fromEnv = (process.env.INSTAGRAM_USER_ID || "").trim();
+  if (fromEnv) return fromEnv;
+  if (cachedUserId) return cachedUserId;
+  const me = await igGet("/me", { fields: "id,username", access_token: token }, FB_GRAPH);
+  if (!me.id) throw new Error("set INSTAGRAM_USER_ID (couldn't find the Instagram account from the token)");
+  cachedUserId = String(me.id);
+  return cachedUserId;
+}
+
+async function fetchMedia(tok) {
+  if (isFacebookToken(tok.token)) {
+    const token = tok.token;
+    const id = await facebookUserId(token);
+    return Promise.all([
+      igGet(`/${encodeURIComponent(id)}`, { fields: "username", access_token: token }, FB_GRAPH),
+      igGet(`/${encodeURIComponent(id)}/media`, { fields: MEDIA_FIELDS, limit: String(POST_LIMIT), access_token: token }, FB_GRAPH)
+    ]);
+  }
+  const token = await maybeRefreshToken(tok);
+  return Promise.all([
+    igGet("/me", { fields: "username", access_token: token }),
+    igGet("/me/media", { fields: MEDIA_FIELDS, limit: String(POST_LIMIT), access_token: token })
+  ]);
+}
+
 async function fetchFeed() {
   const tok = currentToken();
   if (!tok) return { available: false, posts: [] };
 
-  const token = await maybeRefreshToken(tok);
-  const [me, media] = await Promise.all([
-    igGet("/me", { fields: "username", access_token: token }),
-    igGet("/me/media", {
-      fields: "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp",
-      limit: String(POST_LIMIT),
-      access_token: token
-    })
-  ]);
+  const [me, media] = await fetchMedia(tok);
 
   const posts = (media.data || [])
     .map((m) => {
