@@ -91,6 +91,7 @@ const ALLOWED_EDITABLE = {
   "hero-title-plain": { label: "Headline (first part)", maxLen: 80, group: "Hero" },
   "hero-title-accent": { label: "Headline (highlighted part)", maxLen: 80, group: "Hero" },
   "hero-subtitle": { label: "Subheadline", maxLen: 300, group: "Hero" },
+  "hero-topics-note": { label: "New topics line under the subheadline", maxLen: 200, group: "Hero" },
   "hero-cta-btn": { label: "Hero signup button", maxLen: 40, group: "Hero" },
   "hero-signup-note": { label: "Hero signup note", maxLen: 150, group: "Hero" },
 
