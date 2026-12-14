@@ -85,6 +85,7 @@ const ALLOWED_EDITABLE = {
   "beta-pill": { label: "\"Beta\" pill", maxLen: 20, group: "Nav & brand" },
   "nav-login-link": { label: "\"Log in\" link", maxLen: 30, group: "Nav & brand" },
   "nav-cta": { label: "Nav \"Get beta access\" button", maxLen: 40, group: "Nav & brand" },
+  "nav-chess-link": { label: "Nav \"Play chess\" link", maxLen: 30, group: "Nav & brand" },
 
   // Hero
   "hero-eyebrow": { label: "\"Now in beta\" eyebrow", maxLen: 40, group: "Hero" },
@@ -93,6 +94,7 @@ const ALLOWED_EDITABLE = {
   "hero-subtitle": { label: "Subheadline", maxLen: 300, group: "Hero" },
   "hero-cta-btn": { label: "Hero signup button", maxLen: 40, group: "Hero" },
   "hero-signup-note": { label: "Hero signup note", maxLen: 150, group: "Hero" },
+  "hero-chess-btn": { label: "Hero \"PLAY CHESS\" button", maxLen: 40, group: "Hero" },
 
   // See it in action
   "chat-demo-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "See it in action" },
