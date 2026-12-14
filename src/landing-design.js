@@ -93,10 +93,12 @@ const ALLOWED_EDITABLE = {
   "hero-headline-accent": { label: "Headline (highlighted part)", maxLen: 80, group: "Hero" },
   "hero-hook": { label: "Hook line under the headline", maxLen: 150, group: "Hero" },
   "hero-lede": { label: "Subheadline", maxLen: 300, group: "Hero" },
+  "hero-try-label": { label: "Chat box label in the hero", maxLen: 60, group: "Hero" },
+  "hero-try-send-btn": { label: "Chat box \"Ask\" button in the hero", maxLen: 20, group: "Hero" },
   "hero-ask-btn": { label: "\"Ask your first question\" button", maxLen: 40, group: "Hero" },
   "hero-browse-btn": { label: "\"See real questions\" button", maxLen: 50, group: "Hero" },
-  "hero-topics-note": { label: "New topics line under the subheadline", maxLen: 200, group: "Hero" },
-  "hero-tools-note": { label: "New family tools line under the subheadline", maxLen: 200, group: "Hero" },
+  "hero-topics-note": { label: "New topics line (under the sample questions)", maxLen: 200, group: "Real questions" },
+  "hero-tools-note": { label: "New family tools line (under the sample questions)", maxLen: 200, group: "Real questions" },
   "hero-cta-btn": { label: "Hero signup button", maxLen: 40, group: "Hero" },
   "hero-signup-note": { label: "Hero signup note", maxLen: 150, group: "Hero" },
 
@@ -111,8 +113,9 @@ const ALLOWED_EDITABLE = {
   "sample-q5": { label: "Question 5", maxLen: 120, group: "Real questions" },
   "sample-q6": { label: "Question 6", maxLen: 120, group: "Real questions" },
   "sample-ask-btn": { label: "\"Ask your own question\" button", maxLen: 50, group: "Real questions" },
-  "keep-going-heading": { label: "\"Keep the conversation going\" heading", maxLen: 100, group: "Real questions" },
-  "keep-going-body": { label: "\"Keep the conversation going\" text", maxLen: 300, group: "Real questions" },
+  "keep-going-heading": { label: "\"Keep the conversation going\" heading", maxLen: 100, group: "Try the chatbot" },
+  "keep-going-body": { label: "\"Keep the conversation going\" text", maxLen: 300, group: "Try the chatbot" },
+  "keep-going-cta": { label: "\"Keep the conversation going\" button label", maxLen: 40, group: "Try the chatbot" },
 
   // Why parents use it
   "why-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Why parents use it" },
@@ -297,10 +300,10 @@ const ALLOWED_REORDER_GROUPS = {
   "landing-sections": {
     label: "Page sections (between the hero and the final signup)",
     items: [
+      { id: "library", label: "Question library" },
+      { id: "try-it", label: "Try the chatbot" },
       { id: "sample-questions", label: "Real parenting questions" },
       { id: "why-parents", label: "Why parents use it" },
-      { id: "try-it", label: "Try the chatbot" },
-      { id: "library", label: "Question library" },
       { id: "research", label: "Research list" },
       { id: "chat-demo", label: "See it in action" },
       { id: "app-demo", label: "App demo (screens)" },
@@ -576,8 +579,40 @@ function migrateInstagramToBottom() {
   }
 }
 
+// One-time move (14 Dec 2026): shahrokh wants the top of the page to be
+// about using the chatbot: question library, then the chat box (with the
+// green "Keep the conversation going" button), then the sample questions
+// and "Why parents use it", and only information after that. Put those
+// four first in any section order saved earlier in Design Mode, once
+// (flag below), keeping the rest in their saved order. Later drags in
+// Design Mode are left alone. Only the design-settings row is touched.
+const CHAT_FIRST_MIGRATION_KEY = "migration_chatbot_first_v1";
+const CHAT_FIRST_IDS = ["library", "try-it", "sample-questions", "why-parents"];
+function migrateChatbotFirst() {
+  try {
+    const done = db.prepare("SELECT value FROM app_settings WHERE key = ?").get(CHAT_FIRST_MIGRATION_KEY);
+    if (done) return;
+    const row = db.prepare("SELECT value FROM app_settings WHERE key = ?").get(LANDING_DESIGN_SETTINGS_KEY);
+    if (row && row.value) {
+      const parsed = JSON.parse(row.value);
+      const list = parsed && parsed.order && parsed.order["landing-sections"];
+      if (Array.isArray(list)) {
+        parsed.order["landing-sections"] = CHAT_FIRST_IDS.concat(list.filter((id) => !CHAT_FIRST_IDS.includes(id)));
+        saveDesignSettings(parsed);
+      }
+    }
+    db.prepare(
+      "INSERT INTO app_settings (key, value, updated_at) VALUES (?, '1', datetime('now')) " +
+        "ON CONFLICT(key) DO NOTHING"
+    ).run(CHAT_FIRST_MIGRATION_KEY);
+  } catch (err) {
+    console.warn("[landing-design] chatbot-first order migration skipped:", err.message);
+  }
+}
+
 module.exports = {
   migrateInstagramToBottom,
+  migrateChatbotFirst,
   getDesignPayload,
   getDesignSettings,
   updateTheme,
