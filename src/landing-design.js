@@ -93,6 +93,7 @@ const ALLOWED_EDITABLE = {
   "hero-headline-accent": { label: "Headline (highlighted part)", maxLen: 80, group: "Hero" },
   "hero-hook": { label: "Hook line under the headline", maxLen: 150, group: "Hero" },
   "hero-lede": { label: "Subheadline", maxLen: 300, group: "Hero" },
+  "hero-brain-btn": { label: "\"Understand what your child might be thinking\" button", maxLen: 80, group: "Hero" },
   "hero-try-label": { label: "Chat box label in the hero", maxLen: 60, group: "Hero" },
   "hero-try-send-btn": { label: "Chat box \"Ask\" button in the hero", maxLen: 20, group: "Hero" },
   "hero-ask-btn": { label: "\"Ask your first question\" button", maxLen: 40, group: "Hero" },
@@ -113,9 +114,9 @@ const ALLOWED_EDITABLE = {
   "sample-q5": { label: "Question 5", maxLen: 120, group: "Real questions" },
   "sample-q6": { label: "Question 6", maxLen: 120, group: "Real questions" },
   "sample-ask-btn": { label: "\"Ask your own question\" button", maxLen: 50, group: "Real questions" },
-  "keep-going-heading": { label: "\"Keep the conversation going\" heading", maxLen: 100, group: "Try the chatbot" },
-  "keep-going-body": { label: "\"Keep the conversation going\" text", maxLen: 300, group: "Try the chatbot" },
-  "keep-going-cta": { label: "\"Keep the conversation going\" button label", maxLen: 40, group: "Try the chatbot" },
+  "keep-going-heading": { label: "\"Keep the conversation going\" heading", maxLen: 100, group: "Hero" },
+  "keep-going-body": { label: "\"Keep the conversation going\" text", maxLen: 300, group: "Hero" },
+  "keep-going-cta": { label: "\"Keep the conversation going\" button label", maxLen: 40, group: "Hero" },
 
   // Why parents use it
   "why-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Why parents use it" },
@@ -144,6 +145,10 @@ const ALLOWED_EDITABLE = {
   "try-ex6": { label: "Example question 6", maxLen: 150, group: "Try the chatbot" },
   "try-send-btn": { label: "\"Ask\" button", maxLen: 20, group: "Try the chatbot" },
   "try-note": { label: "Privacy and safety note under the box", maxLen: 400, group: "Try the chatbot" },
+
+  "brain-mode-title": { label: "\"Understand my child\" mode: title", maxLen: 80, group: "Try the chatbot" },
+  "brain-mode-text": { label: "\"Understand my child\" mode: explanation", maxLen: 400, group: "Try the chatbot" },
+  "brain-mode-off-btn": { label: "\"Understand my child\" mode: button to turn it off", maxLen: 50, group: "Try the chatbot" },
 
   // Question library
   "library-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Question library" },
@@ -300,8 +305,8 @@ const ALLOWED_REORDER_GROUPS = {
   "landing-sections": {
     label: "Page sections (between the hero and the final signup)",
     items: [
-      { id: "library", label: "Question library" },
       { id: "try-it", label: "Try the chatbot" },
+      { id: "library", label: "Question library" },
       { id: "sample-questions", label: "Real parenting questions" },
       { id: "why-parents", label: "Why parents use it" },
       { id: "research", label: "Research list" },
@@ -580,14 +585,17 @@ function migrateInstagramToBottom() {
 }
 
 // One-time move (14 Dec 2026): shahrokh wants the top of the page to be
-// about using the chatbot: question library, then the chat box (with the
-// green "Keep the conversation going" button), then the sample questions
+// about using the chatbot: the "Ask about your child" chat box (with the
+// "Keep the conversation going" button) right after the hero, then the
+// question library, then the sample questions
 // and "Why parents use it", and only information after that. Put those
 // four first in any section order saved earlier in Design Mode, once
 // (flag below), keeping the rest in their saved order. Later drags in
 // Design Mode are left alone. Only the design-settings row is touched.
-const CHAT_FIRST_MIGRATION_KEY = "migration_chatbot_first_v1";
-const CHAT_FIRST_IDS = ["library", "try-it", "sample-questions", "why-parents"];
+// (v1 of this move, with the library first, already ran on the live
+// database; v2 puts the chat box first.)
+const CHAT_FIRST_MIGRATION_KEY = "migration_chatbot_first_v2";
+const CHAT_FIRST_IDS = ["try-it", "library", "sample-questions", "why-parents"];
 function migrateChatbotFirst() {
   try {
     const done = db.prepare("SELECT value FROM app_settings WHERE key = ?").get(CHAT_FIRST_MIGRATION_KEY);

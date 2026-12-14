@@ -71,6 +71,38 @@
       });
     });
 
+    // "Understand what your child might be thinking right now" mode, based on
+    // Part 4 of the Shahrokh method ("My Child Brain"): the parent describes
+    // what happened, and the question sent to the same reply pipeline asks
+    // for possibilities rooted in child development, never a diagnosis.
+    var BRAIN_PREFIX =
+      "Help me understand what my child might be thinking and feeling right now, based on child development. " +
+      "Give 2-4 possible explanations (no diagnosis), what my child may need, what to do, and exact words to say. " +
+      "What happened: ";
+    var BRAIN_MAX = 1000 - BRAIN_PREFIX.length;
+    var brainMode = false;
+    var brainBox = document.getElementById("brain-mode");
+    var normalPlaceholder = tryText.getAttribute("placeholder");
+    function setBrainMode(on) {
+      brainMode = on;
+      if (brainBox) brainBox.hidden = !on;
+      tryForm.classList.toggle("is-brain", on);
+      tryText.setAttribute("placeholder", on ? "What did your child do or say? How old are they?" : normalPlaceholder);
+      tryText.setAttribute("maxlength", on ? String(BRAIN_MAX) : "1000");
+    }
+    document.querySelectorAll("[data-brain-mode]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        if (document.body.classList.contains("design-mode-active")) return;
+        setBrainMode(a.getAttribute("data-brain-mode") === "on");
+      });
+    });
+    var brainOff = document.getElementById("brain-mode-off");
+    if (brainOff) brainOff.addEventListener("click", function () {
+      if (document.body.classList.contains("design-mode-active")) return;
+      setBrainMode(false);
+      tryText.focus();
+    });
+
     // Any link to the chatbot (hero "Ask" button, "Keep the conversation
     // going" button…) scrolls there and puts the cursor in the box, so it
     // feels like opening a chat.
@@ -99,6 +131,7 @@
         var q = (heroText.value || "").trim();
         if (!q || tryBtn.disabled) return;
         heroText.value = "";
+        setBrainMode(false);
         tryText.value = q;
         scrollToAnswer = true;
         if (tryForm.requestSubmit) tryForm.requestSubmit();
@@ -140,9 +173,12 @@
       fetch("/api/other-issue", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        // The language picked on the page (public/landing-i18n.js), so the
-        // answer is written in it.
-        body: JSON.stringify({ text: text, lang: window.PWLi18n ? window.PWLi18n.lang : "en" })
+        // brainMode: see BRAIN_PREFIX above. lang: the language picked on the
+        // page (public/landing-i18n.js), so the answer is written in it.
+        body: JSON.stringify({
+          text: brainMode ? BRAIN_PREFIX + text : text,
+          lang: window.PWLi18n ? window.PWLi18n.lang : "en"
+        })
       })
         .then(function (res) {
           return res.json().then(function (data) { return { ok: res.ok, data: data }; });
