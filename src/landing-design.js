@@ -99,7 +99,6 @@ const ALLOWED_EDITABLE = {
   "hero-tools-note": { label: "New family tools line under the subheadline", maxLen: 200, group: "Hero" },
   "hero-cta-btn": { label: "Hero signup button", maxLen: 40, group: "Hero" },
   "hero-signup-note": { label: "Hero signup note", maxLen: 150, group: "Hero" },
-  "hero-chess-btn": { label: "Hero \"PLAY CHESS\" button", maxLen: 40, group: "Hero" },
 
   // Real parenting questions
   "sample-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Real questions" },
@@ -128,6 +127,11 @@ const ALLOWED_EDITABLE = {
   "why-trust": { label: "Trust line", maxLen: 200, group: "Why parents use it" },
   "keep-going-heading": { label: "\"Keep the conversation going\" heading", maxLen: 100, group: "Why parents use it" },
   "keep-going-body": { label: "\"Keep the conversation going\" text", maxLen: 300, group: "Why parents use it" },
+
+  // Family chess
+  "chess-heading": { label: "Heading", maxLen: 80, group: "Family chess" },
+  "chess-body": { label: "Paragraph", maxLen: 200, group: "Family chess" },
+  "chess-btn": { label: "\"Play and learn chess\" button", maxLen: 40, group: "Family chess" },
 
   // See it in action
   "chat-demo-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "See it in action" },
@@ -269,6 +273,7 @@ const ALLOWED_REORDER_GROUPS = {
       { id: "features", label: "What it helps with" },
       { id: "how-it-works", label: "How it works (six steps)" },
       { id: "why-not-search", label: "Why not just search it" },
+      { id: "chess", label: "Family chess" },
       { id: "privacy", label: "Privacy & safety" },
       { id: "sources", label: "Research credibility" },
       { id: "instagram", label: "Instagram feed (founder)" }
