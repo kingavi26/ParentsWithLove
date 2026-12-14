@@ -1611,3 +1611,84 @@ html.ig-modal-open { overflow: hidden; }
   box-shadow: 0 4px 14px rgba(140, 40, 20, 0.3);
 }
 .hero-browse-btn:hover { background: #c23b21; }
+
+/* ---------- language picker (public/landing-i18n.js) ---------- */
+/* A real <select> laid invisibly over a globe + short code, so it's a small
+   pill in the nav on any screen but still opens the phone's native list. */
+.lang-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.4rem 0.7rem;
+  background: var(--surface, #fff);
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.lang-picker:hover, .lang-picker:focus-within { border-color: var(--accent); color: var(--accent); }
+.lang-picker:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lang-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px; /* stops iOS zooming in when the list opens */
+}
+.lang-picker svg { flex-shrink: 0; }
+.lang-caret { opacity: 0.7; }
+.nav-login-link { white-space: nowrap; }
+@media (max-width: 480px) {
+  .landing-nav { gap: 0.5rem; }
+  .nav-right { gap: 0.35rem; }
+  /* Phones: just the globe, so the nav still fits in long languages. */
+  .lang-picker { padding: 0.4rem; }
+  .lang-caret, .lang-current { display: none; }
+}
+@media (max-width: 380px) { .beta-pill { display: none; } }
+
+.lang-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.2rem;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: calc(100vw - 2rem);
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+.lang-toast[hidden] { display: none; }
+.lang-toast--note { border-radius: 12px; text-align: center; }
+.lang-spinner {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: lang-spin 0.8s linear infinite;
+}
+@keyframes lang-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lang-spinner { animation: none; } }
+
+/* ---------- right-to-left (Arabic, Persian) ---------- */
+[dir="rtl"] .try-msg.from-parent { border-bottom-right-radius: 14px; border-bottom-left-radius: 4px; }
+[dir="rtl"] .try-msg.from-app { border-bottom-left-radius: 14px; border-bottom-right-radius: 4px; }
+[dir="rtl"] .try-msg.from-app ol, [dir="rtl"] .try-msg.from-app ul { padding-left: 0; padding-right: 1.3rem; }
+[dir="rtl"] .keep-going-arrow { transform: scaleX(-1); }
+/* The brand name, phone numbers and links stay left-to-right inside RTL text. */
+[dir="rtl"] .brand-wordmark { direction: ltr; }

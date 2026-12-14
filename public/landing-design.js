@@ -197,6 +197,9 @@
   // ---------------- design mode: on/off ----------------
 
   function setDesignModeActive(active) {
+    // Edit the English original, never a translation (public/landing-i18n.js):
+    // whatever is typed here is saved as the site's English text.
+    if (active && window.PWLi18n && window.PWLi18n.lang !== "en") window.PWLi18n.setLang("en");
     designModeActive = active;
     document.body.classList.toggle("design-mode-active", active);
 

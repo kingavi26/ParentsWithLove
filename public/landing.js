@@ -109,7 +109,7 @@
       fetch("/api/other-issue", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: text })
+        body: JSON.stringify({ text: text, lang: window.PWLi18n ? window.PWLi18n.lang : "en" })
       })
         .then(function (res) {
           return res.json().then(function (data) {
@@ -131,10 +131,12 @@
           if (otherIssueResult && result.data && result.data.reply) {
             var questionBubble = document.createElement("div");
             questionBubble.className = "chat-bubble from-parent";
+            questionBubble.setAttribute("data-i18n-skip", "");
             questionBubble.textContent = text;
 
             var replyBubble = document.createElement("div");
             replyBubble.className = "chat-bubble from-app";
+            replyBubble.setAttribute("data-i18n-skip", "");
             replyBubble.textContent = result.data.reply;
 
             otherIssueResult.innerHTML = "";

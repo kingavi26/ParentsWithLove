@@ -145,6 +145,19 @@ function initDb() {
       log TEXT NOT NULL DEFAULT '[]',
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
+
+    -- Cache for the home page's language picker (src/translate.js): one
+    -- row per English string per language, so each piece of site text is
+    -- only ever sent for translation once. Holds site copy only, never
+    -- anything a parent typed, and references nothing.
+    CREATE TABLE IF NOT EXISTS translations (
+      lang TEXT NOT NULL,
+      src_hash TEXT NOT NULL,
+      src TEXT NOT NULL,
+      translated TEXT NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      PRIMARY KEY (lang, src_hash)
+    );
   `);
 
   // Migration path for a users table created before social login existed
