@@ -117,6 +117,9 @@ const TOPIC_RULES = [
     /discipline|boundary|boundaries|consequence|behavior|misbehav|defian|power struggle|\blimit/i,
     ["positive_discipline", "aap"]
   ],
+  [/picky|eating|\bfood|mealtime|potty|toilet|diaper/i, ["aap", "zerotothree"]],
+  [/infant|newborn|\bbaby|safe sleep|choking|car seat|poison|injur/i, ["aap", "cdc_parenting"]],
+  [/divorce|separation|co-?parent|grief|death|\bdied|bully|bullied/i, ["child_mind", "aap"]],
   [/develop|milestone|age.appropriate|\bstage\b/i, ["cdc_parenting", "aap"]]
 ];
 
