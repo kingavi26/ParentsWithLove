@@ -1,0 +1,368 @@
+// Home page: the "Try it now" chatbot and the question library, both ported
+// from the ParentsWithLove.com artifact.
+//
+// - Try it now posts to /api/other-issue, the public, rate-limited endpoint
+//   the "Other" card already uses (src/routes/other-issue.js). It runs the
+//   same reply pipeline as the app, including the sexual-content guard, with
+//   no family memory. Each question is answered on its own.
+// - The library loads /question-library.json only when the section comes
+//   near the screen, so visitors who never scroll that far don't download it.
+//
+// All text from the server or the JSON file is escaped before the small
+// Markdown subset below (paragraphs, **bold**, numbered and bulleted lists)
+// is applied, so nothing in an answer can run as code on the page.
+(function () {
+  "use strict";
+
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function inline(text) {
+    return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  }
+
+  function renderMarkdown(md) {
+    var out = [];
+    var list = null;
+    String(md || "").split("\n").forEach(function (line) {
+      var s = line.trim();
+      var num = s.match(/^\d+\.\s+(.*)/);
+      var bul = s.match(/^[-*]\s+(.*)/);
+      if (num || bul) {
+        var tag = num ? "ol" : "ul";
+        if (list !== tag) {
+          if (list) out.push("</" + list + ">");
+          out.push("<" + tag + ">");
+          list = tag;
+        }
+        out.push("<li>" + inline((num || bul)[1]) + "</li>");
+        return;
+      }
+      if (list) { out.push("</" + list + ">"); list = null; }
+      if (s) out.push("<p>" + inline(s) + "</p>");
+    });
+    if (list) out.push("</" + list + ">");
+    return out.join("");
+  }
+
+  // ---------------- Try it now ----------------
+
+  var tryForm = document.getElementById("try-form");
+  if (tryForm) {
+    var tryText = document.getElementById("try-text");
+    var tryBtn = tryForm.querySelector(".try-send");
+    var tryLog = document.getElementById("try-log");
+    var tryFeedback = tryForm.parentElement.querySelector(".try-feedback");
+
+    document.querySelectorAll(".try-example").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (document.body.classList.contains("design-mode-active")) return;
+        tryText.value = btn.textContent.trim();
+        tryText.focus();
+      });
+    });
+
+    tryText.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        if (tryForm.requestSubmit) tryForm.requestSubmit();
+        else tryBtn.click();
+      }
+    });
+
+    tryForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = (tryText.value || "").trim();
+      if (!text || tryBtn.disabled) return;
+
+      var me = document.createElement("div");
+      me.className = "try-msg from-parent";
+      me.textContent = text;
+      tryLog.appendChild(me);
+
+      var bot = document.createElement("div");
+      bot.className = "try-msg from-app is-thinking";
+      bot.textContent = "Thinking…";
+      tryLog.appendChild(bot);
+
+      tryBtn.disabled = true;
+      tryText.value = "";
+      if (tryFeedback) { tryFeedback.textContent = ""; tryFeedback.className = "try-feedback"; }
+
+      fetch("/api/other-issue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text })
+      })
+        .then(function (res) {
+          return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+        })
+        .then(function (result) {
+          tryBtn.disabled = false;
+          bot.classList.remove("is-thinking");
+          if (!result.ok || !result.data || !result.data.reply) {
+            bot.remove();
+            me.remove();
+            tryText.value = text;
+            if (tryFeedback) {
+              tryFeedback.textContent = (result.data && result.data.error) ||
+                "Sorry, we couldn't answer that right now. Please try again in a little while.";
+              tryFeedback.className = "try-feedback is-error";
+            }
+            return;
+          }
+          bot.innerHTML = renderMarkdown(result.data.reply);
+          var sources = result.data.sources || [];
+          if (sources.length) {
+            var p = document.createElement("p");
+            p.className = "try-sources";
+            var seen = {};
+            p.textContent = "Grounded in: " + sources
+              .map(function (s) { return s.org; })
+              .filter(function (o) { if (!o || seen[o]) return false; seen[o] = true; return true; })
+              .join(", ");
+            bot.appendChild(p);
+          }
+        })
+        .catch(function () {
+          tryBtn.disabled = false;
+          bot.remove();
+          me.remove();
+          tryText.value = text;
+          if (tryFeedback) {
+            tryFeedback.textContent = "Something went wrong. Please try again.";
+            tryFeedback.className = "try-feedback is-error";
+          }
+        });
+    });
+  }
+
+  // ---------------- Question library ----------------
+
+  var librarySection = document.getElementById("library");
+  if (!librarySection) return;
+
+  var TOPICS = [
+    ["emotions", "Feelings and anxiety"],
+    ["behavior", "Behavior and discipline"],
+    ["sleep", "Sleep"],
+    ["feeding", "Feeding and eating"],
+    ["toileting", "Potty and bedwetting"],
+    ["health", "Health and illness"],
+    ["development", "Development and milestones"],
+    ["safety", "Safety"],
+    ["social", "Friends and social skills"],
+    ["school", "School and learning"],
+    ["screens", "Screens and online life"],
+    ["family_changes", "Family changes"],
+    ["teens", "Teens"],
+    ["adhd", "ADHD"],
+    ["autism", "Autism"]
+  ];
+  var AGES = [
+    ["", "All ages"],
+    ["baby", "Babies"],
+    ["toddler", "Toddlers"],
+    ["preschool", "Preschool"],
+    ["school_age", "School age"],
+    ["teen", "Teens"],
+    ["all_ages", "Any age"]
+  ];
+  var AGE_LABEL = {};
+  AGES.forEach(function (a) { if (a[0]) AGE_LABEL[a[0]] = a[1]; });
+
+  // Research and expert guidance behind each topic, as in the artifact.
+  var REFS = {
+    aasm: ["American Academy of Sleep Medicine: sleep hours by age (Paruthi et al., 2016)", "https://jcsm.aasm.org/doi/10.5664/jcsm.5866"],
+    mindell: ["Mindell et al. (2006): behavioral treatment of bedtime problems and night waking", "https://pubmed.ncbi.nlm.nih.gov/17068979/"],
+    safesleep: ["AAP (2022): safe sleep recommendations", "https://publications.aap.org/pediatrics/article/150/1/e2022057990/188304"],
+    melatonin: ["American Academy of Sleep Medicine: melatonin in children", "https://aasm.org/advocacy/position-statements/melatonin-use-in-children-and-adolescents/"],
+    gottman: ["Emotion coaching, based on John Gottman's research (Greater Good Science Center)", "https://greatergood.berkeley.edu/article/item/emotion_coaching_one_of_the_most_important_parenting_practices_in_the_histo"],
+    bigemo: ["American Academy of Pediatrics: helping children with big emotions", "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/handling-big-emotions"],
+    naming: ["Lieberman et al. (2007): putting feelings into words", "https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2007.01916.x/"],
+    abct: ["Evidence-based parenting programs: PCIT, Triple P, Incredible Years (ABCT)", "https://abctstaging.abct.org/fact-sheets/parenting-programs/"],
+    discipline: ["AAP (2018): effective discipline to raise healthy children", "https://publications.aap.org/pediatrics/article/142/6/e20183112/37480/Effective-Discipline-to-Raise-Healthy-Children"],
+    tantrum: ["American Academy of Child and Adolescent Psychiatry: temper tantrums", "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Temper_Tantrums.aspx"],
+    adhd: ["AAP (2019): clinical practice guideline for ADHD", "https://publications.aap.org/pediatrics/article/144/4/e20192528/81590"],
+    autism: ["CDC: about autism spectrum disorder", "https://www.cdc.gov/autism/about/index.html"],
+    ndbi: ["Schreibman et al. (2015): play-based, child-led support for autistic children", "https://pubmed.ncbi.nlm.nih.gov/25737021/"],
+    actearly: ["CDC: Learn the Signs. Act Early.", "https://cdc.gov/act-early/families/concerned.html"],
+    serve: ["Harvard Center on the Developing Child: serve and return", "https://developingchild.harvard.edu/resources/5-steps-for-brain-building-serve-and-return"],
+    cdctips: ["CDC: positive parenting tips", "https://www.cdc.gov/child-development/positive-parenting-tips/preschooler-3-5-years.html"],
+    picky: ["American Academy of Pediatrics: picky eaters", "https://www.healthychildren.org/English/ages-stages/toddler/nutrition/Pages/Picky-Eaters.aspx"],
+    potty: ["American Academy of Pediatrics: the right age to toilet train", "https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/The-Right-Age-to-Toilet-Train.aspx"],
+    media: ["American Academy of Pediatrics: digital media guidance (2026)", "https://www.aap.org/en/news-room/news-releases/aap/2026/american-academy-of-pediatrics-calls-for-creating-a-child-friendly-digital-world/"],
+    space: ["NIH: supportive parenting for anxious children (SPACE)", "https://www.nih.gov/news-events/nih-research-matters/supportive-parenting-can-reduce-childs-anxiety"],
+    dweck: ["Mueller & Dweck (1998): praise for effort", "https://www.columbia.edu/cu/psychology/courses/3615/Readings/Mueller_Dweck.pdf"],
+    fever: ["American Academy of Pediatrics: when to call the pediatrician for fever", "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx"],
+    bully: ["StopBullying.gov (U.S. Department of Health and Human Services)", "https://www.stopbullying.gov/"]
+  };
+  var TOPIC_REFS = {
+    sleep: ["aasm", "mindell", "safesleep", "melatonin"],
+    behavior: ["gottman", "abct", "discipline", "tantrum"],
+    emotions: ["gottman", "naming", "bigemo", "space"],
+    adhd: ["adhd", "abct", "dweck"],
+    autism: ["autism", "ndbi", "actearly"],
+    development: ["actearly", "serve", "cdctips"],
+    feeding: ["picky", "cdctips"],
+    toileting: ["potty"],
+    screens: ["media", "aasm"],
+    school: ["dweck", "adhd", "bully"],
+    safety: ["safesleep", "fever", "discipline"],
+    health: ["fever", "actearly"],
+    teens: ["media", "space", "bully"],
+    social: ["bully", "abct", "gottman"],
+    family_changes: ["gottman", "bigemo", "discipline"]
+  };
+
+  var catsEl = document.getElementById("library-cats");
+  var searchEl = document.getElementById("library-q");
+  var ageEl = document.getElementById("library-age");
+  var countEl = document.getElementById("library-count");
+  var listEl = document.getElementById("library-list");
+  var moreEl = document.getElementById("library-more");
+  var loadingEl = document.getElementById("library-loading");
+
+  var QA = [];
+  var topic = "";
+  var shown = 20;
+
+  AGES.forEach(function (a) {
+    var o = document.createElement("option");
+    o.value = a[0];
+    o.textContent = a[1];
+    ageEl.appendChild(o);
+  });
+
+  function link(href, text) {
+    var a = document.createElement("a");
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = text;
+    return a;
+  }
+
+  function renderCats() {
+    var counts = {};
+    QA.forEach(function (o) { counts[o.topic] = (counts[o.topic] || 0) + 1; });
+    catsEl.textContent = "";
+    [["", "All topics", QA.length]]
+      .concat(TOPICS.filter(function (t) { return counts[t[0]]; }).map(function (t) { return [t[0], t[1], counts[t[0]]]; }))
+      .forEach(function (t) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-pressed", topic === t[0] ? "true" : "false");
+        b.appendChild(document.createTextNode(t[1]));
+        var n = document.createElement("span");
+        n.textContent = "(" + t[2] + ")";
+        b.appendChild(n);
+        b.addEventListener("click", function () {
+          topic = t[0];
+          shown = 20;
+          renderCats();
+          renderList();
+        });
+        catsEl.appendChild(b);
+      });
+  }
+
+  function renderList() {
+    var words = (searchEl.value || "").toLowerCase().split(/\s+/).filter(Boolean);
+    var age = ageEl.value;
+    var hits = QA.filter(function (o) {
+      if (age && o.age !== age) return false;
+      if (topic && o.topic !== topic) return false;
+      var hay = (o.q + " " + o.topic + " " + o.a).toLowerCase();
+      return words.every(function (w) { return hay.indexOf(w) !== -1; });
+    });
+    countEl.textContent = hits.length + (hits.length === 1 ? " question" : " questions");
+    listEl.textContent = "";
+    hits.slice(0, shown).forEach(function (o) {
+      var d = document.createElement("details");
+      d.className = "library-item";
+      var sm = document.createElement("summary");
+      var tag = document.createElement("span");
+      tag.className = "library-tag";
+      tag.textContent = AGE_LABEL[o.age] || "Any age";
+      sm.appendChild(tag);
+      sm.appendChild(document.createTextNode(o.q));
+      d.appendChild(sm);
+      d.addEventListener("toggle", function () {
+        if (!d.open || d.getAttribute("data-done")) return;
+        d.setAttribute("data-done", "1");
+        var box = document.createElement("div");
+        box.className = "library-answer";
+        var body = document.createElement("div");
+        body.innerHTML = renderMarkdown(o.a);
+        box.appendChild(body);
+        var refs = TOPIC_REFS[o.topic] || [];
+        if (refs.length) {
+          var h = document.createElement("p");
+          h.className = "library-src";
+          var b = document.createElement("strong");
+          b.textContent = "Research and expert guidance behind answers on this topic";
+          h.appendChild(b);
+          var ul = document.createElement("ul");
+          ul.className = "library-src";
+          refs.forEach(function (k) {
+            var li = document.createElement("li");
+            li.appendChild(link(REFS[k][1], REFS[k][0]));
+            ul.appendChild(li);
+          });
+          box.appendChild(h);
+          box.appendChild(ul);
+        }
+        if (o.src && /^https:\/\//.test(o.src)) {
+          var p = document.createElement("p");
+          p.className = "library-src";
+          p.appendChild(link(o.src, o.kind === "common" ? "Guidance this answer is based on" : "Where this question was asked"));
+          box.appendChild(p);
+        }
+        d.appendChild(box);
+      });
+      listEl.appendChild(d);
+    });
+    moreEl.hidden = hits.length <= shown;
+  }
+
+  searchEl.addEventListener("input", function () { shown = 20; renderList(); });
+  ageEl.addEventListener("change", function () { shown = 20; renderList(); });
+  moreEl.addEventListener("click", function () { shown += 30; renderList(); });
+
+  var loaded = false;
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    fetch("/question-library.json")
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        QA = Array.isArray(data) ? data : [];
+        loadingEl.hidden = true;
+        renderCats();
+        renderList();
+      })
+      .catch(function () {
+        loadingEl.textContent = "The questions couldn't load. Please refresh the page.";
+      });
+  }
+
+  // Load when the section (or a link to it) is about to be seen.
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        load();
+      }
+    }, { rootMargin: "800px 0px" });
+    io.observe(librarySection);
+  } else {
+    load();
+  }
+  if (location.hash === "#library") load();
+})();
