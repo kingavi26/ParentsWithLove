@@ -240,6 +240,7 @@ const ALLOWED_EDITABLE = {
   "instagram-heading": { label: "Heading", maxLen: 120, group: "Instagram feed" },
   "instagram-subheading": { label: "Subheading", maxLen: 200, group: "Instagram feed" },
   "instagram-follow-btn": { label: "Follow button", maxLen: 40, group: "Instagram feed" },
+  "instagram-modal-link": { label: "Popup: link to the post on Instagram", maxLen: 40, group: "Instagram feed" },
 
   // Final CTA
   "final-cta-heading": { label: "Heading", maxLen: 120, group: "Final signup" },

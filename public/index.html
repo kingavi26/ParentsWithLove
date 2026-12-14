@@ -625,6 +625,26 @@
     </div>
   </footer>
 
+  <!-- Instagram post popup. Filled in and opened by landing.js when a tile in
+       the founder feed is clicked; Reels play here instead of sending the
+       visitor off to instagram.com. -->
+  <dialog class="ig-modal" id="ig-modal" aria-labelledby="ig-modal-title">
+    <div class="ig-modal-card">
+      <h2 class="sr-only" id="ig-modal-title">Instagram post</h2>
+      <button type="button" class="ig-modal-close" id="ig-modal-close" aria-label="Close">&times;</button>
+      <div class="ig-modal-media" id="ig-modal-media"></div>
+      <div class="ig-modal-body">
+        <p class="ig-modal-caption" id="ig-modal-caption"></p>
+        <a class="ig-modal-link" id="ig-modal-link" href="https://www.instagram.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
+          <span data-editable="instagram-modal-link">View on Instagram</span>
+        </a>
+      </div>
+      <button type="button" class="ig-modal-nav ig-modal-prev" id="ig-modal-prev" aria-label="Previous post">&#8249;</button>
+      <button type="button" class="ig-modal-nav ig-modal-next" id="ig-modal-next" aria-label="Next post">&#8250;</button>
+    </div>
+  </dialog>
+
   <script src="/landing.js"></script>
   <script src="/landing-design.js"></script>
 </body>
