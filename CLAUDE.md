@@ -1,0 +1,65 @@
+# Parents With Love (PWL7) — project guide for Claude
+
+## What this is
+Parents With Love is a parenting-help web app and AI chatbot for the Parents With Love community, founded by Shahrokh Gabbaypour. Avi Gabbay (3DWDS) built it, and it is now maintained collaboratively.
+
+- Live site: https://parentswithlove.com (also https://pwl7-chatbot.onrender.com)
+- Repo: github.com/kingavi26/ParentsWithLove, branch `main`
+- Hosting: Render web service `pwl7-chatbot` (Node 20, Oregon). **Every push to `main` deploys to production automatically**, so treat `main` as live.
+- Android app: a Trusted Web Activity (TWA) wrapper around the same site. It has no separate codebase. `/.well-known/assetlinks.json` is served from `server.js`.
+
+## Stack
+- Node.js 20 + Express (`server.js` is the entry point). Plain HTML/CSS/JS front end in `public/`, with no build step or framework.
+- SQLite via better-sqlite3. In production the database is `/var/data/data.sqlite` on a persistent disk and holds every user's account and data. Locally it's a file in the project folder.
+- OpenAI for chat replies, voice transcription and text-to-speech.
+- Auth: email + password (bcrypt), a JWT session in an HTTP-only cookie, plus Google and Facebook sign-in.
+- Email via Resend; SMS via Twilio (the helper exists but nothing calls it yet).
+- `helmet` with a strict Content Security Policy. Don't load third-party scripts, fonts or images directly. Instagram images, for example, go through a same-origin proxy.
+
+## Run locally
+```
+npm install
+cp .env.example .env    # then set SESSION_SECRET to any long random string
+npm start               # or: npm run dev (auto-restarts on file changes)
+```
+Open http://localhost:3000. With no API keys, the app runs in **demo mode**: chat uses a scripted engine, and emails and texts are logged to the console instead of being sent. That's enough for most UI and logic work. Never commit `.env` or any real keys.
+
+## Code map
+- `server.js`: Express setup, security headers, page routes (`/` = marketing landing page, `/app` = the logged-in app) and API route mounting.
+- `src/prompt.js`: the chatbot's system prompt and rules (`DEFAULT_BASE_RULES`). An admin can override these from the admin dashboard; a saved override in the `app_settings` table takes priority over the code default.
+- `src/reply-engine.js`: builds each reply (demo or OpenAI), and pulls family facts out of conversations into memory.
+- `src/chat.js`, `src/family-state.js`: chat handling and per-family memory (children, topics, notes).
+- `src/intake.js` + `routes/intake.js`: the onboarding intake wizard.
+- `src/sexual-content-guard.js`: a keyword check that runs before any AI call (see Rules below).
+- `src/design.js`, `src/landing-design.js` + `public/design.js`, `public/landing-design.js`: Design Mode, where an admin can edit text, colours and fonts and reorder or hide sections on the live site without code changes. Editable elements carry data attributes such as `data-reorder-id`.
+- `src/notifications.js`: generic `sendEmail()` / `sendText()`.
+- `src/instagram.js`: the founder's Instagram feed on the landing page. It stays hidden until `INSTAGRAM_ACCESS_TOKEN` is set.
+- `src/oauth.js`, `routes/social-auth.js`: Google and Facebook sign-in. After a successful login, users are redirected to `/app`, not `/`.
+- `src/rate-limit.js`: per-user and per-IP limits on paid and sensitive endpoints.
+- `src/db.js`: schema and migrations, which run on every start.
+- `public/index.html` + `landing.*`: the marketing landing page. `public/app.html` + `app.js` + `styles.css`: the app. `public/admin.*`: the admin dashboard.
+
+## Rules to follow
+1. **Sexual topics are out of scope, on purpose.** The app gives no guidance on a child's sexual development or education, sexual behaviour, or sexual abuse or grooming. Both layers have to stay in place: the keyword guard (`sexual-content-guard.js`) and the matching paragraph in `prompt.js`. Both send parents to a pediatrician or therapist, the Childhelp hotline (1-800-422-4453) or 911. Breastfeeding, potty training and body-safety ("stranger danger") questions stay in scope.
+2. **Protect user data.** Database changes must be additive and safe to re-run, because `initDb()` runs on every boot against the live database. Never drop or rewrite tables that hold user data.
+3. **SQLite foreign keys are ON.** If you add a table that references `users`, also delete its rows in the account-deletion transaction (`src/routes/account.js`).
+4. **Keep demo mode working.** Every external service (OpenAI, Resend, Twilio, Google, Facebook, Instagram) is optional, enabled by its env var, and has to fail gracefully when that var isn't set.
+5. **Don't leak whether an account exists.** Auth endpoints such as forgot-password must return the same response whether or not the email is registered.
+6. **Keep the strict CSP.** Don't add inline scripts or outside script and image sources.
+7. **Check both layouts.** Check changes at phone width and desktop width (above 721px, where the app shows a sidebar beside the main area).
+8. **Keep text admin-editable.** When adding user-facing text to the landing page or app, register it with Design Mode like the existing elements.
+
+## Working together
+- Two people work on this repo. Run `git pull` before starting.
+- Pushing to `main` deploys to production. For anything bigger than a small fix, work on a branch and open a pull request so the other person can review it.
+- Write clear commit messages that say what changed and why.
+- After a deploy, check the live site. If a change doesn't appear, check the Deploys tab in Render.
+
+## Environment variables (names only; values live in Render)
+`SESSION_SECRET`, `OPENAI_API_KEY`, `APP_BASE_URL`, `DB_PATH`, `NODE_ENV`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`. Optional: `INSTAGRAM_ACCESS_TOKEN`, model, voice and `TWILIO_*` settings. See `.env.example`.
+
+## Known open items
+- Email sending domain: confirm parentswithlove.com is verified in Resend, then move `EMAIL_FROM` off `onboarding@resend.dev`.
+- Instagram feed: needs an `INSTAGRAM_ACCESS_TOKEN` for Shahrokh's account.
+- `render.yaml` is out of date compared with the real Render settings.
+- The stray `pwl7-checklist-update.zip` in the repo root can be deleted.
