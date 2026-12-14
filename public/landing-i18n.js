@@ -136,13 +136,17 @@
       handleTextNode(root, want);
       return wanted;
     }
-    if (root.nodeType !== 1 || isSkipped(root)) return wanted;
+    if (root.nodeType !== 1) return wanted;
 
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-    var node;
-    while ((node = walker.nextNode())) handleTextNode(node, want);
-
-    var els = [root].concat(Array.prototype.slice.call(root.querySelectorAll("[placeholder], [aria-label], [title], img[alt]")));
+    // A <textarea>'s own text is the visitor's typing, but its placeholder
+    // still needs translating, so skipped elements still get attributes.
+    var els = [root];
+    if (!isSkipped(root)) {
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = walker.nextNode())) handleTextNode(node, want);
+      els = els.concat(Array.prototype.slice.call(root.querySelectorAll("[placeholder], [aria-label], [title], img[alt]")));
+    }
     els.forEach(function (el) {
       if (el.nodeType !== 1 || !el.hasAttribute) return;
       if (el.closest("[data-i18n-skip], [contenteditable='true']") || isHiddenInDetails(el)) return;
@@ -188,6 +192,8 @@
       if (!node.isConnected) { trackedNodes.delete(node); return; }
       var st = nodeState.get(node);
       if (!st) return;
+      // Changed by other code since we last wrote it: that's the new source.
+      if (node.nodeValue !== st.shown) st.orig = toEnglish(node.nodeValue);
       var parts = splitSpace(st.orig);
       var t = parts.core ? translated(lang, parts.core) : null;
       var next = t == null ? st.orig : parts.lead + t + parts.trail;
@@ -199,6 +205,8 @@
       var st = attrState.get(el);
       if (!st) return;
       Object.keys(st).forEach(function (attr) {
+        var now = el.getAttribute(attr);
+        if (now !== null && now !== st[attr].shown) st[attr].orig = toEnglish(now);
         var parts = splitSpace(st[attr].orig);
         var t = parts.core ? translated(lang, parts.core) : null;
         var next = t == null ? st[attr].orig : parts.lead + t + parts.trail;
