@@ -273,14 +273,95 @@
     return svg;
   }
 
+  // ---- Post popup: Reels play on this page instead of opening Instagram ----
+  var igModal = document.getElementById("ig-modal");
+  var igModalMedia = document.getElementById("ig-modal-media");
+  var igModalCaption = document.getElementById("ig-modal-caption");
+  var igModalLink = document.getElementById("ig-modal-link");
+  var igPrev = document.getElementById("ig-modal-prev");
+  var igNext = document.getElementById("ig-modal-next");
+  var igPosts = [];
+  var igIndex = -1;
+  var igOpener = null;
+  var canPopup = Boolean(igModal && typeof igModal.showModal === "function");
+
+  function stopModalMedia() {
+    var v = igModalMedia && igModalMedia.querySelector("video");
+    if (v) {
+      v.pause();
+      v.removeAttribute("src"); // stop downloading the rest of the video
+      v.load();
+    }
+    if (igModalMedia) igModalMedia.textContent = "";
+  }
+
+  function showPost(i) {
+    var p = igPosts[i];
+    if (!p) return;
+    igIndex = i;
+    stopModalMedia();
+
+    if (p.video) {
+      var v = document.createElement("video");
+      v.src = p.video;
+      v.poster = p.image;
+      v.controls = true;
+      v.playsInline = true;
+      v.setAttribute("playsinline", "");
+      v.preload = "auto";
+      igModalMedia.appendChild(v);
+      var played = v.play();
+      if (played && played.catch) played.catch(function () { /* browser blocked autoplay — controls are there */ });
+    } else {
+      var img = document.createElement("img");
+      img.src = p.image;
+      img.alt = (p.caption || "").split("\n")[0].slice(0, 120);
+      igModalMedia.appendChild(img);
+    }
+
+    igModalCaption.textContent = p.caption || "";
+    igModalCaption.hidden = !p.caption;
+    igModalLink.href = p.permalink;
+    igPrev.hidden = i <= 0;
+    igNext.hidden = i >= igPosts.length - 1;
+  }
+
+  function openPost(i, opener) {
+    igOpener = opener || null;
+    showPost(i);
+    if (!igModal.open) igModal.showModal();
+    document.documentElement.classList.add("ig-modal-open");
+  }
+
+  if (canPopup) {
+    document.getElementById("ig-modal-close").addEventListener("click", function () { igModal.close(); });
+    igPrev.addEventListener("click", function () { showPost(igIndex - 1); });
+    igNext.addEventListener("click", function () { showPost(igIndex + 1); });
+    igModal.addEventListener("close", function () {
+      stopModalMedia();
+      document.documentElement.classList.remove("ig-modal-open");
+      if (igOpener && document.contains(igOpener)) igOpener.focus();
+    });
+    // Click on the dimmed area around the card closes it.
+    igModal.addEventListener("click", function (e) {
+      if (e.target === igModal) igModal.close();
+    });
+    igModal.addEventListener("keydown", function (e) {
+      if (e.target && e.target.tagName === "VIDEO") return; // let the player use arrow keys to seek
+      if (e.key === "ArrowLeft" && igIndex > 0) { e.preventDefault(); showPost(igIndex - 1); }
+      if (e.key === "ArrowRight" && igIndex < igPosts.length - 1) { e.preventDefault(); showPost(igIndex + 1); }
+    });
+  }
+
   if (igSection && igGrid) {
     fetch("/api/instagram")
       .then(function (res) { return res.json(); })
       .then(function (data) {
         var posts = (data && data.posts) || [];
         if (!data || !data.available || !posts.length) return;
+        igPosts = posts;
 
-        posts.forEach(function (p) {
+        posts.forEach(function (p, i) {
           var li = document.createElement("li");
           li.className = "ig-tile";
           var a = document.createElement("a");
@@ -288,14 +369,33 @@
           a.target = "_blank";
           a.rel = "noopener";
           var label = (p.caption || "").split("\n")[0].slice(0, 120);
-          a.setAttribute("aria-label", "Instagram post" + (label ? ": " + label : "") + " (opens in a new tab)");
+          a.setAttribute(
+            "aria-label",
+            (p.video ? "Play video" : "Open post") + (label ? ": " + label : "")
+          );
+          a.setAttribute("aria-haspopup", "dialog");
 
           var img = document.createElement("img");
           img.src = p.image;
           img.alt = "";
           img.loading = "lazy";
           img.decoding = "async";
-          img.onerror = function () { li.remove(); };
+          img.onerror = function () {
+            // Instagram's CDN sometimes errors on a Reel's cover image. Show a
+            // frame from the video itself instead of dropping the post.
+            if (!p.video) { li.remove(); return; }
+            var still = document.createElement("video");
+            still.className = "ig-still";
+            still.muted = true;
+            still.playsInline = true;
+            still.setAttribute("playsinline", "");
+            still.preload = "metadata";
+            still.setAttribute("aria-hidden", "true");
+            still.tabIndex = -1;
+            still.src = p.video + "#t=0.5";
+            still.onerror = function () { li.remove(); };
+            img.replaceWith(still);
+          };
           a.appendChild(img);
 
           var icon = igTypeIcon(p.type);
@@ -309,6 +409,15 @@
             span.textContent = p.caption;
             cap.appendChild(span);
             a.appendChild(cap);
+          }
+
+          if (canPopup) {
+            a.addEventListener("click", function (e) {
+              // Ctrl/Cmd/Shift/middle-click still open Instagram in a new tab.
+              if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              openPost(i, a);
+            });
           }
 
           li.appendChild(a);

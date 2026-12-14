@@ -163,9 +163,12 @@ async function fetchFeed() {
         id: String(m.id),
         type: m.media_type, // IMAGE | VIDEO | CAROUSEL_ALBUM
         permalink: m.permalink,
-        caption: (m.caption || "").slice(0, 300),
+        caption: (m.caption || "").slice(0, 1000),
         timestamp: m.timestamp,
-        _source: source
+        _source: source,
+        // The video file itself, so Reels can play in the page's own popup
+        // (streamed through /api/instagram/video/:id, same as images).
+        _video: m.media_type === "VIDEO" && m.media_url ? m.media_url : null
       };
     })
     .filter(Boolean)
@@ -216,7 +219,8 @@ function publicFeed(data) {
       permalink: p.permalink,
       caption: p.caption,
       timestamp: p.timestamp,
-      image: `/api/instagram/image/${encodeURIComponent(p.id)}`
+      image: `/api/instagram/image/${encodeURIComponent(p.id)}`,
+      video: p._video ? `/api/instagram/video/${encodeURIComponent(p.id)}` : null
     }))
   };
 }
@@ -266,4 +270,11 @@ async function getImage(id) {
   return entry;
 }
 
-module.exports = { getFeed, publicFeed, getImage, isConfigured };
+// The CDN address of a post's video, limited to posts in the cached feed.
+async function getVideoSource(id) {
+  const data = await getFeed();
+  const post = (data.posts || []).find((p) => p.id === id);
+  return (post && post._video) || null;
+}
+
+module.exports = { getFeed, publicFeed, getImage, getVideoSource, isConfigured };
