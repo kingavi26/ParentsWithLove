@@ -51,7 +51,9 @@ Open http://localhost:3000. With no API keys, the app runs in **demo mode**: cha
 
 ## Working together
 - Two people work on this repo. Run `git pull` before starting.
-- Pushing to `main` deploys to production. For anything bigger than a small fix, work on a branch and open a pull request so the other person can review it.
+- Pushing to `main` deploys to production. For anything bigger than a small fix, work on a branch and open a pull request, so the change has a clear record the other person can look at.
+- **Claude merges its own pull requests after testing** (Avi's decision, 2026-12-13: he doesn't want to merge by hand). Test first (locally in demo mode or with mocked services, at phone and desktop width where relevant), merge with `gh api -X PUT repos/kingavi26/ParentsWithLove/pulls/<n>/merge`, wait for the Render deploy to go live, then check the live site. Ask Avi first for database changes that touch user data, login/auth, or account deletion.
+- Open pull requests with `gh api repos/kingavi26/ParentsWithLove/pulls` (`gh pr create` uses GraphQL, which Claude sessions can't reach). Don't push more commits to a branch after its pull request is merged: they never reach `main`.
 - Write clear commit messages that say what changed and why.
 - After a deploy, check the live site. If a change doesn't appear, check the Deploys tab in Render.
 
