@@ -285,6 +285,29 @@
   var igOpener = null;
   var canPopup = Boolean(igModal && typeof igModal.showModal === "function");
 
+  // Size the video/photo to its real shape (Reels can be tall, square or
+  // wide), as large as fits: 60% of the width x 88% of the height on
+  // desktop, full width x 68% of the height on phones.
+  function fitMedia(el) {
+    var w = el.videoWidth || el.naturalWidth;
+    var h = el.videoHeight || el.naturalHeight;
+    if (!w || !h) return;
+    var phone = window.matchMedia("(max-width: 720px)").matches;
+    // Desktop: leave ~320px for the caption column inside the card (max 980px).
+    var maxW = phone
+      ? window.innerWidth
+      : Math.min(window.innerWidth * 0.6, Math.min(980, window.innerWidth - 112) - 320);
+    var maxH = window.innerHeight * (phone ? 0.68 : 0.88);
+    var scale = Math.min(maxW / w, maxH / h);
+    el.style.width = Math.round(w * scale) + "px";
+    el.style.height = Math.round(h * scale) + "px";
+  }
+
+  window.addEventListener("resize", function () {
+    var el = igModal && igModal.open && igModalMedia.querySelector("video, img");
+    if (el) fitMedia(el);
+  });
+
   function stopModalMedia() {
     var v = igModalMedia && igModalMedia.querySelector("video");
     if (v) {
@@ -309,6 +332,7 @@
       v.playsInline = true;
       v.setAttribute("playsinline", "");
       v.preload = "auto";
+      v.addEventListener("loadedmetadata", function () { fitMedia(v); });
       igModalMedia.appendChild(v);
       var played = v.play();
       if (played && played.catch) played.catch(function () { /* browser blocked autoplay — controls are there */ });
@@ -316,6 +340,7 @@
       var img = document.createElement("img");
       img.src = p.image;
       img.alt = (p.caption || "").split("\n")[0].slice(0, 120);
+      img.addEventListener("load", function () { fitMedia(img); });
       igModalMedia.appendChild(img);
     }
 
