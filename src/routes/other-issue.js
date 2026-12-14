@@ -3,6 +3,8 @@ const { db } = require("../db");
 const { requireAdminAuth } = require("../admin-auth");
 const { rateLimit, byIp } = require("../rate-limit");
 const { getReply } = require("../reply-engine");
+const { SEXUAL_TOPIC_REPLY } = require("../sexual-content-guard");
+const { LANGUAGES, languageName, translateTexts } = require("../translate");
 
 const router = express.Router();
 
@@ -43,14 +45,25 @@ router.post("/other-issue", otherIssueLimiter, async (req, res) => {
   // submission is never lost even if the reply pipeline errors out.
   const inserted = db.prepare("INSERT INTO other_issue_submissions (text) VALUES (?)").run(text);
 
+  // Optional: the language the visitor picked on the home page, so the
+  // answer comes back in that language (see public/landing-i18n.js).
+  const lang = LANGUAGES[req.body && req.body.lang] ? req.body.lang : null;
+
   let reply = null;
   let sources = [];
   try {
     const result = await getReply({
       history: [{ role: "user", content: text }],
-      familyState: EMPTY_FAMILY_STATE
+      familyState: EMPTY_FAMILY_STATE,
+      language: lang ? languageName(lang) : undefined
     });
     reply = result.reply;
+    // The out-of-scope referral is fixed English text (it never goes
+    // through the model), so translate it like the rest of the page.
+    if (lang && reply === SEXUAL_TOPIC_REPLY) {
+      const t = await translateTexts(lang, [reply]);
+      if (t.translations[0]) reply = t.translations[0];
+    }
     sources = (result.sources || []).map((s) => ({ org: s.org, title: s.title, url: s.url }));
     db.prepare("UPDATE other_issue_submissions SET reply = ? WHERE id = ?").run(reply, inserted.lastInsertRowid);
   } catch (err) {

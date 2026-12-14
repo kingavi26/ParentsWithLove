@@ -154,6 +154,7 @@
 
       var me = document.createElement("div");
       me.className = "try-msg from-parent";
+      me.setAttribute("data-i18n-skip", ""); // the parent's own words
       me.textContent = text;
       tryLog.appendChild(me);
 
@@ -172,7 +173,12 @@
       fetch("/api/other-issue", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: brainMode ? BRAIN_PREFIX + text : text })
+        // brainMode: see BRAIN_PREFIX above. lang: the language picked on the
+        // page (public/landing-i18n.js), so the answer is written in it.
+        body: JSON.stringify({
+          text: brainMode ? BRAIN_PREFIX + text : text,
+          lang: window.PWLi18n ? window.PWLi18n.lang : "en"
+        })
       })
         .then(function (res) {
           return res.json().then(function (data) { return { ok: res.ok, data: data }; });
@@ -191,7 +197,12 @@
             }
             return;
           }
-          bot.innerHTML = renderMarkdown(result.data.reply);
+          // Already in the visitor's language, so the page translator skips it.
+          var answer = document.createElement("div");
+          answer.setAttribute("data-i18n-skip", "");
+          answer.innerHTML = renderMarkdown(result.data.reply);
+          bot.textContent = "";
+          bot.appendChild(answer);
           if (follow) me.scrollIntoView({ block: "start" });
           var sources = result.data.sources || [];
           if (sources.length) {

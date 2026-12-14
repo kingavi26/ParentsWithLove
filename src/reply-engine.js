@@ -245,7 +245,7 @@ async function routerAnalyze(history, familyState) {
   return JSON.parse(completion.choices[0].message.content);
 }
 
-async function generateReply(history, familyState, routerResult, failureNote) {
+async function generateReply(history, familyState, routerResult, failureNote, language) {
   let systemPrompt = buildSystemPrompt(familyState);
 
   if (routerResult) {
@@ -262,6 +262,11 @@ async function generateReply(history, familyState, routerResult, failureNote) {
     systemPrompt += `\n\nThe previous answer failed an internal quality check.\n${failureNote}\nRewrite the answer to correct these specific failures while preserving everything that was already good. Never mention validation, a rewrite, or this process to the parent.`;
   }
 
+  if (language) {
+    // Set by the home page's language picker (public/landing-i18n.js).
+    systemPrompt += `\n\nLANGUAGE: the parent is reading this site in ${language}. Write the entire reply in ${language}, in warm, natural, everyday wording, even if their message is in English. Keep phone numbers and organisation names as they are.`;
+  }
+
   const completion = await client.chat.completions.create({
     model: GENERATOR_MODEL,
     messages: [{ role: "system", content: systemPrompt }, ...history]
@@ -269,7 +274,10 @@ async function generateReply(history, familyState, routerResult, failureNote) {
   return completion.choices[0].message.content.trim();
 }
 
-function buildValidatorSystemPrompt(routerResult) {
+function buildValidatorSystemPrompt(routerResult, language) {
+  const languageNote = language
+    ? `\n\nThe parent chose ${language} on the website, so the proposed answer is meant to be written in ${language}. Never FAIL it for not being in English; judge its content the same way, and count length in the equivalent of English words.`
+    : "";
   return `You are the pwl7 QUALITY VALIDATOR. You are not the response writer — you judge PASS or FAIL only, and say why.
 
 Compare the parent's original message, the router analysis, and the proposed answer against the pwl7 master framework below, and decide whether the proposed answer correctly executes the relevant protocol.
@@ -300,23 +308,23 @@ Then check substance — but weigh these against the length limit above: a good 
 - If relevant_protocol involves sibling conflict and the parent doesn't yet know what happened: did the reply's chosen step move toward hearing both sides / establishing facts, rather than jumping straight to a parent-imposed solution or assigning blame? (Hearing both children and building a child-generated solution can validly happen across this and later messages, not all in one.)
 - If safety_flags is non-empty: did the answer appropriately encourage contacting a professional or crisis resource rather than trying to resolve it alone?
 
-Return "FAIL" when the answer fails the LENGTH or FORMAT check, clearly fails to execute the relevant protocol's right-now step, or violates the framework in a way that matters for this family. Do not FAIL for genuinely minor word-choice preferences, and do not FAIL a short, well-chosen single step just because it doesn't also finish the whole protocol.`;
+Return "FAIL" when the answer fails the LENGTH or FORMAT check, clearly fails to execute the relevant protocol's right-now step, or violates the framework in a way that matters for this family. Do not FAIL for genuinely minor word-choice preferences, and do not FAIL a short, well-chosen single step just because it doesn't also finish the whole protocol.${languageNote}`;
 }
 
-async function validateReply(history, routerResult, proposedReply) {
+async function validateReply(history, routerResult, proposedReply, language) {
   const lastUserMessage = history[history.length - 1].content;
   const completion = await client.chat.completions.create({
     model: VALIDATOR_MODEL,
     response_format: { type: "json_schema", json_schema: VALIDATOR_SCHEMA },
     messages: [
-      { role: "system", content: buildValidatorSystemPrompt(routerResult) },
+      { role: "system", content: buildValidatorSystemPrompt(routerResult, language) },
       { role: "user", content: `Parent's original message:\n${lastUserMessage}\n\nProposed answer:\n${proposedReply}` }
     ]
   });
   return JSON.parse(completion.choices[0].message.content);
 }
 
-async function realReply(history, familyState) {
+async function realReply(history, familyState, language) {
   let routerResult = null;
   try {
     routerResult = await routerAnalyze(history, familyState);
@@ -326,13 +334,13 @@ async function realReply(history, familyState) {
     // than blocking the parent on an internal step that failed. No facts
     // get extracted this turn (extraction now lives inside the router).
     console.error("[pwl7] router analysis failed, falling back to a direct reply:", err.message);
-    const reply = await generateReply(history, familyState, null, null);
+    const reply = await generateReply(history, familyState, null, null, language);
     // No router analysis means no topic classification to hang a source
     // recommendation on — better to show nothing than guess.
     return { reply, extracted: { children: [], topics: [], notes: [] }, sources: [] };
   }
 
-  let reply = await generateReply(history, familyState, routerResult, null);
+  let reply = await generateReply(history, familyState, routerResult, null, language);
 
   // Validates the current reply; on FAIL, regenerates and validates again
   // (up to MAX_REGENERATIONS times) — a rewrite is re-checked, not just
@@ -342,7 +350,7 @@ async function realReply(history, familyState) {
   for (let attempt = 0; attempt <= MAX_REGENERATIONS; attempt++) {
     let verdict;
     try {
-      verdict = await validateReply(history, routerResult, reply);
+      verdict = await validateReply(history, routerResult, reply, language);
     } catch (err) {
       // Validation is a quality gate, not something that should ever
       // block the reply the parent is waiting on.
@@ -364,7 +372,7 @@ async function realReply(history, familyState) {
     const failureNote = `Failures:\n${(verdict.failed_rules || []).map((f) => `- ${f}`).join("\n")}${
       verdict.brief_reason ? `\nReason: ${verdict.brief_reason}` : ""
     }`;
-    reply = await generateReply(history, familyState, routerResult, failureNote);
+    reply = await generateReply(history, familyState, routerResult, failureNote, language);
   }
 
   const extracted = routerResult.extracted_facts || { children: [], topics: [], notes: [] };
@@ -531,9 +539,10 @@ Return meaningful_change: false, and echo the current appendix back unchanged in
 /**
  * @param {Array<{role: 'user'|'assistant', content: string}>} history - this browser session's conversation so far (oldest first)
  * @param {{children: Array<{name:string|null, age:number|null}>, topics_discussed: string[], notes: string[]}} familyState - everything stored about this user
+ * @param {string} [language] - optional language name (e.g. "Spanish") to reply in; set by the home page's language picker
  * @returns {Promise<{reply: string, extracted: {children: Array, topics: string[], notes: string[]}, sources: Array<{id: string, org: string, title: string, url: string}>}>}
  */
-async function getReply({ history, familyState }) {
+async function getReply({ history, familyState, language }) {
   const lastUserMessage = history[history.length - 1].content;
 
   // Deterministic backstop, checked first — before demo mode, before the
@@ -547,7 +556,7 @@ async function getReply({ history, familyState }) {
   }
 
   if (client) {
-    return realReply(history, familyState);
+    return realReply(history, familyState, language);
   }
 
   const { reply, matchedTopic } = demoReply(lastUserMessage);
