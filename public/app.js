@@ -91,6 +91,7 @@
   var screenHome = document.getElementById("screen-home");
   var screenChat = document.getElementById("screen-chat");
   var screenMemory = document.getElementById("screen-memory");
+  var screenTools = document.getElementById("screen-tools");
   var homeGreeting = document.getElementById("home-greeting");
   var homeKids = document.getElementById("home-kids");
   var homeContinueBtn = document.getElementById("home-continue-btn");
@@ -679,7 +680,7 @@
   // of switching screens, so whichever screen was behind it stays active
   // when the modal closes.
 
-  var SCREEN_TITLES = { home: "Home", chat: "Chat", memory: "Memory", settings: "Settings" };
+  var SCREEN_TITLES = { home: "Home", chat: "Chat", memory: "Memory", tools: "Tools", settings: "Settings" };
 
   function setTopbarTitle(name) {
     if (appTopbarTitle) appTopbarTitle.textContent = SCREEN_TITLES[name] || "";
@@ -691,6 +692,9 @@
     screenHome.hidden = name !== "home";
     screenChat.hidden = name !== "chat";
     screenMemory.hidden = name !== "memory";
+    if (screenTools) screenTools.hidden = name !== "tools";
+    // public/tools.js listens for this to load the goal tracker on first open.
+    if (name === "tools") document.dispatchEvent(new CustomEvent("pwl-tools-shown"));
     currentScreen = name;
     setTopbarTitle(name);
     navItems.forEach(function (item) {
