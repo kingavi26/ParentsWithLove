@@ -1611,3 +1611,14 @@ html.ig-modal-open { overflow: hidden; }
   box-shadow: 0 4px 14px rgba(140, 40, 20, 0.3);
 }
 .hero-browse-btn:hover { background: #c23b21; }
+
+/* Hero: "See real questions and answers" sits directly under
+   "Ask your first question", at every screen width. */
+.hero-actions { flex-direction: column; align-items: flex-start; }
+.hero-actions .hero-ask-btn, .hero-actions .hero-browse-btn { min-width: 300px; justify-content: center; }
+@media (max-width: 480px) {
+  .hero-actions { align-items: stretch; }
+  .hero-actions .hero-ask-btn, .hero-actions .hero-browse-btn { min-width: 0; }
+}
+/* Same orange-red look as "Ask your first question" (no white outline). */
+.hero-browse-btn { border-color: transparent; }
