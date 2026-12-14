@@ -43,8 +43,13 @@
         <a class="hero-ask-btn" href="#try-it" data-editable="hero-ask-btn">Ask your first question</a>
         <a class="hero-browse-btn" href="#library" data-editable="hero-browse-btn">See 356 real questions and answers</a>
       </div>
-      <p class="hero-topics" data-editable="hero-topics-note">Now also helping with eating and potty training, hard times like divorce, grief and bullying, and keeping babies safe.</p>
-      <p class="hero-topics" data-editable="hero-tools-note">New in the app: free family tools for bedtime stories, what to expect at each age, a goal tracker and calm-down breathing.</p>
+      <form class="hero-try-form" id="hero-try-form">
+        <label class="hero-try-label" for="hero-try-text" data-editable="hero-try-label">Ask about your child</label>
+        <div class="hero-try-row">
+          <textarea id="hero-try-text" rows="2" maxlength="1000" dir="auto" placeholder="Describe what's happening and your child's age…"></textarea>
+          <button type="submit" class="hero-try-send"><span data-editable="hero-try-send-btn">Ask</span></button>
+        </div>
+      </form>
 
       <form class="signup-form" id="hero-signup-form">
         <label class="sr-only" for="hero-email">Email address</label>
@@ -289,6 +294,10 @@
               <p class="sample-q-src"><a href="https://northshore.org/pediatrics/ages-and-milestones/teenager-13-18-years/frequently-asked-questions" target="_blank" rel="noopener">Source of the original question</a></p>
             </div>
           </details>
+        </div>
+        <div class="sample-q-notes">
+          <p class="sample-q-note" data-editable="hero-topics-note">Now also helping with eating and potty training, hard times like divorce, grief and bullying, and keeping babies safe.</p>
+          <p class="sample-q-note" data-editable="hero-tools-note">New in the app: free family tools for bedtime stories, what to expect at each age, a goal tracker and calm-down breathing.</p>
         </div>
         <div class="sample-q-cta">
           <a class="hero-ask-btn" href="#try-it" data-editable="sample-ask-btn">Ask Your Own Parenting Question</a>

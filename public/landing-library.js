@@ -58,6 +58,10 @@
     var tryBtn = tryForm.querySelector(".try-send");
     var tryLog = document.getElementById("try-log");
     var tryFeedback = tryForm.parentElement.querySelector(".try-feedback");
+    // Set when a question comes from the hero box: keep the question and
+    // its answer on screen even if the library loads above and shifts the
+    // page while the answer is on its way.
+    var scrollToAnswer = false;
 
     document.querySelectorAll(".try-example").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -76,6 +80,31 @@
         setTimeout(function () { tryText.focus({ preventScroll: true }); }, 450);
       });
     });
+
+    // The small "Ask about your child" box in the hero hands its question to
+    // the chat box section and sends it there, so the answer shows up in the
+    // same conversation area.
+    var heroForm = document.getElementById("hero-try-form");
+    if (heroForm) {
+      var heroText = document.getElementById("hero-try-text");
+      heroText.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+          e.preventDefault();
+          if (heroForm.requestSubmit) heroForm.requestSubmit();
+          else heroForm.querySelector("button").click();
+        }
+      });
+      heroForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var q = (heroText.value || "").trim();
+        if (!q || tryBtn.disabled) return;
+        heroText.value = "";
+        tryText.value = q;
+        scrollToAnswer = true;
+        if (tryForm.requestSubmit) tryForm.requestSubmit();
+        else tryBtn.click();
+      });
+    }
 
     tryText.addEventListener("keydown", function (e) {
       if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
@@ -99,6 +128,9 @@
       bot.className = "try-msg from-app is-thinking";
       bot.textContent = "Thinking…";
       tryLog.appendChild(bot);
+      var follow = scrollToAnswer;
+      scrollToAnswer = false;
+      if (follow) me.scrollIntoView({ block: "center" });
 
       tryBtn.disabled = true;
       tryText.value = "";
@@ -127,6 +159,7 @@
             return;
           }
           bot.innerHTML = renderMarkdown(result.data.reply);
+          if (follow) me.scrollIntoView({ block: "start" });
           var sources = result.data.sources || [];
           if (sources.length) {
             var p = document.createElement("p");
