@@ -1667,3 +1667,9 @@ html.ig-modal-open { overflow: hidden; }
   margin: 0; padding: 0.6rem 0.9rem; font-weight: 600; line-height: 1.5; color: var(--navy);
   background: var(--accent-tint); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
 }
+
+/* "Keep the conversation going" button: same orange-red as the hero buttons. */
+.keep-going-btn { background: #d9472b; box-shadow: 0 4px 14px rgba(140, 40, 20, 0.3); }
+.keep-going-btn:hover { background: #c23b21; }
+.keep-going-cta { color: #d9472b; }
+.keep-going-btn:hover .keep-going-cta { background: #fff4f1; }
