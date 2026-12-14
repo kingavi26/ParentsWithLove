@@ -1673,3 +1673,40 @@ html.ig-modal-open { overflow: hidden; }
 .keep-going-btn:hover { background: #c23b21; }
 .keep-going-cta { color: #d9472b; }
 .keep-going-btn:hover .keep-going-cta { background: #fff4f1; }
+
+/* ---------- "Understand what your child might be thinking" ---------- */
+.hero-brain-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  min-height: 52px; min-width: 300px; padding: 0.75rem 1.3rem;
+  font-family: var(--font-body); font-weight: 700; font-size: 1rem; line-height: 1.3; text-align: center;
+  color: #fff; background: #d9472b; border-radius: 12px; text-decoration: none;
+  box-shadow: 0 4px 14px rgba(140, 40, 20, 0.3);
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+.hero-brain-btn:hover { background: #c23b21; transform: translateY(-1px); }
+.hero-brain-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 480px) { .hero-brain-btn { min-width: 0; } }
+
+.brain-mode {
+  background: #fff4f1; border: 2px solid #d9472b; border-radius: 12px;
+  padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-start;
+}
+.brain-mode[hidden] { display: none; }
+.brain-mode-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--navy); }
+.brain-mode-text { margin: 0; line-height: 1.55; }
+.brain-mode-off {
+  font: 600 0.9rem var(--font-body); color: var(--navy); background: #fff;
+  border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 0.9rem; min-height: 40px; cursor: pointer;
+}
+.try-form.is-brain textarea { border-color: #d9472b; }
+
+/* "Keep the conversation going" in the hero, under "Ask about your child"
+   and before the beta signup. */
+.keep-going-hero { width: 100%; max-width: 520px; margin: 0.3rem 0 0.4rem; padding: 0.85rem 1rem; }
+.keep-going-hero .keep-going-title { font-size: 1rem; }
+.keep-going-hero .keep-going-text { font-size: 0.92rem; }
+.keep-going-hero:focus-visible { outline-color: #fff; }
+@media (max-width: 1100px) {
+  .keep-going-hero { grid-template-columns: 1fr; }
+  .keep-going-hero .keep-going-cta { grid-column: 1; grid-row: auto; justify-content: center; margin-top: 0.7rem; }
+}

@@ -40,8 +40,9 @@
       <p class="hero-hook" data-editable="hero-hook">Parenting is hard. Finding the right words doesn't have to be.</p>
       <p class="hero-sub" data-editable="hero-lede">Get practical, research-informed parenting guidance from birth to age 18, whenever you need it.</p>
       <div class="hero-actions">
-        <a class="hero-ask-btn" href="#try-it" data-editable="hero-ask-btn">Ask your first question</a>
+        <a class="hero-ask-btn" href="#try-it" data-brain-mode="off" data-editable="hero-ask-btn">Ask your first question</a>
         <a class="hero-browse-btn" href="#library" data-editable="hero-browse-btn">See 356 real questions and answers</a>
+        <a class="hero-brain-btn" href="#try-it" data-brain-mode="on"><span aria-hidden="true">&#129504;</span> <span data-editable="hero-brain-btn">Understand what your child might be thinking right now</span></a>
       </div>
       <form class="hero-try-form" id="hero-try-form">
         <label class="hero-try-label" for="hero-try-text" data-editable="hero-try-label">Ask about your child</label>
@@ -50,6 +51,11 @@
           <button type="submit" class="hero-try-send"><span data-editable="hero-try-send-btn">Ask</span></button>
         </div>
       </form>
+      <a class="keep-going keep-going-btn keep-going-hero" href="/app">
+        <span class="keep-going-title" data-editable="keep-going-heading">Every Child Is Different. Keep the Conversation Going.</span>
+        <span class="keep-going-text" data-editable="keep-going-body">If the first suggestion doesn't work, come back and tell us what happened. Together, we can explore different ways to understand and support your child.</span>
+        <span class="keep-going-cta"><span aria-hidden="true">&#128172;</span> <span data-editable="keep-going-cta">Chat with us now</span></span>
+      </a>
 
       <form class="signup-form" id="hero-signup-form">
         <label class="sr-only" for="hero-email">Email address</label>
@@ -62,6 +68,45 @@
   </div>
 
   <div data-reorder-group="landing-sections">
+
+    <!-- ============ TRY THE CHATBOT (from the ParentsWithLove.com artifact) ============ -->
+    <!-- Public, no login: posts to /api/other-issue, the same rate-limited
+         anonymous endpoint the "Other" card uses (src/routes/other-issue.js),
+         so the sexual-content guard and the reply engine both apply. -->
+    <section class="landing-section" id="try-it" data-reorder-id="try-it">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-eyebrow" data-editable="try-eyebrow">Try it now</div>
+          <h2 data-editable="try-heading">Ask about your child</h2>
+          <p data-editable="try-subheading">Describe what's happening and include your child's age. You'll get calm, practical steps and the exact words to say.</p>
+          <div class="section-rule"></div>
+        </div>
+        <div class="try-box">
+          <div class="brain-mode" id="brain-mode" hidden>
+            <p class="brain-mode-title"><span aria-hidden="true">&#129504;</span> <span data-editable="brain-mode-title">Understand what your child might be thinking</span></p>
+            <p class="brain-mode-text" data-editable="brain-mode-text">Describe what your child did or said, and include their age. Based on child development, you'll get a few things that may be going on inside your child, what they may need, and what to do and say. It's not a diagnosis.</p>
+            <button type="button" class="brain-mode-off" id="brain-mode-off"><span data-editable="brain-mode-off-btn">Back to a regular question</span></button>
+          </div>
+          <div class="try-examples">
+            <p class="try-examples-label" data-editable="try-examples-label">Try a question, or type your own below:</p>
+            <button type="button" class="try-example" data-editable="try-ex1">My 6-year-old gets angry when she loses a game. What should I say?</button>
+            <button type="button" class="try-example" data-editable="try-ex2">My 10-year-old with ADHD fights me every night about homework.</button>
+            <button type="button" class="try-example" data-editable="try-ex3">My autistic 5-year-old melts down every time we leave the park.</button>
+            <button type="button" class="try-example" data-editable="try-ex4">My 2-year-old only eats pasta and refuses vegetables.</button>
+            <button type="button" class="try-example" data-editable="try-ex5">Grandpa died. How do I tell my 5-year-old?</button>
+            <button type="button" class="try-example" data-editable="try-ex6">My teenager lied to me. How do I handle it without pushing her away?</button>
+          </div>
+          <div class="try-log" id="try-log" aria-live="polite"></div>
+          <form class="try-form" id="try-form">
+            <label class="sr-only" for="try-text">Your question</label>
+            <textarea id="try-text" rows="2" maxlength="1000" dir="auto" placeholder="Ask about your child…"></textarea>
+            <button type="submit" class="try-send"><span data-editable="try-send-btn">Ask</span></button>
+          </form>
+          <p class="try-feedback" aria-live="polite"></p>
+          <p class="try-note" data-editable="try-note">Please don't include names or other details that identify your family. Questions asked here are saved so our team can improve the answers. This is AI-generated educational guidance, not medical or psychological advice. In an emergency, call 911 or your local emergency number.</p>
+        </div>
+      </div>
+    </section>
 
     <!-- ============ QUESTION LIBRARY (from the ParentsWithLove.com artifact) ============ -->
     <!-- Answers load from /question-library.json (built from the artifact's
@@ -92,45 +137,6 @@
           <p data-editable="library-checked-2">Every answer was written by AI using established child psychology and child-development research, then evaluated separately by an AI acting as a child-development researcher, against guidance from the American Academy of Pediatrics, the CDC, the American Academy of Child and Adolescent Psychiatry, the NIH and sleep-medicine guidelines. Answers that needed improvement were corrected.</p>
           <p data-editable="library-checked-3">No doctor or child-development professional has reviewed these answers yet. You know your child best: check any important decision about health, safety, school or behavior with a qualified professional.</p>
         </details>
-      </div>
-    </section>
-
-    <!-- ============ TRY THE CHATBOT (from the ParentsWithLove.com artifact) ============ -->
-    <!-- Public, no login: posts to /api/other-issue, the same rate-limited
-         anonymous endpoint the "Other" card uses (src/routes/other-issue.js),
-         so the sexual-content guard and the reply engine both apply. -->
-    <section class="landing-section" id="try-it" data-reorder-id="try-it">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-eyebrow" data-editable="try-eyebrow">Try it now</div>
-          <h2 data-editable="try-heading">Ask about your child</h2>
-          <p data-editable="try-subheading">Describe what's happening and include your child's age. You'll get calm, practical steps and the exact words to say.</p>
-          <div class="section-rule"></div>
-        </div>
-        <div class="try-box">
-          <div class="try-examples">
-            <p class="try-examples-label" data-editable="try-examples-label">Try a question, or type your own below:</p>
-            <button type="button" class="try-example" data-editable="try-ex1">My 6-year-old gets angry when she loses a game. What should I say?</button>
-            <button type="button" class="try-example" data-editable="try-ex2">My 10-year-old with ADHD fights me every night about homework.</button>
-            <button type="button" class="try-example" data-editable="try-ex3">My autistic 5-year-old melts down every time we leave the park.</button>
-            <button type="button" class="try-example" data-editable="try-ex4">My 2-year-old only eats pasta and refuses vegetables.</button>
-            <button type="button" class="try-example" data-editable="try-ex5">Grandpa died. How do I tell my 5-year-old?</button>
-            <button type="button" class="try-example" data-editable="try-ex6">My teenager lied to me. How do I handle it without pushing her away?</button>
-          </div>
-          <div class="try-log" id="try-log" aria-live="polite"></div>
-          <form class="try-form" id="try-form">
-            <label class="sr-only" for="try-text">Your question</label>
-            <textarea id="try-text" rows="2" maxlength="1000" dir="auto" placeholder="Ask about your child…"></textarea>
-            <button type="submit" class="try-send"><span data-editable="try-send-btn">Ask</span></button>
-          </form>
-          <p class="try-feedback" aria-live="polite"></p>
-          <p class="try-note" data-editable="try-note">Please don't include names or other details that identify your family. Questions asked here are saved so our team can improve the answers. This is AI-generated educational guidance, not medical or psychological advice. In an emergency, call 911 or your local emergency number.</p>
-          <a class="keep-going keep-going-btn" href="/app">
-            <span class="keep-going-title" data-editable="keep-going-heading">Every Child Is Different. Keep the Conversation Going.</span>
-            <span class="keep-going-text" data-editable="keep-going-body">If the first suggestion doesn't work, come back and tell us what happened. Together, we can explore different ways to understand and support your child.</span>
-            <span class="keep-going-cta"><span aria-hidden="true">&#128172;</span> <span data-editable="keep-going-cta">Chat with us now</span></span>
-          </a>
-        </div>
       </div>
     </section>
 
@@ -300,7 +306,7 @@
           <p class="sample-q-note" data-editable="hero-tools-note">New in the app: free family tools for bedtime stories, what to expect at each age, a goal tracker and calm-down breathing.</p>
         </div>
         <div class="sample-q-cta">
-          <a class="hero-ask-btn" href="#try-it" data-editable="sample-ask-btn">Ask Your Own Parenting Question</a>
+          <a class="hero-ask-btn" href="#try-it" data-brain-mode="off" data-editable="sample-ask-btn">Ask Your Own Parenting Question</a>
         </div>
       </div>
     </section>
