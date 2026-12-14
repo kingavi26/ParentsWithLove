@@ -230,14 +230,14 @@ const ALLOWED_REORDER_GROUPS = {
   "landing-sections": {
     label: "Page sections (between the hero and the final signup)",
     items: [
+      { id: "instagram", label: "Instagram feed (founder)" },
       { id: "chat-demo", label: "See it in action" },
       { id: "app-demo", label: "App demo (screens)" },
       { id: "features", label: "What it helps with" },
       { id: "how-it-works", label: "How it works (six steps)" },
       { id: "why-not-search", label: "Why not just search it" },
       { id: "privacy", label: "Privacy & safety" },
-      { id: "sources", label: "Research credibility" },
-      { id: "instagram", label: "Instagram feed (founder)" }
+      { id: "sources", label: "Research credibility" }
     ]
   },
   "feature-cards": {
@@ -471,7 +471,36 @@ function resetDesign(scope) {
   return settings;
 }
 
+// One-time move (Dec 2026): the Instagram feed now sits directly below the
+// hero. A section order saved earlier in Design Mode would otherwise keep it
+// where it was, so on first boot after this change move "instagram" to the
+// front of any saved order, once. A flag in app_settings makes this safe to
+// re-run on every start, and later drags in Design Mode are left alone.
+const IG_TOP_MIGRATION_KEY = "migration_instagram_below_hero_v1";
+function migrateInstagramBelowHero() {
+  try {
+    const done = db.prepare("SELECT value FROM app_settings WHERE key = ?").get(IG_TOP_MIGRATION_KEY);
+    if (done) return;
+    const row = db.prepare("SELECT value FROM app_settings WHERE key = ?").get(LANDING_DESIGN_SETTINGS_KEY);
+    if (row && row.value) {
+      const parsed = JSON.parse(row.value);
+      const list = parsed && parsed.order && parsed.order["landing-sections"];
+      if (Array.isArray(list)) {
+        parsed.order["landing-sections"] = ["instagram"].concat(list.filter((id) => id !== "instagram"));
+        saveDesignSettings(parsed);
+      }
+    }
+    db.prepare(
+      "INSERT INTO app_settings (key, value, updated_at) VALUES (?, '1', datetime('now')) " +
+        "ON CONFLICT(key) DO NOTHING"
+    ).run(IG_TOP_MIGRATION_KEY);
+  } catch (err) {
+    console.warn("[landing-design] instagram order migration skipped:", err.message);
+  }
+}
+
 module.exports = {
+  migrateInstagramBelowHero,
   getDesignPayload,
   getDesignSettings,
   updateTheme,

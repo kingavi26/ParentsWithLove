@@ -36,6 +36,7 @@ const PORT = process.env.PORT || 3000;
 app.set("trust proxy", 1);
 
 initDb();
+require("./src/landing-design").migrateInstagramBelowHero();
 
 // Baseline HTTP security headers (X-Content-Type-Options, X-Frame-Options,
 // Strict-Transport-Security, Referrer-Policy, etc.), plus a Content-Security

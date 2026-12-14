@@ -56,6 +56,29 @@
 
   <div data-reorder-group="landing-sections">
 
+    <!-- Instagram feed from the founder. Stays hidden (.is-unavailable) until
+         /api/instagram returns posts — i.e. until INSTAGRAM_ACCESS_TOKEN is
+         set on the server. Separate from the admin show/hide toggle, which
+         uses the `hidden` attribute. -->
+    <section class="landing-section is-tinted instagram-section is-unavailable" id="instagram" data-reorder-id="instagram">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-eyebrow" data-editable="instagram-eyebrow">From our founder</div>
+          <h2 data-editable="instagram-heading">Follow Shahrokh on Instagram</h2>
+          <p data-editable="instagram-subheading">Everyday parenting moments and ideas from Shahrokh Gabbaypour, founder of the Parents With Love community.</p>
+          <div class="section-rule"></div>
+        </div>
+        <ul class="ig-grid" id="ig-grid" aria-label="Latest Instagram posts"></ul>
+        <div class="ig-follow">
+          <a class="ig-follow-btn" id="ig-follow-btn" href="https://www.instagram.com/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
+            <span data-editable="instagram-follow-btn">Follow on Instagram</span>
+            <span class="ig-handle" id="ig-handle"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ SEE IT IN ACTION ============ -->
     <section class="chat-demo-section" data-reorder-id="chat-demo">
       <div class="wrap chat-demo-grid">
@@ -369,29 +392,6 @@
           </a>
         </div>
         <p class="sources-disclaimer" data-editable="sources-disclaimer">Logos are trademarks of their respective organizations. Shown to credit the sources this guidance draws on — not an endorsement or partnership.</p>
-      </div>
-    </section>
-
-    <!-- Instagram feed from the founder. Stays hidden (.is-unavailable) until
-         /api/instagram returns posts — i.e. until INSTAGRAM_ACCESS_TOKEN is
-         set on the server. Separate from the admin show/hide toggle, which
-         uses the `hidden` attribute. -->
-    <section class="landing-section is-tinted instagram-section is-unavailable" id="instagram" data-reorder-id="instagram">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-eyebrow" data-editable="instagram-eyebrow">From our founder</div>
-          <h2 data-editable="instagram-heading">Follow Shahrokh on Instagram</h2>
-          <p data-editable="instagram-subheading">Everyday parenting moments and ideas from Shahrokh Gabbaypour, founder of the Parents With Love community.</p>
-          <div class="section-rule"></div>
-        </div>
-        <ul class="ig-grid" id="ig-grid" aria-label="Latest Instagram posts"></ul>
-        <div class="ig-follow">
-          <a class="ig-follow-btn" id="ig-follow-btn" href="https://www.instagram.com/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
-            <span data-editable="instagram-follow-btn">Follow on Instagram</span>
-            <span class="ig-handle" id="ig-handle"></span>
-          </a>
-        </div>
       </div>
     </section>
 
