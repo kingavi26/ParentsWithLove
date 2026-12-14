@@ -40,7 +40,7 @@
       <p class="hero-hook" data-editable="hero-hook">Parenting is hard. Finding the right words doesn't have to be.</p>
       <p class="hero-sub" data-editable="hero-lede">Get practical, research-informed parenting guidance from birth to age 18, whenever you need it.</p>
       <div class="hero-actions">
-        <a class="hero-ask-btn" href="/app" data-editable="hero-ask-btn">Ask your first question</a>
+        <a class="hero-ask-btn" href="#try-it" data-editable="hero-ask-btn">Ask your first question</a>
         <a class="hero-browse-btn" href="#sample-questions" data-editable="hero-browse-btn">See real questions and answers</a>
       </div>
       <p class="hero-topics" data-editable="hero-topics-note">Now also helping with eating and potty training, hard times like divorce, grief and bullying, and keeping babies safe.</p>
@@ -220,8 +220,13 @@
           </details>
         </div>
         <div class="sample-q-cta">
-          <a class="hero-ask-btn" href="/app" data-editable="sample-ask-btn">Ask Your Own Parenting Question</a>
+          <a class="hero-ask-btn" href="#try-it" data-editable="sample-ask-btn">Ask Your Own Parenting Question</a>
         </div>
+        <a class="keep-going keep-going-btn" href="#try-it">
+          <span class="keep-going-title" data-editable="keep-going-heading">Every Child Is Different. Keep the Conversation Going.</span>
+          <span class="keep-going-text" data-editable="keep-going-body">If the first suggestion doesn't work, come back and tell us what happened. Together, we can explore different ways to understand and support your child.</span>
+          <span class="keep-going-arrow" aria-hidden="true">&rarr;</span>
+        </a>
       </div>
     </section>
 
@@ -253,10 +258,110 @@
           </div>
         </div>
         <p class="why-trust" data-editable="why-trust">Tested on hundreds of real parent questions · Built not to diagnose or give medicine doses</p>
-        <div class="keep-going">
-          <h3 data-editable="keep-going-heading">Every Child Is Different. Keep the Conversation Going.</h3>
-          <p data-editable="keep-going-body">If the first suggestion doesn't work, come back and tell us what happened. Together, we can explore different ways to understand and support your child.</p>
+      </div>
+    </section>
+
+    <!-- ============ TRY THE CHATBOT (from the ParentsWithLove.com artifact) ============ -->
+    <!-- Public, no login: posts to /api/other-issue, the same rate-limited
+         anonymous endpoint the "Other" card uses (src/routes/other-issue.js),
+         so the sexual-content guard and the reply engine both apply. -->
+    <section class="landing-section" id="try-it" data-reorder-id="try-it">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-eyebrow" data-editable="try-eyebrow">Try it now</div>
+          <h2 data-editable="try-heading">Ask about your child</h2>
+          <p data-editable="try-subheading">Describe what's happening and include your child's age. You'll get calm, practical steps and the exact words to say.</p>
+          <div class="section-rule"></div>
         </div>
+        <div class="try-box">
+          <div class="try-examples">
+            <p class="try-examples-label" data-editable="try-examples-label">Try a question, or type your own below:</p>
+            <button type="button" class="try-example" data-editable="try-ex1">My 6-year-old gets angry when she loses a game. What should I say?</button>
+            <button type="button" class="try-example" data-editable="try-ex2">My 10-year-old with ADHD fights me every night about homework.</button>
+            <button type="button" class="try-example" data-editable="try-ex3">My autistic 5-year-old melts down every time we leave the park.</button>
+            <button type="button" class="try-example" data-editable="try-ex4">My 2-year-old only eats pasta and refuses vegetables.</button>
+            <button type="button" class="try-example" data-editable="try-ex5">Grandpa died. How do I tell my 5-year-old?</button>
+            <button type="button" class="try-example" data-editable="try-ex6">My teenager lied to me. How do I handle it without pushing her away?</button>
+          </div>
+          <div class="try-log" id="try-log" aria-live="polite"></div>
+          <form class="try-form" id="try-form">
+            <label class="sr-only" for="try-text">Your question</label>
+            <textarea id="try-text" rows="2" maxlength="1000" dir="auto" placeholder="Ask about your child…"></textarea>
+            <button type="submit" class="try-send"><span data-editable="try-send-btn">Ask</span></button>
+          </form>
+          <p class="try-feedback" aria-live="polite"></p>
+          <p class="try-note" data-editable="try-note">Please don't include names or other details that identify your family. Questions asked here are saved so our team can improve the answers. This is AI-generated educational guidance, not medical or psychological advice. In an emergency, call 911 or your local emergency number.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUESTION LIBRARY (from the ParentsWithLove.com artifact) ============ -->
+    <!-- Answers load from /question-library.json (built from the artifact's
+         qa.json with every entry the sexual-content guard flags removed).
+         Rendered by public/landing-library.js; loaded only when the section
+         comes near the screen. -->
+    <section class="landing-section is-tinted" id="library" data-reorder-id="library">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-eyebrow" data-editable="library-eyebrow">Question library</div>
+          <h2 data-editable="library-heading">Find your answer</h2>
+          <p data-editable="library-subheading">Prefer not to use the chatbot? You don't have to. Pick a category or search hundreds of ready answers. Your search stays on your device.</p>
+          <div class="section-rule"></div>
+        </div>
+        <h3 class="library-subhead" id="library-cats-h" data-editable="library-cats-heading">Browse by category</h3>
+        <div class="library-cats" id="library-cats" role="group" aria-labelledby="library-cats-h"></div>
+        <div class="library-bar">
+          <input id="library-q" type="search" dir="auto" aria-label="Search the questions" placeholder="Search, e.g. sleep, tantrums, phone" />
+          <select id="library-age" aria-label="Age"></select>
+          <span id="library-count" class="library-count"></span>
+        </div>
+        <div class="library-list" id="library-list" lang="en"></div>
+        <p class="library-loading" id="library-loading" data-editable="library-loading">Loading questions…</p>
+        <button type="button" class="library-more" id="library-more" hidden><span data-editable="library-more-btn">Show more</span></button>
+        <details class="library-checked">
+          <summary data-editable="library-checked-heading">How these answers were checked</summary>
+          <p data-editable="library-checked-1">Most of these questions are real questions parents sent to trusted sources, including the Child Mind Institute, KidsHealth and the National Institutes of Health (NIH). The rest are common questions parents ask, added in December 2026.</p>
+          <p data-editable="library-checked-2">Every answer was written by AI using established child psychology and child-development research, then evaluated separately by an AI acting as a child-development researcher, against guidance from the American Academy of Pediatrics, the CDC, the American Academy of Child and Adolescent Psychiatry, the NIH and sleep-medicine guidelines. Answers that needed improvement were corrected.</p>
+          <p data-editable="library-checked-3">No doctor or child-development professional has reviewed these answers yet. You know your child best: check any important decision about health, safety, school or behavior with a qualified professional.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ RESEARCH LIST (from the ParentsWithLove.com artifact) ============ -->
+    <section class="landing-section" id="research" data-reorder-id="research">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-eyebrow" data-editable="research-eyebrow">The research</div>
+          <h2 data-editable="research-heading">Research behind this helper</h2>
+          <p data-editable="research-subheading">The answers are based on established child psychology and child-development research, including these studies and expert guidelines.</p>
+          <div class="section-rule"></div>
+        </div>
+        <ul class="research-list">
+          <li><strong>Naming feelings calms the brain.</strong> <a href="https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2007.01916.x/" target="_blank" rel="noopener">Lieberman et al. (2007), "Putting Feelings Into Words," Psychological Science</a></li>
+          <li><strong>Emotion coaching: accept feelings, limit behavior, solve problems when calm.</strong> <a href="https://greatergood.berkeley.edu/article/item/emotion_coaching_one_of_the_most_important_parenting_practices_in_the_histo" target="_blank" rel="noopener">Greater Good Science Center, based on John Gottman's research</a></li>
+          <li><strong>Praise effort, not intelligence.</strong> <a href="https://www.columbia.edu/cu/psychology/courses/3615/Readings/Mueller_Dweck.pdf" target="_blank" rel="noopener">Mueller &amp; Dweck (1998), Journal of Personality and Social Psychology</a></li>
+          <li><strong>Helping young children with big emotions.</strong> <a href="https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/handling-big-emotions" target="_blank" rel="noopener">American Academy of Pediatrics</a></li>
+          <li><strong>Tantrums by age, and when to get help.</strong> <a href="https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Temper_Tantrums.aspx" target="_blank" rel="noopener">American Academy of Child and Adolescent Psychiatry</a></li>
+          <li><strong>Positive attention, praise and calm limits.</strong> <a href="https://abctstaging.abct.org/fact-sheets/parenting-programs/" target="_blank" rel="noopener">Evidence-based parenting programs (PCIT, Triple P, Incredible Years), ABCT</a></li>
+          <li><strong>Supportive parenting for anxious children.</strong> <a href="https://www.nih.gov/news-events/nih-research-matters/supportive-parenting-can-reduce-childs-anxiety" target="_blank" rel="noopener">NIH: the SPACE trial</a></li>
+          <li><strong>Screens, sleep and family media plans.</strong> <a href="https://www.aafp.org/pubs/afp/issues/2017/0701/p56.html" target="_blank" rel="noopener">American Academy of Pediatrics media policy</a></li>
+          <li><strong>Development concerns: don't wait.</strong> <a href="https://cdc.gov/act-early/families/concerned.html" target="_blank" rel="noopener">CDC, Learn the Signs. Act Early.</a></li>
+          <li><strong>Autism signs and early support.</strong> <a href="https://www.cdc.gov/autism/about/index.html" target="_blank" rel="noopener">CDC, About Autism Spectrum Disorder</a></li>
+          <li><strong>Play-based, child-led learning for autistic children.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/25737021/" target="_blank" rel="noopener">Schreibman et al. (2015), Naturalistic Developmental Behavioral Interventions, J Autism Dev Disord</a></li>
+          <li><strong>Picky eating: repeated tastes, no pressure.</strong> <a href="https://www.healthychildren.org/English/ages-stages/toddler/nutrition/Pages/Picky-Eaters.aspx" target="_blank" rel="noopener">American Academy of Pediatrics, Picky Eaters</a></li>
+          <li><strong>Potty training readiness and timing.</strong> <a href="https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/The-Right-Age-to-Toilet-Train.aspx" target="_blank" rel="noopener">American Academy of Pediatrics, The Right Age to Toilet Train</a></li>
+          <li><strong>Bedtime problems and night waking.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/17068979/" target="_blank" rel="noopener">Mindell et al. (2006), behavioral treatment review, Sleep</a></li>
+          <li><strong>Family media plans and the 5 Cs (2026).</strong> <a href="https://www.healthychildren.org/English/family-life/Media/Pages/helping-kids-thrive-in-a-digital-world-AAP-Policy-Explained.aspx" target="_blank" rel="noopener">American Academy of Pediatrics digital media policy</a></li>
+          <li><strong>Safe infant sleep.</strong> <a href="https://publications.aap.org/pediatrics/article/150/1/e2022057990/188304" target="_blank" rel="noopener">AAP (2022), Sleep-Related Infant Deaths: Updated Recommendations, Pediatrics</a></li>
+          <li><strong>When to call the pediatrician for fever.</strong> <a href="https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx" target="_blank" rel="noopener">American Academy of Pediatrics, HealthyChildren.org</a></li>
+          <li><strong>ADHD diagnosis and treatment guideline.</strong> <a href="https://publications.aap.org/pediatrics/article/144/4/e20192528/81590" target="_blank" rel="noopener">AAP (2019), Clinical Practice Guideline for ADHD, Pediatrics</a></li>
+          <li><strong>Serve and return: 5 steps for brain building.</strong> <a href="https://developingchild.harvard.edu/resources/5-steps-for-brain-building-serve-and-return" target="_blank" rel="noopener">Harvard Center on the Developing Child</a></li>
+          <li><strong>Positive parenting tips by age.</strong> <a href="https://www.cdc.gov/child-development/positive-parenting-tips/preschooler-3-5-years.html" target="_blank" rel="noopener">CDC, Positive Parenting Tips</a></li>
+          <li><strong>Sleep hours by age.</strong> <a href="https://jcsm.aasm.org/doi/10.5664/jcsm.5866" target="_blank" rel="noopener">Paruthi et al. (2016), American Academy of Sleep Medicine consensus, J Clin Sleep Med</a></li>
+          <li><strong>Melatonin use in children.</strong> <a href="https://aasm.org/advocacy/position-statements/melatonin-use-in-children-and-adolescents/" target="_blank" rel="noopener">American Academy of Sleep Medicine</a></li>
+          <li><strong>Bullying: what parents can do.</strong> <a href="https://www.stopbullying.gov/" target="_blank" rel="noopener">StopBullying.gov, U.S. Department of Health and Human Services</a></li>
+          <li><strong>Why physical punishment backfires.</strong> <a href="https://publications.aap.org/pediatrics/article/142/6/e20183112/37480/Effective-Discipline-to-Raise-Healthy-Children" target="_blank" rel="noopener">AAP (2018), Effective Discipline to Raise Healthy Children, Pediatrics</a></li>
+        </ul>
       </div>
     </section>
 
@@ -655,6 +760,7 @@
   </dialog>
 
   <script src="/landing.js"></script>
+  <script src="/landing-library.js"></script>
   <script src="/landing-design.js"></script>
 </body>
 </html>

@@ -111,6 +111,8 @@ const ALLOWED_EDITABLE = {
   "sample-q5": { label: "Question 5", maxLen: 120, group: "Real questions" },
   "sample-q6": { label: "Question 6", maxLen: 120, group: "Real questions" },
   "sample-ask-btn": { label: "\"Ask your own question\" button", maxLen: 50, group: "Real questions" },
+  "keep-going-heading": { label: "\"Keep the conversation going\" heading", maxLen: 100, group: "Real questions" },
+  "keep-going-body": { label: "\"Keep the conversation going\" text", maxLen: 300, group: "Real questions" },
 
   // Why parents use it
   "why-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Why parents use it" },
@@ -125,8 +127,37 @@ const ALLOWED_EDITABLE = {
   "why-4-title": { label: "Card 4 title", maxLen: 60, group: "Why parents use it" },
   "why-4-body": { label: "Card 4 body", maxLen: 200, group: "Why parents use it" },
   "why-trust": { label: "Trust line", maxLen: 200, group: "Why parents use it" },
-  "keep-going-heading": { label: "\"Keep the conversation going\" heading", maxLen: 100, group: "Why parents use it" },
-  "keep-going-body": { label: "\"Keep the conversation going\" text", maxLen: 300, group: "Why parents use it" },
+
+  // Try the chatbot
+  "try-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Try the chatbot" },
+  "try-heading": { label: "Heading", maxLen: 120, group: "Try the chatbot" },
+  "try-subheading": { label: "Subheading", maxLen: 300, group: "Try the chatbot" },
+  "try-examples-label": { label: "Line above the example questions", maxLen: 120, group: "Try the chatbot" },
+  "try-ex1": { label: "Example question 1", maxLen: 150, group: "Try the chatbot" },
+  "try-ex2": { label: "Example question 2", maxLen: 150, group: "Try the chatbot" },
+  "try-ex3": { label: "Example question 3", maxLen: 150, group: "Try the chatbot" },
+  "try-ex4": { label: "Example question 4", maxLen: 150, group: "Try the chatbot" },
+  "try-ex5": { label: "Example question 5", maxLen: 150, group: "Try the chatbot" },
+  "try-ex6": { label: "Example question 6", maxLen: 150, group: "Try the chatbot" },
+  "try-send-btn": { label: "\"Ask\" button", maxLen: 20, group: "Try the chatbot" },
+  "try-note": { label: "Privacy and safety note under the box", maxLen: 400, group: "Try the chatbot" },
+
+  // Question library
+  "library-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Question library" },
+  "library-heading": { label: "Heading", maxLen: 120, group: "Question library" },
+  "library-subheading": { label: "Subheading", maxLen: 300, group: "Question library" },
+  "library-cats-heading": { label: "\"Browse by category\" heading", maxLen: 60, group: "Question library" },
+  "library-loading": { label: "\"Loading questions\" text", maxLen: 60, group: "Question library" },
+  "library-more-btn": { label: "\"Show more\" button", maxLen: 30, group: "Question library" },
+  "library-checked-heading": { label: "\"How these answers were checked\" heading", maxLen: 80, group: "Question library" },
+  "library-checked-1": { label: "How checked: paragraph 1", maxLen: 500, group: "Question library" },
+  "library-checked-2": { label: "How checked: paragraph 2", maxLen: 600, group: "Question library" },
+  "library-checked-3": { label: "How checked: paragraph 3", maxLen: 400, group: "Question library" },
+
+  // Research list
+  "research-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Research list" },
+  "research-heading": { label: "Heading", maxLen: 120, group: "Research list" },
+  "research-subheading": { label: "Subheading", maxLen: 300, group: "Research list" },
 
   // Family chess
   "chess-heading": { label: "Heading", maxLen: 80, group: "Family chess" },
@@ -268,6 +299,9 @@ const ALLOWED_REORDER_GROUPS = {
     items: [
       { id: "sample-questions", label: "Real parenting questions" },
       { id: "why-parents", label: "Why parents use it" },
+      { id: "try-it", label: "Try the chatbot" },
+      { id: "library", label: "Question library" },
+      { id: "research", label: "Research list" },
       { id: "chat-demo", label: "See it in action" },
       { id: "app-demo", label: "App demo (screens)" },
       { id: "features", label: "What it helps with" },
