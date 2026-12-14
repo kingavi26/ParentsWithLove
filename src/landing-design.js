@@ -14,7 +14,7 @@
 //
 //   {
 //     theme:   { "--accent": "#c08a2e", "--font-display": "..." },
-//     content: { "hero-title-accent": "remembers your family" },
+//     content: { "hero-headline-accent": "and when to say it." },
 //     order:   { "landing-sections": ["chat-demo", "features", ...] },
 //     hidden:  ["why-not-search"]
 //   }
@@ -89,14 +89,45 @@ const ALLOWED_EDITABLE = {
 
   // Hero
   "hero-eyebrow": { label: "\"Now in beta\" eyebrow", maxLen: 40, group: "Hero" },
-  "hero-title-plain": { label: "Headline (first part)", maxLen: 80, group: "Hero" },
-  "hero-title-accent": { label: "Headline (highlighted part)", maxLen: 80, group: "Hero" },
-  "hero-subtitle": { label: "Subheadline", maxLen: 300, group: "Hero" },
+  "hero-headline-plain": { label: "Headline (first part)", maxLen: 80, group: "Hero" },
+  "hero-headline-accent": { label: "Headline (highlighted part)", maxLen: 80, group: "Hero" },
+  "hero-hook": { label: "Hook line under the headline", maxLen: 150, group: "Hero" },
+  "hero-lede": { label: "Subheadline", maxLen: 300, group: "Hero" },
+  "hero-ask-btn": { label: "\"Ask your first question\" button", maxLen: 40, group: "Hero" },
+  "hero-browse-btn": { label: "\"See real questions\" button", maxLen: 50, group: "Hero" },
   "hero-topics-note": { label: "New topics line under the subheadline", maxLen: 200, group: "Hero" },
   "hero-tools-note": { label: "New family tools line under the subheadline", maxLen: 200, group: "Hero" },
   "hero-cta-btn": { label: "Hero signup button", maxLen: 40, group: "Hero" },
   "hero-signup-note": { label: "Hero signup note", maxLen: 150, group: "Hero" },
   "hero-chess-btn": { label: "Hero \"PLAY CHESS\" button", maxLen: 40, group: "Hero" },
+
+  // Real parenting questions
+  "sample-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Real questions" },
+  "sample-heading": { label: "Heading", maxLen: 120, group: "Real questions" },
+  "sample-subheading": { label: "Subheading", maxLen: 300, group: "Real questions" },
+  "sample-q1": { label: "Question 1", maxLen: 120, group: "Real questions" },
+  "sample-q2": { label: "Question 2", maxLen: 120, group: "Real questions" },
+  "sample-q3": { label: "Question 3", maxLen: 120, group: "Real questions" },
+  "sample-q4": { label: "Question 4", maxLen: 120, group: "Real questions" },
+  "sample-q5": { label: "Question 5", maxLen: 120, group: "Real questions" },
+  "sample-q6": { label: "Question 6", maxLen: 120, group: "Real questions" },
+  "sample-ask-btn": { label: "\"Ask your own question\" button", maxLen: 50, group: "Real questions" },
+
+  // Why parents use it
+  "why-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Why parents use it" },
+  "why-heading": { label: "Heading", maxLen: 120, group: "Why parents use it" },
+  "why-subheading": { label: "Subheading", maxLen: 300, group: "Why parents use it" },
+  "why-1-title": { label: "Card 1 title", maxLen: 60, group: "Why parents use it" },
+  "why-1-body": { label: "Card 1 body", maxLen: 200, group: "Why parents use it" },
+  "why-2-title": { label: "Card 2 title", maxLen: 60, group: "Why parents use it" },
+  "why-2-body": { label: "Card 2 body", maxLen: 200, group: "Why parents use it" },
+  "why-3-title": { label: "Card 3 title", maxLen: 60, group: "Why parents use it" },
+  "why-3-body": { label: "Card 3 body", maxLen: 200, group: "Why parents use it" },
+  "why-4-title": { label: "Card 4 title", maxLen: 60, group: "Why parents use it" },
+  "why-4-body": { label: "Card 4 body", maxLen: 200, group: "Why parents use it" },
+  "why-trust": { label: "Trust line", maxLen: 200, group: "Why parents use it" },
+  "keep-going-heading": { label: "\"Keep the conversation going\" heading", maxLen: 100, group: "Why parents use it" },
+  "keep-going-body": { label: "\"Keep the conversation going\" text", maxLen: 300, group: "Why parents use it" },
 
   // See it in action
   "chat-demo-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "See it in action" },
@@ -231,6 +262,8 @@ const ALLOWED_REORDER_GROUPS = {
     label: "Page sections (between the hero and the final signup)",
     items: [
       { id: "instagram", label: "Instagram feed (founder)" },
+      { id: "sample-questions", label: "Real parenting questions" },
+      { id: "why-parents", label: "Why parents use it" },
       { id: "chat-demo", label: "See it in action" },
       { id: "app-demo", label: "App demo (screens)" },
       { id: "features", label: "What it helps with" },
