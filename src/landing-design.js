@@ -32,8 +32,8 @@ const HEX_COLOR_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 
 // Curated so a font choice can never inject arbitrary CSS and never depends
 // on a font this page doesn't already load — every option here is either
-// one of the two Google Fonts already linked in index.html (Libre
-// Baskerville, PT Sans) or a safe, universally available system stack.
+// one of the two self-hosted fonts in public/fonts/ that index.html
+// loads (Libre Baskerville, PT Sans) or a safe, universally available system stack.
 const ALLOWED_FONTS = [
   { value: "'Libre Baskerville', Georgia, 'Times New Roman', serif", label: "Libre Baskerville (default display)" },
   { value: "'PT Sans', -apple-system, sans-serif", label: "PT Sans (default body)" },

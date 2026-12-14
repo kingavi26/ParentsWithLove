@@ -34,8 +34,8 @@ const HEX_COLOR_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 
 // Curated so a font choice can never inject arbitrary CSS and never
 // depends on a font this app doesn't already load — every option here is
-// either one of the two Google Fonts already linked in index.html/admin.html
-// (Lora, Work Sans) or a safe, universally available system stack.
+// either one of the two self-hosted fonts in public/fonts/ that app.html and
+// admin.html load (Lora, Work Sans) or a safe, universally available system stack.
 const ALLOWED_FONTS = [
   {
     value: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif",
