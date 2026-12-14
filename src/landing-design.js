@@ -32,8 +32,8 @@ const HEX_COLOR_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 
 // Curated so a font choice can never inject arbitrary CSS and never depends
 // on a font this page doesn't already load — every option here is either
-// one of the two Google Fonts already linked in index.html (Libre
-// Baskerville, PT Sans) or a safe, universally available system stack.
+// one of the two self-hosted fonts in public/fonts/ that index.html
+// loads (Libre Baskerville, PT Sans) or a safe, universally available system stack.
 const ALLOWED_FONTS = [
   { value: "'Libre Baskerville', Georgia, 'Times New Roman', serif", label: "Libre Baskerville (default display)" },
   { value: "'PT Sans', -apple-system, sans-serif", label: "PT Sans (default body)" },
@@ -85,6 +85,7 @@ const ALLOWED_EDITABLE = {
   "beta-pill": { label: "\"Beta\" pill", maxLen: 20, group: "Nav & brand" },
   "nav-login-link": { label: "\"Log in\" link", maxLen: 30, group: "Nav & brand" },
   "nav-cta": { label: "Nav \"Get beta access\" button", maxLen: 40, group: "Nav & brand" },
+  "nav-chess-link": { label: "Nav \"Play chess\" link", maxLen: 30, group: "Nav & brand" },
 
   // Hero
   "hero-eyebrow": { label: "\"Now in beta\" eyebrow", maxLen: 40, group: "Hero" },
@@ -95,6 +96,7 @@ const ALLOWED_EDITABLE = {
   "hero-tools-note": { label: "New family tools line under the subheadline", maxLen: 200, group: "Hero" },
   "hero-cta-btn": { label: "Hero signup button", maxLen: 40, group: "Hero" },
   "hero-signup-note": { label: "Hero signup note", maxLen: 150, group: "Hero" },
+  "hero-chess-btn": { label: "Hero \"PLAY CHESS\" button", maxLen: 40, group: "Hero" },
 
   // See it in action
   "chat-demo-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "See it in action" },

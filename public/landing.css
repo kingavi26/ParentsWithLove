@@ -119,6 +119,21 @@ a { color: inherit; }
 }
 .nav-cta:hover { background: color-mix(in srgb, var(--accent) 85%, black); }
 
+.nav-chess-link {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--navy);
+  text-decoration: none;
+  padding: 0.5rem 0.6rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+.nav-chess-link:hover { color: var(--accent); }
+/* On small phones the nav runs out of room; the big hero button covers it. */
+@media (max-width: 560px) { .nav-chess-link { display: none; } }
+
 /* ---------- hero ---------- */
 /* The hero photo/video is the background of `.hero-media`; the text header
    overlays it directly (rather than sitting below it) so the headline and
@@ -290,6 +305,30 @@ a { color: inherit; }
   margin: 0.15rem 0 0;
 }
 .cta-section .signup-note { color: var(--muted-light); }
+
+/* Big gold "PLAY CHESS" button in the hero, linking to the family chess game at /chess/ */
+.play-chess-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.6rem;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: #2a1606;
+  background: linear-gradient(#ffe46e, #f2b51c);
+  border: 2px solid #b9850f;
+  border-radius: 999px;
+  padding: 0.8rem 1.8rem;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.play-chess-btn:hover { filter: brightness(1.06); transform: translateY(-2px); }
+.play-chess-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.play-chess-icon { font-size: 1.4em; line-height: 1; }
+@media (max-width: 480px) { .play-chess-btn { align-self: stretch; justify-content: center; } }
 
 .signup-feedback {
   font-size: 0.88rem;
