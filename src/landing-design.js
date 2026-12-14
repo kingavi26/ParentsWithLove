@@ -99,7 +99,6 @@ const ALLOWED_EDITABLE = {
   "hero-tools-note": { label: "New family tools line under the subheadline", maxLen: 200, group: "Hero" },
   "hero-cta-btn": { label: "Hero signup button", maxLen: 40, group: "Hero" },
   "hero-signup-note": { label: "Hero signup note", maxLen: 150, group: "Hero" },
-  "hero-chess-btn": { label: "Hero \"PLAY CHESS\" button", maxLen: 40, group: "Hero" },
 
   // Real parenting questions
   "sample-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Real questions" },
@@ -128,6 +127,11 @@ const ALLOWED_EDITABLE = {
   "why-trust": { label: "Trust line", maxLen: 200, group: "Why parents use it" },
   "keep-going-heading": { label: "\"Keep the conversation going\" heading", maxLen: 100, group: "Why parents use it" },
   "keep-going-body": { label: "\"Keep the conversation going\" text", maxLen: 300, group: "Why parents use it" },
+
+  // Family chess
+  "chess-heading": { label: "Heading", maxLen: 80, group: "Family chess" },
+  "chess-body": { label: "Paragraph", maxLen: 200, group: "Family chess" },
+  "chess-btn": { label: "\"Play and learn chess\" button", maxLen: 40, group: "Family chess" },
 
   // See it in action
   "chat-demo-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "See it in action" },
@@ -262,7 +266,6 @@ const ALLOWED_REORDER_GROUPS = {
   "landing-sections": {
     label: "Page sections (between the hero and the final signup)",
     items: [
-      { id: "instagram", label: "Instagram feed (founder)" },
       { id: "sample-questions", label: "Real parenting questions" },
       { id: "why-parents", label: "Why parents use it" },
       { id: "chat-demo", label: "See it in action" },
@@ -270,8 +273,10 @@ const ALLOWED_REORDER_GROUPS = {
       { id: "features", label: "What it helps with" },
       { id: "how-it-works", label: "How it works (six steps)" },
       { id: "why-not-search", label: "Why not just search it" },
+      { id: "chess", label: "Family chess" },
       { id: "privacy", label: "Privacy & safety" },
-      { id: "sources", label: "Research credibility" }
+      { id: "sources", label: "Research credibility" },
+      { id: "instagram", label: "Instagram feed (founder)" }
     ]
   },
   "feature-cards": {
@@ -505,36 +510,40 @@ function resetDesign(scope) {
   return settings;
 }
 
-// One-time move (Dec 2026): the Instagram feed now sits directly below the
-// hero. A section order saved earlier in Design Mode would otherwise keep it
-// where it was, so on first boot after this change move "instagram" to the
-// front of any saved order, once. A flag in app_settings makes this safe to
-// re-run on every start, and later drags in Design Mode are left alone.
-const IG_TOP_MIGRATION_KEY = "migration_instagram_below_hero_v1";
-function migrateInstagramBelowHero() {
+// One-time move (14 Dec 2026): the Instagram feed now sits at the bottom of
+// the page, just above the final signup, so visitors meet the chatbot first.
+// (It briefly sat directly below the hero; that earlier one-time move ran
+// under the flag "migration_instagram_below_hero_v1".) A section order saved
+// earlier in Design Mode would otherwise keep it where it was, so on first
+// boot after this change move "instagram" to the end of any saved order,
+// once. A flag in app_settings makes this safe to re-run on every start, and
+// later drags in Design Mode are left alone. Only the design-settings row is
+// touched; no user data.
+const IG_BOTTOM_MIGRATION_KEY = "migration_instagram_bottom_v1";
+function migrateInstagramToBottom() {
   try {
-    const done = db.prepare("SELECT value FROM app_settings WHERE key = ?").get(IG_TOP_MIGRATION_KEY);
+    const done = db.prepare("SELECT value FROM app_settings WHERE key = ?").get(IG_BOTTOM_MIGRATION_KEY);
     if (done) return;
     const row = db.prepare("SELECT value FROM app_settings WHERE key = ?").get(LANDING_DESIGN_SETTINGS_KEY);
     if (row && row.value) {
       const parsed = JSON.parse(row.value);
       const list = parsed && parsed.order && parsed.order["landing-sections"];
       if (Array.isArray(list)) {
-        parsed.order["landing-sections"] = ["instagram"].concat(list.filter((id) => id !== "instagram"));
+        parsed.order["landing-sections"] = list.filter((id) => id !== "instagram").concat(["instagram"]);
         saveDesignSettings(parsed);
       }
     }
     db.prepare(
       "INSERT INTO app_settings (key, value, updated_at) VALUES (?, '1', datetime('now')) " +
         "ON CONFLICT(key) DO NOTHING"
-    ).run(IG_TOP_MIGRATION_KEY);
+    ).run(IG_BOTTOM_MIGRATION_KEY);
   } catch (err) {
     console.warn("[landing-design] instagram order migration skipped:", err.message);
   }
 }
 
 module.exports = {
-  migrateInstagramBelowHero,
+  migrateInstagramToBottom,
   getDesignPayload,
   getDesignSettings,
   updateTheme,

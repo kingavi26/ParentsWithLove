@@ -53,34 +53,10 @@
       </form>
       <p class="signup-feedback" aria-live="polite"></p>
       <p class="signup-note" data-editable="hero-signup-note">Free during beta. One email when your spot opens — no spam, unsubscribe anytime.</p>
-      <a class="play-chess-btn" href="/chess/"><span class="play-chess-icon" aria-hidden="true">&#9822;</span> <span data-editable="hero-chess-btn">PLAY CHESS</span></a>
     </header>
   </div>
 
   <div data-reorder-group="landing-sections">
-
-    <!-- Instagram feed from the founder. Stays hidden (.is-unavailable) until
-         /api/instagram returns posts — i.e. until INSTAGRAM_ACCESS_TOKEN is
-         set on the server. Separate from the admin show/hide toggle, which
-         uses the `hidden` attribute. -->
-    <section class="landing-section is-tinted instagram-section is-unavailable" id="instagram" data-reorder-id="instagram">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-eyebrow" data-editable="instagram-eyebrow">From our founder</div>
-          <h2 data-editable="instagram-heading">Follow Shahrokh on Instagram</h2>
-          <p data-editable="instagram-subheading">Everyday parenting moments and ideas from Shahrokh Gabbaypour, founder of the Parents With Love community.</p>
-          <div class="section-rule"></div>
-        </div>
-        <ul class="ig-grid" id="ig-grid" aria-label="Latest Instagram posts"></ul>
-        <div class="ig-follow">
-          <a class="ig-follow-btn" id="ig-follow-btn" href="https://www.instagram.com/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
-            <span data-editable="instagram-follow-btn">Follow on Instagram</span>
-            <span class="ig-handle" id="ig-handle"></span>
-          </a>
-        </div>
-      </div>
-    </section>
 
     <!-- ============ SAMPLE QUESTIONS (from the ParentsWithLove.com artifact) ============ -->
     <section class="landing-section" id="sample-questions" data-reorder-id="sample-questions">
@@ -511,6 +487,15 @@
       </div>
     </section>
 
+    <!-- ============ FAMILY CHESS (moved down from the hero, Dec 2026) ============ -->
+    <section class="landing-section chess-section" id="chess" data-reorder-id="chess">
+      <div class="wrap chess-band">
+        <h2 data-editable="chess-heading">Play chess together</h2>
+        <p data-editable="chess-body">A free chess game for the whole family, right in your browser.</p>
+        <a class="play-chess-btn" href="/chess/"><span class="play-chess-icon" aria-hidden="true">&#9822;</span> <span data-editable="chess-btn">Play and learn chess</span></a>
+      </div>
+    </section>
+
     <!-- ============ PRIVACY & SAFETY ============ -->
     <section class="landing-section is-tinted" data-reorder-id="privacy">
       <div class="wrap">
@@ -597,6 +582,30 @@
           </a>
         </div>
         <p class="sources-disclaimer" data-editable="sources-disclaimer">Logos are trademarks of their respective organizations. Shown to credit the sources this guidance draws on — not an endorsement or partnership.</p>
+      </div>
+    </section>
+
+
+    <!-- Instagram feed from the founder. Stays hidden (.is-unavailable) until
+         /api/instagram returns posts — i.e. until INSTAGRAM_ACCESS_TOKEN is
+         set on the server. Separate from the admin show/hide toggle, which
+         uses the `hidden` attribute. -->
+    <section class="landing-section is-tinted instagram-section is-unavailable" id="instagram" data-reorder-id="instagram">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-eyebrow" data-editable="instagram-eyebrow">From our founder</div>
+          <h2 data-editable="instagram-heading">Follow Shahrokh on Instagram</h2>
+          <p data-editable="instagram-subheading">Everyday parenting moments and ideas from Shahrokh Gabbaypour, founder of the Parents With Love community.</p>
+          <div class="section-rule"></div>
+        </div>
+        <ul class="ig-grid" id="ig-grid" aria-label="Latest Instagram posts"></ul>
+        <div class="ig-follow">
+          <a class="ig-follow-btn" id="ig-follow-btn" href="https://www.instagram.com/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
+            <span data-editable="instagram-follow-btn">Follow on Instagram</span>
+            <span class="ig-handle" id="ig-handle"></span>
+          </a>
+        </div>
       </div>
     </section>
 

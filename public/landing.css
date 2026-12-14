@@ -1495,3 +1495,11 @@ html.ig-modal-open { overflow: hidden; }
   .ig-tile .ig-still { transition: none; }
   .ig-tile a:hover .ig-still, .ig-tile a:focus-visible .ig-still { transform: none; }
 }
+
+/* ---------- family chess band (the PLAY CHESS button, moved down from the hero) ---------- */
+.chess-band { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.chess-band h2 { font-family: var(--font-display); color: var(--navy); margin: 0; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+.chess-band p { margin: 0; color: var(--muted); }
+.chess-band .play-chess-btn { letter-spacing: 0.02em; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); }
+.chess-band .play-chess-btn:focus-visible { outline-color: var(--navy); }
+@media (max-width: 480px) { .chess-band .play-chess-btn { align-self: stretch; } }
