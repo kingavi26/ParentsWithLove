@@ -113,6 +113,7 @@ const ALLOWED_EDITABLE = {
   "sample-ask-btn": { label: "\"Ask your own question\" button", maxLen: 50, group: "Real questions" },
   "keep-going-heading": { label: "\"Keep the conversation going\" heading", maxLen: 100, group: "Real questions" },
   "keep-going-body": { label: "\"Keep the conversation going\" text", maxLen: 300, group: "Real questions" },
+  "keep-going-cta": { label: "\"Keep the conversation going\" button label", maxLen: 40, group: "Real questions" },
 
   // Why parents use it
   "why-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Why parents use it" },

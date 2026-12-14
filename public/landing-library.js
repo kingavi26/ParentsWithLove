@@ -67,6 +67,16 @@
       });
     });
 
+    // Any link to the chatbot (hero "Ask" button, "Keep the conversation
+    // going" button…) scrolls there and puts the cursor in the box, so it
+    // feels like opening a chat.
+    document.querySelectorAll('a[href="#try-it"]').forEach(function (a) {
+      a.addEventListener("click", function () {
+        if (document.body.classList.contains("design-mode-active")) return;
+        setTimeout(function () { tryText.focus({ preventScroll: true }); }, 450);
+      });
+    });
+
     tryText.addEventListener("keydown", function (e) {
       if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
         e.preventDefault();

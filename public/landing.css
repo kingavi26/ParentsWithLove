@@ -1622,3 +1622,19 @@ html.ig-modal-open { overflow: hidden; }
 }
 /* Same orange-red look as "Ask your first question" (no white outline). */
 .hero-browse-btn { border-color: transparent; }
+
+/* "Keep the conversation going": a real chat button, not just a box. */
+.keep-going-btn { grid-template-columns: 1fr auto; row-gap: 0; }
+.keep-going-cta {
+  grid-column: 2; grid-row: 1 / span 2;
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  background: #fff; color: var(--green);
+  font-weight: 800; font-size: 1rem; white-space: nowrap;
+  border-radius: 999px; padding: 0.7rem 1.2rem; min-height: 48px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.keep-going-btn:hover .keep-going-cta { background: #f1f8f3; }
+@media (max-width: 600px) {
+  .keep-going-btn { grid-template-columns: 1fr; }
+  .keep-going-cta { grid-column: 1; grid-row: auto; justify-content: center; margin-top: 0.8rem; }
+}
