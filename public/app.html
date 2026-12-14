@@ -139,6 +139,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2" /><line x1="9" y1="8" x2="15" y2="8" /><line x1="9" y1="12" x2="15" y2="12" /><line x1="9" y1="16" x2="13" y2="16" /></svg>
             <span>Memory</span>
           </button>
+          <button type="button" class="nav-item" data-screen="tools" data-reorder-id="tools">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7L12 3Z" /></svg>
+            <span data-editable="nav-tools-label">Tools</span>
+          </button>
           <button type="button" class="nav-item" id="nav-settings-btn" data-screen="settings" data-reorder-id="settings">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></svg>
             <span>Settings</span>
@@ -301,6 +305,86 @@
                 </div>
                 <div id="review-body"></div>
               </section>
+            </div>
+          </div>
+
+          <!-- Tools screen (public/tools.js + src/routes/tools.js) -->
+          <div class="app-panel" id="screen-tools" hidden>
+            <div class="tools-card">
+              <h2 data-editable="tools-heading">Tools for your family</h2>
+              <p class="tools-intro" data-editable="tools-intro">Free tools to use with your child: a bedtime story, what to expect at each age, a goal tracker and calm-down breathing.</p>
+              <div class="tools-tabs" role="tablist" aria-label="Tools">
+                <button type="button" class="tools-tab" role="tab" id="tools-tab-story" aria-controls="tool-story" aria-selected="true"><span aria-hidden="true">&#128214;</span> <span data-editable="tools-tab-story">Story time</span></button>
+                <button type="button" class="tools-tab" role="tab" id="tools-tab-expect" aria-controls="tool-expect" aria-selected="false"><span aria-hidden="true">&#127793;</span> <span data-editable="tools-tab-expect">What to expect at this age</span></button>
+                <button type="button" class="tools-tab" role="tab" id="tools-tab-goal" aria-controls="tool-goal" aria-selected="false"><span aria-hidden="true">&#128200;</span> <span data-editable="tools-tab-goal">Goal tracker</span></button>
+                <button type="button" class="tools-tab" role="tab" id="tools-tab-breathe" aria-controls="tool-breathe" aria-selected="false"><span aria-hidden="true">&#127788;&#65039;</span> <span data-editable="tools-tab-breathe">Calm-down breathing</span></button>
+              </div>
+
+              <section class="tool-panel" id="tool-story" role="tabpanel" aria-labelledby="tools-tab-story">
+                <p class="tool-hint" data-editable="tools-story-hint">Make a short, gentle story to read together with your child.</p>
+                <div class="tool-row">
+                  <label class="tool-field"><span>Child's age</span>
+                    <select id="story-age"></select>
+                  </label>
+                  <label class="tool-field tool-field-grow"><span>What should it be about? (optional)</span>
+                    <input id="story-about" type="text" maxlength="200" placeholder="A dragon who is afraid of the dark" />
+                  </label>
+                </div>
+                <p class="tool-note" data-editable="tools-privacy-note">Please don't type real names, schools or addresses.</p>
+                <button type="button" class="btn-primary tool-go" id="story-go">Make a story</button>
+                <div class="tool-output tool-story-output" id="story-out" aria-live="polite" hidden></div>
+              </section>
+
+              <section class="tool-panel" id="tool-expect" role="tabpanel" aria-labelledby="tools-tab-expect" hidden>
+                <p class="tool-hint" data-editable="tools-expect-hint">See what most children can do at each age, and simple ways to help. Every child grows at their own pace.</p>
+                <div class="tool-row">
+                  <label class="tool-field"><span>Age</span>
+                    <select id="expect-age"></select>
+                  </label>
+                  <button type="button" class="btn-primary tool-go" id="expect-go">Show</button>
+                </div>
+                <div class="tool-output" id="expect-out" aria-live="polite" hidden></div>
+              </section>
+
+              <section class="tool-panel" id="tool-goal" role="tabpanel" aria-labelledby="tools-tab-goal" hidden>
+                <p class="tool-hint" data-editable="tools-goal-hint">Pick one goal, check in each day, and get advice from your week.</p>
+                <div class="tool-row" id="goal-set-row">
+                  <label class="tool-field tool-field-grow"><span>Your goal</span>
+                    <input id="goal-text" type="text" maxlength="120" placeholder="Calmer mornings before school" />
+                  </label>
+                  <button type="button" class="btn-primary tool-go" id="goal-set">Set goal</button>
+                </div>
+                <div id="goal-body" hidden>
+                  <p class="goal-title" id="goal-title"></p>
+                  <div class="goal-days" id="goal-days" aria-label="Last 14 days"></div>
+                  <p class="goal-q">How did today go?</p>
+                  <div class="goal-ratings" role="group" aria-label="How did today go?">
+                    <button type="button" class="goal-rate" data-rating="good" aria-pressed="false">&#128522; Good</button>
+                    <button type="button" class="goal-rate" data-rating="ok" aria-pressed="false">&#128528; OK</button>
+                    <button type="button" class="goal-rate" data-rating="hard" aria-pressed="false">&#128547; Hard</button>
+                  </div>
+                  <label class="tool-field tool-field-grow"><span>A short note (optional)</span>
+                    <input id="goal-note" type="text" maxlength="200" placeholder="Shoes on without a fight!" />
+                  </label>
+                  <div class="tool-row">
+                    <button type="button" class="btn-primary tool-go" id="goal-advice">Get advice from my week</button>
+                    <button type="button" class="link-button" id="goal-change">Change goal</button>
+                  </div>
+                  <div class="tool-output" id="goal-out" aria-live="polite" hidden></div>
+                </div>
+              </section>
+
+              <section class="tool-panel" id="tool-breathe" role="tabpanel" aria-labelledby="tools-tab-breathe" hidden>
+                <p class="tool-hint" data-editable="tools-breathe-hint">Breathe together with your child. Follow the circle: breathe in as it grows, out as it shrinks.</p>
+                <div class="breathe-stage">
+                  <div class="breathe-ball" id="breathe-ball"></div>
+                  <p class="breathe-word" id="breathe-word" aria-live="polite">Ready?</p>
+                </div>
+                <button type="button" class="btn-primary tool-go" id="breathe-go">Start</button>
+              </section>
+
+              <p class="tool-error form-error" id="tools-error" role="alert"></p>
+              <p class="tool-disclaimer" data-editable="tools-disclaimer">These tools offer general, research-informed ideas, not medical advice. If you're worried about your child's health or development, talk to their doctor.</p>
             </div>
           </div>
 
@@ -588,6 +672,7 @@
   </div>
 
   <script src="/app.js"></script>
+  <script src="/tools.js"></script>
   <script src="/design.js"></script>
 </body>
 </html>

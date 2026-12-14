@@ -231,6 +231,10 @@ router.delete("/admin/users/:id", requireAdminAuth, (req, res) => {
     db.prepare("DELETE FROM session_reviews WHERE user_id = ?").run(userId);
     db.prepare("DELETE FROM children WHERE user_id = ?").run(userId);
     db.prepare("DELETE FROM family_notes WHERE user_id = ?").run(userId);
+    // Both reference users(id), so they must go before the users row or
+    // the foreign key check fails (same list as src/routes/account.js).
+    db.prepare("DELETE FROM family_goals WHERE user_id = ?").run(userId);
+    db.prepare("DELETE FROM auth_tokens WHERE user_id = ?").run(userId);
     db.prepare("DELETE FROM users WHERE id = ?").run(userId);
   });
   deleteEverything(id);

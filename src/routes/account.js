@@ -3,6 +3,7 @@ const bcrypt = require("bcryptjs");
 const { db } = require("../db");
 const { requireAuth, clearSession, issueSession } = require("../auth-middleware");
 const { loadFamilyState, normalizeTopics, normalizeNotes } = require("../family-state");
+const { loadGoal } = require("../tools");
 
 const router = express.Router();
 
@@ -46,7 +47,8 @@ router.get("/account/export", requireAuth, (req, res) => {
     topicsDiscussed: familyState.topics_discussed,
     notes: familyState.notes,
     lastConversationAt: familyState.last_conversation_at,
-    sessionReviews: reviews
+    sessionReviews: reviews,
+    goalTracker: loadGoal(req.userId)
   });
 });
 
@@ -119,6 +121,8 @@ router.delete("/account", requireAuth, (req, res) => {
     db.prepare("DELETE FROM session_reviews WHERE user_id = ?").run(userId);
     db.prepare("DELETE FROM children WHERE user_id = ?").run(userId);
     db.prepare("DELETE FROM family_notes WHERE user_id = ?").run(userId);
+    // family_goals (src/db.js) references users(id): the Tools screen's goal tracker.
+    db.prepare("DELETE FROM family_goals WHERE user_id = ?").run(userId);
     // auth_tokens (src/db.js) references users(id) — added for email
     // verification/password reset (src/routes/auth.js). Anyone who has ever
     // verified their email or requested a password reset has a row here, so

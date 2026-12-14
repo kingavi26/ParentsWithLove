@@ -19,6 +19,7 @@ const betaRoutes = require("./src/routes/beta");
 const otherIssueRoutes = require("./src/routes/other-issue");
 const intakeRoutes = require("./src/routes/intake");
 const instagramRoutes = require("./src/routes/instagram");
+const toolsRoutes = require("./src/routes/tools");
 const { isDemoMode } = require("./src/reply-engine");
 const { isVoiceAvailable } = require("./src/voice");
 const { isGoogleAvailable, isFacebookAvailable } = require("./src/oauth");
@@ -115,6 +116,7 @@ app.use("/api", betaRoutes);
 app.use("/api", otherIssueRoutes);
 app.use("/api", intakeRoutes);
 app.use("/api", instagramRoutes);
+app.use("/api", toolsRoutes);
 
 // Unauthenticated — lets the frontend show a "demo mode" banner before login.
 app.get("/api/status", (req, res) => {

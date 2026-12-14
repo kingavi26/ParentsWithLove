@@ -175,6 +175,21 @@ const ALLOWED_EDITABLE = {
   "memory-label-topics": { label: "\"Topics discussed\" label", maxLen: 30, group: "Memory screen" },
   "memory-label-notes": { label: "\"Notes\" label", maxLen: 30, group: "Memory screen" },
 
+  // Tools screen (public/tools.js)
+  "nav-tools-label": { label: "Nav: \"Tools\"", maxLen: 20, group: "Tools screen" },
+  "tools-heading": { label: "Tools screen heading", maxLen: 60, group: "Tools screen" },
+  "tools-intro": { label: "Tools screen intro", maxLen: 200, group: "Tools screen" },
+  "tools-tab-story": { label: "Tab: Story time", maxLen: 40, group: "Tools screen" },
+  "tools-tab-expect": { label: "Tab: What to expect at this age", maxLen: 40, group: "Tools screen" },
+  "tools-tab-goal": { label: "Tab: Goal tracker", maxLen: 40, group: "Tools screen" },
+  "tools-tab-breathe": { label: "Tab: Calm-down breathing", maxLen: 40, group: "Tools screen" },
+  "tools-story-hint": { label: "Story time hint", maxLen: 200, group: "Tools screen" },
+  "tools-privacy-note": { label: "\"Don't type real names\" note", maxLen: 150, group: "Tools screen" },
+  "tools-expect-hint": { label: "What to expect hint", maxLen: 200, group: "Tools screen" },
+  "tools-goal-hint": { label: "Goal tracker hint", maxLen: 200, group: "Tools screen" },
+  "tools-breathe-hint": { label: "Breathing hint", maxLen: 200, group: "Tools screen" },
+  "tools-disclaimer": { label: "Tools disclaimer", maxLen: 300, group: "Tools screen" },
+
   // Account settings modal
   "account-modal-heading": { label: "Account modal heading", maxLen: 40, group: "Account settings" },
   "account-email-section-label": { label: "\"Email\" section label", maxLen: 30, group: "Account settings" },
@@ -253,6 +268,7 @@ const ALLOWED_REORDER_GROUPS = {
       { id: "home", label: "Home" },
       { id: "chat", label: "Chat" },
       { id: "memory", label: "Memory" },
+      { id: "tools", label: "Tools" },
       { id: "settings", label: "Settings" }
     ]
   },

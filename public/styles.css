@@ -2392,3 +2392,127 @@ body.modal-open { overflow: hidden; }
 
   .typing-dots span { animation: none; opacity: 0.6; }
 }
+
+/* ---------------- Tools screen (public/tools.js) ---------------- */
+/* Several tool rows set display:flex, which would otherwise override the
+   hidden attribute that public/tools.js toggles. */
+.tools-card [hidden] { display: none !important; }
+.tools-card {
+  border: 1px solid var(--border);
+  border-radius: calc(6px * var(--radius-scale));
+  background: var(--surface);
+  padding: 1.1rem;
+  box-shadow: var(--shadow);
+}
+.tools-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 0 0 0.3rem;
+  color: var(--text);
+}
+.tools-intro, .tool-hint { margin: 0 0 0.9rem; color: var(--muted); line-height: 1.5; }
+.tools-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.tools-tab {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-sunken);
+  color: var(--text);
+  cursor: pointer;
+}
+.tools-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.tools-tab:focus-visible, .goal-rate:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tool-panel { border-top: 1px solid var(--border); padding-top: 1rem; }
+.tool-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin-bottom: 0.75rem; }
+.tool-field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.tool-field-grow { flex: 1 1 240px; margin-bottom: 0.75rem; }
+.tool-row .tool-field-grow { margin-bottom: 0; }
+.tool-field select, .tool-field input {
+  font: inherit;
+  font-size: 16px;
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: calc(4px * var(--radius-scale));
+  background: var(--surface);
+  color: var(--text);
+}
+.tool-field select:focus-visible, .tool-field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tool-go { width: auto; min-height: 44px; padding-inline: 1.2rem; }
+.tool-note { margin: 0 0 0.75rem; font-size: 0.85rem; color: var(--muted); }
+.tool-output {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: calc(5px * var(--radius-scale));
+  background: var(--accent-tint);
+  line-height: 1.6;
+  color: var(--text);
+}
+.tool-output p { margin: 0 0 0.7rem; }
+.tool-output p:last-child, .tool-output ul:last-child { margin-bottom: 0; }
+.tool-output h3 { font-size: 1rem; margin: 0.9rem 0 0.35rem; }
+.tool-output h3:first-child { margin-top: 0; }
+.tool-output ul { margin: 0 0 0.7rem; padding-left: 1.2rem; }
+.tool-story-output { font-family: Georgia, 'Times New Roman', serif; font-size: 1.12rem; line-height: 1.75; }
+.tool-story-output h3 { font-size: 1.25rem; }
+.tool-error { margin-top: 0.75rem; }
+.tool-disclaimer { margin: 1rem 0 0; font-size: 0.82rem; color: var(--muted); }
+.goal-title { font-weight: 700; font-size: 1.1rem; margin: 0 0 0.6rem; }
+.goal-days { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.9rem; }
+.goal-day {
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  font-size: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-sunken);
+  color: var(--muted);
+}
+.goal-day.is-good { background: #d6f0dc; border-color: #2f7a4f; color: #1d4d31; }
+.goal-day.is-ok { background: #fdf0c2; border-color: #c99a1a; color: #5a4408; }
+.goal-day.is-hard { background: #f7d3ca; border-color: #c9442b; color: #6b1f10; }
+.goal-q { font-weight: 600; margin: 0 0 0.5rem; }
+.goal-ratings { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem; }
+.goal-rate {
+  font: inherit;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.goal-rate[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-tint); font-weight: 700; }
+#goal-body .link-button { width: auto; margin: 0; min-height: 44px; }
+.breathe-stage {
+  position: relative;
+  width: min(70vw, 260px);
+  aspect-ratio: 1;
+  margin: 0.5rem auto 1rem;
+  display: grid;
+  place-items: center;
+}
+.breathe-ball {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, var(--accent-tint) 45%, var(--accent));
+  transform: scale(0.45);
+  transition: transform 4s ease-in-out;
+}
+.breathe-ball.is-big { transform: scale(1); }
+.breathe-word { position: relative; margin: 0; font-weight: 700; font-size: 1.2rem; color: var(--text); text-align: center; padding: 0 1rem; }
+#tool-breathe .tool-go { display: block; margin: 0 auto; }
+@media (prefers-reduced-motion: reduce) {
+  .breathe-ball { transition: none; }
+}
+@media (max-width: 720px) {
+  .tools-tab { flex: 1 1 calc(50% - 0.5rem); justify-content: center; }
+  .tool-go { width: 100%; }
+  #tool-breathe .tool-go { width: 100%; }
+}

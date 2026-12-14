@@ -135,6 +135,16 @@ function initDb() {
       reply TEXT,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
+
+    -- One goal per family for the Tools screen's goal tracker (src/tools.js),
+    -- with a JSON log of the last 30 daily check-ins: [{day, rating, note}].
+    -- References users, so account deletion (src/routes/account.js) clears it.
+    CREATE TABLE IF NOT EXISTS family_goals (
+      user_id INTEGER PRIMARY KEY REFERENCES users(id),
+      goal_text TEXT NOT NULL,
+      log TEXT NOT NULL DEFAULT '[]',
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
   `);
 
   // Migration path for a users table created before social login existed
