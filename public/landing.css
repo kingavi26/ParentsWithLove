@@ -1710,3 +1710,124 @@ html.ig-modal-open { overflow: hidden; }
   .keep-going-hero { grid-template-columns: 1fr; }
   .keep-going-hero .keep-going-cta { grid-column: 1; grid-row: auto; justify-content: center; margin-top: 0.7rem; }
 }
+
+/* =====================================================================
+   Homepage clarity update (15 Dec 2026)
+   One primary hero button, one secondary, a quieter beta signup, and
+   dedicated "Keep going", "Understand your child" and "Trust" sections.
+   ===================================================================== */
+
+/* Hero: secondary "Explore 356" button is an outline, not a second red. */
+.hero-actions .hero-explore-btn {
+  background: rgba(0, 0, 0, 0.28);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: none;
+  font-size: 1rem;
+  min-height: 48px;
+}
+.hero-actions .hero-explore-btn:hover { background: rgba(0, 0, 0, 0.45); }
+.hero-actions { align-items: stretch; width: 100%; max-width: 420px; }
+.hero-actions .hero-ask-btn, .hero-actions .hero-explore-btn { min-width: 0; }
+@media (max-width: 480px) {
+  .hero-actions .hero-ask-btn, .hero-actions .hero-explore-btn { min-width: 0; }
+}
+.hero-try-form { margin-top: 0.6rem; }
+
+/* Hero: beta signup is smaller and set apart under the chat box. */
+.hero-beta {
+  width: 100%; max-width: 520px; margin-top: 1.1rem; padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+.hero-beta-label { margin: 0 0 0.45rem; color: #fff; font-size: 0.92rem; font-weight: 600; opacity: 0.95; }
+.hero-beta .signup-form input[type="email"] { min-height: 40px; padding: 0.45rem 0.75rem; font-size: 16px; }
+.hero-beta .signup-btn {
+  min-height: 40px; padding: 0.45rem 1rem; font-size: 0.92rem;
+  background: transparent; border: 1.5px solid rgba(255, 255, 255, 0.85); color: #fff;
+}
+.hero-beta .signup-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.hero-beta .signup-note { font-size: 0.82rem; margin-top: 0.35rem; }
+
+/* Keep the conversation going: its own card, right after the chat box. */
+.keep-going-section { padding-top: 0; }
+.keep-going-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem;
+  margin: 0 auto; padding: 1.4rem 1.6rem; background: #d9472b;
+}
+.keep-going-card .keep-going-title { margin: 0; font-size: 1.35rem; line-height: 1.3; color: #fff; }
+.keep-going-card .keep-going-text { margin: 0; font-size: 1.05rem; }
+.keep-going-card .keep-going-cta {
+  text-decoration: none; margin-top: 0.3rem; color: #d9472b;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+.keep-going-card .keep-going-cta:hover { background: #fff4f1; transform: translateY(-1px); }
+.keep-going-card .keep-going-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.keep-going-ai-note { margin: 0.2rem 0 0; font-size: 0.9rem; line-height: 1.5; opacity: 0.95; }
+@media (max-width: 600px) {
+  .keep-going-card { padding: 1.1rem 1.1rem; }
+  .keep-going-card .keep-going-cta { align-self: stretch; justify-content: center; white-space: normal; text-align: center; }
+}
+
+/* Understand your child */
+.understand-list {
+  list-style: none; margin: 0 auto; padding: 0; max-width: 820px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0.7rem;
+}
+.understand-list li {
+  display: flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  font-weight: 700; color: var(--navy); font-size: 1.02rem; box-shadow: var(--shadow);
+}
+.understand-num {
+  flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent-tint); color: var(--navy); font-family: var(--font-display); font-size: 0.95rem;
+}
+.understand-note {
+  max-width: 820px; margin: 1.1rem auto 0; padding: 0.7rem 1rem; line-height: 1.55; color: var(--navy);
+  background: var(--accent-tint); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
+}
+.understand-cta { display: flex; justify-content: center; margin-top: 1.3rem; }
+.understand-btn { min-width: 300px; }
+@media (max-width: 480px) { .understand-cta .understand-btn { min-width: 0; width: 100%; } }
+
+/* Trust */
+.trust-grid {
+  list-style: none; margin: 0 auto; padding: 0; max-width: 1000px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 0.8rem;
+}
+.trust-grid li {
+  background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--green);
+  border-radius: 12px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.3rem;
+}
+.trust-grid strong { color: var(--navy); font-size: 1rem; }
+.trust-grid span { color: var(--muted); font-size: 0.93rem; line-height: 1.5; }
+.trust-privacy {
+  max-width: 820px; margin: 1.4rem auto 0; padding: 1rem 1.2rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+}
+.trust-privacy-title { margin: 0 0 0.4rem; font-weight: 700; color: var(--navy); }
+.trust-privacy ul { margin: 0; padding-left: 1.2rem; line-height: 1.6; }
+.trust-honest { max-width: 820px; margin: 1rem auto 0; font-size: 0.92rem; color: var(--muted); line-height: 1.55; text-align: center; }
+.trust-links { text-align: center; margin: 0.8rem 0 0; font-weight: 700; }
+.trust-links a { color: var(--green); }
+
+/* Language picker (top of the page) + "this part is translated" notice */
+.lang-pick {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 1.05rem; color: var(--navy); cursor: pointer;
+}
+.lang-pick select {
+  font: 600 0.92rem var(--font-body); color: var(--navy); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.6rem; min-height: 40px; cursor: pointer;
+}
+.lang-pick select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lang-notice {
+  max-width: 520px; margin: 0; padding: 0.5rem 0.8rem; font-size: 0.88rem; line-height: 1.45;
+  color: #fff; background: rgba(0, 0, 0, 0.4); border-left: 3px solid #f2b51c; border-radius: 0 8px 8px 0;
+}
+.lang-notice[hidden] { display: none; }
+@media (max-width: 480px) {
+  .nav-right { gap: 0.55rem; }
+  .lang-pick > span[aria-hidden] { display: none; }
+  .lang-pick select { font-size: 0.85rem; padding: 0.3rem 0.4rem; max-width: 104px; }
+}
+@media (max-width: 480px) { .beta-pill { display: none; } .landing-nav { gap: 0.5rem; } }

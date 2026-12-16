@@ -1,0 +1,393 @@
+/* Language picker for the landing page (top of the page, in the nav).
+   Same 10 languages as the family chess game. Translates the top of the
+   page (nav, hero, chat box, "Keep the conversation going", "Understand
+   your child", library heading) and asks the chatbot to reply in the
+   chosen language. Sections further down, and the 356 library answers,
+   stay in English; a short notice says so.
+
+   English text is never stored here: on the first switch away from
+   English, each element's current text (which may be an admin's Design
+   Mode edit) is remembered, and restored when English is picked again.
+   Design Mode editing only happens in English (the picker resets to it).
+   The choice is remembered per browser in localStorage. */
+(function () {
+  "use strict";
+
+  var LANGS = [
+    ["en", "English"], ["fa", "فارسی"], ["es", "Español"], ["ar", "العربية"], ["fr", "Français"],
+    ["pt", "Português"], ["zh", "中文"], ["hi", "हिन्दी"], ["ru", "Русский"], ["tr", "Türkçe"]
+  ];
+  var RTL = { fa: true, ar: true };
+
+  var T = {
+    es: {
+      _name: "Spanish",
+      "nav-chess-link": "Jugar ajedrez", "nav-login-link": "Iniciar sesión", "nav-cta": "Acceso beta",
+      "hero-eyebrow": "Ya en beta",
+      "hero-headline-plain": "Sepa qué decir, cómo decirlo", "hero-headline-accent": "y cuándo decirlo.",
+      "hero-hook": "Criar a un hijo es difícil. Encontrar las palabras correctas no tiene por qué serlo.",
+      "hero-lede": "Reciba orientación práctica para padres, basada en la investigación, desde el nacimiento hasta los 18 años, cuando la necesite.",
+      "hero-ask-btn": "Haga su primera pregunta",
+      "hero-explore-btn": "Explore 356 preguntas reales de padres y sus respuestas",
+      "hero-try-label": "Pregunte sobre su hijo", "hero-try-send-btn": "Preguntar",
+      "hero-beta-label": "¿Quiere la app completa que recuerda a su familia? Únase a la beta gratuita.",
+      "hero-cta-btn": "Acceso beta",
+      "hero-signup-note": "Gratis durante la beta. Un solo correo cuando haya un lugar para usted. Sin spam; puede darse de baja cuando quiera.",
+      "try-eyebrow": "Pruébelo ahora", "try-heading": "Pregunte sobre su hijo",
+      "try-subheading": "Describa lo que está pasando e incluya la edad de su hijo. Recibirá pasos prácticos y tranquilos, y las palabras exactas que puede decir.",
+      "try-send-btn": "Preguntar",
+      "try-note": "Por favor, no incluya nombres ni otros datos que identifiquen a su familia. Las preguntas que se hacen aquí se guardan para que nuestro equipo pueda mejorar las respuestas. Esta es orientación educativa generada por IA, no consejo médico ni psicológico. En una emergencia, llame al 911 o al número de emergencias de su país.",
+      "keep-going-heading": "Cada niño es diferente. Siga la conversación.",
+      "keep-going-body": "Si la primera sugerencia no funciona, vuelva y cuéntenos qué pasó. Juntos podemos explorar distintas formas de entender y apoyar a su hijo.",
+      "keep-going-cta-ai": "Continuar con nuestro chatbot de crianza con IA",
+      "keep-going-ai-note": "Estará conversando con una IA, no con un profesional humano. No reemplaza al médico de su hijo, a un psicólogo ni a otro profesional calificado.",
+      "understand-eyebrow": "Entienda a su hijo",
+      "understand-heading": "Entienda lo que su hijo podría estar pensando y sintiendo",
+      "understand-subheading": "Describa lo que su hijo hizo o dijo, y su edad. Nuestro chatbot de crianza con IA le ayuda a explorar:",
+      "understand-1": "Lo que su hijo podría estar pensando", "understand-2": "Lo que su hijo podría estar sintiendo",
+      "understand-3": "Lo que su hijo podría necesitar", "understand-4": "Lo que usted puede hacer", "understand-5": "Lo que usted puede decir",
+      "understand-note": "Son posibles explicaciones basadas en el desarrollo infantil, no un diagnóstico ni una respuesta definitiva. Usted es quien mejor conoce a su hijo.",
+      "understand-btn": "Entender a mi hijo",
+      "library-heading-356": "356 preguntas reales de padres. Respuestas prácticas basadas en la investigación.",
+      "library-subheading-356": "¿Prefiere no usar el chatbot? No hace falta. Explore por categoría o busque entre 356 respuestas listas. Su búsqueda se queda en su dispositivo. (Las respuestas están en inglés.)",
+      _phHero: "Describa lo que pasa y la edad de su hijo…", _phTry: "Pregunte sobre su hijo…",
+      _notice: "Esta parte de la página está traducida. El chatbot le responderá en español. Algunas secciones más abajo y la biblioteca de preguntas siguen en inglés."
+    },
+    fr: {
+      _name: "French",
+      "nav-chess-link": "Jouer aux échecs", "nav-login-link": "Se connecter", "nav-cta": "Accès bêta",
+      "hero-eyebrow": "Maintenant en bêta",
+      "hero-headline-plain": "Savoir quoi dire, comment le dire", "hero-headline-accent": "et quand le dire.",
+      "hero-hook": "Être parent, c'est difficile. Trouver les bons mots ne devrait pas l'être.",
+      "hero-lede": "Des conseils pratiques pour les parents, fondés sur la recherche, de la naissance à 18 ans, quand vous en avez besoin.",
+      "hero-ask-btn": "Posez votre première question",
+      "hero-explore-btn": "Découvrez 356 vraies questions de parents et leurs réponses",
+      "hero-try-label": "Posez une question sur votre enfant", "hero-try-send-btn": "Demander",
+      "hero-beta-label": "Vous voulez l'application complète qui se souvient de votre famille ? Rejoignez la bêta gratuite.",
+      "hero-cta-btn": "Accès bêta",
+      "hero-signup-note": "Gratuit pendant la bêta. Un seul e-mail quand votre place est prête. Pas de spam, désinscription à tout moment.",
+      "try-eyebrow": "Essayez maintenant", "try-heading": "Posez une question sur votre enfant",
+      "try-subheading": "Décrivez ce qui se passe et indiquez l'âge de votre enfant. Vous recevrez des étapes calmes et pratiques, et les mots exacts à dire.",
+      "try-send-btn": "Demander",
+      "try-note": "Merci de ne pas inclure de noms ni d'autres détails qui identifient votre famille. Les questions posées ici sont enregistrées pour que notre équipe puisse améliorer les réponses. Il s'agit de conseils éducatifs générés par l'IA, pas d'un avis médical ou psychologique. En cas d'urgence, appelez le 911 ou le numéro d'urgence local.",
+      "keep-going-heading": "Chaque enfant est différent. Continuons la conversation.",
+      "keep-going-body": "Si la première suggestion ne fonctionne pas, revenez nous dire ce qui s'est passé. Ensemble, nous pouvons explorer d'autres façons de comprendre et d'aider votre enfant.",
+      "keep-going-cta-ai": "Continuer avec notre chatbot parental IA",
+      "keep-going-ai-note": "Vous discutez avec une IA, pas avec un professionnel humain. Elle ne remplace pas le médecin de votre enfant, un psychologue ou un autre professionnel qualifié.",
+      "understand-eyebrow": "Comprendre votre enfant",
+      "understand-heading": "Comprendre ce que votre enfant pense et ressent peut-être",
+      "understand-subheading": "Décrivez ce que votre enfant a fait ou dit, et son âge. Notre chatbot parental IA vous aide à explorer :",
+      "understand-1": "Ce que votre enfant pense peut-être", "understand-2": "Ce que votre enfant ressent peut-être",
+      "understand-3": "Ce dont votre enfant a peut-être besoin", "understand-4": "Ce que vous pouvez faire", "understand-5": "Ce que vous pouvez dire",
+      "understand-note": "Ce sont des explications possibles fondées sur le développement de l'enfant, pas un diagnostic ni une réponse définitive. C'est vous qui connaissez le mieux votre enfant.",
+      "understand-btn": "Comprendre mon enfant",
+      "library-heading-356": "356 vraies questions de parents. Des réponses pratiques fondées sur la recherche.",
+      "library-subheading-356": "Vous préférez ne pas utiliser le chatbot ? Pas de problème. Parcourez les catégories ou cherchez parmi 356 réponses prêtes. Votre recherche reste sur votre appareil. (Les réponses sont en anglais.)",
+      _phHero: "Décrivez ce qui se passe et l'âge de votre enfant…", _phTry: "Posez une question sur votre enfant…",
+      _notice: "Cette partie de la page est traduite. Le chatbot vous répondra en français. Certaines sections plus bas et la bibliothèque de questions restent en anglais."
+    },
+    pt: {
+      _name: "Portuguese",
+      "nav-chess-link": "Jogar xadrez", "nav-login-link": "Entrar", "nav-cta": "Acesso beta",
+      "hero-eyebrow": "Agora em beta",
+      "hero-headline-plain": "Saiba o que dizer, como dizer", "hero-headline-accent": "e quando dizer.",
+      "hero-hook": "Criar filhos é difícil. Encontrar as palavras certas não precisa ser.",
+      "hero-lede": "Receba orientações práticas para pais, baseadas em pesquisas, do nascimento aos 18 anos, sempre que precisar.",
+      "hero-ask-btn": "Faça sua primeira pergunta",
+      "hero-explore-btn": "Explore 356 perguntas reais de pais e respostas",
+      "hero-try-label": "Pergunte sobre seu filho", "hero-try-send-btn": "Perguntar",
+      "hero-beta-label": "Quer o app completo que se lembra da sua família? Participe da beta gratuita.",
+      "hero-cta-btn": "Acesso beta",
+      "hero-signup-note": "Grátis durante a beta. Um único e-mail quando sua vaga abrir. Sem spam, cancele quando quiser.",
+      "try-eyebrow": "Experimente agora", "try-heading": "Pergunte sobre seu filho",
+      "try-subheading": "Descreva o que está acontecendo e inclua a idade do seu filho. Você receberá passos práticos e tranquilos, e as palavras exatas para dizer.",
+      "try-send-btn": "Perguntar",
+      "try-note": "Por favor, não inclua nomes nem outros detalhes que identifiquem sua família. As perguntas feitas aqui são salvas para que nossa equipe possa melhorar as respostas. Esta é uma orientação educativa gerada por IA, não um conselho médico ou psicológico. Em uma emergência, ligue para o 911 ou para o número de emergência local.",
+      "keep-going-heading": "Cada criança é diferente. Continue a conversa.",
+      "keep-going-body": "Se a primeira sugestão não funcionar, volte e conte o que aconteceu. Juntos, podemos explorar outras formas de entender e apoiar seu filho.",
+      "keep-going-cta-ai": "Continuar com nosso chatbot de parentalidade com IA",
+      "keep-going-ai-note": "Você estará conversando com uma IA, não com um profissional humano. Ela não substitui o médico do seu filho, um psicólogo ou outro profissional qualificado.",
+      "understand-eyebrow": "Entenda seu filho",
+      "understand-heading": "Entenda o que seu filho pode estar pensando e sentindo",
+      "understand-subheading": "Descreva o que seu filho fez ou disse, e a idade dele. Nosso chatbot de parentalidade com IA ajuda você a explorar:",
+      "understand-1": "O que seu filho pode estar pensando", "understand-2": "O que seu filho pode estar sentindo",
+      "understand-3": "Do que seu filho pode estar precisando", "understand-4": "O que você pode fazer", "understand-5": "O que você pode dizer",
+      "understand-note": "São explicações possíveis, baseadas no desenvolvimento infantil, não um diagnóstico nem uma resposta definitiva. Você é quem melhor conhece seu filho.",
+      "understand-btn": "Entender meu filho",
+      "library-heading-356": "356 perguntas reais de pais. Respostas práticas baseadas em pesquisas.",
+      "library-subheading-356": "Prefere não usar o chatbot? Não precisa. Navegue por categoria ou pesquise entre 356 respostas prontas. Sua pesquisa fica no seu dispositivo. (As respostas estão em inglês.)",
+      _phHero: "Descreva o que está acontecendo e a idade do seu filho…", _phTry: "Pergunte sobre seu filho…",
+      _notice: "Esta parte da página está traduzida. O chatbot vai responder em português. Algumas seções mais abaixo e a biblioteca de perguntas continuam em inglês."
+    },
+    fa: {
+      _name: "Persian (Farsi)",
+      "nav-chess-link": "بازی شطرنج", "nav-login-link": "ورود", "nav-cta": "دسترسی به نسخهٔ آزمایشی",
+      "hero-eyebrow": "اکنون در نسخهٔ آزمایشی",
+      "hero-headline-plain": "بدانید چه بگویید، چطور بگویید", "hero-headline-accent": "و کی بگویید.",
+      "hero-hook": "فرزندپروری سخت است. پیدا کردن کلمات درست لازم نیست سخت باشد.",
+      "hero-lede": "راهنمایی کاربردی و مبتنی بر پژوهش برای پدر و مادرها، از تولد تا ۱۸ سالگی، هر وقت که لازم داشته باشید.",
+      "hero-ask-btn": "اولین سؤال خود را بپرسید",
+      "hero-explore-btn": "۳۵۶ سؤال واقعی پدر و مادرها و پاسخ‌هایشان را ببینید",
+      "hero-try-label": "دربارهٔ فرزندتان بپرسید", "hero-try-send-btn": "بپرس",
+      "hero-beta-label": "اپلیکیشن کاملی را می‌خواهید که خانوادهٔ شما را به خاطر بسپارد؟ به نسخهٔ آزمایشی رایگان بپیوندید.",
+      "hero-cta-btn": "دسترسی به نسخهٔ آزمایشی",
+      "hero-signup-note": "در دورهٔ آزمایشی رایگان است. وقتی نوبت شما شد فقط یک ایمیل می‌فرستیم. بدون هرزنامه، هر وقت خواستید لغو کنید.",
+      "try-eyebrow": "همین حالا امتحان کنید", "try-heading": "دربارهٔ فرزندتان بپرسید",
+      "try-subheading": "توضیح دهید چه اتفاقی افتاده و سن فرزندتان را هم بنویسید. قدم‌های آرام و کاربردی و جمله‌های دقیقی را که می‌توانید بگویید دریافت می‌کنید.",
+      "try-send-btn": "بپرس",
+      "try-note": "لطفاً نام یا اطلاعاتی که خانوادهٔ شما را مشخص می‌کند ننویسید. سؤال‌هایی که اینجا پرسیده می‌شوند ذخیره می‌شوند تا تیم ما بتواند پاسخ‌ها را بهتر کند. این یک راهنمایی آموزشی ساخته‌شده با هوش مصنوعی است، نه توصیهٔ پزشکی یا روان‌شناختی. در شرایط اضطراری با ۹۱۱ یا شمارهٔ اورژانس محل خود تماس بگیرید.",
+      "keep-going-heading": "هر کودکی متفاوت است. گفت‌وگو را ادامه دهید.",
+      "keep-going-body": "اگر اولین پیشنهاد جواب نداد، برگردید و بگویید چه شد. با هم می‌توانیم راه‌های دیگری برای درک و حمایت از فرزندتان پیدا کنیم.",
+      "keep-going-cta-ai": "ادامه با چت‌بات فرزندپروری هوش مصنوعی ما",
+      "keep-going-ai-note": "شما با یک هوش مصنوعی گفت‌وگو می‌کنید، نه با یک متخصص انسانی. این جایگزین پزشک فرزندتان، روان‌شناس یا متخصص واجد شرایط دیگری نیست.",
+      "understand-eyebrow": "فرزندتان را درک کنید",
+      "understand-heading": "درک کنید فرزندتان ممکن است به چه فکر کند و چه احساسی داشته باشد",
+      "understand-subheading": "بنویسید فرزندتان چه کرد یا چه گفت و چند سال دارد. چت‌بات فرزندپروری هوش مصنوعی ما به شما کمک می‌کند این‌ها را بررسی کنید:",
+      "understand-1": "فرزندتان ممکن است به چه فکر کند", "understand-2": "فرزندتان ممکن است چه احساسی داشته باشد",
+      "understand-3": "فرزندتان ممکن است به چه نیاز داشته باشد", "understand-4": "شما چه کاری می‌توانید بکنید", "understand-5": "شما چه می‌توانید بگویید",
+      "understand-note": "این‌ها توضیح‌های احتمالی بر اساس رشد کودک هستند، نه تشخیص و نه پاسخ قطعی. شما فرزندتان را بهتر از همه می‌شناسید.",
+      "understand-btn": "فرزندم را درک کنم",
+      "library-heading-356": "۳۵۶ سؤال واقعی پدر و مادرها. پاسخ‌های کاربردی و مبتنی بر پژوهش.",
+      "library-subheading-356": "نمی‌خواهید از چت‌بات استفاده کنید؟ لازم نیست. بر اساس موضوع مرور کنید یا در میان ۳۵۶ پاسخ آماده جست‌وجو کنید. جست‌وجوی شما روی دستگاه خودتان می‌ماند. (پاسخ‌ها به زبان انگلیسی هستند.)",
+      _phHero: "توضیح دهید چه اتفاقی افتاده و فرزندتان چند سال دارد…", _phTry: "دربارهٔ فرزندتان بپرسید…",
+      _notice: "این بخش از صفحه ترجمه شده است. چت‌بات به فارسی پاسخ می‌دهد. برخی بخش‌های پایین‌تر و کتابخانهٔ سؤال‌ها هنوز به انگلیسی هستند."
+    },
+    ar: {
+      _name: "Arabic",
+      "nav-chess-link": "العب الشطرنج", "nav-login-link": "تسجيل الدخول", "nav-cta": "انضم إلى النسخة التجريبية",
+      "hero-eyebrow": "متاح الآن في نسخة تجريبية",
+      "hero-headline-plain": "اعرف ماذا تقول، وكيف تقوله", "hero-headline-accent": "ومتى تقوله.",
+      "hero-hook": "التربية صعبة. لكن إيجاد الكلمات المناسبة لا يجب أن يكون صعبًا.",
+      "hero-lede": "احصل على إرشادات عملية للوالدين قائمة على الأبحاث، من الولادة حتى سن 18، متى احتجت إليها.",
+      "hero-ask-btn": "اطرح سؤالك الأول",
+      "hero-explore-btn": "استكشف 356 سؤالًا حقيقيًا من الآباء والأمهات مع إجاباتها",
+      "hero-try-label": "اسأل عن طفلك", "hero-try-send-btn": "اسأل",
+      "hero-beta-label": "هل تريد التطبيق الكامل الذي يتذكر عائلتك؟ انضم إلى النسخة التجريبية المجانية.",
+      "hero-cta-btn": "انضم إلى النسخة التجريبية",
+      "hero-signup-note": "مجاني خلال الفترة التجريبية. رسالة بريد واحدة فقط عندما يحين دورك. لا رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت.",
+      "try-eyebrow": "جرّبه الآن", "try-heading": "اسأل عن طفلك",
+      "try-subheading": "صِف ما يحدث واذكر عمر طفلك. ستحصل على خطوات هادئة وعملية، والكلمات المناسبة التي يمكنك قولها.",
+      "try-send-btn": "اسأل",
+      "try-note": "من فضلك لا تذكر أسماء أو تفاصيل أخرى تكشف هوية عائلتك. تُحفظ الأسئلة المطروحة هنا حتى يتمكن فريقنا من تحسين الإجابات. هذه إرشادات تعليمية من إنتاج الذكاء الاصطناعي، وليست نصيحة طبية أو نفسية. في حالات الطوارئ، اتصل بالرقم 911 أو برقم الطوارئ المحلي.",
+      "keep-going-heading": "كل طفل مختلف. واصِل الحديث.",
+      "keep-going-body": "إذا لم ينجح الاقتراح الأول، عُد وأخبرنا بما حدث. معًا يمكننا استكشاف طرق مختلفة لفهم طفلك ودعمه.",
+      "keep-going-cta-ai": "تابع مع روبوت المحادثة التربوي بالذكاء الاصطناعي",
+      "keep-going-ai-note": "أنت تتحدث مع ذكاء اصطناعي، وليس مع مختص بشري. وهو لا يغني عن طبيب طفلك أو الأخصائي النفسي أو أي مختص مؤهل آخر.",
+      "understand-eyebrow": "افهم طفلك",
+      "understand-heading": "افهم ما قد يفكر فيه طفلك وما قد يشعر به",
+      "understand-subheading": "صِف ما فعله طفلك أو قاله، واذكر عمره. يساعدك روبوت المحادثة التربوي على استكشاف:",
+      "understand-1": "ما قد يفكر فيه طفلك", "understand-2": "ما قد يشعر به طفلك",
+      "understand-3": "ما قد يحتاج إليه طفلك", "understand-4": "ما يمكنك فعله", "understand-5": "ما يمكنك قوله",
+      "understand-note": "هذه تفسيرات محتملة قائمة على نمو الطفل، وليست تشخيصًا ولا إجابة قاطعة. أنت أعرف الناس بطفلك.",
+      "understand-btn": "افهم طفلي",
+      "library-heading-356": "356 سؤالًا حقيقيًا من الآباء والأمهات. إجابات عملية قائمة على الأبحاث.",
+      "library-subheading-356": "لا تريد استخدام روبوت المحادثة؟ لا بأس. تصفّح حسب الفئة أو ابحث في 356 إجابة جاهزة. يبقى بحثك على جهازك. (الإجابات باللغة الإنجليزية.)",
+      _phHero: "صِف ما يحدث وعمر طفلك…", _phTry: "اسأل عن طفلك…",
+      _notice: "هذا الجزء من الصفحة مترجم. سيجيبك روبوت المحادثة بالعربية. بعض الأقسام في الأسفل ومكتبة الأسئلة ما زالت بالإنجليزية."
+    },
+    zh: {
+      _name: "Simplified Chinese",
+      "nav-chess-link": "下国际象棋", "nav-login-link": "登录", "nav-cta": "申请测试资格",
+      "hero-eyebrow": "现已开放测试",
+      "hero-headline-plain": "知道该说什么、怎么说，", "hero-headline-accent": "以及什么时候说。",
+      "hero-hook": "养育孩子很难。找到合适的话不必那么难。",
+      "hero-lede": "从出生到18岁，随时获得基于研究的实用育儿指导。",
+      "hero-ask-btn": "提出您的第一个问题",
+      "hero-explore-btn": "浏览356个真实的家长问题与解答",
+      "hero-try-label": "询问关于您孩子的问题", "hero-try-send-btn": "提问",
+      "hero-beta-label": "想要能记住您家庭情况的完整应用？免费加入测试。",
+      "hero-cta-btn": "申请测试资格",
+      "hero-signup-note": "测试期间免费。轮到您时只发一封邮件。不发垃圾邮件，随时可以退订。",
+      "try-eyebrow": "立即试用", "try-heading": "询问关于您孩子的问题",
+      "try-subheading": "描述发生了什么，并写上孩子的年龄。您会得到冷静、实用的步骤，以及可以直接说出口的话。",
+      "try-send-btn": "提问",
+      "try-note": "请不要填写姓名或其他能识别您家庭的信息。在这里提出的问题会被保存，以便我们的团队改进回答。这是由人工智能生成的教育性指导，不是医疗或心理建议。如遇紧急情况，请拨打911或当地的紧急电话。",
+      "keep-going-heading": "每个孩子都不一样。让我们继续聊下去。",
+      "keep-going-body": "如果第一个建议不管用，请回来告诉我们发生了什么。我们可以一起探索不同的方法来理解和支持您的孩子。",
+      "keep-going-cta-ai": "继续使用我们的AI育儿聊天机器人",
+      "keep-going-ai-note": "您是在与人工智能对话，而不是与真人专业人士对话。它不能代替孩子的医生、心理学家或其他合格的专业人士。",
+      "understand-eyebrow": "理解您的孩子",
+      "understand-heading": "理解孩子可能在想什么、有什么感受",
+      "understand-subheading": "描述孩子做了什么或说了什么，以及孩子的年龄。我们的AI育儿聊天机器人会帮助您探索：",
+      "understand-1": "孩子可能在想什么", "understand-2": "孩子可能有什么感受",
+      "understand-3": "孩子可能需要什么", "understand-4": "您可以做什么", "understand-5": "您可以说什么",
+      "understand-note": "这些是基于儿童发展的可能解释，不是诊断，也不是确定的答案。您才是最了解孩子的人。",
+      "understand-btn": "理解我的孩子",
+      "library-heading-356": "356个真实的家长问题。基于研究的实用解答。",
+      "library-subheading-356": "不想使用聊天机器人？没关系。可以按类别浏览，或在356个现成解答中搜索。您的搜索只保留在您的设备上。（解答为英文。）",
+      _phHero: "描述发生了什么以及孩子的年龄…", _phTry: "询问关于您孩子的问题…",
+      _notice: "页面的这一部分已翻译。聊天机器人会用中文回答您。下方的部分内容和问题库仍为英文。"
+    },
+    hi: {
+      _name: "Hindi",
+      "nav-chess-link": "शतरंज खेलें", "nav-login-link": "लॉग इन", "nav-cta": "बीटा में शामिल हों",
+      "hero-eyebrow": "अब बीटा में",
+      "hero-headline-plain": "जानिए क्या कहना है, कैसे कहना है", "hero-headline-accent": "और कब कहना है।",
+      "hero-hook": "पालन-पोषण मुश्किल है। सही शब्द ढूँढना मुश्किल नहीं होना चाहिए।",
+      "hero-lede": "जन्म से 18 साल तक, जब भी ज़रूरत हो, शोध पर आधारित व्यावहारिक पेरेंटिंग मार्गदर्शन पाएँ।",
+      "hero-ask-btn": "अपना पहला सवाल पूछें",
+      "hero-explore-btn": "माता-पिता के 356 असली सवाल और जवाब देखें",
+      "hero-try-label": "अपने बच्चे के बारे में पूछें", "hero-try-send-btn": "पूछें",
+      "hero-beta-label": "क्या आप पूरा ऐप चाहते हैं जो आपके परिवार को याद रखे? मुफ़्त बीटा में शामिल हों।",
+      "hero-cta-btn": "बीटा में शामिल हों",
+      "hero-signup-note": "बीटा के दौरान मुफ़्त। आपकी बारी आने पर सिर्फ़ एक ईमेल। कोई स्पैम नहीं, कभी भी सदस्यता छोड़ें।",
+      "try-eyebrow": "अभी आज़माएँ", "try-heading": "अपने बच्चे के बारे में पूछें",
+      "try-subheading": "बताइए क्या हो रहा है और अपने बच्चे की उम्र लिखिए। आपको शांत, व्यावहारिक कदम और कहने के लिए सटीक शब्द मिलेंगे।",
+      "try-send-btn": "पूछें",
+      "try-note": "कृपया नाम या ऐसी कोई जानकारी न लिखें जिससे आपके परिवार की पहचान हो। यहाँ पूछे गए सवाल सहेजे जाते हैं ताकि हमारी टीम जवाब बेहतर बना सके। यह AI द्वारा बनाया गया शैक्षिक मार्गदर्शन है, चिकित्सा या मनोवैज्ञानिक सलाह नहीं। आपात स्थिति में 911 या अपने स्थानीय आपातकालीन नंबर पर कॉल करें।",
+      "keep-going-heading": "हर बच्चा अलग होता है। बातचीत जारी रखें।",
+      "keep-going-body": "अगर पहला सुझाव काम न करे, तो वापस आकर बताइए कि क्या हुआ। साथ मिलकर हम आपके बच्चे को समझने और सहारा देने के अलग-अलग तरीके खोज सकते हैं।",
+      "keep-going-cta-ai": "हमारे AI पेरेंटिंग चैटबॉट के साथ आगे बढ़ें",
+      "keep-going-ai-note": "आप एक AI से बात कर रहे हैं, किसी इंसानी विशेषज्ञ से नहीं। यह आपके बच्चे के डॉक्टर, मनोवैज्ञानिक या किसी अन्य योग्य विशेषज्ञ की जगह नहीं लेता।",
+      "understand-eyebrow": "अपने बच्चे को समझें",
+      "understand-heading": "समझें कि आपका बच्चा क्या सोच और महसूस कर रहा हो सकता है",
+      "understand-subheading": "बताइए आपके बच्चे ने क्या किया या कहा, और उसकी उम्र क्या है। हमारा AI पेरेंटिंग चैटबॉट आपको यह समझने में मदद करता है:",
+      "understand-1": "आपका बच्चा क्या सोच रहा हो सकता है", "understand-2": "आपका बच्चा क्या महसूस कर रहा हो सकता है",
+      "understand-3": "आपके बच्चे को किस चीज़ की ज़रूरत हो सकती है", "understand-4": "आप क्या कर सकते हैं", "understand-5": "आप क्या कह सकते हैं",
+      "understand-note": "ये बाल विकास पर आधारित संभावित कारण हैं, कोई निदान या पक्का जवाब नहीं। अपने बच्चे को आप सबसे अच्छी तरह जानते हैं।",
+      "understand-btn": "मेरे बच्चे को समझें",
+      "library-heading-356": "माता-पिता के 356 असली सवाल। शोध पर आधारित व्यावहारिक जवाब।",
+      "library-subheading-356": "चैटबॉट इस्तेमाल नहीं करना चाहते? कोई बात नहीं। श्रेणी के अनुसार देखें या 356 तैयार जवाबों में खोजें। आपकी खोज आपके डिवाइस पर ही रहती है। (जवाब अंग्रेज़ी में हैं।)",
+      _phHero: "बताइए क्या हो रहा है और बच्चे की उम्र…", _phTry: "अपने बच्चे के बारे में पूछें…",
+      _notice: "पेज का यह हिस्सा अनुवादित है। चैटबॉट आपको हिंदी में जवाब देगा। नीचे के कुछ हिस्से और सवालों की लाइब्रेरी अभी अंग्रेज़ी में हैं।"
+    },
+    ru: {
+      _name: "Russian",
+      "nav-chess-link": "Играть в шахматы", "nav-login-link": "Войти", "nav-cta": "Доступ к бета-версии",
+      "hero-eyebrow": "Сейчас в бета-версии",
+      "hero-headline-plain": "Знайте, что сказать, как сказать", "hero-headline-accent": "и когда сказать.",
+      "hero-hook": "Быть родителем трудно. Найти нужные слова — нет.",
+      "hero-lede": "Практические советы для родителей, основанные на исследованиях, от рождения до 18 лет, когда они вам нужны.",
+      "hero-ask-btn": "Задайте свой первый вопрос",
+      "hero-explore-btn": "356 реальных вопросов родителей с ответами",
+      "hero-try-label": "Спросите о своём ребёнке", "hero-try-send-btn": "Спросить",
+      "hero-beta-label": "Хотите полное приложение, которое помнит вашу семью? Присоединяйтесь к бесплатной бета-версии.",
+      "hero-cta-btn": "Получить доступ",
+      "hero-signup-note": "Бесплатно во время бета-тестирования. Одно письмо, когда подойдёт ваша очередь. Без спама, отписаться можно в любой момент.",
+      "try-eyebrow": "Попробуйте сейчас", "try-heading": "Спросите о своём ребёнке",
+      "try-subheading": "Опишите, что происходит, и укажите возраст ребёнка. Вы получите спокойные практические шаги и точные слова, которые можно сказать.",
+      "try-send-btn": "Спросить",
+      "try-note": "Пожалуйста, не указывайте имена и другие данные, по которым можно узнать вашу семью. Вопросы, заданные здесь, сохраняются, чтобы наша команда могла улучшать ответы. Это образовательные рекомендации, созданные ИИ, а не медицинская или психологическая консультация. В экстренной ситуации звоните 911 или по местному номеру экстренной помощи.",
+      "keep-going-heading": "Каждый ребёнок особенный. Продолжим разговор.",
+      "keep-going-body": "Если первый совет не сработал, вернитесь и расскажите, что произошло. Вместе мы можем найти другие способы понять и поддержать вашего ребёнка.",
+      "keep-going-cta-ai": "Продолжить с нашим ИИ-чат-ботом для родителей",
+      "keep-going-ai-note": "Вы общаетесь с ИИ, а не с живым специалистом. Он не заменяет врача вашего ребёнка, психолога или другого квалифицированного специалиста.",
+      "understand-eyebrow": "Поймите своего ребёнка",
+      "understand-heading": "Поймите, что ваш ребёнок может думать и чувствовать",
+      "understand-subheading": "Опишите, что ребёнок сделал или сказал, и укажите его возраст. Наш ИИ-чат-бот для родителей поможет разобраться:",
+      "understand-1": "Что ваш ребёнок может думать", "understand-2": "Что ваш ребёнок может чувствовать",
+      "understand-3": "Что может быть нужно вашему ребёнку", "understand-4": "Что вы можете сделать", "understand-5": "Что вы можете сказать",
+      "understand-note": "Это возможные объяснения, основанные на знаниях о развитии детей, а не диагноз и не окончательный ответ. Лучше всех своего ребёнка знаете вы.",
+      "understand-btn": "Понять моего ребёнка",
+      "library-heading-356": "356 реальных вопросов родителей. Практические ответы, основанные на исследованиях.",
+      "library-subheading-356": "Не хотите пользоваться чат-ботом? Не нужно. Выберите категорию или ищите среди 356 готовых ответов. Ваш поиск остаётся на вашем устройстве. (Ответы на английском языке.)",
+      _phHero: "Опишите, что происходит, и возраст ребёнка…", _phTry: "Спросите о своём ребёнке…",
+      _notice: "Эта часть страницы переведена. Чат-бот ответит вам по-русски. Некоторые разделы ниже и библиотека вопросов пока на английском."
+    },
+    tr: {
+      _name: "Turkish",
+      "nav-chess-link": "Satranç oyna", "nav-login-link": "Giriş yap", "nav-cta": "Beta erişimi",
+      "hero-eyebrow": "Şimdi beta sürümünde",
+      "hero-headline-plain": "Ne diyeceğinizi, nasıl diyeceğinizi", "hero-headline-accent": "ve ne zaman diyeceğinizi bilin.",
+      "hero-hook": "Ebeveynlik zordur. Doğru kelimeleri bulmak zor olmak zorunda değil.",
+      "hero-lede": "Doğumdan 18 yaşına kadar, ihtiyaç duyduğunuz her an araştırmaya dayalı, pratik ebeveynlik rehberliği alın.",
+      "hero-ask-btn": "İlk sorunuzu sorun",
+      "hero-explore-btn": "Ebeveynlerin 356 gerçek sorusunu ve yanıtlarını keşfedin",
+      "hero-try-label": "Çocuğunuz hakkında sorun", "hero-try-send-btn": "Sor",
+      "hero-beta-label": "Ailenizi hatırlayan tam uygulamayı mı istiyorsunuz? Ücretsiz betaya katılın.",
+      "hero-cta-btn": "Beta erişimi",
+      "hero-signup-note": "Beta süresince ücretsiz. Sıranız geldiğinde tek bir e-posta. Spam yok, istediğiniz zaman abonelikten çıkın.",
+      "try-eyebrow": "Hemen deneyin", "try-heading": "Çocuğunuz hakkında sorun",
+      "try-subheading": "Neler olduğunu anlatın ve çocuğunuzun yaşını yazın. Sakin, pratik adımlar ve söyleyebileceğiniz tam cümleler alacaksınız.",
+      "try-send-btn": "Sor",
+      "try-note": "Lütfen ailenizi tanıtan isimler veya başka bilgiler yazmayın. Burada sorulan sorular, ekibimizin yanıtları geliştirebilmesi için kaydedilir. Bu, yapay zekâ tarafından oluşturulan eğitici bir rehberliktir; tıbbi veya psikolojik tavsiye değildir. Acil bir durumda 911'i veya yerel acil durum numaranızı arayın.",
+      "keep-going-heading": "Her çocuk farklıdır. Sohbete devam edin.",
+      "keep-going-body": "İlk öneri işe yaramazsa geri gelin ve ne olduğunu anlatın. Birlikte çocuğunuzu anlamanın ve desteklemenin farklı yollarını keşfedebiliriz.",
+      "keep-going-cta-ai": "Yapay zekâ ebeveynlik sohbet botumuzla devam edin",
+      "keep-going-ai-note": "Bir insan uzmanla değil, bir yapay zekâ ile konuşuyorsunuz. Çocuğunuzun doktorunun, bir psikoloğun veya başka bir yetkin uzmanın yerini tutmaz.",
+      "understand-eyebrow": "Çocuğunuzu anlayın",
+      "understand-heading": "Çocuğunuzun ne düşünüyor ve ne hissediyor olabileceğini anlayın",
+      "understand-subheading": "Çocuğunuzun ne yaptığını ya da ne söylediğini ve yaşını yazın. Yapay zekâ ebeveynlik sohbet botumuz şunları keşfetmenize yardımcı olur:",
+      "understand-1": "Çocuğunuz ne düşünüyor olabilir", "understand-2": "Çocuğunuz ne hissediyor olabilir",
+      "understand-3": "Çocuğunuzun neye ihtiyacı olabilir", "understand-4": "Siz ne yapabilirsiniz", "understand-5": "Siz ne söyleyebilirsiniz",
+      "understand-note": "Bunlar çocuk gelişimine dayalı olası açıklamalardır; teşhis ya da kesin bir yanıt değildir. Çocuğunuzu en iyi siz tanırsınız.",
+      "understand-btn": "Çocuğumu anlamak istiyorum",
+      "library-heading-356": "Ebeveynlerin 356 gerçek sorusu. Araştırmaya dayalı, pratik yanıtlar.",
+      "library-subheading-356": "Sohbet botunu kullanmak istemiyor musunuz? Gerek yok. Kategorilere göz atın veya 356 hazır yanıt arasında arama yapın. Aramanız cihazınızda kalır. (Yanıtlar İngilizcedir.)",
+      _phHero: "Neler olduğunu ve çocuğunuzun yaşını yazın…", _phTry: "Çocuğunuz hakkında sorun…",
+      _notice: "Sayfanın bu bölümü çevrildi. Sohbet botu size Türkçe yanıt verecek. Aşağıdaki bazı bölümler ve soru kütüphanesi hâlâ İngilizce."
+    }
+  };
+
+  var STORE_KEY = "pwl-landing-lang";
+  var current = "en";
+  var originals = {};   // data-editable id -> English text, captured on first switch
+  var origPh = {};      // textarea id -> English placeholder
+
+  function each(id, fn) {
+    document.querySelectorAll('[data-editable="' + id + '"]').forEach(fn);
+  }
+
+  function apply(lang) {
+    var dict = T[lang];
+    var ids = Object.keys(T.es).filter(function (k) { return k.charAt(0) !== "_"; });
+    ids.forEach(function (id) {
+      each(id, function (el) {
+        if (!(id in originals)) originals[id] = el.textContent;
+        el.textContent = dict ? dict[id] : originals[id];
+        if (dict && RTL[lang]) el.setAttribute("dir", "rtl"); else el.removeAttribute("dir");
+        if (dict) el.setAttribute("lang", lang); else el.removeAttribute("lang");
+      });
+    });
+    [["hero-try-text", "_phHero"], ["try-text", "_phTry"]].forEach(function (p) {
+      var ta = document.getElementById(p[0]);
+      if (!ta) return;
+      if (!(p[0] in origPh)) origPh[p[0]] = ta.getAttribute("placeholder");
+      ta.setAttribute("placeholder", dict ? dict[p[1]] : origPh[p[0]]);
+    });
+    var notice = document.getElementById("lang-notice");
+    if (notice) {
+      notice.hidden = !dict;
+      notice.textContent = dict ? dict._notice : "";
+      if (dict && RTL[lang]) notice.setAttribute("dir", "rtl"); else notice.removeAttribute("dir");
+    }
+    current = dict ? lang : "en";
+    var sel = document.getElementById("lang-select");
+    if (sel) sel.value = current;
+    try { localStorage.setItem(STORE_KEY, current); } catch (e) { /* private mode */ }
+  }
+
+  // Used by landing-library.js: asks the chatbot to answer in the chosen
+  // language. Empty for English.
+  window.PWL_LANG_PREFIX = function () {
+    return current !== "en" && T[current] ? "(Please reply in " + T[current]._name + ".) " : "";
+  };
+
+  function init() {
+    var sel = document.getElementById("lang-select");
+    if (!sel) return;
+    LANGS.forEach(function (l) {
+      var o = document.createElement("option");
+      o.value = l[0];
+      o.textContent = l[1];
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", function () {
+      if (document.body.classList.contains("design-mode-active")) { sel.value = "en"; apply("en"); return; }
+      apply(sel.value);
+    });
+    var saved = "en";
+    try { saved = localStorage.getItem(STORE_KEY) || "en"; } catch (e) { /* private mode */ }
+    // Give Design Mode's saved text a moment to load first, so going back to
+    // English restores the admin's wording rather than the built-in one.
+    if (saved !== "en" && T[saved]) setTimeout(function () { apply(saved); }, 600);
+    else sel.value = "en";
+    // Entering Design Mode switches the page back to English.
+    new MutationObserver(function () {
+      if (current !== "en" && document.body.classList.contains("design-mode-active")) apply("en");
+    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
