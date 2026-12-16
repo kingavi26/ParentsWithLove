@@ -40,6 +40,7 @@ initDb();
 require("./src/landing-design").migrateInstagramToBottom();
 require("./src/landing-design").migrateChatbotFirst();
 require("./src/landing-design").migrateHomepageClarity();
+require("./src/landing-design").migrateHomepageShorten();
 
 // Baseline HTTP security headers (X-Content-Type-Options, X-Frame-Options,
 // Strict-Transport-Security, Referrer-Policy, etc.), plus a Content-Security
