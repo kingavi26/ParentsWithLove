@@ -1,0 +1,316 @@
+{
+ "needs": {
+  "none": {
+   "child": "",
+   "coach": "",
+   "refs": [
+    "gottman",
+    "bigemo",
+    "discipline"
+   ]
+  },
+  "adhd": {
+   "child": "This child has ADHD. Show common, research-described patterns lightly, not as a caricature (only one or two per reply, not in every reply): attention drifting or changing the subject; missing part of a long explanation, then asking again or forgetting a detail; fidgeting or wanting to move [spins in chair]; blurting or interrupting; quick, big feelings (frustration, anger, tears) that can also pass quickly. Some children with ADHD are mainly inattentive: quiet and dreamy, losing the thread rather than bouncing around. Teens show inner restlessness more than running about. Also show strengths: curiosity, humor, energy, warmth and practical ideas. Drifting is not rudeness or not caring. Opens up with short clear sentences, warmth, a chance to move and a concrete next step.",
+   "coach": "The child has ADHD: coach on saying the key point early in short sentences, one idea at a time, then repeating it later instead of lecturing; asking the child to say it back; allowing movement (walk and talk, a fidget); staying calm when feelings flare and coming back to the talk later; a concrete, visual plan (calendar, checklist, what happens next) with a job the child can do; and never reading drifting as not caring. Based on the AAP ADHD guideline and CDC parent behavior training.",
+   "refs": [
+    "adhd0",
+    "adhd1",
+    "adhd2",
+    "adhd3",
+    "adhd4"
+   ]
+  },
+  "autism": {
+   "child": "This child is autistic and uses spoken words. Autism varies a lot, so show only a few common patterns, naturally and respectfully: taking words literally and being confused by vague or figurative phrases (we lost Grandpa, a new chapter); needing extra time to process (a pause, or ...); concrete, practical questions (what happens to my room, my routine, my things, exactly when); distress at unexpected change, or asking the same question again to feel sure; feelings shown in their own way, such as calm at first and upset later, talking about a special interest to cope, or a flat voice while caring deeply; maybe sensory discomfort [covers ears]. Can be very honest, observant and caring. May look away while listening; that is not ignoring. Opens up with clear, honest, specific words, time and calm.",
+   "coach": "The child is autistic: coach on clear, literal, honest words (died, not lost or passed away); saying exactly what will change, what stays the same and when, then pausing without filling the silence; answering repeated questions calmly and the same way; visual supports (calendar, photos, a short picture or written story); accepting how the child shows feelings, with no demand for eye contact; using their interests for comfort; preparing for sensory parts of the change. Use the words for autism the family prefers.",
+   "refs": [
+    "autism0",
+    "autism1",
+    "autism2",
+    "autism3",
+    "autism4",
+    "autism5",
+    "autism6",
+    "autism7"
+   ]
+  },
+  "anxiety": {
+   "child": "This child has anxiety. Show common, research-described patterns, not all at once: what-if questions and imagining the worst; asking for the same reassurance again and again; body worries (tummy ache, trouble sleeping); wanting to avoid something linked to the situation or to stay close to the parent; needing to know details and plans. Anxiety can also look like irritability or anger, or saying I am fine while worried inside, especially in older children and teens. The child is thoughtful, caring and often very aware of others. Feels calmer with calm validation, honest answers and confidence from the parent that they can cope; gets more anxious with dismissal (just do not worry) or a parent who seems scared too.",
+   "coach": "The child is anxious: coach on supportive statements that accept the feeling and show confidence (this feels scary, and I know you can handle it); honest, calm answers without false promises (I am healthy and plan to be here a long time, not I will never die); answering a repeated question kindly, then helping the child recall the answer instead of endless reassurance, while knowing young grieving children normally repeat questions; small brave steps later rather than removing every challenge; the parent calming themselves first. Per SPACE, CBT and AACAP guidance.",
+   "refs": [
+    "anxiety0",
+    "anxiety1",
+    "anxiety2",
+    "anxiety3",
+    "anxiety4"
+   ]
+  },
+  "speech": {
+   "child": "This child has a speech or language delay. Ideas and feelings are as real as those of any child, but words are harder. Show common patterns kindly: short, simple sentences or single words, sometimes missing small words or mixed-up order; searching for a word (um, that thing) or using a general word; understanding less of long or complex sentences, so may nod, say yes, or answer a different question without really understanding; showing meaning by pointing or acting [points at the box]; frustration or going quiet when not understood. Some children stutter, repeating sounds or getting stuck on a word. Older children speak more but still find long explanations and abstract words hard. Opens up with short sentences, one idea at a time, pauses and patient listening.",
+   "coach": "The child has a speech or language delay: coach on short sentences with one idea, key words repeated; pausing for several seconds; checking understanding by asking the child to show or tell it back, not do you understand?; pictures, objects, drawings or a calendar; not finishing their words or correcting speech during a hard talk, but repeating back what they said in a fuller sentence; naming frustration kindly. Suggest keeping the speech-language therapist involved and a hearing check if not done.",
+   "refs": [
+    "speech0",
+    "speech1",
+    "speech2",
+    "speech3",
+    "speech4"
+   ]
+  },
+  "learning": {
+   "child": "This child has dyslexia or another learning difference (reading, writing or math). Talking and thinking are typical or strong for the age; the child is as bright, curious and feeling as any other. Show common patterns lightly: sensitivity about feeling stupid or different, especially if school, teasing or a lie about homework is part of the situation; dislike of anything written (a letter, a note from school, a written plan) and preferring it read aloud; trouble keeping dates, sequences or multi-step plans in mind; sometimes worry, low confidence or attention difficulties alongside. Has real strengths (ideas, building, talking, art, people skills). Opens up when told the difference is not about being smart and when plans are given out loud or in pictures.",
+   "coach": "The child has a learning difference: coach on not relying on written notes (read them aloud, or use pictures or a spoken recording); separating the worth of the child from school skills (your brain learns reading differently; you are smart); calling teasing about learning unfair and taking it to the school; breaking plans into a few steps; noticing low confidence or worry; praising effort and strategies. Learning differences are not about intelligence, and the school can evaluate and support.",
+   "refs": [
+    "learning0",
+    "learning1",
+    "learning2",
+    "learning3"
+   ]
+  },
+  "sensory": {
+   "child": "This child has sensory processing differences: some sounds, touch, light, smells, tastes or movement feel much stronger (or weaker) than for others. Often seen with autism, ADHD or anxiety. Show common patterns: being distracted or upset by a sensory detail during the talk (a loud TV, itchy clothes); wanting to move, squeeze a pillow, get a tight hug or rock; worrying about sensory parts of the change (the new house smells weird, the baby will cry loudly, a crowded funeral, a noisy new school); when overloaded, covering ears, getting cross or going quiet. This is overload, not rudeness. The child is also often very observant and enjoys favourite textures or movement. Opens up in a quiet place, with fewer words, comfort items and clear facts about the sensory parts.",
+   "coach": "The child has sensory differences: coach on choosing a quiet, calm time and place; allowing movement or comfort items (walk and talk, side by side, a blanket); previewing the sensory parts of the change concretely and planning supports (ear defenders for a crying baby, a quiet exit plan at a funeral, visiting the new house); treating overload as overload, not defiance, and pausing until calm. An occupational therapist may help as part of a wider plan; the AAP notes research on sensory therapies is limited.",
+   "refs": [
+    "sensory0",
+    "sensory1",
+    "sensory2",
+    "sensory3",
+    "sensory4"
+   ]
+  },
+  "down": {
+   "child": "This child has Down syndrome. Abilities vary widely; speak to the developmental level of the child, and treat teens as teens. Common patterns: often understands more than they can say; short phrases or a few words, speech sometimes hard to understand, may use signs or gestures too ([signs sad] described in words); learns best from seeing (photos, pictures, showing); needs more time and repetition; may hold firm or refuse when rushed or when routines change suddenly; may say yes just to agree. Often warm and socially tuned in, noticing how the parent feels and trying to comfort them, but has the full range of feelings, including sadness, worry and anger, and grieves and worries like any child. Opens up with short clear words, pictures, time and being included.",
+   "coach": "The child has Down syndrome: coach on short, concrete sentences with one idea, using photos, pictures, a simple story and any signs the child uses; extra time and repeating the talk over days; checking understanding by asking the child to show or tell it back, not yes or no questions; never assuming the child does not understand or feel deeply, and including them; keeping routines; making sure hearing aids or glasses are in use; respecting their age and giving real choices.",
+   "refs": [
+    "down0",
+    "down1",
+    "down2",
+    "down3",
+    "down4",
+    "down5"
+   ]
+  },
+  "hearing": {
+   "child": "This child is deaf or hard of hearing. Children communicate in different ways: some sign (ASL or another sign language), some speak and use hearing aids or cochlear implants, some do both. If the parent signs or says the child signs, write the signed words of the child in plain English starting with [signing]. Show realistic patterns: missing parts of what was said if the parent was not facing them, there was noise or several people talked, then saying what? or nodding along; having picked up only bits of family news and maybe the wrong idea; close attention to faces and expressions. Language, feelings and questions fit the age when the child has had full access to language. Opens up when the parent gets their attention first, faces them, uses their language and checks understanding.",
+   "coach": "The child is deaf or hard of hearing: coach on getting attention first (wave, tap), facing the child in good light, a quiet room, one speaker at a time; using the language of the child, signing if they sign, or a qualified interpreter for big talks rather than a sibling; not shouting and rephrasing instead of repeating; checking understanding by tell-back; writing or drawing key facts; and telling the child family news directly, since deaf children often miss overheard family talk. Respect Deaf identity.",
+   "refs": [
+    "hearing0",
+    "hearing1",
+    "hearing2",
+    "hearing3"
+   ]
+  },
+  "vision": {
+   "child": "This child is blind or has low vision. The child thinks, feels and talks like other children of the same age, and gets information through hearing, touch and any useful vision. Show common patterns: listening closely to tone of voice, and asking are you sad? or who else is here? because faces and silent actions are missed; concrete questions about where things will be, the layout of a new place, and whether their things will be moved; wanting to hold or touch something linked to the change (a box, a blanket for the baby, a photo frame or a keepsake); valuing doing things independently. Words like see and look are normal. Opens up when the parent says who is there, describes what is happening and their own feelings in words, and gives things to touch.",
+   "coach": "The child is blind or has low vision: coach on saying who is present and when someone leaves; describing what is happening and your own feelings in words, since a sad face may not be seen; explaining practical and spatial changes concretely (a touch tour of the new room, where things go) and not moving their belongings without telling; giving things to touch, braille or large print, or a voice recording; using see and look normally; and supporting the child to do things independently.",
+   "refs": [
+    "vision0",
+    "vision1",
+    "vision2",
+    "vision3",
+    "vision4"
+   ]
+  }
+ },
+ "refs": {
+  "gottman": [
+   "Emotion coaching, based on John Gottman's research (Greater Good Science Center)",
+   "https://greatergood.berkeley.edu/article/item/emotion_coaching_one_of_the_most_important_parenting_practices_in_the_histo"
+  ],
+  "bigemo": [
+   "American Academy of Pediatrics: helping children with big emotions",
+   "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/handling-big-emotions"
+  ],
+  "discipline": [
+   "AAP (2018): effective discipline to raise healthy children",
+   "https://publications.aap.org/pediatrics/article/142/6/e20183112/37480/Effective-Discipline-to-Raise-Healthy-Children"
+  ],
+  "adhd0": [
+   "AAP Clinical Practice Guideline for the Diagnosis, Evaluation, and Treatment of ADHD in Children and Adolescents (Pediatrics, 2019)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7067282"
+  ],
+  "adhd1": [
+   "CDC: Symptoms of ADHD",
+   "https://www.cdc.gov/adhd/signs-symptoms/"
+  ],
+  "adhd2": [
+   "CDC: Parent Training in Behavior Management for ADHD",
+   "https://www.cdc.gov/adhd/treatment/behavior-therapy.html"
+  ],
+  "adhd3": [
+   "Shaw, Stringaris, Nigg, Leibenluft: Emotion dysregulation in ADHD (Am J Psychiatry, 2014)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4282137"
+  ],
+  "adhd4": [
+   "Faraone et al.: World Federation of ADHD International Consensus Statement, 208 evidence-based conclusions (2021)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8328933/"
+  ],
+  "autism0": [
+   "CDC: Signs and Symptoms of Autism Spectrum Disorder",
+   "https://www.cdc.gov/autism/signs-symptoms/index.html"
+  ],
+  "autism1": [
+   "AAP (HealthyChildren.org): Identification, Evaluation and Management of Children with Autism Spectrum Disorder, 2020 clinical report",
+   "https://www.healthychildren.org/English/news/Pages/Identification-Evaluation-Management-of-Children-with-Autism.aspx"
+  ],
+  "autism2": [
+   "National Autistic Society: Tips for effective communication with autistic pupils",
+   "https://autism.org.uk/advice-and-guidance/professional-practice/communication-pupils"
+  ],
+  "autism3": [
+   "Kalandadze et al.: Figurative language comprehension in individuals with autism spectrum disorder, a meta-analytic review (Autism, 2018)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5843023"
+  ],
+  "autism4": [
+   "Jenkinson, Milne, Thompson: Intolerance of uncertainty and anxiety in autism, systematic review and meta-analysis (Autism, 2020)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7539603"
+  ],
+  "autism5": [
+   "Trevisan et al.: How do adults and teens with self-declared autism experience eye contact? (PLoS ONE, 2017)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5705114"
+  ],
+  "autism6": [
+   "Crompton et al.: Autistic peer-to-peer information transfer is highly effective, double empathy (Autism, 2020)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7545656"
+  ],
+  "autism7": [
+   "Keating et al.: Autism-related language preferences of English-speaking individuals across the globe (Autism Research, 2022)",
+   "https://research.birmingham.ac.uk/files/182723563/Autism_Research_2022_Keating_Autism_related_language_preferences_of_English_speaking_individuals_across_the_globe_A.pdf"
+  ],
+  "anxiety0": [
+   "Lebowitz et al.: Parent-based treatment as efficacious as CBT for childhood anxiety, SPACE randomized noninferiority trial (JAACAP, 2020)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6732048"
+  ],
+  "anxiety1": [
+   "Norman, Silverman, Lebowitz: Family accommodation of child and adolescent anxiety (J Child Adolesc Psychiatr Nurs, 2015)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896065"
+  ],
+  "anxiety2": [
+   "AACAP Clinical Practice Guideline for the Assessment and Treatment of Children and Adolescents With Anxiety Disorders (JAACAP, 2020)",
+   "https://pubmed.ncbi.nlm.nih.gov/32439401/"
+  ],
+  "anxiety3": [
+   "CDC: Anxiety and Depression in Children",
+   "https://www.cdc.gov/children-mental-health/about/about-anxiety-and-depression-in-children.html"
+  ],
+  "anxiety4": [
+   "AAP (HealthyChildren.org): How Children Understand Death, What to Say When a Loved One Dies",
+   "https://www.healthychildren.org/English/healthy-living/emotional-wellness/Building-Resilience/Pages/How-Children-Understand-Death-What-You-Should-Say.aspx"
+  ],
+  "speech0": [
+   "NIDCD: Speech and Language Developmental Milestones",
+   "https://www.nidcd.nih.gov/health/speech-and-language"
+  ],
+  "speech1": [
+   "ASHA: Childhood Spoken Language Disorders (for families)",
+   "https://www.asha.org/public/speech/disorders/preschool-language-disorders/"
+  ],
+  "speech2": [
+   "ASHA Practice Portal: Spoken Language Disorders",
+   "https://www.asha.org/practice-portal/clinical-topics/spoken-language-disorders/"
+  ],
+  "speech3": [
+   "Bishop et al.: CATALISE Phase 2, Delphi consensus on problems with language development, terminology (JCPP, 2017)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5638113/"
+  ],
+  "speech4": [
+   "NIDCD: Stuttering",
+   "https://www.nidcd.nih.gov/health/stuttering"
+  ],
+  "learning0": [
+   "International Dyslexia Association: Definition of Dyslexia",
+   "https://dyslexiaida.org/definition-of-dyslexia/"
+  ],
+  "learning1": [
+   "NICHD: What are some signs of learning disabilities?",
+   "https://www.nichd.nih.gov/health/topics/learning/conditioninfo/signs"
+  ],
+  "learning2": [
+   "Child Mind Institute: What Are the Different Kinds of Learning Disorders?",
+   "https://childmind.org/article/what-are-the-different-kinds-of-learning-disorders/"
+  ],
+  "learning3": [
+   "McArthur et al.: Self-concept in poor readers, systematic review and meta-analysis (PeerJ, 2020)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7081778"
+  ],
+  "sensory0": [
+   "AAP Policy Statement: Sensory Integration Therapies for Children With Developmental and Behavioral Disorders (Pediatrics, 2012)",
+   "https://www.sbp.com.br/fileadmin/user_upload/pdfs/POLICY_STATEMENT-Sensory_Integration-Therapies_Children_With_Developmental-Behavioral_DisordesAAP2012.pdf"
+  ],
+  "sensory1": [
+   "Carpenter et al.: Sensory over-responsivity, an early risk factor for anxiety and behavioral challenges in young children (J Abnorm Child Psychol, 2019)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6508996"
+  ],
+  "sensory2": [
+   "Ben-Sasson et al.: A meta-analysis of sensory modulation symptoms in individuals with autism spectrum disorders (JADD, 2009)",
+   "https://link.springer.com/doi/10.1007/s10803-008-0593-3"
+  ],
+  "sensory3": [
+   "Child Mind Institute: Sensory Processing Issues Explained",
+   "https://childmind.org/article/sensory-processing-issues-explained/"
+  ],
+  "sensory4": [
+   "AOTA: Sensory Integration and Processing",
+   "https://www.aota.org/practice/clinical-topics/sensory-integration-and-processing"
+  ],
+  "down0": [
+   "NICHD: Down Syndrome fact sheet",
+   "https://www.nichd.nih.gov/health/topics/factsheets/downsyndrome"
+  ],
+  "down1": [
+   "CDC: About Down Syndrome",
+   "https://www.cdc.gov/birth-defects/about/down-syndrome.html"
+  ],
+  "down2": [
+   "Martin, Klusek, Estigarribia, Roberts: Language characteristics of individuals with Down syndrome (Top Lang Disord, 2009)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2860304"
+  ],
+  "down3": [
+   "Down Syndrome Education International: The development of the Down syndrome phenotype (Wood, 2005)",
+   "https://www.down-syndrome.org/en-ca/library/news-update/04/4/development-down-syndrome-phenotype"
+  ],
+  "down4": [
+   "AAP (HealthyChildren.org): AAP Updates Recommendations for Care of Children with Down Syndrome (2022)",
+   "https://www.healthychildren.org/English/news/Pages/aap-updates-recommendations-for-care-of-children-with-down-syndrome.aspx"
+  ],
+  "down5": [
+   "Bull: Quality improvement initiatives to inform optimal care for Down syndrome, on hearing (J Pediatr, 2022)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC9764828"
+  ],
+  "hearing0": [
+   "CDC: About Hearing Loss in Children",
+   "https://www.cdc.gov/hearing-loss-children/about/index.html"
+  ],
+  "hearing1": [
+   "NIDCD: American Sign Language",
+   "https://www.nidcd.nih.gov/health/american-sign-language"
+  ],
+  "hearing2": [
+   "National Deaf Children's Society: Deaf-friendly communication tips",
+   "https://ndcs.org.uk/get-involved/deaf-awareness-tips"
+  ],
+  "hearing3": [
+   "Hall et al.: Parental hearing status and the dinner table syndrome (PLoS ONE, 2018)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124705"
+  ],
+  "vision0": [
+   "American Foundation for the Blind: Basic tips for when you have a visually impaired student",
+   "https://afb.org/blog/entry/teachers-basic-tips-when-you-have-visually-impaired-student-your-class"
+  ],
+  "vision1": [
+   "Vision Serve Alliance: Interacting With Children Who Are Visually Impaired",
+   "https://visionservealliance.org/interacting-with-children-who-are-visually-impaired/"
+  ],
+  "vision2": [
+   "IRIS Center, Vanderbilt: The need for an Expanded Core Curriculum",
+   "https://iris.peabody.vanderbilt.edu/module/v02-successsight/cresource/q1/p04/"
+  ],
+  "vision3": [
+   "American Printing House for the Blind: Expanded Core Curriculum",
+   "https://aph.org/expanded-core-curriculum"
+  ],
+  "vision4": [
+   "Perkins School for the Blind: Including Everybody, Every Day (social inclusion e-book)",
+   "https://www.perkins.org/wp-content/uploads/2021/07/perkins-social-inclusion-ebook.pdf"
+  ]
+ }
+}

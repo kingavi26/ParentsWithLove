@@ -45,6 +45,10 @@
       <p class="hero-sub" data-editable="hero-lede">Get practical, research-informed parenting guidance from birth to age 18, whenever you need it.</p>
       <div class="hero-actions">
         <a class="hero-ask-btn" href="#try-it" data-brain-mode="off" data-editable="hero-ask-btn">Ask Your First Question</a>
+        <div class="rpwrap">
+          <button type="button" class="rptop" id="rp-open" aria-haspopup="dialog"><span aria-hidden="true">&#127917;</span>&nbsp;<span data-editable="practice-btn">Practice a hard talk with your child, before the real one</span></button>
+          <p class="rptopP" data-editable="practice-btn-desc">The chatbot acts like your child. You practice what to say before the real talk. At the end, an AI child-development research agent reviews your answers, gives you a rating, and corrects your answers with better words to say.</p>
+        </div>
         <a class="hero-browse-btn hero-explore-btn" href="#library" data-editable="hero-explore-btn">Explore 356 Real Parenting Questions &amp; Answers</a>
       </div>
       <form class="hero-try-form" id="hero-try-form">
@@ -66,6 +70,37 @@
         <p class="signup-note" data-editable="hero-signup-note">Free during beta. One email when your spot opens — no spam, unsubscribe anytime.</p>
       </div>
     </header>
+  </div>
+
+  <!-- ============ PRACTICE A HARD TALK (opened by the purple hero button) ============
+       Ported from the ParentsWithLove.com Claude preview. The AI plays the
+       child; "Finish and get feedback" gets a rating and better words.
+       Talks to /api/practice/* (src/routes/practice.js). Nothing is saved. -->
+  <div class="rp-overlay" id="rp-dialog" role="dialog" aria-modal="true" aria-labelledby="rp-title" hidden>
+    <div class="rp-panel">
+      <div class="rp-head">
+        <h2 id="rp-title"><span aria-hidden="true">&#127917;</span> <span data-editable="practice-title">Practice a hard talk</span></h2>
+        <button type="button" class="rp-close" id="rp-close" aria-label="Close">&times;</button>
+      </div>
+      <p class="rp-hint" data-editable="practice-hint">Rehearse before the real conversation. The chatbot plays your child, then gives you gentle feedback.</p>
+      <div class="rp-row">
+        <label><span data-editable="practice-sit-label">Situation</span> <select id="rp-sit"></select></label>
+        <label><span data-editable="practice-age-label">Child's age</span> <select id="rp-age"></select></label>
+        <label><span data-editable="practice-need-label">Child's needs</span> <select id="rp-need"></select></label>
+      </div>
+      <input id="rp-other" class="rp-other" dir="auto" maxlength="200" placeholder="Describe the situation in a few words" hidden />
+      <p class="rp-note" data-editable="practice-note">The practice child is imagined by AI. With a need chosen, its reactions are informed by research on how children with that need often respond, but every child is different: it's a rehearsal, not a prediction. The coaching afterwards follows the research below. Practice conversations are not saved.</p>
+      <details class="rp-res"><summary data-editable="practice-res">Research behind this practice</summary><ul id="rp-res-list"></ul></details>
+      <div class="rp-log" id="rp-log" dir="auto" aria-live="polite"></div>
+      <div class="rp-input-row">
+        <textarea id="rp-in" rows="2" dir="auto" maxlength="600" placeholder="What would you say to your child?" hidden></textarea>
+      </div>
+      <div class="rp-btns">
+        <button type="button" class="rp-go" id="rp-go"><span data-editable="practice-start">Start practice</span></button>
+        <button type="button" class="rp-fb" id="rp-fb" hidden><span data-editable="practice-fb">Finish and get feedback</span></button>
+      </div>
+      <p class="rp-ai" data-editable="practice-ai-note">You're practicing with an AI, not a human professional. In an emergency, call 911 or your local emergency number.</p>
+    </div>
   </div>
 
   <div data-reorder-group="landing-sections">
@@ -143,7 +178,7 @@
         </div>
         <div class="library-list" id="library-list" lang="en"></div>
         <p class="library-loading" id="library-loading" data-editable="library-loading">Loading questions…</p>
-        <button type="button" class="library-more" id="library-more" hidden><span data-editable="library-more-btn">Show more</span></button>
+        <button type="button" class="library-more" id="library-more" hidden><span data-editable="library-more-questions-btn">Show More Questions</span></button>
         <details class="library-checked">
           <summary data-editable="library-checked-heading">How these answers were checked</summary>
           <p data-editable="library-checked-1">Most of these questions are real questions parents sent to trusted sources, including the Child Mind Institute, KidsHealth and the National Institutes of Health (NIH). The rest are common questions parents ask, added in December 2026.</p>
@@ -844,6 +879,7 @@
   </dialog>
 
   <script src="/landing-i18n.js"></script>
+  <script src="/practice.js"></script>
   <script src="/landing.js"></script>
   <script src="/landing-library.js"></script>
   <script src="/landing-design.js"></script>

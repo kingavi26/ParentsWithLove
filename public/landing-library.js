@@ -308,7 +308,7 @@
 
   var QA = [];
   var topic = "";
-  var shown = 20;
+  var shown = 5;
 
   AGES.forEach(function (a) {
     var o = document.createElement("option");
@@ -342,7 +342,7 @@
         b.appendChild(n);
         b.addEventListener("click", function () {
           topic = t[0];
-          shown = 20;
+          shown = 5;
           renderCats();
           renderList();
         });
@@ -409,9 +409,9 @@
     moreEl.hidden = hits.length <= shown;
   }
 
-  searchEl.addEventListener("input", function () { shown = 20; renderList(); });
-  ageEl.addEventListener("change", function () { shown = 20; renderList(); });
-  moreEl.addEventListener("click", function () { shown += 30; renderList(); });
+  searchEl.addEventListener("input", function () { shown = 5; renderList(); });
+  ageEl.addEventListener("change", function () { shown = 5; renderList(); });
+  moreEl.addEventListener("click", function () { shown += 5; renderList(); });
 
   var loaded = false;
   function load() {
