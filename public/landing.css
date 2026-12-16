@@ -1913,3 +1913,8 @@ body.rp-open { overflow: hidden; }
 .hero-actions .keep-going-card .keep-going-title { font-size: 1.2rem; }
 .hero-actions .keep-going-card .keep-going-text { font-size: 1rem; }
 .hero-actions .keep-going-card .keep-going-cta { align-self: stretch; justify-content: center; white-space: normal; text-align: center; }
+
+/* 988 crisis line note (16 Dec 2026) */
+.crisis-988 { margin: 0.4rem 0 0; font-size: 0.88rem; line-height: 1.5; color: var(--muted); font-weight: 600; }
+.crisis-988-light { color: #fff; opacity: 0.95; }
+.rp-panel .crisis-988 { margin-top: 0; }

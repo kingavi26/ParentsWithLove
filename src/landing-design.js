@@ -117,7 +117,7 @@ const ALLOWED_EDITABLE = {
 
   // Real parenting questions
   "sample-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Real questions" },
-  "sample-heading": { label: "Heading", maxLen: 120, group: "Real questions" },
+  "sample-heading-v2": { label: "Heading", maxLen: 120, group: "Real questions" },
   "sample-subheading": { label: "Subheading", maxLen: 300, group: "Real questions" },
   "sample-q1": { label: "Question 1", maxLen: 120, group: "Real questions" },
   "sample-q2": { label: "Question 2", maxLen: 120, group: "Real questions" },
@@ -142,7 +142,6 @@ const ALLOWED_EDITABLE = {
   "understand-3": { label: "Item 3", maxLen: 80, group: "Understand your child" },
   "understand-4": { label: "Item 4", maxLen: 80, group: "Understand your child" },
   "understand-5": { label: "Item 5", maxLen: 80, group: "Understand your child" },
-  "understand-note": { label: "\"Not a diagnosis\" note", maxLen: 250, group: "Understand your child" },
   "understand-btn": { label: "\"Understand My Child\" button", maxLen: 40, group: "Understand your child" },
 
   // Trust (short research and credibility summary)
@@ -193,6 +192,7 @@ const ALLOWED_EDITABLE = {
   "try-ex5": { label: "Example question 5", maxLen: 150, group: "Try the chatbot" },
   "try-ex6": { label: "Example question 6", maxLen: 150, group: "Try the chatbot" },
   "try-send-btn": { label: "\"Ask\" button", maxLen: 20, group: "Try the chatbot" },
+  "crisis-988": { label: "988 crisis line note (shown under the chat boxes)", maxLen: 250, group: "Try the chatbot" },
   "try-note": { label: "Privacy and safety note under the box", maxLen: 400, group: "Try the chatbot" },
 
   "brain-mode-title": { label: "\"Understand my child\" mode: title", maxLen: 80, group: "Try the chatbot" },
@@ -320,8 +320,8 @@ const ALLOWED_EDITABLE = {
   "privacy-memory-body": { label: "Card 2 description", maxLen: 200, group: "Privacy" },
   "privacy-control-title": { label: "Card 3 title", maxLen: 60, group: "Privacy" },
   "privacy-control-body": { label: "Card 3 description", maxLen: 200, group: "Privacy" },
-  "privacy-facts-title": { label: "Card 4 title", maxLen: 60, group: "Privacy" },
-  "privacy-facts-body": { label: "Card 4 description", maxLen: 200, group: "Privacy" },
+  "privacy-facts-title-v2": { label: "Card 4 title", maxLen: 60, group: "Privacy" },
+  "privacy-facts-body-v2": { label: "Card 4 description", maxLen: 200, group: "Privacy" },
 
   // Sources
   "sources-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Research credibility" },
@@ -700,7 +700,34 @@ function migrateHomepageClarity() {
   }
 }
 
+// One-time shortening (16 Dec 2026): Shahrokh asked to cut the homepage's
+// repeats. These sections overlap others (why-parents ~ understand;
+// chat-demo repeats the beta signup; why-not-search and sources repeat the
+// research/trust sections), so they're HIDDEN, not deleted: an admin can
+// show any of them again in Design Mode. Once (flag); only the design
+// settings row is touched; creates the row if none exists yet.
+const SHORTEN_MIGRATION_KEY = "migration_homepage_shorten_v1";
+const SHORTEN_HIDE_IDS = ["why-parents", "chat-demo", "why-not-search", "sources"];
+function migrateHomepageShorten() {
+  try {
+    const done = db.prepare("SELECT value FROM app_settings WHERE key = ?").get(SHORTEN_MIGRATION_KEY);
+    if (done) return;
+    const settings = getDesignSettings();
+    const hidden = new Set(settings.hidden || []);
+    SHORTEN_HIDE_IDS.forEach((id) => { if (HIDEABLE_SECTION_IDS.includes(id)) hidden.add(id); });
+    settings.hidden = Array.from(hidden);
+    saveDesignSettings(settings);
+    db.prepare(
+      "INSERT INTO app_settings (key, value, updated_at) VALUES (?, '1', datetime('now')) " +
+        "ON CONFLICT(key) DO NOTHING"
+    ).run(SHORTEN_MIGRATION_KEY);
+  } catch (err) {
+    console.warn("[landing-design] homepage shorten migration skipped:", err.message);
+  }
+}
+
 module.exports = {
+  migrateHomepageShorten,
   migrateInstagramToBottom,
   migrateChatbotFirst,
   migrateHomepageClarity,
