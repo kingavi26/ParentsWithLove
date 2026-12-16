@@ -122,6 +122,8 @@ const ALLOWED_EDITABLE = {
   // Understand your child
   "understand-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Understand your child" },
   "understand-heading": { label: "Heading", maxLen: 120, group: "Understand your child" },
+  "understand-intro": { label: "Description", maxLen: 400, group: "Understand your child" },
+  "understand-intro-note": { label: "Description: \"not a diagnosis\" line", maxLen: 200, group: "Understand your child" },
   "understand-subheading": { label: "Subheading", maxLen: 300, group: "Understand your child" },
   "understand-1": { label: "Item 1", maxLen: 80, group: "Understand your child" },
   "understand-2": { label: "Item 2", maxLen: 80, group: "Understand your child" },
