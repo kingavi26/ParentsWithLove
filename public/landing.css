@@ -1831,3 +1831,6 @@ html.ig-modal-open { overflow: hidden; }
   .lang-pick select { font-size: 0.85rem; padding: 0.3rem 0.4rem; max-width: 104px; }
 }
 @media (max-width: 480px) { .beta-pill { display: none; } .landing-nav { gap: 0.5rem; } }
+
+/* "Understand your child" description (added 15 Dec 2026) */
+.understand-section .understand-intro { margin: 0 auto 0.6rem; }
