@@ -40,9 +40,8 @@
       <p class="hero-hook" data-editable="hero-hook">Parenting is hard. Finding the right words doesn't have to be.</p>
       <p class="hero-sub" data-editable="hero-lede">Get practical, research-informed parenting guidance from birth to age 18, whenever you need it.</p>
       <div class="hero-actions">
-        <a class="hero-ask-btn" href="#try-it" data-brain-mode="off" data-editable="hero-ask-btn">Ask your first question</a>
-        <a class="hero-browse-btn" href="#library" data-editable="hero-browse-btn">See 356 real questions and answers</a>
-        <a class="hero-brain-btn" href="#try-it" data-brain-mode="on"><span aria-hidden="true">&#129504;</span> <span data-editable="hero-brain-btn">Understand what your child might be thinking right now</span></a>
+        <a class="hero-ask-btn" href="#try-it" data-brain-mode="off" data-editable="hero-ask-btn">Ask Your First Question</a>
+        <a class="hero-browse-btn hero-explore-btn" href="#library" data-editable="hero-explore-btn">Explore 356 Real Parenting Questions &amp; Answers</a>
       </div>
       <form class="hero-try-form" id="hero-try-form">
         <label class="hero-try-label" for="hero-try-text" data-editable="hero-try-label">Ask about your child</label>
@@ -51,19 +50,17 @@
           <button type="submit" class="hero-try-send"><span data-editable="hero-try-send-btn">Ask</span></button>
         </div>
       </form>
-      <a class="keep-going keep-going-btn keep-going-hero" href="/app">
-        <span class="keep-going-title" data-editable="keep-going-heading">Every Child Is Different. Keep the Conversation Going.</span>
-        <span class="keep-going-text" data-editable="keep-going-body">If the first suggestion doesn't work, come back and tell us what happened. Together, we can explore different ways to understand and support your child.</span>
-        <span class="keep-going-cta"><span aria-hidden="true">&#128172;</span> <span data-editable="keep-going-cta">Chat with us now</span></span>
-      </a>
 
-      <form class="signup-form" id="hero-signup-form">
-        <label class="sr-only" for="hero-email">Email address</label>
-        <input id="hero-email" type="email" required placeholder="you@example.com" autocomplete="email" />
-        <button type="submit" class="signup-btn"><span data-editable="hero-cta-btn">Get beta access</span></button>
-      </form>
-      <p class="signup-feedback" aria-live="polite"></p>
-      <p class="signup-note" data-editable="hero-signup-note">Free during beta. One email when your spot opens — no spam, unsubscribe anytime.</p>
+      <div class="hero-beta">
+        <p class="hero-beta-label" data-editable="hero-beta-label">Want the full app that remembers your family? Join the free beta.</p>
+        <form class="signup-form" id="hero-signup-form">
+          <label class="sr-only" for="hero-email">Email address</label>
+          <input id="hero-email" type="email" required placeholder="you@example.com" autocomplete="email" />
+          <button type="submit" class="signup-btn"><span data-editable="hero-cta-btn">Get beta access</span></button>
+        </form>
+        <p class="signup-feedback" aria-live="polite"></p>
+        <p class="signup-note" data-editable="hero-signup-note">Free during beta. One email when your spot opens — no spam, unsubscribe anytime.</p>
+      </div>
     </header>
   </div>
 
@@ -108,6 +105,18 @@
       </div>
     </section>
 
+    <!-- ============ KEEP THE CONVERSATION GOING ============ -->
+    <section class="landing-section keep-going-section" id="keep-going" data-reorder-id="keep-going">
+      <div class="wrap">
+        <div class="keep-going keep-going-card">
+          <h2 class="keep-going-title" data-editable="keep-going-heading">Every Child Is Different. Keep the Conversation Going.</h2>
+          <p class="keep-going-text" data-editable="keep-going-body">If the first suggestion doesn't work, come back and tell us what happened. Together, we can explore different ways to understand and support your child.</p>
+          <a class="keep-going-cta" href="/app"><span aria-hidden="true">&#128172;</span> <span data-editable="keep-going-cta-ai">Continue with Our AI Parenting Chatbot</span></a>
+          <p class="keep-going-ai-note" data-editable="keep-going-ai-note">You'll be chatting with an AI, not a human professional. It doesn't replace your child's doctor, a psychologist or another qualified professional.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ QUESTION LIBRARY (from the ParentsWithLove.com artifact) ============ -->
     <!-- Answers load from /question-library.json (built from the artifact's
          qa.json with every entry the sexual-content guard flags removed).
@@ -117,8 +126,8 @@
       <div class="wrap">
         <div class="section-head">
           <div class="section-eyebrow" data-editable="library-eyebrow">Question library</div>
-          <h2 data-editable="library-heading">Find your answer</h2>
-          <p data-editable="library-subheading">Prefer not to use the chatbot? You don't have to. Pick a category or search hundreds of ready answers. Your search stays on your device.</p>
+          <h2 data-editable="library-heading-356">356 Real Parenting Questions. Practical, Research-Informed Answers.</h2>
+          <p data-editable="library-subheading-356">Prefer not to use the chatbot? You don't have to. Browse by category or search 356 ready answers to questions real parents asked, from birth to age 18. Your search stays on your device and isn't sent to us.</p>
           <div class="section-rule"></div>
         </div>
         <h3 class="library-subhead" id="library-cats-h" data-editable="library-cats-heading">Browse by category</h3>
@@ -137,6 +146,60 @@
           <p data-editable="library-checked-2">Every answer was written by AI using established child psychology and child-development research, then evaluated separately by an AI acting as a child-development researcher, against guidance from the American Academy of Pediatrics, the CDC, the American Academy of Child and Adolescent Psychiatry, the NIH and sleep-medicine guidelines. Answers that needed improvement were corrected.</p>
           <p data-editable="library-checked-3">No doctor or child-development professional has reviewed these answers yet. You know your child best: check any important decision about health, safety, school or behavior with a qualified professional.</p>
         </details>
+      </div>
+    </section>
+
+    <!-- ============ UNDERSTAND YOUR CHILD ============ -->
+    <!-- The "Understand My Child" button switches the on-page chat box
+         (#try-it) into its "what might my child be thinking" mode
+         (data-brain-mode="on", wired in landing-library.js). -->
+    <section class="landing-section understand-section" id="understand" data-reorder-id="understand">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-eyebrow" data-editable="understand-eyebrow">Understand your child</div>
+          <h2 data-editable="understand-heading">Understand What Your Child Might Be Thinking and Feeling</h2>
+          <p data-editable="understand-subheading">Describe what your child did or said, and their age. Our AI parenting chatbot helps you explore:</p>
+          <div class="section-rule"></div>
+        </div>
+        <ol class="understand-list">
+          <li><span class="understand-num" aria-hidden="true">1</span> <span data-editable="understand-1">What your child might be thinking</span></li>
+          <li><span class="understand-num" aria-hidden="true">2</span> <span data-editable="understand-2">What your child might be feeling</span></li>
+          <li><span class="understand-num" aria-hidden="true">3</span> <span data-editable="understand-3">What your child might need</span></li>
+          <li><span class="understand-num" aria-hidden="true">4</span> <span data-editable="understand-4">What you can do</span></li>
+          <li><span class="understand-num" aria-hidden="true">5</span> <span data-editable="understand-5">What you can say</span></li>
+        </ol>
+        <p class="understand-note" data-editable="understand-note">These are possible explanations based on child development, not a diagnosis or a definite answer. You know your child best.</p>
+        <div class="understand-cta">
+          <a class="hero-ask-btn understand-btn" href="#try-it" data-brain-mode="on"><span aria-hidden="true">&#129504;</span>&nbsp;<span data-editable="understand-btn">Understand My Child</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST: short credibility summary near the top ============ -->
+    <section class="landing-section is-tinted trust-section" id="trust" data-reorder-id="trust">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-eyebrow" data-editable="trust-eyebrow">Why you can trust it</div>
+          <h2 data-editable="trust-heading">Built on Child Development Research and Love</h2>
+          <div class="section-rule"></div>
+        </div>
+        <ul class="trust-grid">
+          <li><strong data-editable="trust-1-title">Research-informed guidance</strong><span data-editable="trust-1-body">Based on established child psychology and child-development research, and guidance from groups like the American Academy of Pediatrics and the CDC.</span></li>
+          <li><strong data-editable="trust-2-title">Tested on real questions</strong><span data-editable="trust-2-body">Tested on hundreds of real parenting questions before launch.</span></li>
+          <li><strong data-editable="trust-3-title">Birth to age 18</strong><span data-editable="trust-3-body">Age-appropriate guidance for babies, toddlers, school-age kids and teens.</span></li>
+          <li><strong data-editable="trust-4-title">Words you can use</strong><span data-editable="trust-4-body">Practical steps, and the exact words to say to your child.</span></li>
+          <li><strong data-editable="trust-5-title">Privacy and child safety</strong><span data-editable="trust-5-body">Built not to diagnose or give medicine doses. Safety questions always point to real help.</span></li>
+        </ul>
+        <div class="trust-privacy">
+          <p class="trust-privacy-title" data-editable="trust-privacy-title">What's saved, and what isn't</p>
+          <ul>
+            <li data-editable="trust-privacy-1">Questions you type into the chat box on this page are saved, without your name, so our team can improve the answers.</li>
+            <li data-editable="trust-privacy-2">Searches in the question library stay on your device. They are never sent to us.</li>
+            <li data-editable="trust-privacy-3">In the beta app, what it remembers about your family is yours to view, edit or delete at any time.</li>
+          </ul>
+        </div>
+        <p class="trust-honest" data-editable="trust-honest">Answers are written by AI and checked by AI against expert guidance. No doctor or child-development professional has reviewed them yet, and they don't replace a pediatrician, psychologist or other qualified professional.</p>
+        <p class="trust-links"><a href="#research" data-editable="trust-research-link">See the research behind it</a> · <a href="/sources.html" data-editable="trust-sources-link">All sources</a> · <a href="/privacy.html" data-editable="trust-privacy-link">Privacy policy</a></p>
       </div>
     </section>
 

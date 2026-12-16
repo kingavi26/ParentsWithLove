@@ -93,11 +93,11 @@ const ALLOWED_EDITABLE = {
   "hero-headline-accent": { label: "Headline (highlighted part)", maxLen: 80, group: "Hero" },
   "hero-hook": { label: "Hook line under the headline", maxLen: 150, group: "Hero" },
   "hero-lede": { label: "Subheadline", maxLen: 300, group: "Hero" },
-  "hero-brain-btn": { label: "\"Understand what your child might be thinking\" button", maxLen: 80, group: "Hero" },
   "hero-try-label": { label: "Chat box label in the hero", maxLen: 60, group: "Hero" },
   "hero-try-send-btn": { label: "Chat box \"Ask\" button in the hero", maxLen: 20, group: "Hero" },
   "hero-ask-btn": { label: "\"Ask your first question\" button", maxLen: 40, group: "Hero" },
-  "hero-browse-btn": { label: "\"See real questions\" button", maxLen: 50, group: "Hero" },
+  "hero-explore-btn": { label: "\"Explore 356 real questions\" button", maxLen: 70, group: "Hero" },
+  "hero-beta-label": { label: "Beta signup line in the hero", maxLen: 150, group: "Hero" },
   "hero-topics-note": { label: "New topics line (under the sample questions)", maxLen: 200, group: "Real questions" },
   "hero-tools-note": { label: "New family tools line (under the sample questions)", maxLen: 200, group: "Real questions" },
   "hero-cta-btn": { label: "Hero signup button", maxLen: 40, group: "Hero" },
@@ -114,9 +114,44 @@ const ALLOWED_EDITABLE = {
   "sample-q5": { label: "Question 5", maxLen: 120, group: "Real questions" },
   "sample-q6": { label: "Question 6", maxLen: 120, group: "Real questions" },
   "sample-ask-btn": { label: "\"Ask your own question\" button", maxLen: 50, group: "Real questions" },
-  "keep-going-heading": { label: "\"Keep the conversation going\" heading", maxLen: 100, group: "Hero" },
-  "keep-going-body": { label: "\"Keep the conversation going\" text", maxLen: 300, group: "Hero" },
-  "keep-going-cta": { label: "\"Keep the conversation going\" button label", maxLen: 40, group: "Hero" },
+  "keep-going-heading": { label: "Heading", maxLen: 100, group: "Keep the conversation going" },
+  "keep-going-body": { label: "Text", maxLen: 300, group: "Keep the conversation going" },
+  "keep-going-cta-ai": { label: "Button label", maxLen: 60, group: "Keep the conversation going" },
+  "keep-going-ai-note": { label: "\"You're chatting with an AI\" note", maxLen: 250, group: "Keep the conversation going" },
+
+  // Understand your child
+  "understand-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Understand your child" },
+  "understand-heading": { label: "Heading", maxLen: 120, group: "Understand your child" },
+  "understand-subheading": { label: "Subheading", maxLen: 300, group: "Understand your child" },
+  "understand-1": { label: "Item 1", maxLen: 80, group: "Understand your child" },
+  "understand-2": { label: "Item 2", maxLen: 80, group: "Understand your child" },
+  "understand-3": { label: "Item 3", maxLen: 80, group: "Understand your child" },
+  "understand-4": { label: "Item 4", maxLen: 80, group: "Understand your child" },
+  "understand-5": { label: "Item 5", maxLen: 80, group: "Understand your child" },
+  "understand-note": { label: "\"Not a diagnosis\" note", maxLen: 250, group: "Understand your child" },
+  "understand-btn": { label: "\"Understand My Child\" button", maxLen: 40, group: "Understand your child" },
+
+  // Trust (short research and credibility summary)
+  "trust-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Trust" },
+  "trust-heading": { label: "Heading", maxLen: 120, group: "Trust" },
+  "trust-1-title": { label: "Point 1 title", maxLen: 60, group: "Trust" },
+  "trust-1-body": { label: "Point 1 text", maxLen: 250, group: "Trust" },
+  "trust-2-title": { label: "Point 2 title", maxLen: 60, group: "Trust" },
+  "trust-2-body": { label: "Point 2 text", maxLen: 250, group: "Trust" },
+  "trust-3-title": { label: "Point 3 title", maxLen: 60, group: "Trust" },
+  "trust-3-body": { label: "Point 3 text", maxLen: 250, group: "Trust" },
+  "trust-4-title": { label: "Point 4 title", maxLen: 60, group: "Trust" },
+  "trust-4-body": { label: "Point 4 text", maxLen: 250, group: "Trust" },
+  "trust-5-title": { label: "Point 5 title", maxLen: 60, group: "Trust" },
+  "trust-5-body": { label: "Point 5 text", maxLen: 250, group: "Trust" },
+  "trust-privacy-title": { label: "\"What's saved\" title", maxLen: 80, group: "Trust" },
+  "trust-privacy-1": { label: "\"What's saved\" line 1", maxLen: 250, group: "Trust" },
+  "trust-privacy-2": { label: "\"What's saved\" line 2", maxLen: 250, group: "Trust" },
+  "trust-privacy-3": { label: "\"What's saved\" line 3", maxLen: 250, group: "Trust" },
+  "trust-honest": { label: "\"Not reviewed by a doctor yet\" note", maxLen: 400, group: "Trust" },
+  "trust-research-link": { label: "\"See the research\" link", maxLen: 60, group: "Trust" },
+  "trust-sources-link": { label: "\"All sources\" link", maxLen: 40, group: "Trust" },
+  "trust-privacy-link": { label: "\"Privacy policy\" link", maxLen: 40, group: "Trust" },
 
   // Why parents use it
   "why-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Why parents use it" },
@@ -152,8 +187,8 @@ const ALLOWED_EDITABLE = {
 
   // Question library
   "library-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Question library" },
-  "library-heading": { label: "Heading", maxLen: 120, group: "Question library" },
-  "library-subheading": { label: "Subheading", maxLen: 300, group: "Question library" },
+  "library-heading-356": { label: "Heading", maxLen: 120, group: "Question library" },
+  "library-subheading-356": { label: "Subheading", maxLen: 300, group: "Question library" },
   "library-cats-heading": { label: "\"Browse by category\" heading", maxLen: 60, group: "Question library" },
   "library-loading": { label: "\"Loading questions\" text", maxLen: 60, group: "Question library" },
   "library-more-btn": { label: "\"Show more\" button", maxLen: 30, group: "Question library" },
@@ -306,7 +341,10 @@ const ALLOWED_REORDER_GROUPS = {
     label: "Page sections (between the hero and the final signup)",
     items: [
       { id: "try-it", label: "Try the chatbot" },
-      { id: "library", label: "Question library" },
+      { id: "keep-going", label: "Keep the conversation going" },
+      { id: "library", label: "Question library (356 questions)" },
+      { id: "understand", label: "Understand your child" },
+      { id: "trust", label: "Trust: research and love (short)" },
       { id: "sample-questions", label: "Real parenting questions" },
       { id: "why-parents", label: "Why parents use it" },
       { id: "research", label: "Research list" },
@@ -618,9 +656,41 @@ function migrateChatbotFirst() {
   }
 }
 
+// One-time move (15 Dec 2026, homepage clarity update): Shahrokh wants the
+// top of the page to read: chat box, "Keep the conversation going", the 356
+// questions, "Understand your child", then the short trust section, then
+// the sample questions and "Why parents use it". New sections aren't in any
+// order saved earlier, so without this they'd stay above every saved
+// section. Same pattern and safety as the migrations above: once (flag),
+// keeps the rest in saved order, only the design-settings row is touched.
+const CLARITY_MIGRATION_KEY = "migration_homepage_clarity_v1";
+const CLARITY_FIRST_IDS = ["try-it", "keep-going", "library", "understand", "trust", "sample-questions", "why-parents"];
+function migrateHomepageClarity() {
+  try {
+    const done = db.prepare("SELECT value FROM app_settings WHERE key = ?").get(CLARITY_MIGRATION_KEY);
+    if (done) return;
+    const row = db.prepare("SELECT value FROM app_settings WHERE key = ?").get(LANDING_DESIGN_SETTINGS_KEY);
+    if (row && row.value) {
+      const parsed = JSON.parse(row.value);
+      const list = parsed && parsed.order && parsed.order["landing-sections"];
+      if (Array.isArray(list)) {
+        parsed.order["landing-sections"] = CLARITY_FIRST_IDS.concat(list.filter((id) => !CLARITY_FIRST_IDS.includes(id)));
+        saveDesignSettings(parsed);
+      }
+    }
+    db.prepare(
+      "INSERT INTO app_settings (key, value, updated_at) VALUES (?, '1', datetime('now')) " +
+        "ON CONFLICT(key) DO NOTHING"
+    ).run(CLARITY_MIGRATION_KEY);
+  } catch (err) {
+    console.warn("[landing-design] homepage clarity order migration skipped:", err.message);
+  }
+}
+
 module.exports = {
   migrateInstagramToBottom,
   migrateChatbotFirst,
+  migrateHomepageClarity,
   getDesignPayload,
   getDesignSettings,
   updateTheme,
