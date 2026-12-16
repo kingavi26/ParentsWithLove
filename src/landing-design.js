@@ -355,7 +355,6 @@ const ALLOWED_REORDER_GROUPS = {
     label: "Page sections (between the hero and the final signup)",
     items: [
       { id: "try-it", label: "Try the chatbot" },
-      { id: "keep-going", label: "Keep the conversation going" },
       { id: "library", label: "Question library (356 questions)" },
       { id: "understand", label: "Understand your child" },
       { id: "trust", label: "Trust: research and love (short)" },

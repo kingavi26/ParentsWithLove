@@ -1906,3 +1906,10 @@ body.rp-open { overflow: hidden; }
   .rp-overlay { padding: 8px; }
   .rp-btns button { flex: 1 1 100%; }
 }
+
+/* "Keep the conversation going" now sits in the hero, between the red
+   "Ask Your First Question" button and the purple practice button. */
+.hero-actions .keep-going-card { width: 100%; margin: 0; padding: 1.1rem 1.2rem; text-align: left; }
+.hero-actions .keep-going-card .keep-going-title { font-size: 1.2rem; }
+.hero-actions .keep-going-card .keep-going-text { font-size: 1rem; }
+.hero-actions .keep-going-card .keep-going-cta { align-self: stretch; justify-content: center; white-space: normal; text-align: center; }
