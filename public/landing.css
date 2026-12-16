@@ -1809,3 +1809,25 @@ html.ig-modal-open { overflow: hidden; }
 .trust-honest { max-width: 820px; margin: 1rem auto 0; font-size: 0.92rem; color: var(--muted); line-height: 1.55; text-align: center; }
 .trust-links { text-align: center; margin: 0.8rem 0 0; font-weight: 700; }
 .trust-links a { color: var(--green); }
+
+/* Language picker (top of the page) + "this part is translated" notice */
+.lang-pick {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 1.05rem; color: var(--navy); cursor: pointer;
+}
+.lang-pick select {
+  font: 600 0.92rem var(--font-body); color: var(--navy); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.6rem; min-height: 40px; cursor: pointer;
+}
+.lang-pick select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lang-notice {
+  max-width: 520px; margin: 0; padding: 0.5rem 0.8rem; font-size: 0.88rem; line-height: 1.45;
+  color: #fff; background: rgba(0, 0, 0, 0.4); border-left: 3px solid #f2b51c; border-radius: 0 8px 8px 0;
+}
+.lang-notice[hidden] { display: none; }
+@media (max-width: 480px) {
+  .nav-right { gap: 0.55rem; }
+  .lang-pick > span[aria-hidden] { display: none; }
+  .lang-pick select { font-size: 0.85rem; padding: 0.3rem 0.4rem; max-width: 104px; }
+}
+@media (max-width: 480px) { .beta-pill { display: none; } .landing-nav { gap: 0.5rem; } }
