@@ -1918,3 +1918,50 @@ body.rp-open { overflow: hidden; }
 .crisis-988 { margin: 0.4rem 0 0; font-size: 0.88rem; line-height: 1.5; color: var(--muted); font-weight: 600; }
 .crisis-988-light { color: #fff; opacity: 0.95; }
 .rp-panel .crisis-988 { margin-top: 0; }
+
+/* Microphone buttons (17 Dec 2026): speak your question instead of typing */
+.pwl-mic {
+  flex: none; display: inline-grid; place-items: center; min-width: 48px; min-height: 48px;
+  border-radius: 12px; cursor: pointer; background: #fff; color: var(--navy);
+  border: 1.5px solid var(--border, #d8d2c8);
+}
+.pwl-mic[hidden], .pwl-mic.pwl-mic-off { display: none; }
+.pwl-mic:hover { border-color: #d9472b; color: #d9472b; }
+.pwl-mic:focus-visible { outline: 3px solid #f2b51c; outline-offset: 2px; }
+.pwl-mic:disabled { opacity: 0.55; cursor: default; }
+.pwl-mic.is-recording { background: #d9472b; border-color: #d9472b; color: #fff; animation: pwlMicPulse 1.4s ease-in-out infinite; }
+@keyframes pwlMicPulse { 50% { box-shadow: 0 0 0 7px rgba(217, 71, 43, 0.25); } }
+@media (prefers-reduced-motion: reduce) { .pwl-mic.is-recording { animation: none; } }
+.pwl-mic-note { flex-basis: 100%; margin: 0.35rem 0 0; font-size: 0.88rem; font-weight: 600; }
+.hero-try-row { flex-wrap: wrap; }
+.hero-try-row textarea { flex: 1 1 0; }
+.hero-try-row .pwl-mic-note { color: #fff; }
+.try-form { flex-wrap: wrap; }
+.try-form textarea { flex: 1 1 0; }
+.try-form .pwl-mic-note, .rp-input-row .pwl-mic-note { color: var(--navy); }
+.rp-input-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+.rp-input-row #rp-in { flex: 1 1 0; }
+.rp-input-row .pwl-mic { border-color: #6a35b0; color: #6a35b0; }
+.rp-input-row .pwl-mic.is-recording { background: #6a35b0; border-color: #6a35b0; color: #fff; }
+@media (max-width: 600px) {
+  .try-form .pwl-mic { align-self: flex-start; }
+}
+/* Mic sits inside the question box, bottom-right, with a visible label */
+.pwl-mic-box { position: relative; flex: 1 1 0; min-width: 0; display: flex; }
+.pwl-mic-box textarea { flex: 1 1 auto; width: 100%; padding-bottom: 3rem !important; }
+.pwl-mic-box .pwl-mic {
+  position: absolute; right: 8px; bottom: 8px; min-height: 36px; min-width: 0;
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px;
+  border-radius: 999px; font: 700 0.88rem var(--font-body); background: #fff3ef; border-color: #d9472b; color: #b53a22;
+}
+.pwl-mic-box .pwl-mic svg { width: 18px; height: 18px; }
+.pwl-mic-box .pwl-mic.is-recording { background: #d9472b; color: #fff; }
+.rp-input-row .pwl-mic-box .pwl-mic { background: #f3ecfb; border-color: #6a35b0; color: #4a2380; }
+.rp-input-row .pwl-mic-box .pwl-mic.is-recording { background: #6a35b0; color: #fff; }
+.rp-input-row .pwl-mic-box:has(#rp-in[hidden]) { display: none; }
+.pwl-mic-hint { margin: 0.4rem 0 0; font-size: 0.9rem; font-weight: 600; }
+.hero .pwl-mic-hint, .hero-try-form ~ .pwl-mic-hint { color: #fff; }
+.try-form ~ .pwl-mic-hint { color: var(--navy); }
+.pwl-mic-hint[hidden] { display: none; }
+.pwl-mic-box .pwl-mic[hidden], .pwl-mic-box .pwl-mic.pwl-mic-off { display: none; }
+.pwl-mic-box:has(.pwl-mic[hidden]) textarea { padding-bottom: 0.6rem !important; }

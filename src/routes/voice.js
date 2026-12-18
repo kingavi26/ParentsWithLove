@@ -1,7 +1,7 @@
 const express = require("express");
 const { requireAuth } = require("../auth-middleware");
 const { transcribeAudio, synthesizeSpeech, isVoiceAvailable } = require("../voice");
-const { rateLimit, byUserId } = require("../rate-limit");
+const { rateLimit, byUserId, byIp } = require("../rate-limit");
 
 const router = express.Router();
 
@@ -30,6 +30,36 @@ const speakLimiter = rateLimit({
 // browser's MediaRecorder used (this varies: audio/webm in Chrome,
 // audio/mp4 in Safari, etc).
 const rawAudio = express.raw({ type: () => true, limit: "10mb" });
+
+// Public microphone on the landing page (chat box + practice window).
+// Same transcription as the app, but no login, so it's limited per IP and
+// to shorter recordings (the browser stops recording after 60 seconds).
+// Audio is only passed to OpenAI for transcription; it isn't stored.
+const publicTranscribeLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  keyFn: byIp,
+  message: "You've used the microphone a lot in a short time. Please wait a few minutes, or type your question."
+});
+const rawAudioPublic = express.raw({ type: () => true, limit: "4mb" });
+
+router.get("/voice/public-status", (req, res) => res.json({ available: Boolean(isVoiceAvailable) }));
+
+router.post("/voice/transcribe-public", publicTranscribeLimiter, rawAudioPublic, async (req, res) => {
+  if (!isVoiceAvailable) {
+    return res.status(503).json({ error: "Voice input isn't available right now. Please type your question." });
+  }
+  if (!Buffer.isBuffer(req.body) || !req.body.length) {
+    return res.status(400).json({ error: "No audio received." });
+  }
+  try {
+    const text = await transcribeAudio(req.body, req.headers["content-type"]);
+    res.json({ text: (text || "").trim().slice(0, 1000) });
+  } catch (err) {
+    console.error("[pwl7] public transcription failed:", err && err.message ? err.message : err);
+    res.status(502).json({ error: "Couldn't hear that clearly. Please try again or type your question." });
+  }
+});
 
 router.post("/voice/transcribe", requireAuth, transcribeLimiter, rawAudio, async (req, res) => {
   if (!isVoiceAvailable) {

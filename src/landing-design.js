@@ -193,6 +193,9 @@ const ALLOWED_EDITABLE = {
   "try-ex6": { label: "Example question 6", maxLen: 150, group: "Try the chatbot" },
   "try-send-btn": { label: "\"Ask\" button", maxLen: 20, group: "Try the chatbot" },
   "crisis-988": { label: "988 crisis line note (shown under the chat boxes)", maxLen: 250, group: "Try the chatbot" },
+  "mic-hint": { label: "\"Speak in 10 languages\" hint under the chat boxes", maxLen: 150, group: "Try the chatbot" },
+  "mic-label": { label: "Microphone button (\"Speak your question\")", maxLen: 40, group: "Try the chatbot" },
+  "mic-label-answer": { label: "Microphone button in the practice window", maxLen: 40, group: "Practice a hard talk" },
   "try-note": { label: "Privacy and safety note under the box", maxLen: 400, group: "Try the chatbot" },
 
   "brain-mode-title": { label: "\"Understand my child\" mode: title", maxLen: 80, group: "Try the chatbot" },
