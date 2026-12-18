@@ -294,7 +294,8 @@
     ["family_changes", "Family changes"],
     ["teens", "Teens"],
     ["adhd", "ADHD"],
-    ["autism", "Autism"]
+    ["autism", "Autism"],
+    ["disability", "Disabilities and special needs"]
   ];
   var AGES = [
     ["", "All ages"],
@@ -332,9 +333,14 @@
     space: ["NIH: supportive parenting for anxious children (SPACE)", "https://www.nih.gov/news-events/nih-research-matters/supportive-parenting-can-reduce-childs-anxiety"],
     dweck: ["Mueller & Dweck (1998): praise for effort", "https://www.columbia.edu/cu/psychology/courses/3615/Readings/Mueller_Dweck.pdf"],
     fever: ["American Academy of Pediatrics: when to call the pediatrician for fever", "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx"],
+    dd: ["American Academy of Pediatrics: developmental disabilities (HealthyChildren.org)", "https://www.healthychildren.org/English/health-issues/conditions/developmental-disabilities/Pages/default.aspx"],
+    ndss: ["National Down Syndrome Society: resources for families", "https://ndss.org/resources"],
+    iep: ["Center for Parent Information and Resources: IEP overview", "https://www.parentcenterhub.org/iep-overview/"],
+    hearing: ["CDC: hearing loss in children", "https://www.cdc.gov/hearing-loss-children/about/index.html"],
     bully: ["StopBullying.gov (U.S. Department of Health and Human Services)", "https://www.stopbullying.gov/"]
   };
   var TOPIC_REFS = {
+    disability: ["dd", "iep", "ndss", "hearing", "actearly"],
     sleep: ["aasm", "mindell", "safesleep", "melatonin"],
     behavior: ["gottman", "abct", "discipline", "tantrum"],
     emotions: ["gottman", "naming", "bigemo", "space"],
