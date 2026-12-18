@@ -45,6 +45,8 @@ const rawAudioPublic = express.raw({ type: () => true, limit: "4mb" });
 
 router.get("/voice/public-status", (req, res) => res.json({ available: Boolean(isVoiceAvailable) }));
 
+const PUBLIC_LANGS = ["en", "fa", "es", "ar", "fr", "pt", "zh", "hi", "ru", "tr"];
+
 router.post("/voice/transcribe-public", publicTranscribeLimiter, rawAudioPublic, async (req, res) => {
   if (!isVoiceAvailable) {
     return res.status(503).json({ error: "Voice input isn't available right now. Please type your question." });
@@ -53,11 +55,37 @@ router.post("/voice/transcribe-public", publicTranscribeLimiter, rawAudioPublic,
     return res.status(400).json({ error: "No audio received." });
   }
   try {
-    const text = await transcribeAudio(req.body, req.headers["content-type"]);
+    const lang = PUBLIC_LANGS.includes(req.query.lang) ? req.query.lang : "en";
+    const text = await transcribeAudio(req.body, req.headers["content-type"], lang);
     res.json({ text: (text || "").trim().slice(0, 1000) });
   } catch (err) {
     console.error("[pwl7] public transcription failed:", err && err.message ? err.message : err);
     res.status(502).json({ error: "Couldn't hear that clearly. Please try again or type your question." });
+  }
+});
+
+// Homepage "Listen" buttons and the out-loud conversation (17 Dec 2026):
+// reads a chatbot or practice reply aloud. Public, so limited per IP and
+// to 1,500 characters. Nothing is stored.
+const publicSpeakLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 25,
+  keyFn: byIp,
+  message: "You've used read-aloud a lot in a short time. Please wait a few minutes."
+});
+
+router.post("/voice/speak-public", publicSpeakLimiter, async (req, res) => {
+  if (!isVoiceAvailable) return res.status(503).json({ error: "Read-aloud isn't available right now." });
+  const text = String((req.body && req.body.text) || "").replace(/[*_#>`]/g, "").trim().slice(0, 1500);
+  if (!text) return res.status(400).json({ error: "Nothing to read." });
+  try {
+    const audio = await synthesizeSpeech(text);
+    res.set("Content-Type", "audio/mpeg");
+    res.set("Cache-Control", "no-store");
+    res.send(audio);
+  } catch (err) {
+    console.error("[pwl7] public speech failed:", err && err.message ? err.message : err);
+    res.status(502).json({ error: "Couldn't read that aloud. Please try again." });
   }
 });
 

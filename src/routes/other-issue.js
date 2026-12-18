@@ -47,8 +47,15 @@ router.post("/other-issue", otherIssueLimiter, async (req, res) => {
   let sources = [];
   let studies = [];
   try {
+    // Optional earlier turns from this visit (the homepage keeps the last
+    // few, so an out-loud conversation can go back and forth). Only the
+    // current question is stored.
+    const prior = Array.isArray(req.body && req.body.history) ? req.body.history.slice(-6) : [];
+    const history = prior
+      .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
+      .map((m) => ({ role: m.role, content: m.content.slice(0, 1500) }));
     const result = await getReply({
-      history: [{ role: "user", content: text }],
+      history: history.concat([{ role: "user", content: text }]),
       familyState: EMPTY_FAMILY_STATE
     });
     reply = result.reply;

@@ -130,6 +130,7 @@
       .then(function (data) {
         out.textContent = data.reply;
         turns.push({ role: "child", text: data.reply });
+        document.dispatchEvent(new CustomEvent("pwl:practice-reply", { detail: { text: data.reply } }));
         inEl.hidden = false;
         if (goLabel) goLabel.textContent = "➤ Send";
         fbBtn.hidden = turns.filter(function (t) { return t.role === "parent"; }).length < 1;
@@ -162,6 +163,7 @@
     post("/api/practice/feedback", payload())
       .then(function (data) {
         out.textContent = data.feedback;
+        document.dispatchEvent(new CustomEvent("pwl:practice-feedback", { detail: { text: data.feedback } }));
         turns = [];
         inEl.hidden = true;
         fbBtn.hidden = true;
@@ -196,6 +198,7 @@
   }
 
   openBtn.addEventListener("click", open);
+  window.PWL_PRACTICE = { open: open };
   closeBtn.addEventListener("click", close);
   dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !dlg.hidden) close(); });
