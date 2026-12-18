@@ -111,6 +111,29 @@
 
   // ---------------- Try it now ----------------
 
+  // Home page (no chat box on the page): the hero box, the example
+  // questions and "Continue the Conversation" go to the chatbot page and the
+  // question is asked there, in the same conversation.
+  if (!document.getElementById("try-form")) {
+    var hf = document.getElementById("hero-try-form");
+    if (hf) {
+      var ht = document.getElementById("hero-try-text");
+      ht.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+          e.preventDefault();
+          if (hf.requestSubmit) hf.requestSubmit(); else hf.querySelector("button[type=submit]").click();
+        }
+      });
+      hf.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var q = (ht.value || "").trim();
+        if (!q) { ht.focus(); return; }
+        try { sessionStorage.setItem("pwl-pending-q", q); } catch (err) {}
+        location.href = "/chat" + (window.sessionStorage ? "" : "?q=" + encodeURIComponent(q));
+      });
+    }
+  }
+
   var tryForm = document.getElementById("try-form");
   if (tryForm) {
     var tryText = document.getElementById("try-text");
@@ -155,6 +178,7 @@
         setBrainMode(a.getAttribute("data-brain-mode") === "on");
       });
     });
+    if (new URLSearchParams(location.search).get("mode") === "understand") setBrainMode(true);
     var brainOff = document.getElementById("brain-mode-off");
     if (brainOff) brainOff.addEventListener("click", function () {
       if (document.body.classList.contains("design-mode-active")) return;
@@ -207,6 +231,116 @@
     });
 
     var tryHistory = []; // this visit only; lets an out-loud conversation go back and forth
+    // Shows one chatbot answer with its Listen, sources, research, feedback
+    // and share rows. Used for new answers and for answers restored when
+    // the visitor comes back to the chatbot page in the same visit.
+    function fillAnswer(bot, text, data) {
+      bot.innerHTML = renderMarkdown(data.reply);
+      // "Listen" button + event for the out-loud conversation (landing-voice.js).
+      if (window.PWL_VOICE && window.PWL_VOICE.available) {
+        var lb = document.createElement("button");
+        lb.type = "button";
+        lb.className = "listen-btn";
+        lb.textContent = "\uD83D\uDD0A Listen";
+        lb.setAttribute("aria-label", "Listen to this answer");
+        var replyText = String(data.reply);
+        lb.addEventListener("click", function () { window.PWL_VOICE.speak(replyText, lb); });
+        bot.appendChild(lb);
+      }
+      // "This answer is based on guidance from ...": real organization
+      // links picked by the server from a fixed, hand-checked list
+      // (src/research-sources.js), never written by the AI, so a parent
+      // is never shown a made-up study.
+      var sources = data.sources || [];
+      var p = document.createElement("p");
+      p.className = "try-sources";
+      var seen = {};
+      var uniq = sources.filter(function (s) {
+        if (!s || !s.org || !/^https:\/\//.test(s.url || "") || seen[s.org]) return false;
+        seen[s.org] = true; return true;
+      });
+      p.appendChild(document.createTextNode(uniq.length
+        ? "\uD83D\uDCDA This answer is based on guidance from: "
+        : "\uD83D\uDCDA This answer is based on general child-development research. "));
+      uniq.forEach(function (s, i) {
+        if (i) p.appendChild(document.createTextNode(", "));
+        var a = document.createElement("a");
+        a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = s.org;
+        p.appendChild(a);
+      });
+      if (uniq.length) p.appendChild(document.createTextNode(". "));
+      var all = document.createElement("a");
+      all.href = "/sources.html"; all.target = "_blank"; all.rel = "noopener";
+      all.textContent = "See all our sources";
+      p.appendChild(all);
+      bot.appendChild(p);
+      var studies = (data.studies || []).filter(function (st) { return st && st.title && /^https:\/\//.test(st.url || ""); });
+      if (studies.length) {
+        var sp = document.createElement("div");
+        sp.className = "try-sources try-studies";
+        var lab = document.createElement("strong");
+        lab.textContent = "\uD83D\uDD2C Research behind this kind of advice:";
+        sp.appendChild(lab);
+        var ul = document.createElement("ul");
+        studies.forEach(function (st) {
+          var li = document.createElement("li");
+          var a = document.createElement("a");
+          a.href = st.url; a.target = "_blank"; a.rel = "noopener";
+          a.textContent = st.title;
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        sp.appendChild(ul);
+        bot.appendChild(sp);
+      }
+      bot.appendChild(feedbackRow("chat", null));
+      bot.appendChild(shareButton("A parenting question: " + text, data.reply, location.origin + "/"));
+    }
+
+    // Keep this visit's conversation when moving between pages
+    // ("Continue the Conversation"). Session storage only: it's gone when
+    // the browser tab closes, and nothing extra is sent anywhere.
+    var CHAT_KEY = "pwl-chat-v1";
+    function readChat() {
+      try { return JSON.parse(sessionStorage.getItem(CHAT_KEY) || "null") || { turns: [], history: [] }; }
+      catch (e) { return { turns: [], history: [] }; }
+    }
+    function saveChat(text, data) {
+      try {
+        var c = readChat();
+        c.turns.push({ q: text, data: { reply: data.reply, sources: data.sources || [], studies: data.studies || [] } });
+        c.turns = c.turns.slice(-10);
+        c.history = tryHistory.slice(-12);
+        sessionStorage.setItem(CHAT_KEY, JSON.stringify(c));
+      } catch (e) { /* storage blocked: the conversation just isn't carried over */ }
+    }
+
+    // Restore an earlier conversation from this visit, then send any
+    // question handed over from the home page's box.
+    (function restore() {
+      var c = readChat();
+      tryHistory = (c.history || []).slice(-12);
+      (c.turns || []).forEach(function (t) {
+        var me = document.createElement("div");
+        me.className = "try-msg from-parent";
+        me.textContent = t.q;
+        tryLog.appendChild(me);
+        var bot = document.createElement("div");
+        bot.className = "try-msg from-app";
+        fillAnswer(bot, t.q, t.data);
+        tryLog.appendChild(bot);
+      });
+      var pending = null;
+      try { pending = sessionStorage.getItem("pwl-pending-q"); sessionStorage.removeItem("pwl-pending-q"); } catch (e) {}
+      if (pending) {
+        tryText.value = pending;
+        scrollToAnswer = true;
+        setTimeout(function () { if (tryForm.requestSubmit) tryForm.requestSubmit(); else tryBtn.click(); }, 300);
+      } else if (c.turns && c.turns.length) {
+        setTimeout(function () { var last = tryLog.lastElementChild; if (last) last.scrollIntoView({ block: "start" }); }, 300);
+      }
+    })();
     tryForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var text = (tryText.value || "").trim();
@@ -255,71 +389,12 @@
             }
             return;
           }
-          bot.innerHTML = renderMarkdown(result.data.reply);
           tryHistory.push({ role: "user", content: text }, { role: "assistant", content: String(result.data.reply).slice(0, 1500) });
           if (tryHistory.length > 12) tryHistory = tryHistory.slice(-12);
-          // "Listen" button + event for the out-loud conversation (landing-voice.js).
-          if (window.PWL_VOICE && window.PWL_VOICE.available) {
-            var lb = document.createElement("button");
-            lb.type = "button";
-            lb.className = "listen-btn";
-            lb.textContent = "\uD83D\uDD0A Listen";
-            lb.setAttribute("aria-label", "Listen to this answer");
-            var replyText = String(result.data.reply);
-            lb.addEventListener("click", function () { window.PWL_VOICE.speak(replyText, lb); });
-            bot.appendChild(lb);
-          }
+          fillAnswer(bot, text, result.data);
+          saveChat(text, result.data);
           document.dispatchEvent(new CustomEvent("pwl:answer", { detail: { text: String(result.data.reply) } }));
           if (follow) me.scrollIntoView({ block: "start" });
-          // "This answer is based on guidance from ...": real organization
-          // links picked by the server from a fixed, hand-checked list
-          // (src/research-sources.js), never written by the AI, so a parent
-          // is never shown a made-up study.
-          var sources = result.data.sources || [];
-          var p = document.createElement("p");
-          p.className = "try-sources";
-          var seen = {};
-          var uniq = sources.filter(function (s) {
-            if (!s || !s.org || !/^https:\/\//.test(s.url || "") || seen[s.org]) return false;
-            seen[s.org] = true; return true;
-          });
-          p.appendChild(document.createTextNode(uniq.length
-            ? "\uD83D\uDCDA This answer is based on guidance from: "
-            : "\uD83D\uDCDA This answer is based on general child-development research. "));
-          uniq.forEach(function (s, i) {
-            if (i) p.appendChild(document.createTextNode(", "));
-            var a = document.createElement("a");
-            a.href = s.url; a.target = "_blank"; a.rel = "noopener";
-            a.textContent = s.org;
-            p.appendChild(a);
-          });
-          if (uniq.length) p.appendChild(document.createTextNode(". "));
-          var all = document.createElement("a");
-          all.href = "/sources.html"; all.target = "_blank"; all.rel = "noopener";
-          all.textContent = "See all our sources";
-          p.appendChild(all);
-          bot.appendChild(p);
-          var studies = (result.data.studies || []).filter(function (st) { return st && st.title && /^https:\/\//.test(st.url || ""); });
-          if (studies.length) {
-            var sp = document.createElement("div");
-            sp.className = "try-sources try-studies";
-            var lab = document.createElement("strong");
-            lab.textContent = "\uD83D\uDD2C Research behind this kind of advice:";
-            sp.appendChild(lab);
-            var ul = document.createElement("ul");
-            studies.forEach(function (st) {
-              var li = document.createElement("li");
-              var a = document.createElement("a");
-              a.href = st.url; a.target = "_blank"; a.rel = "noopener";
-              a.textContent = st.title;
-              li.appendChild(a);
-              ul.appendChild(li);
-            });
-            sp.appendChild(ul);
-            bot.appendChild(sp);
-          }
-          bot.appendChild(feedbackRow("chat", null));
-          bot.appendChild(shareButton("A parenting question: " + text, result.data.reply, location.origin + "/"));
         })
         .catch(function () {
           tryBtn.disabled = false;
@@ -548,6 +623,8 @@
         QA = Array.isArray(data) ? data : [];
         loadingEl.hidden = true;
         renderCats();
+        var wantAge = new URLSearchParams(location.search).get("age");
+        if (wantAge && [].some.call(ageEl.options, function (o) { return o.value === wantAge; })) ageEl.value = wantAge;
         var shared = new URLSearchParams(location.search).get("q");
         var hit = shared && QA.filter(function (o) { return o.id === shared; })[0];
         if (hit) searchEl.value = hit.q;
@@ -562,7 +639,7 @@
       });
   }
 
-  if (new URLSearchParams(location.search).get("q")) load();
+  if (new URLSearchParams(location.search).get("q") || new URLSearchParams(location.search).get("age") || location.pathname.indexOf("/library") === 0) load();
   // Load when the section (or a link to it) is about to be seen.
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {

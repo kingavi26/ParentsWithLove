@@ -110,6 +110,10 @@ app.get("/app", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "app.html"));
 });
 
+// Seven-page site (18 Dec 2026): clean URLs for each page.
+for (const page of ["chat", "library", "understand", "practice", "stories", "research"]) {
+  app.get("/" + page, (req, res) => res.sendFile(path.join(__dirname, "public", page + ".html")));
+}
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/api", authRoutes);
