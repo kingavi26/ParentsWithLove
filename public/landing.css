@@ -2178,3 +2178,21 @@ body.rp-open { overflow: hidden; }
 @media (max-width: 380px) {
   .home-age { flex-basis: calc((100% - 10px) / 2); }
 }
+
+/* Home, slimmed down (18 Dec 2026): page cards as a small row of icon + name;
+   the longer descriptions stay editable but are only shown on the pages themselves. */
+.home-cards-section { padding-top: 1.5rem; }
+.home-cards-section .section-head p { display: none; }
+.home-cards-section .home-card { flex-direction: row; align-items: center; gap: 10px; padding: 0.8rem 1rem; border-top-width: 1px; border-left: 4px solid #1f8a83; }
+.home-cards-section .home-card-text { display: none; }
+.home-cards-section .home-card-icon { font-size: 1.3rem; line-height: 1; }
+.home-cards-section .home-card-title { font-size: 1.02rem; font-weight: 700; flex: 1; }
+.home-cards-section .home-card-go { position: static; }
+@media (max-width: 560px) {
+  .home-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .home-cards-section .home-card { padding: 0.7rem 0.75rem; gap: 8px; }
+  .home-cards-section .home-card-title { font-size: 0.95rem; }
+  .home-cards-section .home-card-go { display: none; }
+}
+.home-footnote { max-width: 760px; margin: 1.2rem auto 0; text-align: center; font-size: 0.92rem; line-height: 1.55; color: var(--muted, #555); }
+.home-footnote a { font-weight: 700; color: #1f8a83; white-space: nowrap; }

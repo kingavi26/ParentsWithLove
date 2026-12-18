@@ -302,8 +302,6 @@ const ALLOWED_EDITABLE = {
   "hc-research-text": { label: "Home card: Research & Trust text", maxLen: 200, group: "Home cards" },
   "hc-heading": { label: "Home cards heading", maxLen: 80, group: "Home cards" },
   "hc-subheading": { label: "Home cards subheading", maxLen: 200, group: "Home cards" },
-  "ht-heading": { label: "Home trust note: heading", maxLen: 100, group: "Home trust note" },
-  "ht-body": { label: "Home trust note: text", maxLen: 400, group: "Home trust note" },
   "ht-safety": { label: "Home trust note: emergency line", maxLen: 200, group: "Home trust note" },
   "ht-link": { label: "Home trust note: link", maxLen: 80, group: "Home trust note" },
   "keep-going-cta-continue": { label: "Home: \"Continue the Conversation\" button", maxLen: 50, group: "Keep the conversation going" },
