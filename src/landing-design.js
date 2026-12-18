@@ -241,11 +241,6 @@ const ALLOWED_EDITABLE = {
   "research-heading": { label: "Heading", maxLen: 120, group: "Research list" },
   "research-subheading": { label: "Subheading", maxLen: 300, group: "Research list" },
 
-  // Family chess
-  "chess-heading": { label: "Heading", maxLen: 80, group: "Family chess" },
-  "chess-body": { label: "Paragraph", maxLen: 200, group: "Family chess" },
-  "chess-btn": { label: "\"Play and learn chess\" button", maxLen: 40, group: "Family chess" },
-
   // See it in action
   "chat-demo-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "See it in action" },
   "chat-demo-heading": { label: "Heading", maxLen: 120, group: "See it in action" },
@@ -393,7 +388,6 @@ const ALLOWED_REORDER_GROUPS = {
       { id: "features", label: "What it helps with" },
       { id: "how-it-works", label: "How it works (six steps)" },
       { id: "why-not-search", label: "Why not just search it" },
-      { id: "chess", label: "Family chess" },
       { id: "privacy", label: "Privacy & safety" },
       { id: "sources", label: "Research credibility" },
       { id: "instagram", label: "Instagram feed (founder)" }
@@ -755,7 +749,8 @@ function migrateHomepageShorten() {
 
 // One-time (17 Dec 2026, before Shahrokh's presentation): "Understand your
 // child" and the new bedtime-story section go to the top, right under the
-// hero, and the chess section is hidden (not deleted; an admin can show it
+// hero, and the chess section is hidden (later removed from the page
+// entirely, 17 Dec 2026, at Shahrokh's request; /chess/ still works; an admin could show it
 // again in Design Mode). Same pattern and safety as the migrations above.
 const POLISH_MIGRATION_KEY = "migration_presentation_polish_v1";
 function migratePresentationPolish() {
