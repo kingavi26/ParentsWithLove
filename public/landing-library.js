@@ -346,10 +346,30 @@
         setTimeout(function () { var last = tryLog.lastElementChild; if (last) last.scrollIntoView({ block: "start" }); }, 300);
       }
     })();
+    // "+ New Conversation" (chatbot page): clears the questions and answers
+    // on screen, the context sent with the next question and this visit's
+    // saved copy, so the next question starts fresh. An answer still on its
+    // way from before the click is dropped (chatGen). The chosen chatbot
+    // (Ask a Question / Understand My Child) stays as it is.
+    var chatGen = 0;
+    var newBtn = document.getElementById("chat-new");
+    if (newBtn) newBtn.addEventListener("click", function () {
+      if (document.body.classList.contains("design-mode-active")) return;
+      chatGen++;
+      tryHistory = [];
+      tryLog.innerHTML = "";
+      try { sessionStorage.removeItem(CHAT_KEY); } catch (e) {}
+      tryText.value = "";
+      tryBtn.disabled = false;
+      if (tryFeedback) { tryFeedback.textContent = ""; tryFeedback.className = "try-feedback"; }
+      tryText.focus();
+    });
+
     tryForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var text = (tryText.value || "").trim();
       if (!text || tryBtn.disabled) return;
+      var gen = chatGen;
 
       var me = document.createElement("div");
       me.className = "try-msg from-parent";
@@ -380,6 +400,7 @@
           return res.json().then(function (data) { return { ok: res.ok, data: data }; });
         })
         .then(function (result) {
+          if (gen !== chatGen) return; // a new conversation was started meanwhile
           tryBtn.disabled = false;
           bot.classList.remove("is-thinking");
           if (!result.ok || !result.data || !result.data.reply) {
@@ -402,6 +423,7 @@
           if (follow) me.scrollIntoView({ block: "start" });
         })
         .catch(function () {
+          if (gen !== chatGen) return;
           tryBtn.disabled = false;
           bot.remove();
           me.remove();
