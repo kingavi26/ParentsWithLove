@@ -61,10 +61,14 @@
       <form class="hero-try-form" id="hero-try-form">
         <label class="hero-try-label" for="hero-try-text" data-editable="hero-try-label">Ask about your child</label>
         <div class="hero-try-row">
-          <textarea id="hero-try-text" rows="2" maxlength="1000" dir="auto" placeholder="Describe what's happening and your child's age…"></textarea>
+          <div class="pwl-mic-box">
+            <textarea id="hero-try-text" rows="2" maxlength="1000" dir="auto" placeholder="Describe what's happening and your child's age…"></textarea>
+            <button type="button" class="pwl-mic" data-mic-for="hero-try-text" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg><span data-editable="mic-label">Speak your question</span></button>
+          </div>
           <button type="submit" class="hero-try-send"><span data-editable="hero-try-send-btn">Ask</span></button>
         </div>
       </form>
+          <p class="pwl-mic-hint" data-editable="mic-hint" hidden>&#127908; No need to type: tap <strong>Speak your question</strong> and ask out loud in any of 10 languages. The chatbot will answer you.</p>
 
       <div class="hero-beta">
         <p class="hero-beta-label" data-editable="hero-beta-label">Want the full app that remembers your family? Join the free beta.</p>
@@ -100,7 +104,10 @@
       <details class="rp-res"><summary data-editable="practice-res">Research behind this practice</summary><ul id="rp-res-list"></ul></details>
       <div class="rp-log" id="rp-log" dir="auto" aria-live="polite"></div>
       <div class="rp-input-row">
-        <textarea id="rp-in" rows="2" dir="auto" maxlength="600" placeholder="What would you say to your child?" hidden></textarea>
+        <div class="pwl-mic-box">
+          <textarea id="rp-in" rows="2" dir="auto" maxlength="600" placeholder="What would you say to your child?" hidden></textarea>
+          <button type="button" class="pwl-mic" data-mic-for="rp-in" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg><span data-editable="mic-label-answer">Speak your answer</span></button>
+        </div>
       </div>
       <div class="rp-btns">
         <button type="button" class="rp-go" id="rp-go"><span data-editable="practice-start">Start practice</span></button>
@@ -143,9 +150,13 @@
           <div class="try-log" id="try-log" aria-live="polite"></div>
           <form class="try-form" id="try-form">
             <label class="sr-only" for="try-text">Your question</label>
-            <textarea id="try-text" rows="2" maxlength="1000" dir="auto" placeholder="Ask about your child…"></textarea>
+            <div class="pwl-mic-box">
+              <textarea id="try-text" rows="2" maxlength="1000" dir="auto" placeholder="Ask about your child…"></textarea>
+              <button type="button" class="pwl-mic" data-mic-for="try-text" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg><span data-editable="mic-label">Speak your question</span></button>
+            </div>
             <button type="submit" class="try-send"><span data-editable="try-send-btn">Ask</span></button>
           </form>
+          <p class="pwl-mic-hint" data-editable="mic-hint" hidden>&#127908; No need to type: tap <strong>Speak your question</strong> and ask out loud in any of 10 languages. The chatbot will answer you.</p>
           <p class="try-feedback" aria-live="polite"></p>
           <p class="try-note" data-editable="try-note">Please don't include names or other details that identify your family. Questions asked here are saved so our team can improve the answers. This is AI-generated educational guidance, not medical or psychological advice. In an emergency, call 911 or your local emergency number.</p>
           <p class="crisis-988" data-editable="crisis-988">In the US, if your child or you are in crisis or thinking about suicide, call or text 988 (Suicide and Crisis Lifeline), any time, day or night.</p>
@@ -882,6 +893,7 @@
 
   <script src="/landing-i18n.js"></script>
   <script src="/practice.js"></script>
+  <script src="/landing-mic.js"></script>
   <script src="/landing.js"></script>
   <script src="/landing-library.js"></script>
   <script src="/landing-design.js"></script>
