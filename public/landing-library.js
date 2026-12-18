@@ -171,6 +171,9 @@
       tryForm.classList.toggle("is-brain", on);
       tryText.setAttribute("placeholder", on ? "What did your child do or say? How old are they?" : normalPlaceholder);
       tryText.setAttribute("maxlength", on ? String(BRAIN_MAX) : "1000");
+      document.querySelectorAll(".chat-mode[data-brain-mode]").forEach(function (b) {
+        b.setAttribute("aria-pressed", (b.getAttribute("data-brain-mode") === "on") === on ? "true" : "false");
+      });
     }
     document.querySelectorAll("[data-brain-mode]").forEach(function (a) {
       a.addEventListener("click", function () {

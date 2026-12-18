@@ -53,24 +53,16 @@
          so the sexual-content guard and the reply engine both apply. -->
     <section class="landing-section" id="try-it" data-reorder-id="try-it">
       <div class="wrap">
-        <div class="section-head">
-          <p data-editable="try-subheading">Describe what's happening and include your child's age. You'll get calm, practical steps and the exact words to say.</p>
-          <div class="section-rule"></div>
-        </div>
         <div class="try-box">
+          <div class="chat-modes" role="group" aria-label="Choose a chatbot">
+            <button type="button" class="chat-mode" data-brain-mode="off" aria-pressed="true"><span aria-hidden="true">&#128172;</span> <span data-editable="chat-mode-ask">Ask a Question</span></button>
+            <button type="button" class="chat-mode" data-brain-mode="on" aria-pressed="false"><span aria-hidden="true">&#129504;</span> <span data-editable="chat-mode-understand">Understand My Child</span></button>
+          </div>
+          <p class="try-intro" data-editable="try-subheading">Describe what's happening and include your child's age. You'll get calm, practical steps and the exact words to say.</p>
           <div class="brain-mode" id="brain-mode" hidden>
             <p class="brain-mode-title"><span aria-hidden="true">&#129504;</span> <span data-editable="brain-mode-title">Understand what your child might be thinking</span></p>
             <p class="brain-mode-text" data-editable="brain-mode-text">Describe what your child did or said, and include their age. Based on child development, you'll get a few things that may be going on inside your child, what they may need, and what to do and say. It's not a diagnosis.</p>
             <button type="button" class="brain-mode-off" id="brain-mode-off"><span data-editable="brain-mode-off-btn">Back to a regular question</span></button>
-          </div>
-          <div class="try-examples">
-            <p class="try-examples-label" data-editable="try-examples-label">Try a question, or type your own below:</p>
-            <button type="button" class="try-example" data-editable="try-ex1">My 6-year-old gets angry when she loses a game. What should I say?</button>
-            <button type="button" class="try-example" data-editable="try-ex2">My 10-year-old with ADHD fights me every night about homework.</button>
-            <button type="button" class="try-example" data-editable="try-ex3">My autistic 5-year-old melts down every time we leave the park.</button>
-            <button type="button" class="try-example" data-editable="try-ex4">My 2-year-old only eats pasta and refuses vegetables.</button>
-            <button type="button" class="try-example" data-editable="try-ex5">Grandpa died. How do I tell my 5-year-old?</button>
-            <button type="button" class="try-example" data-editable="try-ex6">My teenager lied to me. How do I handle it without pushing her away?</button>
           </div>
           <div class="try-log" id="try-log" aria-live="polite"></div>
             <form class="try-form" id="try-form">
@@ -83,6 +75,15 @@
           <p class="try-feedback" aria-live="polite"></p>
           <p class="try-note" data-editable="try-note">Please don't include names or other details that identify your family. Questions asked here are saved so our team can improve the answers. This is AI-generated educational guidance, not medical or psychological advice. In an emergency, call 911 or your local emergency number.</p>
           <p class="crisis-988" data-editable="crisis-988">In the US, if your child or you are in crisis or thinking about suicide, call or text 988 (Suicide and Crisis Lifeline), any time, day or night.</p>
+          <div class="try-examples">
+            <p class="try-examples-label" data-editable="try-examples-label">Try a question, or type your own below:</p>
+            <button type="button" class="try-example" data-editable="try-ex1">My 6-year-old gets angry when she loses a game. What should I say?</button>
+            <button type="button" class="try-example" data-editable="try-ex2">My 10-year-old with ADHD fights me every night about homework.</button>
+            <button type="button" class="try-example" data-editable="try-ex3">My autistic 5-year-old melts down every time we leave the park.</button>
+            <button type="button" class="try-example" data-editable="try-ex4">My 2-year-old only eats pasta and refuses vegetables.</button>
+            <button type="button" class="try-example" data-editable="try-ex5">Grandpa died. How do I tell my 5-year-old?</button>
+            <button type="button" class="try-example" data-editable="try-ex6">My teenager lied to me. How do I handle it without pushing her away?</button>
+          </div>
         </div>
       </div>
     </section>

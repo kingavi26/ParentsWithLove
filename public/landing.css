@@ -2200,3 +2200,13 @@ body.rp-open { overflow: hidden; }
 /* Home hero, simplified (18 Dec 2026): example questions sit under the
    Keep the Conversation Going box instead of between the two boxes. */
 .hero .try-chips-under { justify-content: center; margin: 1rem auto 0; max-width: 640px; width: 100%; }
+
+/* Chatbot page (18 Dec 2026): the chat box sits right under the dark
+   header, with a switch between the two chatbots; examples go below it. */
+#try-it { padding-top: 1.25rem; }
+.chat-modes { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 0 0 0.75rem; }
+.chat-mode { flex: 1 1 0; max-width: 260px; min-height: 46px; padding: 8px 14px; border-radius: 999px; border: 2px solid #1f8a83; background: #fff; color: #1f6f69; font: inherit; font-weight: 800; cursor: pointer; }
+.chat-mode[aria-pressed="true"] { background: #1f8a83; color: #fff; }
+.chat-mode:focus-visible { outline: 3px solid #f2b51c; outline-offset: 2px; }
+.try-intro { text-align: center; margin: 0 0 0.75rem; font-size: 0.95rem; color: var(--muted, #555); }
+.try-box .try-examples { margin-top: 1.25rem; }
