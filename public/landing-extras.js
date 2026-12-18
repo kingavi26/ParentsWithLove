@@ -78,3 +78,43 @@
       .then(function () { busy = false; btn.disabled = false; });
   });
 })();
+
+/* "Is this normal?" age tabs (17 Dec 2026) */
+(function () {
+  "use strict";
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".stage-btn"));
+  if (!tabs.length) return;
+  function show(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      var panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var next = tabs[(i + d + tabs.length) % tabs.length];
+      next.focus(); show(next);
+    });
+  });
+  // "See questions for this age": filter the library by age.
+  document.querySelectorAll(".stage-link[data-stage-age]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var sel = document.getElementById("library-age");
+      if (!sel) return;
+      var want = a.getAttribute("data-stage-age");
+      var apply = function () {
+        if (![].some.call(sel.options, function (o) { return o.value === want; })) return false;
+        sel.value = want;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      };
+      if (!apply()) setTimeout(apply, 800);
+    });
+  });
+})();

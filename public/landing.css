@@ -2019,3 +2019,20 @@ body.rp-open { overflow: hidden; }
 /* Calm teal instead of red for main buttons (17 Dec 2026): red reads as
    "warning" to worried parents. Purple stays for the practice button. */
 .hero-ask-btn:hover, .try-send:hover:not(:disabled), .hero-try-send:hover { background: #176f69; }
+
+/* Is this normal? (emotional stages) */
+.stage-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 auto 1rem; }
+.stage-btn {
+  font: 700 0.95rem var(--font-body); color: var(--navy); background: #fff; border: 1.5px solid var(--border);
+  border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer;
+}
+.stage-btn:hover { border-color: #1f8a83; }
+.stage-btn[aria-selected="true"] { background: #1f8a83; border-color: #1f8a83; color: #fff; }
+.stage-btn:focus-visible { outline: 3px solid #f2b51c; outline-offset: 2px; }
+.stage-panel { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid var(--border); border-left: 5px solid #1f8a83; border-radius: 12px; padding: 1.1rem 1.3rem; }
+.stage-panel[hidden] { display: none; }
+.stage-panel h3 { margin: 0 0 0.5rem; font-family: var(--font-display); color: var(--navy); font-size: 1.25rem; }
+.stage-panel p { margin: 0 0 0.6rem; line-height: 1.6; }
+.stage-link { font-weight: 700; color: #1f8a83; }
+.stage-note { max-width: 760px; margin: 0.9rem auto 0; text-align: center; font-size: 0.88rem; color: var(--muted); }
+.hero-actions .hero-try-form, .hero-actions .try-chips { width: 100%; max-width: none; }
