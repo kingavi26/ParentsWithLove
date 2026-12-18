@@ -781,7 +781,29 @@ function migratePresentationPolish() {
   }
 }
 
+// One-time (17 Dec 2026): Shahrokh asked to take the Instagram section off
+// for now (his feed is mostly animations, not parenting posts yet). Hidden,
+// not deleted: an admin can show it again in Design Mode once there are
+// parenting videos there.
+const HIDE_INSTAGRAM_KEY = "migration_hide_instagram_v1";
+function migrateHideInstagram() {
+  try {
+    if (db.prepare("SELECT value FROM app_settings WHERE key = ?").get(HIDE_INSTAGRAM_KEY)) return;
+    const settings = getDesignSettings();
+    const hidden = new Set(settings.hidden || []);
+    hidden.add("instagram");
+    settings.hidden = Array.from(hidden);
+    saveDesignSettings(settings);
+    db.prepare(
+      "INSERT INTO app_settings (key, value, updated_at) VALUES (?, '1', datetime('now')) ON CONFLICT(key) DO NOTHING"
+    ).run(HIDE_INSTAGRAM_KEY);
+  } catch (err) {
+    console.warn("[landing-design] hide instagram migration skipped:", err.message);
+  }
+}
+
 module.exports = {
+  migrateHideInstagram,
   migratePresentationPolish,
   migrateHomepageShorten,
   migrateInstagramToBottom,
