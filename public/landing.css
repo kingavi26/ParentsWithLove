@@ -1213,14 +1213,14 @@ body.design-mode-active [data-reorder-group] > [data-reorder-id].is-drop-target 
   font-weight: 700;
   font-size: 1.1rem;
   color: #fff;
-  background: #d9472b;
+  background: #1f8a83;
   border: 0;
   border-radius: 12px;
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(140, 40, 20, 0.3);
+  box-shadow: 0 4px 14px rgba(15, 90, 85, 0.3);
   transition: background 0.12s ease, transform 0.12s ease;
 }
-.hero-ask-btn:hover { background: #c23b21; transform: translateY(-1px); }
+.hero-ask-btn:hover { background: #176f69; transform: translateY(-1px); }
 .hero-ask-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .hero-browse-btn {
   display: inline-flex;
@@ -1252,7 +1252,7 @@ body.design-mode-active [data-reorder-group] > [data-reorder-id].is-drop-target 
 .sample-q {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 4px solid #d9472b;
+  border-left: 4px solid #1f8a83;
   border-radius: 10px;
   box-shadow: var(--shadow);
 }
@@ -1276,7 +1276,7 @@ body.design-mode-active [data-reorder-group] > [data-reorder-id].is-drop-target 
   flex: none;
   font-size: 1.5rem;
   line-height: 1;
-  color: #d9472b;
+  color: #1f8a83;
 }
 .sample-q[open] summary::after { content: "\2212"; }
 .sample-q summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
@@ -1531,7 +1531,7 @@ html.ig-modal-open { overflow: hidden; }
   border: 1px solid var(--border); border-radius: 10px;
   padding: 0.6rem 0.85rem; min-height: 44px;
 }
-.try-example:hover { border-color: #d9472b; }
+.try-example:hover { border-color: #1f8a83; }
 .try-log { display: flex; flex-direction: column; gap: 0.8rem; }
 .try-log:empty { display: none; }
 .try-msg { max-width: 46em; border-radius: 14px; padding: 0.8rem 1.1rem; line-height: 1.6; }
@@ -1547,10 +1547,10 @@ html.ig-modal-open { overflow: hidden; }
   background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
   padding: 0.75rem 0.9rem; resize: vertical; min-height: 52px;
 }
-.try-form textarea:focus { outline: 2px solid #d9472b; outline-offset: 1px; }
+.try-form textarea:focus { outline: 2px solid #1f8a83; outline-offset: 1px; }
 .try-send {
   font-family: var(--font-body); font-weight: 700; font-size: 1rem; color: #fff;
-  background: #d9472b; border: 0; border-radius: 12px; padding: 0 1.4rem; min-height: 52px; cursor: pointer;
+  background: #1f8a83; border: 0; border-radius: 12px; padding: 0 1.4rem; min-height: 52px; cursor: pointer;
 }
 .try-send:disabled { opacity: 0.5; cursor: default; }
 .try-feedback { margin: 0; min-height: 1.2em; font-weight: 600; font-size: 0.9rem; }
@@ -1606,11 +1606,11 @@ html.ig-modal-open { overflow: hidden; }
 
 /* "See real questions and answers" hero button: red, as shahrokh asked. */
 .hero-browse-btn {
-  background: #d9472b;
+  background: #1f8a83;
   border-color: #fff;
-  box-shadow: 0 4px 14px rgba(140, 40, 20, 0.3);
+  box-shadow: 0 4px 14px rgba(15, 90, 85, 0.3);
 }
-.hero-browse-btn:hover { background: #c23b21; }
+.hero-browse-btn:hover { background: #176f69; }
 
 /* Hero: "See real questions and answers" sits directly under
    "Ask your first question", at every screen width. */
@@ -1651,10 +1651,10 @@ html.ig-modal-open { overflow: hidden; }
 .hero-try-row textarea:focus { outline: 3px solid #f2b51c; outline-offset: 1px; }
 .hero-try-send {
   font-family: var(--font-body); font-weight: 700; font-size: 1rem; color: #fff;
-  background: #d9472b; border: 0; border-radius: 12px; padding: 0 1.3rem; min-height: 56px; cursor: pointer;
-  box-shadow: 0 4px 14px rgba(140, 40, 20, 0.3);
+  background: #1f8a83; border: 0; border-radius: 12px; padding: 0 1.3rem; min-height: 56px; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 90, 85, 0.3);
 }
-.hero-try-send:hover { background: #c23b21; }
+.hero-try-send:hover { background: #176f69; }
 @media (max-width: 480px) {
   .hero-try-row { flex-direction: column; }
   .hero-try-send { min-height: 48px; }
@@ -1669,26 +1669,26 @@ html.ig-modal-open { overflow: hidden; }
 }
 
 /* "Keep the conversation going" button: same orange-red as the hero buttons. */
-.keep-going-btn { background: #d9472b; box-shadow: 0 4px 14px rgba(140, 40, 20, 0.3); }
-.keep-going-btn:hover { background: #c23b21; }
-.keep-going-cta { color: #d9472b; }
-.keep-going-btn:hover .keep-going-cta { background: #fff4f1; }
+.keep-going-btn { background: #1f8a83; box-shadow: 0 4px 14px rgba(15, 90, 85, 0.3); }
+.keep-going-btn:hover { background: #176f69; }
+.keep-going-cta { color: #1f8a83; }
+.keep-going-btn:hover .keep-going-cta { background: #e6f4f2; }
 
 /* ---------- "Understand what your child might be thinking" ---------- */
 .hero-brain-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
   min-height: 52px; min-width: 300px; padding: 0.75rem 1.3rem;
   font-family: var(--font-body); font-weight: 700; font-size: 1rem; line-height: 1.3; text-align: center;
-  color: #fff; background: #d9472b; border-radius: 12px; text-decoration: none;
-  box-shadow: 0 4px 14px rgba(140, 40, 20, 0.3);
+  color: #fff; background: #1f8a83; border-radius: 12px; text-decoration: none;
+  box-shadow: 0 4px 14px rgba(15, 90, 85, 0.3);
   transition: background 0.12s ease, transform 0.12s ease;
 }
-.hero-brain-btn:hover { background: #c23b21; transform: translateY(-1px); }
+.hero-brain-btn:hover { background: #176f69; transform: translateY(-1px); }
 .hero-brain-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 @media (max-width: 480px) { .hero-brain-btn { min-width: 0; } }
 
 .brain-mode {
-  background: #fff4f1; border: 2px solid #d9472b; border-radius: 12px;
+  background: #e6f4f2; border: 2px solid #1f8a83; border-radius: 12px;
   padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-start;
 }
 .brain-mode[hidden] { display: none; }
@@ -1698,7 +1698,7 @@ html.ig-modal-open { overflow: hidden; }
   font: 600 0.9rem var(--font-body); color: var(--navy); background: #fff;
   border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 0.9rem; min-height: 40px; cursor: pointer;
 }
-.try-form.is-brain textarea { border-color: #d9472b; }
+.try-form.is-brain textarea { border-color: #1f8a83; }
 
 /* "Keep the conversation going" in the hero, under "Ask about your child"
    and before the beta signup. */
@@ -1751,15 +1751,15 @@ html.ig-modal-open { overflow: hidden; }
 .keep-going-section { padding-top: 0; }
 .keep-going-card {
   display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem;
-  margin: 0 auto; padding: 1.4rem 1.6rem; background: #d9472b;
+  margin: 0 auto; padding: 1.4rem 1.6rem; background: #1f8a83;
 }
 .keep-going-card .keep-going-title { margin: 0; font-size: 1.35rem; line-height: 1.3; color: #fff; }
 .keep-going-card .keep-going-text { margin: 0; font-size: 1.05rem; }
 .keep-going-card .keep-going-cta {
-  text-decoration: none; margin-top: 0.3rem; color: #d9472b;
+  text-decoration: none; margin-top: 0.3rem; color: #1f8a83;
   transition: background 0.12s ease, transform 0.12s ease;
 }
-.keep-going-card .keep-going-cta:hover { background: #fff4f1; transform: translateY(-1px); }
+.keep-going-card .keep-going-cta:hover { background: #e6f4f2; transform: translateY(-1px); }
 .keep-going-card .keep-going-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .keep-going-ai-note { margin: 0.2rem 0 0; font-size: 0.9rem; line-height: 1.5; opacity: 0.95; }
 @media (max-width: 600px) {
@@ -1926,11 +1926,11 @@ body.rp-open { overflow: hidden; }
   border: 1.5px solid var(--border, #d8d2c8);
 }
 .pwl-mic[hidden], .pwl-mic.pwl-mic-off { display: none; }
-.pwl-mic:hover { border-color: #d9472b; color: #d9472b; }
+.pwl-mic:hover { border-color: #1f8a83; color: #1f8a83; }
 .pwl-mic:focus-visible { outline: 3px solid #f2b51c; outline-offset: 2px; }
 .pwl-mic:disabled { opacity: 0.55; cursor: default; }
-.pwl-mic.is-recording { background: #d9472b; border-color: #d9472b; color: #fff; animation: pwlMicPulse 1.4s ease-in-out infinite; }
-@keyframes pwlMicPulse { 50% { box-shadow: 0 0 0 7px rgba(217, 71, 43, 0.25); } }
+.pwl-mic.is-recording { background: #1f8a83; border-color: #1f8a83; color: #fff; animation: pwlMicPulse 1.4s ease-in-out infinite; }
+@keyframes pwlMicPulse { 50% { box-shadow: 0 0 0 7px rgba(31, 138, 131, 0.25); } }
 @media (prefers-reduced-motion: reduce) { .pwl-mic.is-recording { animation: none; } }
 .pwl-mic-note { flex-basis: 100%; margin: 0.35rem 0 0; font-size: 0.88rem; font-weight: 600; }
 .hero-try-row { flex-wrap: wrap; }
@@ -1952,10 +1952,10 @@ body.rp-open { overflow: hidden; }
 .pwl-mic-box .pwl-mic {
   position: absolute; right: 8px; bottom: 8px; min-height: 36px; min-width: 0;
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px;
-  border-radius: 999px; font: 700 0.88rem var(--font-body); background: #fff3ef; border-color: #d9472b; color: #b53a22;
+  border-radius: 999px; font: 700 0.88rem var(--font-body); background: #e6f4f2; border-color: #1f8a83; color: #11625d;
 }
 .pwl-mic-box .pwl-mic svg { width: 18px; height: 18px; }
-.pwl-mic-box .pwl-mic.is-recording { background: #d9472b; color: #fff; }
+.pwl-mic-box .pwl-mic.is-recording { background: #1f8a83; color: #fff; }
 .rp-input-row .pwl-mic-box .pwl-mic { background: #f3ecfb; border-color: #6a35b0; color: #4a2380; }
 .rp-input-row .pwl-mic-box .pwl-mic.is-recording { background: #6a35b0; color: #fff; }
 .rp-input-row .pwl-mic-box:has(#rp-in[hidden]) { display: none; }
@@ -2007,7 +2007,7 @@ body.rp-open { overflow: hidden; }
   border-radius: 14px; padding: 1.2rem 1.4rem; box-shadow: var(--shadow);
 }
 .story-out.is-loading { color: var(--muted); font-style: italic; }
-.story-out.is-error { color: #8a1f11; background: #fdecea; border-top-color: #d9472b; }
+.story-out.is-error { color: #8a1f11; background: #fdecea; border-top-color: #a3372b; }
 .story-title { margin: 0 0 0.6rem; font-family: var(--font-display); color: var(--navy); font-size: 1.35rem; }
 .story-body { white-space: pre-line; font-size: 1.08rem; line-height: 1.75; color: var(--navy); }
 .story-note { text-align: center; margin: 0.8rem 0 0; font-size: 0.85rem; color: var(--muted); }
@@ -2015,3 +2015,7 @@ body.rp-open { overflow: hidden; }
 .try-studies { border-top: 0 !important; padding-top: 0.2rem !important; }
 .try-studies ul { margin: 0.25rem 0 0; padding-left: 1.2rem; font-weight: 500; }
 .try-studies a { color: var(--green, #2f7a4f); }
+
+/* Calm teal instead of red for main buttons (17 Dec 2026): red reads as
+   "warning" to worried parents. Purple stays for the practice button. */
+.hero-ask-btn:hover, .try-send:hover:not(:disabled), .hero-try-send:hover { background: #176f69; }
