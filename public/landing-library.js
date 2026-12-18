@@ -33,6 +33,29 @@
     var el = document.querySelector('[data-editable="' + id + '"]');
     return el && el.textContent.trim() ? el.textContent.trim() : fallback;
   }
+  // "Share this answer" (17 Dec 2026): the phone's share sheet where the
+  // browser has one, otherwise copies a short version plus the link.
+  function shareButton(title, text, url) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "share-btn";
+    b.textContent = "\u2934\uFE0F Share this answer";
+    b.addEventListener("click", function () {
+      var short = String(text || "").replace(/[*_#>`]/g, "").replace(/\s+/g, " ").trim();
+      if (short.length > 280) short = short.slice(0, 277).replace(/\s+\S*$/, "") + "…";
+      var msg = title + "\n\n" + short + "\n\nRead more and ask your own question (free):";
+      if (navigator.share) {
+        navigator.share({ title: "Parents with Love", text: msg, url: url }).catch(function () {});
+        return;
+      }
+      var all = msg + " " + url;
+      var done = function () { b.textContent = "\u2705 Copied! Paste it to share"; setTimeout(function () { b.textContent = "\u2934\uFE0F Share this answer"; }, 2500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(all).then(done, function () { window.prompt("Copy this to share:", all); });
+      else window.prompt("Copy this to share:", all);
+    });
+    return b;
+  }
+
   function feedbackRow(kind, ref) {
     var row = document.createElement("div");
     row.className = "answer-fb";
@@ -296,6 +319,7 @@
             bot.appendChild(sp);
           }
           bot.appendChild(feedbackRow("chat", null));
+          bot.appendChild(shareButton("A parenting question: " + text, result.data.reply, location.origin + "/"));
         })
         .catch(function () {
           tryBtn.disabled = false;
@@ -502,6 +526,7 @@
         upd.textContent = "Last updated: " + LIBRARY_UPDATED + (o.reviewed ? "" : " · Not yet reviewed by a doctor");
         box.appendChild(upd);
         box.appendChild(feedbackRow("library", o.id));
+        box.appendChild(shareButton(o.q, o.a, location.origin + "/?q=" + encodeURIComponent(o.id) + "#library"));
         d.appendChild(box);
       });
       listEl.appendChild(d);
@@ -523,13 +548,21 @@
         QA = Array.isArray(data) ? data : [];
         loadingEl.hidden = true;
         renderCats();
+        var shared = new URLSearchParams(location.search).get("q");
+        var hit = shared && QA.filter(function (o) { return o.id === shared; })[0];
+        if (hit) searchEl.value = hit.q;
         renderList();
+        if (hit) {
+          var first = listEl.querySelector("details");
+          if (first) { first.open = true; first.dispatchEvent(new Event("toggle")); first.scrollIntoView({ block: "start" }); }
+        }
       })
       .catch(function () {
         loadingEl.textContent = "The questions couldn't load. Please refresh the page.";
       });
   }
 
+  if (new URLSearchParams(location.search).get("q")) load();
   // Load when the section (or a link to it) is about to be seen.
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
