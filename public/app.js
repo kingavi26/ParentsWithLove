@@ -137,7 +137,9 @@
   var micSupported = Boolean(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
   var readAloudEnabled = false;
   try {
-    readAloudEnabled = window.localStorage.getItem("pwl7_read_aloud") === "1";
+    // Speaker toggle is hidden for now, so a saved "on" would read every reply
+    // aloud with no visible way to stop it: keep read-aloud off.
+    readAloudEnabled = false;
   } catch (e) {
     // localStorage can throw in locked-down browser contexts — read-aloud just stays off.
   }
@@ -358,7 +360,8 @@
 
       voiceAvailable = Boolean(data.voiceAvailable);
       if (voiceAvailable) {
-        voiceToggleBtn.hidden = false;
+        // "Read replies aloud" (speaker) toggle: switched off for now at
+        // Shahrokh's request (18 Dec 2026). Talk mode still answers out loud.
         updateVoiceToggleUI();
         if (micSupported) {
           micBtn.hidden = false;
