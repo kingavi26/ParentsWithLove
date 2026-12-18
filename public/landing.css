@@ -2210,3 +2210,17 @@ body.rp-open { overflow: hidden; }
 .chat-mode:focus-visible { outline: 3px solid #f2b51c; outline-offset: 2px; }
 .try-intro { text-align: center; margin: 0 0 0.75rem; font-size: 0.95rem; color: var(--muted, #555); }
 .try-box .try-examples { margin-top: 1.25rem; }
+
+/* Chatbot page buttons (18 Dec 2026): all three solid green like
+   'Ask a Question', same size and level. The chatbot in use is shown with
+   a gold outline and a slightly darker green. */
+.chat-modes { align-items: stretch; }
+.chat-mode, .chat-mode[aria-pressed="false"] { background: #1f8a83; color: #fff; border-color: #1f8a83; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+.chat-mode:hover { background: #197a74; }
+.chat-mode[aria-pressed="true"] { background: #176b65; border-color: #f2b51c; box-shadow: 0 0 0 1px #f2b51c; }
+.chat-modes { flex-wrap: nowrap; }
+.chat-mode { min-width: 0; }
+@media (max-width: 560px) {
+  .chat-modes { gap: 6px; }
+  .chat-mode { max-width: none; padding: 6px 8px; font-size: 0.9rem; gap: 4px; line-height: 1.2; }
+}
