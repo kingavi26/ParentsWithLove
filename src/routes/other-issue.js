@@ -45,6 +45,7 @@ router.post("/other-issue", otherIssueLimiter, async (req, res) => {
 
   let reply = null;
   let sources = [];
+  let studies = [];
   try {
     const result = await getReply({
       history: [{ role: "user", content: text }],
@@ -52,6 +53,7 @@ router.post("/other-issue", otherIssueLimiter, async (req, res) => {
     });
     reply = result.reply;
     sources = (result.sources || []).map((s) => ({ org: s.org, title: s.title, url: s.url }));
+    studies = (result.studies || []).map((s) => ({ title: s.title, url: s.url }));
     db.prepare("UPDATE other_issue_submissions SET reply = ? WHERE id = ?").run(reply, inserted.lastInsertRowid);
   } catch (err) {
     // The submission is already saved either way — a visitor who hits this
@@ -59,7 +61,7 @@ router.post("/other-issue", otherIssueLimiter, async (req, res) => {
     reply = null;
   }
 
-  res.json({ ok: true, reply, sources });
+  res.json({ ok: true, reply, sources, studies });
 });
 
 // Admin-only. ?format=csv returns a downloadable file, same shape as

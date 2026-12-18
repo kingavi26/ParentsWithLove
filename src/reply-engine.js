@@ -1,6 +1,6 @@
 const { buildSystemPrompt, getActiveBaseRules, MEDICAL_SCOPE_RULES } = require("./prompt");
 const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-guard");
-const { sourcesForHints } = require("./research-sources");
+const { sourcesForHints, studiesForHints } = require("./research-sources");
 
 const hasRealKey = Boolean(process.env.OPENAI_API_KEY);
 
@@ -385,8 +385,15 @@ async function realReply(history, familyState) {
         ...(routerResult.secondary_situations || []),
         routerResult.relevant_protocol
       ]);
+  const studies = hasSafetyFlags
+    ? []
+    : studiesForHints([
+        routerResult.primary_situation,
+        ...(routerResult.secondary_situations || []),
+        routerResult.relevant_protocol
+      ]);
 
-  return { reply, extracted, sources };
+  return { reply, extracted, sources, studies };
 }
 
 /* ------------------------------------------------------------------ *
@@ -557,7 +564,8 @@ async function getReply({ history, familyState }) {
   // matchedTopic is null for the generic "I don't have a scripted answer"
   // fallback — nothing to attribute a source to in that case.
   const sources = matchedTopic ? sourcesForHints([matchedTopic]) : [];
-  return { reply, extracted, sources };
+  const studies = matchedTopic ? studiesForHints([matchedTopic]) : [];
+  return { reply, extracted, sources, studies };
 }
 
 module.exports = { getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey };
