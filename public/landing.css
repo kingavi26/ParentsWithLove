@@ -2149,3 +2149,15 @@ body.rp-open { overflow: hidden; }
 .review-status h2 { margin: 0 0 0.5rem; font-family: var(--font-display); color: var(--navy); font-size: 1.35rem; }
 .review-status p { margin: 0 0 0.5rem; line-height: 1.6; }
 .review-links a { font-weight: 700; color: #1f8a83; }
+
+/* Page menu: full names on wide screens; short names that all fit on phones and tablets */
+.page-nav .pnav-short { display: none; }
+@media (max-width: 1000px) {
+  .page-nav .pnav-full { display: none; }
+  .page-nav .pnav-short { display: inline; }
+  .page-nav-inner { justify-content: center; flex-wrap: wrap; overflow-x: visible; gap: 4px; padding: 6px 8px; }
+  .page-nav a { min-height: 36px; padding: 4px 12px; font-size: 0.9rem; }
+}
+@media (max-width: 720px) {
+  .page-nav { position: static; }
+}
