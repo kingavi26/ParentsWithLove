@@ -116,6 +116,42 @@ async function makeStory({ age, about }) {
   return { text: await complete(STORY_SYSTEM, prompt) };
 }
 
+/* ---------------- a bedtime story for a hard moment ---------------- */
+// Homepage tool (17 Dec 2026): the parent picks what their child is going
+// through, and gets a gentle bedtime story where a character goes through
+// the same thing and finds a calm way through it. The topic is a fixed
+// choice (never free text), so the prompt is built only from this list.
+
+const HELP_STORY_TOPICS = {
+  dark: "being scared of the dark at bedtime",
+  baby: "a new baby brother or sister coming to the family",
+  school: "starting school or a new class",
+  moving: "moving to a new home",
+  anger: "big angry feelings, and learning to calm down",
+  own_bed: "learning to sleep in their own bed",
+  two_homes: "parents living in two homes, and being loved in both",
+  pet: "missing a pet that has died",
+  doctor: "feeling nervous about a doctor or dentist visit",
+  sharing: "sharing and being kind to friends"
+};
+
+const HELP_STORY_LANGS = {
+  en: "English", fa: "Persian (Farsi)", es: "Spanish", ar: "Arabic", fr: "French",
+  pt: "Portuguese", zh: "Simplified Chinese", hi: "Hindi", ru: "Russian", tr: "Turkish"
+};
+
+async function makeHelpStory({ age, topic, lang }) {
+  const ageNum = Number(age);
+  if (!STORY_AGES.includes(ageNum)) return { error: "Please choose an age from 2 to 8." };
+  const about = HELP_STORY_TOPICS[topic];
+  if (!about) return { error: "Please choose what the story should help with." };
+  if (!client) return { text: DEMO_STORY, demo: true };
+  const system = STORY_SYSTEM + `
+- This story gently helps the child with: ${about}. A friendly animal or child character goes through the same feeling. Name the feeling in simple words, show that it's okay to feel it, show one small calm thing the character does that helps (a deep breath, a hug, talking to a grown-up, a comfort object), and end safe, loved and sleepy. Keep any sad topic gentle and hopeful, never graphic. Don't preach or give a moral lecture at the end.`;
+  const language = HELP_STORY_LANGS[lang] || "English";
+  return { text: await complete(system, `Child's age: ${ageNum}. Write the story in ${language}.`) };
+}
+
 /* ---------------- what to expect at this age ---------------- */
 
 const MILESTONE_SYSTEM = `You explain to a parent what most children can do, and what they are working on, at one given age.
@@ -257,6 +293,8 @@ module.exports = {
   MILESTONE_AGES,
   MILESTONE_IDS,
   makeStory,
+  makeHelpStory,
+  HELP_STORY_TOPICS,
   whatToExpect,
   loadGoal,
   setGoal,

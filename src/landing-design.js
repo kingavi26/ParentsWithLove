@@ -85,7 +85,6 @@ const ALLOWED_EDITABLE = {
   "beta-pill": { label: "\"Beta\" pill", maxLen: 20, group: "Nav & brand" },
   "nav-login-link": { label: "\"Log in\" link", maxLen: 30, group: "Nav & brand" },
   "nav-cta": { label: "Nav \"Get beta access\" button", maxLen: 40, group: "Nav & brand" },
-  "nav-chess-link": { label: "Nav \"Play chess\" link", maxLen: 30, group: "Nav & brand" },
 
   // Hero
   "hero-eyebrow": { label: "\"Now in beta\" eyebrow", maxLen: 40, group: "Hero" },
@@ -208,6 +207,17 @@ const ALLOWED_EDITABLE = {
   "fb-question": { label: "\"Did this help?\" label", maxLen: 40, group: "Question library" },
   "fb-thanks": { label: "Thank-you after feedback", maxLen: 80, group: "Question library" },
   "library-updated": { label: "\"Answers last updated\" line", maxLen: 150, group: "Question library" },
+  "try-chips-label": { label: "\"Or tap a question to try\" label", maxLen: 60, group: "Hero" },
+  "try-chip-1": { label: "Example question 1 (button text)", maxLen: 40, group: "Hero" },
+  "try-chip-2": { label: "Example question 2 (button text)", maxLen: 40, group: "Hero" },
+  "try-chip-3": { label: "Example question 3 (button text)", maxLen: 40, group: "Hero" },
+  "story-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Bedtime story" },
+  "story-heading": { label: "Heading", maxLen: 100, group: "Bedtime story" },
+  "story-subheading": { label: "Subheading", maxLen: 300, group: "Bedtime story" },
+  "story-topic-label": { label: "\"What should the story help with?\" label", maxLen: 60, group: "Bedtime story" },
+  "story-age-label": { label: "\"Child's age\" label", maxLen: 30, group: "Bedtime story" },
+  "story-btn": { label: "\"Make the story\" button", maxLen: 40, group: "Bedtime story" },
+  "story-note": { label: "Note under the story", maxLen: 200, group: "Bedtime story" },
   "try-note": { label: "Privacy and safety note under the box", maxLen: 400, group: "Try the chatbot" },
 
   "brain-mode-title": { label: "\"Understand my child\" mode: title", maxLen: 80, group: "Try the chatbot" },
@@ -370,9 +380,10 @@ const ALLOWED_REORDER_GROUPS = {
   "landing-sections": {
     label: "Page sections (between the hero and the final signup)",
     items: [
+      { id: "understand", label: "Understand your child" },
+      { id: "help-story", label: "Bedtime story for a hard moment" },
       { id: "try-it", label: "Try the chatbot" },
       { id: "library", label: "Question library (356 questions)" },
-      { id: "understand", label: "Understand your child" },
       { id: "trust", label: "Trust: research and love (short)" },
       { id: "sample-questions", label: "Real parenting questions" },
       { id: "why-parents", label: "Why parents use it" },
@@ -742,7 +753,36 @@ function migrateHomepageShorten() {
   }
 }
 
+// One-time (17 Dec 2026, before Shahrokh's presentation): "Understand your
+// child" and the new bedtime-story section go to the top, right under the
+// hero, and the chess section is hidden (not deleted; an admin can show it
+// again in Design Mode). Same pattern and safety as the migrations above.
+const POLISH_MIGRATION_KEY = "migration_presentation_polish_v1";
+function migratePresentationPolish() {
+  try {
+    const done = db.prepare("SELECT value FROM app_settings WHERE key = ?").get(POLISH_MIGRATION_KEY);
+    if (done) return;
+    const settings = getDesignSettings();
+    const list = settings.order && settings.order["landing-sections"];
+    if (Array.isArray(list) && list.length) {
+      const first = ["understand", "help-story"];
+      settings.order["landing-sections"] = first.concat(list.filter((id) => !first.includes(id)));
+    }
+    const hidden = new Set(settings.hidden || []);
+    hidden.add("chess");
+    settings.hidden = Array.from(hidden);
+    saveDesignSettings(settings);
+    db.prepare(
+      "INSERT INTO app_settings (key, value, updated_at) VALUES (?, '1', datetime('now')) " +
+        "ON CONFLICT(key) DO NOTHING"
+    ).run(POLISH_MIGRATION_KEY);
+  } catch (err) {
+    console.warn("[landing-design] presentation polish migration skipped:", err.message);
+  }
+}
+
 module.exports = {
+  migratePresentationPolish,
   migrateHomepageShorten,
   migrateInstagramToBottom,
   migrateChatbotFirst,

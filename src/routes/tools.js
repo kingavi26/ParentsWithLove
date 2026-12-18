@@ -1,6 +1,6 @@
 const express = require("express");
 const { requireAuth } = require("../auth-middleware");
-const { rateLimit, byUserId } = require("../rate-limit");
+const { rateLimit, byUserId, byIp } = require("../rate-limit");
 const tools = require("../tools");
 
 const router = express.Router();
@@ -31,6 +31,24 @@ function aiFailure(res, err) {
   console.error("[tools] AI call failed:", err && err.message ? err.message : err);
   return res.status(502).json({ error: "Sorry, that didn't work this time. Please try again in a moment." });
 }
+
+// Homepage "bedtime story for a hard moment" (no login): fixed topics,
+// limited per IP. Stories aren't saved.
+const helpStoryLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 6,
+  keyFn: byIp,
+  message: "You've made a lot of stories in a short time. Please try again in a few minutes."
+});
+
+router.post("/tools/help-story", helpStoryLimiter, async (req, res) => {
+  try {
+    const body = req.body || {};
+    sendResult(res, await tools.makeHelpStory({ age: body.age, topic: body.topic, lang: body.lang }));
+  } catch (err) {
+    aiFailure(res, err);
+  }
+});
 
 router.get("/tools/options", requireAuth, (req, res) => {
   res.json({ storyAges: tools.STORY_AGES, milestoneAges: tools.MILESTONE_AGES, demoMode: tools.isToolsDemoMode });
