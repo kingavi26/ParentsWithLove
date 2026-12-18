@@ -985,7 +985,7 @@
   // reply — [{id, org, title, url}], already picked by the backend from
   // src/research-sources.js. Never build this from anything the user
   // typed; it only ever comes straight from result.data.sources.
-  function addMessage(text, who, sources) {
+  function addMessage(text, who, sources, studies) {
     var el = document.createElement("div");
     el.className = "msg " + who;
     el.textContent = text;
@@ -1046,6 +1046,32 @@
     detail.appendChild(allLink);
 
     group.appendChild(detail);
+
+    // Specific research behind this kind of advice: picked by the server
+    // from a fixed, hand-checked list (src/research-studies.json), never
+    // written by the AI.
+    var validStudies = (studies || []).filter(function (st) { return st && st.title && /^https:\/\//.test(st.url || ""); });
+    if (validStudies.length) {
+      var res = document.createElement("div");
+      res.className = "msg-sources msg-studies";
+      var rl = document.createElement("span");
+      rl.className = "msg-sources-label";
+      rl.textContent = "Research behind this kind of advice: ";
+      res.appendChild(rl);
+      validStudies.forEach(function (st, i) {
+        if (i > 0) {
+          var sp = document.createElement("span");
+          sp.className = "msg-sources-sep";
+          sp.textContent = "·";
+          res.appendChild(sp);
+        }
+        var a = document.createElement("a");
+        a.href = st.url; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = st.title;
+        res.appendChild(a);
+      });
+      group.appendChild(res);
+    }
     chatLog.appendChild(group);
     chatLog.scrollTop = chatLog.scrollHeight;
     return el;
@@ -1118,7 +1144,7 @@
           return { ok: false, error: errMsg };
         }
 
-        addMessage(result.data.reply, "bot", result.data.sources);
+        addMessage(result.data.reply, "bot", result.data.sources, result.data.studies);
         conversation.push({ role: "assistant", content: result.data.reply });
         if (result.data.remembered) renderMemory(Object.assign({ email: accountEmail.textContent }, result.data.remembered));
         if (!opts.viaVoice) speakText(result.data.reply);

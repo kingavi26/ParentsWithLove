@@ -2012,3 +2012,6 @@ body.rp-open { overflow: hidden; }
 .story-body { white-space: pre-line; font-size: 1.08rem; line-height: 1.75; color: var(--navy); }
 .story-note { text-align: center; margin: 0.8rem 0 0; font-size: 0.85rem; color: var(--muted); }
 @media (max-width: 480px) { .story-form .story-go { width: 100%; min-width: 0; } .story-out { padding: 1rem; } }
+.try-studies { border-top: 0 !important; padding-top: 0.2rem !important; }
+.try-studies ul { margin: 0.25rem 0 0; padding-left: 1.2rem; font-weight: 500; }
+.try-studies a { color: var(--green, #2f7a4f); }

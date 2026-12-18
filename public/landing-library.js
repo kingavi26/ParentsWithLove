@@ -259,6 +259,25 @@
           all.textContent = "See all our sources";
           p.appendChild(all);
           bot.appendChild(p);
+          var studies = (result.data.studies || []).filter(function (st) { return st && st.title && /^https:\/\//.test(st.url || ""); });
+          if (studies.length) {
+            var sp = document.createElement("div");
+            sp.className = "try-sources try-studies";
+            var lab = document.createElement("strong");
+            lab.textContent = "\uD83D\uDD2C Research behind this kind of advice:";
+            sp.appendChild(lab);
+            var ul = document.createElement("ul");
+            studies.forEach(function (st) {
+              var li = document.createElement("li");
+              var a = document.createElement("a");
+              a.href = st.url; a.target = "_blank"; a.rel = "noopener";
+              a.textContent = st.title;
+              li.appendChild(a);
+              ul.appendChild(li);
+            });
+            sp.appendChild(ul);
+            bot.appendChild(sp);
+          }
           bot.appendChild(feedbackRow("chat", null));
         })
         .catch(function () {

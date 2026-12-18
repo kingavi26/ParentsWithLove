@@ -155,4 +155,42 @@ function allSources() {
   return Object.values(SOURCES);
 }
 
-module.exports = { sourcesForHints, allSources };
+// Specific research and guidance behind each topic (17 Dec 2026): the same
+// hand-checked papers and pages the question library already cites
+// (copied from public/landing-library.js REFS into research-studies.json).
+// Picked the same deterministic way as the organizations above, from the
+// router's own topic classification; the AI never writes a citation, so a
+// parent is never shown a made-up study. Shown as "research behind this
+// kind of advice", not as a claim that each sentence came from one paper.
+const STUDIES = require("./research-studies.json");
+const MAX_STUDIES = 3;
+const STUDY_RULES = [
+  [/tantrum|meltdown|big feeling|overwhelm|dysregulat|\bemotion|\bcry\b|crying|scream|anger|angry/i, ["gottman", "naming", "tantrum"]],
+  [/anxi|worr|fear|scared|nervous|shy/i, ["space", "gottman"]],
+  [/bed ?time|\bsleep|\bnap\b|night ?time|wakes? up|waking/i, ["mindell", "aasm"]],
+  [/\bscreen|ipad|tablet|\btv\b|video ?game|\bphone|social media|\bmedia\b/i, ["media"]],
+  [/adhd|attention|hyperactiv|impulsiv/i, ["adhd", "abct"]],
+  [/autis|autism|spectrum/i, ["autism", "ndbi"]],
+  [/disab|down syndrome|deaf|hearing|blind|vision|iep|504|special need/i, ["dd", "iep"]],
+  [/discipline|boundary|boundaries|consequence|behavior|misbehav|defian|power struggle|\blimit|hit|bit(e|ing)|sibling/i, ["discipline", "abct"]],
+  [/picky|eating|\bfood|mealtime/i, ["picky"]],
+  [/potty|toilet/i, ["potty"]],
+  [/infant|newborn|\bbaby|safe sleep/i, ["safesleep", "serve"]],
+  [/bully|bullied/i, ["bully"]],
+  [/develop|milestone|talk(ing)? late|speech|language/i, ["actearly", "serve"]],
+  [/praise|motivat|homework|effort/i, ["dweck"]]
+];
+
+function studiesForHints(hints) {
+  const text = (hints || []).filter(Boolean).join(" ");
+  if (!text) return [];
+  const ids = [];
+  for (const [regex, keys] of STUDY_RULES) {
+    if (ids.length >= MAX_STUDIES) break;
+    if (!regex.test(text)) continue;
+    for (const k of keys) if (STUDIES[k] && !ids.includes(k)) ids.push(k);
+  }
+  return ids.slice(0, MAX_STUDIES).map((k) => ({ title: STUDIES[k][0], url: STUDIES[k][1] }));
+}
+
+module.exports = { sourcesForHints, studiesForHints, allSources };
