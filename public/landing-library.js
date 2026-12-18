@@ -236,8 +236,10 @@
     // the visitor comes back to the chatbot page in the same visit.
     function fillAnswer(bot, text, data) {
       bot.innerHTML = renderMarkdown(data.reply);
-      // "Listen" button + event for the out-loud conversation (landing-voice.js).
-      if (window.PWL_VOICE && window.PWL_VOICE.available) {
+      // "Listen" (speaker) button: switched off for now at Shahrokh's request
+      // (18 Dec 2026, it confused parents). Set SHOW_LISTEN to true to bring it back.
+      var SHOW_LISTEN = false;
+      if (SHOW_LISTEN && window.PWL_VOICE && window.PWL_VOICE.available) {
         var lb = document.createElement("button");
         lb.type = "button";
         lb.className = "listen-btn";
