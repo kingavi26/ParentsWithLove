@@ -231,6 +231,10 @@ const ALLOWED_EDITABLE = {
   "privacy-page-heading": { label: "Privacy page heading", maxLen: 60, group: "Privacy page" },
   "privacy-page-updated": { label: "Privacy page \"last updated\" line", maxLen: 150, group: "Privacy page" },
 
+  // Terms page (public/terms.html) — same limited scope as above.
+  "terms-page-heading": { label: "Terms page heading", maxLen: 60, group: "Terms page" },
+  "terms-page-updated": { label: "Terms page \"last updated\" line", maxLen: 150, group: "Terms page" },
+
   // Sources page (public/sources.html) — same limited scope as above.
   "sources-page-heading": { label: "Sources page heading", maxLen: 60, group: "Sources page" },
   "sources-page-updated": { label: "Sources page \"last checked\" line", maxLen: 150, group: "Sources page" },

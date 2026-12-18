@@ -164,6 +164,7 @@ const ALLOWED_EDITABLE = {
   "trust-honest": { label: "\"Not reviewed by a doctor yet\" note", maxLen: 400, group: "Trust" },
   "trust-research-link": { label: "\"See the research\" link", maxLen: 60, group: "Trust" },
   "trust-sources-link": { label: "\"All sources\" link", maxLen: 40, group: "Trust" },
+  "trust-terms-link": { label: "\"Terms of Service\" link", maxLen: 40, group: "Trust" },
   "trust-privacy-link": { label: "\"Privacy policy\" link", maxLen: 40, group: "Trust" },
 
   // Why parents use it
@@ -196,6 +197,17 @@ const ALLOWED_EDITABLE = {
   "mic-hint": { label: "\"Speak in 10 languages\" hint under the chat boxes", maxLen: 150, group: "Try the chatbot" },
   "mic-label": { label: "Microphone button (\"Speak your question\")", maxLen: 40, group: "Try the chatbot" },
   "mic-label-answer": { label: "Microphone button in the practice window", maxLen: 40, group: "Practice a hard talk" },
+  "terms-gate-title": { label: "Title", maxLen: 60, group: "Terms agreement (before the first question)" },
+  "terms-gate-body": { label: "Text", maxLen: 500, group: "Terms agreement (before the first question)" },
+  "terms-gate-emergency": { label: "Emergency line", maxLen: 200, group: "Terms agreement (before the first question)" },
+  "terms-gate-check": { label: "Checkbox text", maxLen: 120, group: "Terms agreement (before the first question)" },
+  "terms-gate-terms-link": { label: "\"Read the Terms\" link", maxLen: 60, group: "Terms agreement (before the first question)" },
+  "terms-gate-sources-link": { label: "\"See all our sources\" link", maxLen: 60, group: "Terms agreement (before the first question)" },
+  "terms-gate-ok": { label: "\"Continue\" button", maxLen: 30, group: "Terms agreement (before the first question)" },
+  "terms-gate-cancel": { label: "\"Not now\" button", maxLen: 30, group: "Terms agreement (before the first question)" },
+  "fb-question": { label: "\"Did this help?\" label", maxLen: 40, group: "Question library" },
+  "fb-thanks": { label: "Thank-you after feedback", maxLen: 80, group: "Question library" },
+  "library-updated": { label: "\"Answers last updated\" line", maxLen: 150, group: "Question library" },
   "try-note": { label: "Privacy and safety note under the box", maxLen: 400, group: "Try the chatbot" },
 
   "brain-mode-title": { label: "\"Understand my child\" mode: title", maxLen: 80, group: "Try the chatbot" },
@@ -346,6 +358,7 @@ const ALLOWED_EDITABLE = {
   // Footer
   "footer-copyright": { label: "Copyright line", maxLen: 80, group: "Footer" },
   "footer-sources-link": { label: "\"Sources\" link", maxLen: 30, group: "Footer" },
+  "footer-terms-link": { label: "\"Terms of Service\" link", maxLen: 40, group: "Footer" },
   "footer-privacy-link": { label: "\"Privacy\" link", maxLen: 30, group: "Footer" },
   "footer-login-link": { label: "\"Already in the beta?\" link", maxLen: 60, group: "Footer" }
 };

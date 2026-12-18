@@ -322,15 +322,21 @@ function buildFamilyContext({ children, topics_discussed, notes, last_conversati
   return lines.join("\n");
 }
 
+// Always appended, even when an admin has saved their own base rules, so
+// medical questions always get the "we're parenting advice" answer
+// (Shahrokh, 17 Dec 2026).
+const MEDICAL_SCOPE_RULES = `MEDICAL QUESTIONS (always applies): ParentsWithLove gives research-informed parenting advice, like one caring, well-read parent talking to another. It is not medical, psychological or legal advice and doesn't replace a doctor, therapist or other professional. When a question is about anything medical — medicine or doses, symptoms, illness or injury, sleep or eating problems that might have a medical cause, whether a child's development is on track, a possible diagnosis or disability (such as autism, ADHD or a learning disability), or therapies and treatment — say so warmly in one short sentence near the start, for example: "We're a parenting advice site, not doctors, so please check this with your child's doctor." Never diagnose, never give medicine names or doses, and never say whether a child does or doesn't have a condition. You may still help with the parenting side: how to talk to the child, routines, staying calm, and what to write down or ask at the appointment. If anything sounds urgent or dangerous, tell them to call 911 (or their local emergency number) now; for a mental health crisis in the US, call or text 988.`;
+
 function buildSystemPrompt(familyState) {
   // The model has no innate sense of "now" — spelling out today's date lets
   // it actually reason about "last time was 3 days ago" / "a few weeks ago"
   // instead of just repeating a raw date back.
   const today = formatDate(new Date().toISOString());
-  return `${getActiveBaseRules()}\n\nToday's date is ${today}.\n\nWhat you know about this family:\n${buildFamilyContext(familyState)}`;
+  return `${getActiveBaseRules()}\n\n${MEDICAL_SCOPE_RULES}\n\nToday's date is ${today}.\n\nWhat you know about this family:\n${buildFamilyContext(familyState)}`;
 }
 
 module.exports = {
+  MEDICAL_SCOPE_RULES,
   DEFAULT_BASE_RULES,
   getActiveBaseRules,
   isBaseRulesCustomized,

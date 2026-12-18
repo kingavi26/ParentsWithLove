@@ -26,6 +26,42 @@
     return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   }
 
+  // "Did this help?" thumbs + "last updated" line (17 Dec 2026). Votes are
+  // anonymous (POST /api/answer-feedback); no question text is sent.
+  var LIBRARY_UPDATED = "December 2026";
+  function editableText(id, fallback) {
+    var el = document.querySelector('[data-editable="' + id + '"]');
+    return el && el.textContent.trim() ? el.textContent.trim() : fallback;
+  }
+  function feedbackRow(kind, ref) {
+    var row = document.createElement("div");
+    row.className = "answer-fb";
+    var q = document.createElement("span");
+    q.textContent = editableText("fb-question", "Did this help?");
+    row.appendChild(q);
+    [[true, "\uD83D\uDC4D", "Yes, this helped"], [false, "\uD83D\uDC4E", "No, this didn't help"]].forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = o[1];
+      b.setAttribute("aria-label", o[2]);
+      b.addEventListener("click", function () {
+        row.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+        b.setAttribute("aria-pressed", "true");
+        fetch("/api/answer-feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ kind: kind, ref: ref == null ? null : String(ref), helpful: o[0] })
+        }).catch(function () {});
+        var t = document.createElement("span");
+        t.className = "answer-fb-thanks";
+        t.textContent = editableText("fb-thanks", "Thank you! This helps us improve the answers.");
+        row.appendChild(t);
+      });
+      row.appendChild(b);
+    });
+    return row;
+  }
+
   function renderMarkdown(md) {
     var out = [];
     var list = null;
@@ -223,6 +259,7 @@
           all.textContent = "See all our sources";
           p.appendChild(all);
           bot.appendChild(p);
+          bot.appendChild(feedbackRow("chat", null));
         })
         .catch(function () {
           tryBtn.disabled = false;
@@ -419,6 +456,11 @@
           p.appendChild(link(o.src, o.kind === "common" ? "Guidance this answer is based on" : "Where this question was asked"));
           box.appendChild(p);
         }
+        var upd = document.createElement("p");
+        upd.className = "library-updated";
+        upd.textContent = "Last updated: " + LIBRARY_UPDATED + (o.reviewed ? "" : " · Not yet reviewed by a doctor");
+        box.appendChild(upd);
+        box.appendChild(feedbackRow("library", o.id));
         d.appendChild(box);
       });
       listEl.appendChild(d);

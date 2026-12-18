@@ -129,6 +129,17 @@ function initDb() {
     -- not just a stored note. No account/email attached — anonymous by
     -- design. Reviewed by an admin in the dashboard's Overview tab, both as
     -- a signal for what topics to add next and to spot bad replies.
+    -- "Did this help?" thumbs on homepage answers (library + chat box).
+    -- Anonymous: no user id, no IP, no question text, just which answer
+    -- and the vote. Added 17 Dec 2026; additive, safe to re-run.
+    CREATE TABLE IF NOT EXISTS answer_feedback (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      kind TEXT NOT NULL,
+      ref TEXT,
+      helpful INTEGER NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
     CREATE TABLE IF NOT EXISTS other_issue_submissions (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       text TEXT NOT NULL,
