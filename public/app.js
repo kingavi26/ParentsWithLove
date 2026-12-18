@@ -1008,11 +1008,13 @@
 
     var detail = document.createElement("div");
     detail.className = "msg-sources";
-    detail.hidden = true;
+    // Shown by default (Shahrokh, 17 Dec 2026): parents should see where
+    // the guidance comes from without having to tap.
+    detail.hidden = false;
 
     var label = document.createElement("span");
     label.className = "msg-sources-label";
-    label.textContent = "Based on: ";
+    label.textContent = "\uD83D\uDCDA This answer is based on guidance from: ";
     detail.appendChild(label);
 
     sources.forEach(function (s, i) {
@@ -1043,19 +1045,6 @@
     allLink.textContent = "See all sources";
     detail.appendChild(allLink);
 
-    var toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "msg-sources-toggle";
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.textContent = "See sources";
-    toggle.addEventListener("click", function () {
-      var expanded = toggle.getAttribute("aria-expanded") === "true";
-      detail.hidden = expanded;
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      toggle.textContent = expanded ? "See sources" : "Hide sources";
-    });
-
-    group.appendChild(toggle);
     group.appendChild(detail);
     chatLog.appendChild(group);
     chatLog.scrollTop = chatLog.scrollHeight;
