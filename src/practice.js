@@ -60,7 +60,8 @@ function parse(body) {
   if (sit === "s_other" && !other) return { error: "Please describe the situation in a few words." };
   const age = Number(body.age);
   if (!AGES.includes(age)) return { error: "Please pick your child's age." };
-  const need = DATA.needs[body.need] ? String(body.need) : "none";
+  // Needs option removed from the page (17 Dec 2026); always "none".
+  const need = "none";
   const lang = LANG_NAMES[body.lang] ? body.lang : "en";
   const raw = Array.isArray(body.turns) ? body.turns.slice(-MAX_TURNS) : [];
   const turns = [];

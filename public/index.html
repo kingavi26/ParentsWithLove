@@ -40,6 +40,7 @@
       <div class="eyebrow-pill"><span class="dot"></span> <span data-editable="hero-eyebrow">Now in beta</span></div>
       <h1><span data-editable="hero-headline-plain">Know what to say, how to say it,</span> <span class="accent-text" data-editable="hero-headline-accent">and when to say it.</span></h1>
       <p class="lang-notice" id="lang-notice" hidden></p>
+      <p class="hero-trust-line" data-editable="hero-trust-line">&#128218; Research-informed answers, with the sources shown on every one.</p>
       <p class="hero-hook" data-editable="hero-hook">Parenting is hard. Finding the right words doesn't have to be.</p>
       <p class="hero-sub" data-editable="hero-lede">Get practical, research-informed parenting guidance from birth to age 18, whenever you need it.</p>
       <div class="hero-actions">
@@ -102,10 +103,13 @@
       <div class="rp-row">
         <label><span data-editable="practice-sit-label">Situation</span> <select id="rp-sit"></select></label>
         <label><span data-editable="practice-age-label">Child's age</span> <select id="rp-age"></select></label>
-        <label><span data-editable="practice-need-label">Child's needs</span> <select id="rp-need"></select></label>
+        <!-- "Child's needs" removed 17 Dec 2026 (Shahrokh): an AI acting like a
+             child with autism, ADHD or Down syndrome hasn't been checked by an
+             expert. Kept as a hidden field so practice.js works unchanged. -->
+        <select id="rp-need" hidden aria-hidden="true" tabindex="-1"></select>
       </div>
       <input id="rp-other" class="rp-other" dir="auto" maxlength="200" placeholder="Describe the situation in a few words" hidden />
-      <p class="rp-note" data-editable="practice-note">The practice child is imagined by AI. With a need chosen, its reactions are informed by research on how children with that need often respond, but every child is different: it's a rehearsal, not a prediction. The coaching afterwards follows the research below. Practice conversations are not saved.</p>
+      <p class="rp-note" data-editable="practice-note">The practice child is imagined by AI. Every child is different: it's a rehearsal, not a prediction. The coaching afterwards follows the research below. Practice conversations are not saved.</p>
       <details class="rp-res"><summary data-editable="practice-res">Research behind this practice</summary><ul id="rp-res-list"></ul></details>
       <div class="rp-log" id="rp-log" dir="auto" aria-live="polite"></div>
       <div class="rp-input-row">
