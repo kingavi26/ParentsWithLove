@@ -22,7 +22,6 @@
         <label class="lang-pick"><span aria-hidden="true">&#127760;</span><span class="sr-only">Language</span>
           <select id="lang-select" aria-label="Language"></select>
         </label>
-        <a class="nav-chess-link" href="/chess/"><span aria-hidden="true">&#9822;</span> <span data-editable="nav-chess-link">Play chess</span></a>
         <a class="nav-login-link" href="/app" data-editable="nav-login-link">Log in</a>
         <a class="nav-cta" href="#hero-email" data-editable="nav-cta">Get beta access</a>
       </div>
@@ -68,6 +67,12 @@
           <button type="submit" class="hero-try-send"><span data-editable="hero-try-send-btn">Ask</span></button>
         </div>
       </form>
+          <div class="try-chips" aria-label="Example questions">
+            <span class="try-chips-label" data-editable="try-chips-label">Or tap a question to try:</span>
+            <button type="button" class="try-chip" data-try-q="My 3-year-old hits when he's angry. What should I do and say?"><span data-editable="try-chip-1">My toddler hits</span></button>
+            <button type="button" class="try-chip" data-try-q="My 14-year-old won't talk to me anymore. How can I reconnect?"><span data-editable="try-chip-2">My teen won't talk to me</span></button>
+            <button type="button" class="try-chip" data-try-q="Bedtime with my 5-year-old turns into a battle every night. What can I do?"><span data-editable="try-chip-3">Bedtime battles</span></button>
+          </div>
           <p class="pwl-mic-hint" data-editable="mic-hint" hidden>&#127908; No need to type: tap <strong>Speak your question</strong> and ask out loud in any of 10 languages. The chatbot will answer you.</p>
 
       <div class="hero-beta">
@@ -119,6 +124,69 @@
   </div>
 
   <div data-reorder-group="landing-sections">
+    <!-- ============ UNDERSTAND YOUR CHILD ============ -->
+    <!-- The "Understand My Child" button switches the on-page chat box
+         (#try-it) into its "what might my child be thinking" mode
+         (data-brain-mode="on", wired in landing-library.js). -->
+    <section class="landing-section understand-section" id="understand" data-reorder-id="understand">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-eyebrow" data-editable="understand-eyebrow">Understand your child</div>
+          <h2 data-editable="understand-heading">Understand What Your Child Might Be Thinking and Feeling</h2>
+          <p class="understand-intro" data-editable="understand-intro">Explore what your child may be thinking, feeling, and needing. Our chatbot draws on child development and psychology research to help you better understand your child's behavior and respond with understanding, patience, and love.</p>
+          <p class="understand-intro" data-editable="understand-intro-note">These are research-informed possibilities, not psychological diagnoses.</p>
+          <p data-editable="understand-subheading">Describe what your child did or said, and their age. Our AI parenting chatbot helps you explore:</p>
+          <div class="section-rule"></div>
+        </div>
+        <ol class="understand-list">
+          <li><span class="understand-num" aria-hidden="true">1</span> <span data-editable="understand-1">What your child might be thinking</span></li>
+          <li><span class="understand-num" aria-hidden="true">2</span> <span data-editable="understand-2">What your child might be feeling</span></li>
+          <li><span class="understand-num" aria-hidden="true">3</span> <span data-editable="understand-3">What your child might need</span></li>
+          <li><span class="understand-num" aria-hidden="true">4</span> <span data-editable="understand-4">What you can do</span></li>
+          <li><span class="understand-num" aria-hidden="true">5</span> <span data-editable="understand-5">What you can say</span></li>
+        </ol>
+        <div class="understand-cta">
+          <a class="hero-ask-btn understand-btn" href="#try-it" data-brain-mode="on"><span aria-hidden="true">&#129504;</span>&nbsp;<span data-editable="understand-btn">Understand My Child</span></a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ BEDTIME STORY FOR A HARD MOMENT ============ -->
+    <section class="landing-section is-tinted help-story-section" id="help-story" data-reorder-id="help-story">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-eyebrow" data-editable="story-eyebrow">Bedtime story</div>
+          <h2 data-editable="story-heading">A Bedtime Story for a Hard Moment</h2>
+          <p data-editable="story-subheading">Pick what your child is going through. You'll get a short, gentle bedtime story where a character feels the same thing and finds a calm way through it. Read it together tonight.</p>
+          <div class="section-rule"></div>
+        </div>
+        <form class="story-form" id="story-form">
+          <label><span data-editable="story-topic-label">What should the story help with?</span>
+            <select id="story-topic">
+              <option value="dark">Scared of the dark</option>
+              <option value="baby">A new baby is coming</option>
+              <option value="school">Starting school</option>
+              <option value="moving">Moving to a new home</option>
+              <option value="anger">Big angry feelings</option>
+              <option value="own_bed">Sleeping in their own bed</option>
+              <option value="two_homes">Two homes (divorce)</option>
+              <option value="pet">Missing a pet who died</option>
+              <option value="doctor">Nervous about the doctor or dentist</option>
+              <option value="sharing">Sharing and being kind</option>
+            </select>
+          </label>
+          <label><span data-editable="story-age-label">Child's age</span>
+            <select id="story-age">
+              <option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+          </label>
+          <button type="submit" class="hero-ask-btn story-go"><span aria-hidden="true">&#127769;</span>&nbsp;<span data-editable="story-btn">Make the story</span></button>
+        </form>
+        <div class="story-out" id="story-out" aria-live="polite" hidden></div>
+        <p class="story-note" data-editable="story-note">Stories are written by AI and aren't saved. Please read it yourself first.</p>
+      </div>
+    </section>
 
     <!-- ============ TRY THE CHATBOT (from the ParentsWithLove.com artifact) ============ -->
     <!-- Public, no login: posts to /api/other-issue, the same rate-limited
@@ -199,32 +267,6 @@
       </div>
     </section>
 
-    <!-- ============ UNDERSTAND YOUR CHILD ============ -->
-    <!-- The "Understand My Child" button switches the on-page chat box
-         (#try-it) into its "what might my child be thinking" mode
-         (data-brain-mode="on", wired in landing-library.js). -->
-    <section class="landing-section understand-section" id="understand" data-reorder-id="understand">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-eyebrow" data-editable="understand-eyebrow">Understand your child</div>
-          <h2 data-editable="understand-heading">Understand What Your Child Might Be Thinking and Feeling</h2>
-          <p class="understand-intro" data-editable="understand-intro">Explore what your child may be thinking, feeling, and needing. Our chatbot draws on child development and psychology research to help you better understand your child's behavior and respond with understanding, patience, and love.</p>
-          <p class="understand-intro" data-editable="understand-intro-note">These are research-informed possibilities, not psychological diagnoses.</p>
-          <p data-editable="understand-subheading">Describe what your child did or said, and their age. Our AI parenting chatbot helps you explore:</p>
-          <div class="section-rule"></div>
-        </div>
-        <ol class="understand-list">
-          <li><span class="understand-num" aria-hidden="true">1</span> <span data-editable="understand-1">What your child might be thinking</span></li>
-          <li><span class="understand-num" aria-hidden="true">2</span> <span data-editable="understand-2">What your child might be feeling</span></li>
-          <li><span class="understand-num" aria-hidden="true">3</span> <span data-editable="understand-3">What your child might need</span></li>
-          <li><span class="understand-num" aria-hidden="true">4</span> <span data-editable="understand-4">What you can do</span></li>
-          <li><span class="understand-num" aria-hidden="true">5</span> <span data-editable="understand-5">What you can say</span></li>
-        </ol>
-        <div class="understand-cta">
-          <a class="hero-ask-btn understand-btn" href="#try-it" data-brain-mode="on"><span aria-hidden="true">&#129504;</span>&nbsp;<span data-editable="understand-btn">Understand My Child</span></a>
-        </div>
-      </div>
-    </section>
 
     <!-- ============ TRUST: short credibility summary near the top ============ -->
     <section class="landing-section is-tinted trust-section" id="trust" data-reorder-id="trust">
@@ -914,6 +956,7 @@
   <script src="/landing-i18n.js"></script>
   <script src="/practice.js"></script>
   <script src="/landing-mic.js"></script>
+  <script src="/landing-extras.js"></script>
   <script src="/landing.js"></script>
   <script src="/landing-library.js"></script>
   <script src="/landing-design.js"></script>
