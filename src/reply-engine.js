@@ -1,4 +1,4 @@
-const { buildSystemPrompt, getActiveBaseRules } = require("./prompt");
+const { buildSystemPrompt, getActiveBaseRules, MEDICAL_SCOPE_RULES } = require("./prompt");
 const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-guard");
 const { sourcesForHints } = require("./research-sources");
 
@@ -277,6 +277,8 @@ Compare the parent's original message, the router analysis, and the proposed ans
 PWL7 MASTER FRAMEWORK:
 """
 ${getActiveBaseRules()}
+
+${MEDICAL_SCOPE_RULES}
 """
 
 ROUTER ANALYSIS FOR THIS MESSAGE:

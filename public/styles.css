@@ -2516,3 +2516,5 @@ body.modal-open { overflow: hidden; }
   .tool-go { width: 100%; }
   #tool-breathe .tool-go { width: 100%; }
 }
+.auth-terms-note { margin: 0.6rem 0 0; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+.auth-terms-note a { color: inherit; text-decoration: underline; }

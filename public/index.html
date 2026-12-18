@@ -176,6 +176,8 @@
           <div class="section-eyebrow" data-editable="library-eyebrow">Question library</div>
           <h2 data-editable="library-heading-356">356 Real Parenting Questions. Practical, Research-Informed Answers.</h2>
           <p data-editable="library-subheading-356">Prefer not to use the chatbot? You don't have to. Browse by category or search 356 ready answers to questions real parents asked, from birth to age 18. Your search stays on your device and isn't sent to us.</p>
+          <p class="library-updated-head" data-editable="library-updated">Answers last updated December 2026. Written by AI from child-development research; not yet reviewed by a doctor.</p>
+          <span hidden data-editable="fb-question">Did this help?</span><span hidden data-editable="fb-thanks">Thank you! This helps us improve the answers.</span>
           <div class="section-rule"></div>
         </div>
         <h3 class="library-subhead" id="library-cats-h" data-editable="library-cats-heading">Browse by category</h3>
@@ -248,7 +250,7 @@
           </ul>
         </div>
         <p class="trust-honest" data-editable="trust-honest">Answers are written by AI and checked by AI against expert guidance. No doctor or child-development professional has reviewed them yet, and they don't replace a pediatrician, psychologist or other qualified professional.</p>
-        <p class="trust-links"><a href="#research" data-editable="trust-research-link">See the research behind it</a> · <a href="/sources.html" data-editable="trust-sources-link">All sources</a> · <a href="/privacy.html" data-editable="trust-privacy-link">Privacy policy</a></p>
+        <p class="trust-links"><a href="#research" data-editable="trust-research-link">See the research behind it</a> · <a href="/sources.html" data-editable="trust-sources-link">All sources</a> · <a href="/privacy.html" data-editable="trust-privacy-link">Privacy policy</a> · <a href="/terms.html" data-editable="trust-terms-link">Terms of Service</a></p>
       </div>
     </section>
 
@@ -867,6 +869,7 @@
     <div class="footer-links">
       <a href="/sources.html" data-editable="footer-sources-link">Sources</a>
       <a href="/privacy.html" data-editable="footer-privacy-link">Privacy</a>
+      <a href="/terms.html" data-editable="footer-terms-link">Terms of Service</a>
       <a href="/app" data-editable="footer-login-link">Already in the beta? Log in &rarr;</a>
     </div>
   </footer>
@@ -891,6 +894,23 @@
     </div>
   </dialog>
 
+  <!-- One-time agreement before a visitor's first question or practice
+       (landing-terms.js). Remembered in this browser. -->
+  <div class="rp-overlay terms-gate" id="terms-gate" role="dialog" aria-modal="true" aria-labelledby="terms-gate-title" hidden>
+    <div class="rp-panel terms-gate-panel">
+      <h2 id="terms-gate-title" data-editable="terms-gate-title">Before you ask</h2>
+      <p data-editable="terms-gate-body">Parents with Love is a research-informed parenting advice chatbot. Its AI answers are ideas for you to consider. They are not medical or psychological advice and don't replace your child's doctor, a therapist or other professional. You make the decisions for your family.</p>
+      <p class="crisis-988" data-editable="terms-gate-emergency">In an emergency, call 911. In the US, for a mental health crisis, call or text 988.</p>
+      <label class="terms-gate-agree"><input type="checkbox" id="terms-gate-check" /> <span data-editable="terms-gate-check">I understand and agree to the Terms of Service.</span></label>
+      <p class="terms-gate-links"><a href="/terms.html" target="_blank" rel="noopener" data-editable="terms-gate-terms-link">Read the Terms of Service</a> · <a href="/sources.html" target="_blank" rel="noopener" data-editable="terms-gate-sources-link">See all our sources</a></p>
+      <div class="rp-btns">
+        <button type="button" class="rp-go" id="terms-gate-ok" disabled><span data-editable="terms-gate-ok">Continue</span></button>
+        <button type="button" class="rp-fb" id="terms-gate-cancel"><span data-editable="terms-gate-cancel">Not now</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/landing-terms.js"></script>
   <script src="/landing-i18n.js"></script>
   <script src="/practice.js"></script>
   <script src="/landing-mic.js"></script>
