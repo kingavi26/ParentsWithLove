@@ -254,6 +254,8 @@ const ALLOWED_EDITABLE = {
   "ha-school_age-range": { label: "Home age button: School age ages", maxLen: 16, group: "Home: by age" },
   "ha-teen": { label: "Home age button: Teens", maxLen: 24, group: "Home: by age" },
   "ha-teen-range": { label: "Home age button: Teens ages", maxLen: 16, group: "Home: by age" },
+  "chat-mode-ask": { label: "Chatbot page: Ask a Question switch", maxLen: 30, group: "Chatbot page" },
+  "chat-mode-understand": { label: "Chatbot page: Understand My Child switch", maxLen: 30, group: "Chatbot page" },
   "pnav-home": { label: "Menu: Home", maxLen: 40, group: "Page menu" },
   "pnav-home-short": { label: "Menu on phones: Home", maxLen: 20, group: "Page menu" },
   "pnav-chat-short": { label: "Menu on phones: AI Parenting Chatbot", maxLen: 20, group: "Page menu" },
