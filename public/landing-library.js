@@ -313,8 +313,7 @@
     ["family_changes", "Family changes"],
     ["teens", "Teens"],
     ["adhd", "ADHD"],
-    ["autism", "Autism"],
-    ["disability", "Disabilities and special needs"]
+    ["autism", "Autism"]
   ];
   var AGES = [
     ["", "All ages"],
