@@ -183,6 +183,7 @@
       }
     });
 
+    var tryHistory = []; // this visit only; lets an out-loud conversation go back and forth
     tryForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var text = (tryText.value || "").trim();
@@ -209,7 +210,8 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          text: ((window.PWL_LANG_PREFIX ? window.PWL_LANG_PREFIX() : "") + (brainMode ? BRAIN_PREFIX + text : text)).slice(0, 1000)
+          text: ((window.PWL_LANG_PREFIX ? window.PWL_LANG_PREFIX() : "") + (brainMode ? BRAIN_PREFIX + text : text)).slice(0, 1000),
+          history: tryHistory.slice(-6)
         })
       })
         .then(function (res) {
@@ -222,6 +224,7 @@
             bot.remove();
             me.remove();
             tryText.value = text;
+            document.dispatchEvent(new CustomEvent("pwl:answer-failed"));
             if (tryFeedback) {
               tryFeedback.textContent = (result.data && result.data.error) ||
                 "Sorry, we couldn't answer that right now. Please try again in a little while.";
@@ -230,6 +233,20 @@
             return;
           }
           bot.innerHTML = renderMarkdown(result.data.reply);
+          tryHistory.push({ role: "user", content: text }, { role: "assistant", content: String(result.data.reply).slice(0, 1500) });
+          if (tryHistory.length > 12) tryHistory = tryHistory.slice(-12);
+          // "Listen" button + event for the out-loud conversation (landing-voice.js).
+          if (window.PWL_VOICE && window.PWL_VOICE.available) {
+            var lb = document.createElement("button");
+            lb.type = "button";
+            lb.className = "listen-btn";
+            lb.textContent = "\uD83D\uDD0A Listen";
+            lb.setAttribute("aria-label", "Listen to this answer");
+            var replyText = String(result.data.reply);
+            lb.addEventListener("click", function () { window.PWL_VOICE.speak(replyText, lb); });
+            bot.appendChild(lb);
+          }
+          document.dispatchEvent(new CustomEvent("pwl:answer", { detail: { text: String(result.data.reply) } }));
           if (follow) me.scrollIntoView({ block: "start" });
           // "This answer is based on guidance from ...": real organization
           // links picked by the server from a fixed, hand-checked list

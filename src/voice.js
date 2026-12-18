@@ -29,7 +29,7 @@ function extFromMimeType(mimeType) {
   return "webm";
 }
 
-async function transcribeAudio(buffer, mimeType) {
+async function transcribeAudio(buffer, mimeType, language) {
   if (!client) {
     const err = new Error("Voice input needs a real OpenAI connection.");
     err.code = "NO_KEY";
@@ -48,7 +48,9 @@ async function transcribeAudio(buffer, mimeType) {
     // (UI copy, index.html's lang="en", GPT's reply, TTS voice) is
     // English-only, so pin transcription to English rather than trusting
     // auto-detection.
-    language: process.env.TRANSCRIBE_LANGUAGE || "en"
+    // The homepage passes the visitor's chosen language (17 Dec 2026), so
+    // "speak in any of 10 languages" actually works there.
+    language: language || process.env.TRANSCRIBE_LANGUAGE || "en"
   });
   return result.text;
 }

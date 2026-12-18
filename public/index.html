@@ -65,10 +65,12 @@
           <h2 class="keep-going-title" data-editable="keep-going-heading">Every Child Is Different. Keep the Conversation Going.</h2>
           <p class="keep-going-text" data-editable="keep-going-body">If the first suggestion doesn't work, come back and tell us what happened. Together, we can explore different ways to understand and support your child.</p>
           <a class="keep-going-cta" href="/app"><span aria-hidden="true">&#128172;</span> <span data-editable="keep-going-cta-ai">Continue with Our AI Parenting Chatbot</span></a>
+          <button type="button" class="voice-start-btn voice-start-light" data-voice-start="chat" hidden><span aria-hidden="true">&#127897;&#65039;</span> <span data-editable="voice-talk-btn">Talk with the chatbot out loud</span></button>
           <p class="keep-going-ai-note" data-editable="keep-going-ai-note">You'll be chatting with an AI, not a human professional. It doesn't replace your child's doctor, a psychologist or another qualified professional.</p>
           <p class="crisis-988 crisis-988-light" data-editable="crisis-988">In the US, if your child or you are in crisis or thinking about suicide, call or text 988 (Suicide and Crisis Lifeline), any time, day or night.</p>
         </div>
         <div class="rpwrap">
+          <button type="button" class="voice-start-btn voice-start-purple" data-voice-start="practice" hidden><span aria-hidden="true">&#127897;&#65039;</span> <span data-editable="voice-practice-btn">Practice out loud</span></button>
           <button type="button" class="rptop" id="rp-open" aria-haspopup="dialog"><span aria-hidden="true">&#127917;</span>&nbsp;<span data-editable="practice-btn">Practice a hard talk with your child, before the real one</span></button>
           <p class="rptopP" data-editable="practice-btn-desc">The chatbot acts like your child. You practice what to say before the real talk. At the end, an AI child-development research agent reviews your answers, gives you a rating, and corrects your answers with better words to say.</p>
         </div>
@@ -270,7 +272,8 @@
             <button type="button" class="try-example" data-editable="try-ex6">My teenager lied to me. How do I handle it without pushing her away?</button>
           </div>
           <div class="try-log" id="try-log" aria-live="polite"></div>
-          <form class="try-form" id="try-form">
+          <button type="button" class="voice-start-btn" data-voice-start="chat" hidden><span aria-hidden="true">&#127897;&#65039;</span> <span data-editable="voice-talk-btn">Talk with the chatbot out loud</span></button>
+            <form class="try-form" id="try-form">
             <label class="sr-only" for="try-text">Your question</label>
             <div class="pwl-mic-box">
               <textarea id="try-text" rows="2" maxlength="1000" dir="auto" placeholder="Ask about your child…"></textarea>
@@ -982,6 +985,12 @@
     </div>
   </dialog>
 
+  <!-- Out-loud conversation status bar (landing-voice.js) -->
+  <div class="voice-bar" id="voice-bar" role="status" aria-live="polite" hidden>
+    <span id="voice-bar-text"></span>
+    <button type="button" id="voice-bar-end" data-editable="voice-end-btn">End</button>
+  </div>
+
   <!-- One-time agreement before a visitor's first question or practice
        (landing-terms.js). Remembered in this browser. -->
   <div class="rp-overlay terms-gate" id="terms-gate" role="dialog" aria-modal="true" aria-labelledby="terms-gate-title" hidden>
@@ -1003,6 +1012,7 @@
   <script src="/practice.js"></script>
   <script src="/landing-mic.js"></script>
   <script src="/landing-extras.js"></script>
+  <script src="/landing-voice.js"></script>
   <script src="/landing.js"></script>
   <script src="/landing-library.js"></script>
   <script src="/landing-design.js"></script>

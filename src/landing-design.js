@@ -243,6 +243,9 @@ const ALLOWED_EDITABLE = {
   "stage-5-label-h": { label: "Ages 13–18 heading", maxLen: 40, group: "Is this normal? (stages)" },
   "stage-5-feel": { label: "Ages 13–18: what most children feel", maxLen: 400, group: "Is this normal? (stages)" },
   "stage-5-help": { label: "Ages 13–18: what usually helps", maxLen: 400, group: "Is this normal? (stages)" },
+  "voice-talk-btn": { label: "\"Talk with the chatbot out loud\" button", maxLen: 60, group: "Try the chatbot" },
+  "voice-practice-btn": { label: "\"Practice out loud\" button", maxLen: 40, group: "Practice a hard talk" },
+  "voice-end-btn": { label: "\"End\" button on the voice bar", maxLen: 20, group: "Try the chatbot" },
   "try-note": { label: "Privacy and safety note under the box", maxLen: 400, group: "Try the chatbot" },
 
   "brain-mode-title": { label: "\"Understand my child\" mode: title", maxLen: 80, group: "Try the chatbot" },

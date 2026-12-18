@@ -2037,3 +2037,31 @@ body.rp-open { overflow: hidden; }
 .stage-note { max-width: 760px; margin: 0.9rem auto 0; text-align: center; font-size: 0.88rem; color: var(--muted); }
 .hero-actions .hero-try-form, .hero-actions .try-chips { width: 100%; max-width: none; }
 .hero-trust-line { margin: 0 0 0.5rem; display: inline-block; background: rgba(0, 0, 0, 0.35); color: #fff; font-weight: 700; font-size: 0.98rem; padding: 6px 12px; border-radius: 999px; }
+
+/* Out-loud conversation (17 Dec 2026) */
+.voice-start-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+  font: 700 0.98rem var(--font-body); min-height: 46px; padding: 8px 16px; border-radius: 999px;
+  background: #e6f4f2; color: #11625d; border: 2px solid #1f8a83;
+}
+.voice-start-btn[hidden] { display: none; }
+.voice-start-btn:hover { background: #d3ece8; }
+.voice-start-light { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: #fff; align-self: stretch; }
+.voice-start-light:hover { background: rgba(255, 255, 255, 0.24); }
+.voice-start-purple { background: #f3ecfb; color: #4a2380; border-color: #6a35b0; }
+.voice-start-purple:hover { background: #e9ddf7; }
+.try-chat .voice-start-btn, #try-it .voice-start-btn { margin-bottom: 0.6rem; }
+.listen-btn {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 0.5rem; cursor: pointer;
+  font: 700 0.88rem var(--font-body); color: #11625d; background: #e6f4f2; border: 1px solid #1f8a83; border-radius: 999px; padding: 4px 12px; min-height: 36px;
+}
+.listen-btn.is-playing { background: #1f8a83; color: #fff; }
+.voice-bar {
+  position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1100;
+  display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px); width: max-content;
+  background: #11625d; color: #fff; padding: 10px 12px 10px 16px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  font-weight: 700; font-size: 0.95rem;
+}
+.voice-bar[hidden] { display: none; }
+.voice-bar button { font: 700 0.9rem var(--font-body); background: #fff; color: #11625d; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer; flex: none; }
+@media (max-width: 480px) { .voice-bar { border-radius: 16px; width: calc(100vw - 24px); } }

@@ -40,7 +40,8 @@
     btn.disabled = true;
     var oldPh = box.getAttribute("placeholder");
     box.setAttribute("placeholder", "Listening to what you said…");
-    fetch("/api/voice/transcribe-public", {
+    var langSel = document.getElementById("lang-select");
+    fetch("/api/voice/transcribe-public?lang=" + encodeURIComponent((langSel && langSel.value) || "en"), {
       method: "POST",
       headers: { "Content-Type": blob.type || "audio/webm" },
       body: blob
