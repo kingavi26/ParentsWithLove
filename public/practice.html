@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Practice Parenting — Parents with Love</title>
+  <meta name="description" content="Rehearse a hard conversation with your child, by typing or out loud, and get feedback with better words to say." />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="stylesheet" href="/landing.css" />
+  <meta name="theme-color" content="#1f3552" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+</head>
+<body>
+
+  <div class="wrap">
+    <nav class="landing-nav">
+      <a class="brand-lockup" href="/" aria-label="Parents with Love home">
+        <div class="brand-wordmark"><span data-editable="brand-parents">Parents</span><span class="brand-with" data-editable="brand-with">with</span><span class="brand-love" data-editable="brand-love">Love</span></div>
+        <span class="beta-pill" data-editable="beta-pill">Beta</span>
+      </a>
+      <div class="nav-right">
+        <label class="lang-pick"><span aria-hidden="true">&#127760;</span><span class="sr-only">Language</span>
+          <select id="lang-select" aria-label="Language"></select>
+        </label>
+        <a class="nav-login-link" href="/app" data-editable="nav-login-link">Log in</a>
+        <a class="nav-cta" href="/chat#beta" data-editable="nav-cta">Get beta access</a>
+      </div>
+    </nav>
+  </div>
+  <nav class="page-nav" aria-label="Site sections">
+    <div class="page-nav-inner">
+      <a href="/"><span data-editable="pnav-home">Home</span></a>
+      <a href="/chat"><span data-editable="pnav-chat">AI Parenting Chatbot</span></a>
+      <a href="/library"><span data-editable="pnav-library">Question Library</span></a>
+      <a href="/understand"><span data-editable="pnav-understand">Understand Your Child</span></a>
+      <a href="/practice" aria-current="page"><span data-editable="pnav-practice">Practice Parenting</span></a>
+      <a href="/stories"><span data-editable="pnav-stories">Bedtime Stories</span></a>
+      <a href="/research"><span data-editable="pnav-research">Research & Trust</span></a>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="wrap">
+      <div class="section-eyebrow" data-editable="ph-practice-eyebrow">Practice Parenting</div>
+      <h1 data-editable="ph-practice-title">Practice a Hard Talk Before the Real One</h1>
+      <p data-editable="ph-practice-sub">Rehearse a difficult conversation with an AI playing your child, then get gentle, research-informed feedback.</p>
+    </div>
+  </header>
+  <section class="landing-section practice-section" id="practice">
+    <div class="wrap">
+      <div class="practice-intro">
+        <div class="rpwrap">
+          <button type="button" class="voice-start-btn voice-start-purple" data-voice-start="practice" hidden><span class="voice-mic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></span> <span data-editable="voice-practice-btn">Practice out loud</span></button>
+          <button type="button" class="rptop" id="rp-open" aria-haspopup="dialog"><span aria-hidden="true">&#127917;</span>&nbsp;<span data-editable="practice-btn">Practice a hard talk with your child, before the real one</span></button>
+          <p class="rptopP" data-editable="practice-btn-desc">The chatbot acts like your child. You practice what to say before the real talk. At the end, an AI child-development research agent reviews your answers, gives you a rating, and corrects your answers with better words to say.</p>
+        </div>
+      </div>
+      <ol class="practice-steps">
+        <li><strong data-editable="pp-step-1-title">Pick the situation</strong> <span data-editable="pp-step-1">and your child's age.</span></li>
+        <li><strong data-editable="pp-step-2-title">Talk it through</strong> <span data-editable="pp-step-2">by typing or out loud. The AI plays your child.</span></li>
+        <li><strong data-editable="pp-step-3-title">Get feedback</strong> <span data-editable="pp-step-3">with a rating and better words to say.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="wrap landing-footer">
+    <span data-editable="footer-copyright">&copy; 3DWDS &mdash; Parents with Love</span>
+    <span>Live test &middot; 14 Dec 2026</span>
+    <div class="footer-links">
+      <a href="/sources.html" data-editable="footer-sources-link">Sources</a>
+      <a href="/privacy.html" data-editable="footer-privacy-link">Privacy</a>
+      <a href="/terms.html" data-editable="footer-terms-link">Terms of Service</a>
+      <a href="/app" data-editable="footer-login-link">Already in the beta? Log in &rarr;</a>
+    </div>
+  </footer>
+
+  <!-- ============ PRACTICE A HARD TALK (opened by the purple hero button) ============
+       Ported from the ParentsWithLove.com Claude preview. The AI plays the
+       child; "Finish and get feedback" gets a rating and better words.
+       Talks to /api/practice/* (src/routes/practice.js). Nothing is saved. -->
+  <div class="rp-overlay" id="rp-dialog" role="dialog" aria-modal="true" aria-labelledby="rp-title" hidden>
+    <div class="rp-panel">
+      <div class="rp-head">
+        <h2 id="rp-title"><span aria-hidden="true">&#127917;</span> <span data-editable="practice-title">Practice a hard talk</span></h2>
+        <button type="button" class="rp-close" id="rp-close" aria-label="Close">&times;</button>
+      </div>
+      <p class="rp-hint" data-editable="practice-hint">Rehearse before the real conversation. The chatbot plays your child, then gives you gentle feedback.</p>
+      <div class="rp-row">
+        <label><span data-editable="practice-sit-label">Situation</span> <select id="rp-sit"></select></label>
+        <label><span data-editable="practice-age-label">Child's age</span> <select id="rp-age"></select></label>
+        <!-- "Child's needs" removed 17 Dec 2026 (Shahrokh): an AI acting like a
+             child with autism, ADHD or Down syndrome hasn't been checked by an
+             expert. Kept as a hidden field so practice.js works unchanged. -->
+        <select id="rp-need" hidden aria-hidden="true" tabindex="-1"></select>
+      </div>
+      <input id="rp-other" class="rp-other" dir="auto" maxlength="200" placeholder="Describe the situation in a few words" hidden />
+      <p class="rp-note" data-editable="practice-note">The practice child is imagined by AI. Every child is different: it's a rehearsal, not a prediction. The coaching afterwards follows the research below. Practice conversations are not saved.</p>
+      <details class="rp-res"><summary data-editable="practice-res">Research behind this practice</summary><ul id="rp-res-list"></ul></details>
+      <div class="rp-log" id="rp-log" dir="auto" aria-live="polite"></div>
+      <div class="rp-input-row">
+        <div class="pwl-mic-box">
+          <textarea id="rp-in" rows="2" dir="auto" maxlength="600" placeholder="What would you say to your child?" hidden></textarea>
+          <button type="button" class="pwl-mic" data-mic-for="rp-in" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg><span data-editable="mic-label-answer">Speak your answer</span></button>
+        </div>
+      </div>
+      <div class="rp-btns">
+        <button type="button" class="rp-go" id="rp-go"><span data-editable="practice-start">Start practice</span></button>
+        <button type="button" class="rp-fb" id="rp-fb" hidden><span data-editable="practice-fb">Finish and get feedback</span></button>
+      </div>
+      <p class="rp-ai" data-editable="practice-ai-note">You're practicing with an AI, not a human professional. In an emergency, call 911 or your local emergency number.</p>
+      <p class="crisis-988" data-editable="crisis-988">In the US, if your child or you are in crisis or thinking about suicide, call or text 988 (Suicide and Crisis Lifeline), any time, day or night.</p>
+    </div>
+  </div>
+
+  <!-- Out-loud conversation status bar (landing-voice.js) -->
+  <div class="voice-bar" id="voice-bar" role="status" aria-live="polite" hidden>
+    <span id="voice-bar-text"></span>
+    <button type="button" id="voice-bar-end" data-editable="voice-end-btn">End</button>
+  </div>
+
+  <!-- One-time agreement before a visitor's first question or practice
+       (landing-terms.js). Remembered in this browser. -->
+  <div class="rp-overlay terms-gate" id="terms-gate" role="dialog" aria-modal="true" aria-labelledby="terms-gate-title" hidden>
+    <div class="rp-panel terms-gate-panel">
+      <h2 id="terms-gate-title" data-editable="terms-gate-title">Before you ask</h2>
+      <p data-editable="terms-gate-body">Parents with Love is a research-informed parenting advice chatbot. Its AI answers are ideas for you to consider. They are not medical or psychological advice and don't replace your child's doctor, a therapist or other professional. You make the decisions for your family.</p>
+      <p class="crisis-988" data-editable="terms-gate-emergency">In an emergency, call 911. In the US, for a mental health crisis, call or text 988.</p>
+      <label class="terms-gate-agree"><input type="checkbox" id="terms-gate-check" /> <span data-editable="terms-gate-check">I understand and agree to the Terms of Service.</span></label>
+      <p class="terms-gate-links"><a href="/terms.html" target="_blank" rel="noopener" data-editable="terms-gate-terms-link">Read the Terms of Service</a> · <a href="/sources.html" target="_blank" rel="noopener" data-editable="terms-gate-sources-link">See all our sources</a></p>
+      <div class="rp-btns">
+        <button type="button" class="rp-go" id="terms-gate-ok" disabled><span data-editable="terms-gate-ok">Continue</span></button>
+        <button type="button" class="rp-fb" id="terms-gate-cancel"><span data-editable="terms-gate-cancel">Not now</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/landing-terms.js"></script>
+  <script src="/landing-i18n.js"></script>
+  <script src="/practice.js"></script>
+  <script src="/landing-mic.js"></script>
+  <script src="/landing-extras.js"></script>
+  <script src="/landing-voice.js"></script>
+  <script src="/landing.js"></script>
+  <script src="/landing-library.js"></script>
+  <script src="/landing-design.js"></script>
+</body>
+</html>
