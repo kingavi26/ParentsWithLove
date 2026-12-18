@@ -1965,3 +1965,6 @@ body.rp-open { overflow: hidden; }
 .pwl-mic-hint[hidden] { display: none; }
 .pwl-mic-box .pwl-mic[hidden], .pwl-mic-box .pwl-mic.pwl-mic-off { display: none; }
 .pwl-mic-box:has(.pwl-mic[hidden]) textarea { padding-bottom: 0.6rem !important; }
+/* Sources line under each chat answer (17 Dec 2026): visible, with links */
+.try-sources { font-size: 0.88rem !important; color: var(--navy) !important; font-weight: 600; line-height: 1.5; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+.try-sources a { color: var(--green, #2f7a4f); }

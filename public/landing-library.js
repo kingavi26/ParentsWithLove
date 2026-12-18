@@ -195,17 +195,34 @@
           }
           bot.innerHTML = renderMarkdown(result.data.reply);
           if (follow) me.scrollIntoView({ block: "start" });
+          // "This answer is based on guidance from ...": real organization
+          // links picked by the server from a fixed, hand-checked list
+          // (src/research-sources.js), never written by the AI, so a parent
+          // is never shown a made-up study.
           var sources = result.data.sources || [];
-          if (sources.length) {
-            var p = document.createElement("p");
-            p.className = "try-sources";
-            var seen = {};
-            p.textContent = "Grounded in: " + sources
-              .map(function (s) { return s.org; })
-              .filter(function (o) { if (!o || seen[o]) return false; seen[o] = true; return true; })
-              .join(", ");
-            bot.appendChild(p);
-          }
+          var p = document.createElement("p");
+          p.className = "try-sources";
+          var seen = {};
+          var uniq = sources.filter(function (s) {
+            if (!s || !s.org || !/^https:\/\//.test(s.url || "") || seen[s.org]) return false;
+            seen[s.org] = true; return true;
+          });
+          p.appendChild(document.createTextNode(uniq.length
+            ? "\uD83D\uDCDA This answer is based on guidance from: "
+            : "\uD83D\uDCDA This answer is based on general child-development research. "));
+          uniq.forEach(function (s, i) {
+            if (i) p.appendChild(document.createTextNode(", "));
+            var a = document.createElement("a");
+            a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+            a.textContent = s.org;
+            p.appendChild(a);
+          });
+          if (uniq.length) p.appendChild(document.createTextNode(". "));
+          var all = document.createElement("a");
+          all.href = "/sources.html"; all.target = "_blank"; all.rel = "noopener";
+          all.textContent = "See all our sources";
+          p.appendChild(all);
+          bot.appendChild(p);
         })
         .catch(function () {
           tryBtn.disabled = false;
