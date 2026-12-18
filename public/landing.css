@@ -2161,3 +2161,20 @@ body.rp-open { overflow: hidden; }
 @media (max-width: 720px) {
   .page-nav { position: static; }
 }
+
+/* Home: "Find help by your child's age" row (familiar layout from big parenting sites) */
+.home-ages-section { padding: 2rem 0 0.5rem; }
+.home-ages-heading { text-align: center; font-size: 1.35rem; margin: 0 0 0.9rem; color: var(--navy); }
+.home-ages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; max-width: 900px; margin: 0 auto; }
+.home-age { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; padding: 10px 8px; background: #fff; border: 2px solid #1f8a83; border-radius: 14px; text-decoration: none; color: var(--navy); text-align: center; transition: background 0.12s ease; }
+.home-age:hover { background: #e6f4f2; }
+.home-age:focus-visible { outline: 3px solid #f2b51c; outline-offset: 2px; }
+.home-age-name { font-weight: 800; font-size: 1rem; }
+.home-age-range { font-size: 0.85rem; color: #1f6f69; }
+@media (max-width: 720px) {
+  .home-ages { display: flex; flex-wrap: wrap; justify-content: center; }
+  .home-age { flex: 0 0 calc((100% - 20px) / 3); }
+}
+@media (max-width: 380px) {
+  .home-age { flex-basis: calc((100% - 10px) / 2); }
+}
