@@ -90,8 +90,6 @@ const ALLOWED_EDITABLE = {
   "hero-eyebrow": { label: "\"Now in beta\" eyebrow", maxLen: 40, group: "Hero" },
   "hero-headline-plain": { label: "Headline (first part)", maxLen: 80, group: "Hero" },
   "hero-headline-accent": { label: "Headline (highlighted part)", maxLen: 80, group: "Hero" },
-  "hero-hook": { label: "Hook line under the headline", maxLen: 150, group: "Hero" },
-  "hero-lede": { label: "Subheadline", maxLen: 300, group: "Hero" },
   "hero-try-label": { label: "Chat box label in the hero", maxLen: 60, group: "Hero" },
   "hero-try-send-btn": { label: "Chat box \"Ask\" button in the hero", maxLen: 20, group: "Hero" },
   "hero-ask-btn": { label: "\"Ask your first question\" button", maxLen: 40, group: "Hero" },
