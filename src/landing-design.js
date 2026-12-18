@@ -218,6 +218,31 @@ const ALLOWED_EDITABLE = {
   "story-age-label": { label: "\"Child's age\" label", maxLen: 30, group: "Bedtime story" },
   "story-btn": { label: "\"Make the story\" button", maxLen: 40, group: "Bedtime story" },
   "story-note": { label: "Note under the story", maxLen: 200, group: "Bedtime story" },
+  "stages-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Is this normal? (stages)" },
+  "stages-heading": { label: "Heading", maxLen: 80, group: "Is this normal? (stages)" },
+  "stages-subheading": { label: "Subheading", maxLen: 200, group: "Is this normal? (stages)" },
+  "stages-note": { label: "Note under the stages", maxLen: 300, group: "Is this normal? (stages)" },
+  "stage-link": { label: "\"See questions for this age\" link", maxLen: 80, group: "Is this normal? (stages)" },
+  "stage-1-label": { label: "Ages 1–3 button", maxLen: 30, group: "Is this normal? (stages)" },
+  "stage-1-label-h": { label: "Ages 1–3 heading", maxLen: 40, group: "Is this normal? (stages)" },
+  "stage-1-feel": { label: "Ages 1–3: what most children feel", maxLen: 400, group: "Is this normal? (stages)" },
+  "stage-1-help": { label: "Ages 1–3: what usually helps", maxLen: 400, group: "Is this normal? (stages)" },
+  "stage-2-label": { label: "Ages 3–6 button", maxLen: 30, group: "Is this normal? (stages)" },
+  "stage-2-label-h": { label: "Ages 3–6 heading", maxLen: 40, group: "Is this normal? (stages)" },
+  "stage-2-feel": { label: "Ages 3–6: what most children feel", maxLen: 400, group: "Is this normal? (stages)" },
+  "stage-2-help": { label: "Ages 3–6: what usually helps", maxLen: 400, group: "Is this normal? (stages)" },
+  "stage-3-label": { label: "Ages 6–9 button", maxLen: 30, group: "Is this normal? (stages)" },
+  "stage-3-label-h": { label: "Ages 6–9 heading", maxLen: 40, group: "Is this normal? (stages)" },
+  "stage-3-feel": { label: "Ages 6–9: what most children feel", maxLen: 400, group: "Is this normal? (stages)" },
+  "stage-3-help": { label: "Ages 6–9: what usually helps", maxLen: 400, group: "Is this normal? (stages)" },
+  "stage-4-label": { label: "Ages 9–12 button", maxLen: 30, group: "Is this normal? (stages)" },
+  "stage-4-label-h": { label: "Ages 9–12 heading", maxLen: 40, group: "Is this normal? (stages)" },
+  "stage-4-feel": { label: "Ages 9–12: what most children feel", maxLen: 400, group: "Is this normal? (stages)" },
+  "stage-4-help": { label: "Ages 9–12: what usually helps", maxLen: 400, group: "Is this normal? (stages)" },
+  "stage-5-label": { label: "Ages 13–18 button", maxLen: 30, group: "Is this normal? (stages)" },
+  "stage-5-label-h": { label: "Ages 13–18 heading", maxLen: 40, group: "Is this normal? (stages)" },
+  "stage-5-feel": { label: "Ages 13–18: what most children feel", maxLen: 400, group: "Is this normal? (stages)" },
+  "stage-5-help": { label: "Ages 13–18: what usually helps", maxLen: 400, group: "Is this normal? (stages)" },
   "try-note": { label: "Privacy and safety note under the box", maxLen: 400, group: "Try the chatbot" },
 
   "brain-mode-title": { label: "\"Understand my child\" mode: title", maxLen: 80, group: "Try the chatbot" },
@@ -376,6 +401,7 @@ const ALLOWED_REORDER_GROUPS = {
     label: "Page sections (between the hero and the final signup)",
     items: [
       { id: "understand", label: "Understand your child" },
+      { id: "stages", label: "Is this normal? (emotional stages)" },
       { id: "help-story", label: "Bedtime story for a hard moment" },
       { id: "try-it", label: "Try the chatbot" },
       { id: "library", label: "Question library (356 questions)" },
@@ -797,7 +823,31 @@ function migrateHideInstagram() {
   }
 }
 
+// One-time (17 Dec 2026): put the new "Is this normal?" section right after
+// "Understand your child" in any saved order.
+const STAGES_MIGRATION_KEY = "migration_stages_section_v1";
+function migrateStagesSection() {
+  try {
+    if (db.prepare("SELECT value FROM app_settings WHERE key = ?").get(STAGES_MIGRATION_KEY)) return;
+    const settings = getDesignSettings();
+    const list = settings.order && settings.order["landing-sections"];
+    if (Array.isArray(list) && list.length) {
+      const rest = list.filter((id) => id !== "stages");
+      const at = rest.indexOf("understand");
+      rest.splice(at === -1 ? 0 : at + 1, 0, "stages");
+      settings.order["landing-sections"] = rest;
+      saveDesignSettings(settings);
+    }
+    db.prepare(
+      "INSERT INTO app_settings (key, value, updated_at) VALUES (?, '1', datetime('now')) ON CONFLICT(key) DO NOTHING"
+    ).run(STAGES_MIGRATION_KEY);
+  } catch (err) {
+    console.warn("[landing-design] stages migration skipped:", err.message);
+  }
+}
+
 module.exports = {
+  migrateStagesSection,
   migrateHideInstagram,
   migratePresentationPolish,
   migrateHomepageShorten,
