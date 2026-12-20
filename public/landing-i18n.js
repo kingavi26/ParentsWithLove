@@ -21,6 +21,7 @@
 
   var T = {
     es: {
+      "no-signup": "✓ Sin registro. No necesitas correo electrónico.",
       _name: "Spanish",
       "nav-chess-link": "Jugar ajedrez", "nav-login-link": "Iniciar sesión", "nav-cta": "Acceso beta",
       "hero-eyebrow": "Ya en beta",
@@ -65,6 +66,7 @@
       _notice: "Esta parte de la página está traducida. El chatbot le responderá en español. Algunas secciones más abajo y la biblioteca de preguntas siguen en inglés."
     },
     fr: {
+      "no-signup": "✓ Sans inscription. Aucune adresse e-mail requise.",
       _name: "French",
       "nav-chess-link": "Jouer aux échecs", "nav-login-link": "Se connecter", "nav-cta": "Accès bêta",
       "hero-eyebrow": "Maintenant en bêta",
@@ -109,6 +111,7 @@
       _notice: "Cette partie de la page est traduite. Le chatbot vous répondra en français. Certaines sections plus bas et la bibliothèque de questions restent en anglais."
     },
     pt: {
+      "no-signup": "✓ Sem cadastro. Não precisa de e-mail.",
       _name: "Portuguese",
       "nav-chess-link": "Jogar xadrez", "nav-login-link": "Entrar", "nav-cta": "Acesso beta",
       "hero-eyebrow": "Agora em beta",
@@ -153,6 +156,7 @@
       _notice: "Esta parte da página está traduzida. O chatbot vai responder em português. Algumas seções mais abaixo e a biblioteca de perguntas continuam em inglês."
     },
     fa: {
+      "no-signup": "✓ بدون ثبت‌نام. نیازی به ایمیل نیست.",
       _name: "Persian (Farsi)",
       "nav-chess-link": "بازی شطرنج", "nav-login-link": "ورود", "nav-cta": "دسترسی به نسخهٔ آزمایشی",
       "hero-eyebrow": "اکنون در نسخهٔ آزمایشی",
@@ -197,6 +201,7 @@
       _notice: "این بخش از صفحه ترجمه شده است. چت‌بات به فارسی پاسخ می‌دهد. برخی بخش‌های پایین‌تر و کتابخانهٔ سؤال‌ها هنوز به انگلیسی هستند."
     },
     ar: {
+      "no-signup": "✓ بدون تسجيل. لا حاجة إلى بريد إلكتروني.",
       _name: "Arabic",
       "nav-chess-link": "العب الشطرنج", "nav-login-link": "تسجيل الدخول", "nav-cta": "انضم إلى النسخة التجريبية",
       "hero-eyebrow": "متاح الآن في نسخة تجريبية",
@@ -241,6 +246,7 @@
       _notice: "هذا الجزء من الصفحة مترجم. سيجيبك روبوت المحادثة بالعربية. بعض الأقسام في الأسفل ومكتبة الأسئلة ما زالت بالإنجليزية."
     },
     zh: {
+      "no-signup": "✓ 无需注册，无需电子邮件地址。",
       _name: "Simplified Chinese",
       "nav-chess-link": "下国际象棋", "nav-login-link": "登录", "nav-cta": "申请测试资格",
       "hero-eyebrow": "现已开放测试",
@@ -285,6 +291,7 @@
       _notice: "页面的这一部分已翻译。聊天机器人会用中文回答您。下方的部分内容和问题库仍为英文。"
     },
     hi: {
+      "no-signup": "✓ कोई साइन-अप नहीं। ईमेल पते की ज़रूरत नहीं।",
       _name: "Hindi",
       "nav-chess-link": "शतरंज खेलें", "nav-login-link": "लॉग इन", "nav-cta": "बीटा में शामिल हों",
       "hero-eyebrow": "अब बीटा में",
@@ -329,6 +336,7 @@
       _notice: "पेज का यह हिस्सा अनुवादित है। चैटबॉट आपको हिंदी में जवाब देगा। नीचे के कुछ हिस्से और सवालों की लाइब्रेरी अभी अंग्रेज़ी में हैं।"
     },
     ru: {
+      "no-signup": "✓ Без регистрации. Адрес электронной почты не нужен.",
       _name: "Russian",
       "nav-chess-link": "Играть в шахматы", "nav-login-link": "Войти", "nav-cta": "Доступ к бета-версии",
       "hero-eyebrow": "Сейчас в бета-версии",
@@ -373,6 +381,7 @@
       _notice: "Эта часть страницы переведена. Чат-бот ответит вам по-русски. Некоторые разделы ниже и библиотека вопросов пока на английском."
     },
     tr: {
+      "no-signup": "✓ Kayıt yok. E-posta adresi gerekmez.",
       _name: "Turkish",
       "nav-chess-link": "Satranç oyna", "nav-login-link": "Giriş yap", "nav-cta": "Beta erişimi",
       "hero-eyebrow": "Şimdi beta sürümünde",
