@@ -257,6 +257,7 @@ const ALLOWED_EDITABLE = {
   "chat-mode-ask": { label: "Chatbot page: Ask a Question switch", maxLen: 30, group: "Chatbot page" },
   "chat-mode-understand": { label: "Chatbot page: Understand My Child switch", maxLen: 30, group: "Chatbot page" },
   "chat-mode-new": { label: "Chatbot page: New Conversation button", maxLen: 30, group: "Chatbot page" },
+  "no-signup": { label: "Under the question box: no sign-up line", maxLen: 80, group: "Question box" },
   "pnav-home": { label: "Menu: Home", maxLen: 40, group: "Page menu" },
   "pnav-home-short": { label: "Menu on phones: Home", maxLen: 20, group: "Page menu" },
   "pnav-chat-short": { label: "Menu on phones: AI Parenting Chatbot", maxLen: 20, group: "Page menu" },
