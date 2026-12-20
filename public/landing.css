@@ -2297,3 +2297,18 @@ section.landing-section { padding: var(--phi-xl) 0; }
 /* 19 Dec 2026: no sign-up pill a little larger (body size, phi padding). */
 .no-signup { font-size: 1rem; padding: var(--phi-xs) var(--phi-m); }
 @media (max-width: 380px) { .no-signup { font-size: 0.95rem; padding: var(--phi-xs) var(--phi-s); } }
+
+/* 19 Dec 2026: research line on one line on computers; bigger white
+   question box and a slimmer green box, so the two are about even. */
+@media (min-width: 721px) {
+  .hero-trust-line { white-space: nowrap; max-width: none; }
+  .hero-try-row textarea { min-height: 236px; }
+}
+@media (max-width: 720px) { .hero-try-row textarea { min-height: 150px; } }
+.hero .keep-going-card { gap: var(--phi-xs); padding: var(--phi-m) var(--phi-l); }
+.hero .keep-going-card .keep-going-title { font-size: 1rem; }
+.hero .keep-going-card .keep-going-text { font-size: 0.85rem; line-height: 1.4; }
+.hero .keep-going-card .keep-going-cta { padding-top: 0.35rem; padding-bottom: 0.35rem; font-size: 0.9rem; margin-top: 0.2rem; }
+.hero .keep-going-card .keep-going-ai-note, .hero .keep-going-card .crisis-988 { font-size: 0.75rem; line-height: 1.35; margin: 0; }
+@media (min-width: 721px) { .hero .keep-going-card { padding: var(--phi-m) var(--phi-l) var(--phi-m); } }
+.hero .keep-going-card .keep-going-cta { align-self: center; }
