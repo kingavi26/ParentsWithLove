@@ -2230,3 +2230,62 @@ body.rp-open { overflow: hidden; }
    on Home, in the dark header on the chatbot page). */
 .no-signup-top { margin: 0.5rem auto 0; }
 .page-header .no-signup-top { background: rgba(255,255,255,0.14); color: #fff; margin-top: 0.75rem; }
+
+/* 19 Dec 2026: roomier typing box, smaller "Keep the Conversation Going"
+   box (it's a nudge, the typing box is the main thing). */
+.hero-try-row textarea { min-height: 104px; font-size: 1.05rem; line-height: 1.45; }
+.try-form textarea { min-height: 112px; font-size: 1.05rem; line-height: 1.45; }
+.keep-going-card, .hero-actions .keep-going-card { max-width: 560px; margin-left: auto; margin-right: auto; padding: 0.85rem 1.1rem; gap: 0.4rem; }
+.keep-going-card .keep-going-title, .hero-actions .keep-going-card .keep-going-title { font-size: 1.05rem; }
+.keep-going-card .keep-going-text, .hero-actions .keep-going-card .keep-going-text { font-size: 0.92rem; line-height: 1.45; }
+.keep-going-card .keep-going-cta { padding-top: 0.45rem; padding-bottom: 0.45rem; font-size: 0.95rem; }
+.keep-going-card .keep-going-ai-note { font-size: 0.8rem; line-height: 1.4; }
+/* chatbot page: a little less space above the box so Ask stays in view */
+.chat-modes { margin-bottom: 0.5rem; }
+.try-intro { margin-bottom: 0.5rem; font-size: 0.9rem; }
+/* Golden-ratio spacing (1 : 1.618): card padding 0.85rem x 1.375rem; the
+   card lines up with the 520px question column on Home. */
+.keep-going-card, .hero-actions .keep-going-card { padding: 0.85rem 1.375rem; }
+.hero-actions .keep-going-card { max-width: 520px; }
+
+/* ===================================================================
+   Golden-ratio proportions (19 Dec 2026, Shahrokh: "everything in the
+   same proportion, very organized"). One scale, phi = 1.618, used for
+   type sizes and spacing across the public pages:
+     space: 0.382  0.618  1  1.618  2.618  4.236 rem
+     type:  body 1rem, h3 1.272rem (sqrt phi), h2 1.618rem, h1 2.618rem
+   =================================================================== */
+:root {
+  --phi-xs: 0.382rem; --phi-s: 0.618rem; --phi-m: 1rem;
+  --phi-l: 1.618rem; --phi-xl: 2.618rem; --phi-xxl: 4.236rem;
+  --phi-h1: 2.618rem; --phi-h2: 1.618rem; --phi-h3: 1.272rem;
+}
+@media (max-width: 720px) {
+  :root { --phi-h1: 2rem; --phi-h2: 1.45rem; --phi-h3: 1.18rem; --phi-xl: 2rem; }
+}
+/* type */
+.hero h1 { font-size: var(--phi-h1); line-height: 1.236; }
+.page-header h1 { font-size: var(--phi-h1); line-height: 1.236; margin: var(--phi-xs) auto var(--phi-s); }
+.section-head h2, .home-ages-heading, .home-trust h2, .keep-going-section .keep-going-card .keep-going-title { font-size: var(--phi-h2); line-height: 1.3; }
+.stage-panel h3, .home-card-title { font-size: var(--phi-h3); }
+.home-cards-section .home-card-title { font-size: 1rem; }
+/* spacing */
+section.landing-section { padding: var(--phi-xl) 0; }
+.section-head { margin-bottom: var(--phi-l); }
+.section-head h2 { margin: 0 0 var(--phi-s); }
+.section-eyebrow { margin-bottom: var(--phi-xs); }
+.page-header { padding: var(--phi-xl) 0 var(--phi-l); }
+.home-cards { gap: var(--phi-m); }
+.home-ages { gap: var(--phi-s); }
+.home-ages-section { padding: var(--phi-xl) 0 var(--phi-s); }
+.home-card, .home-cards-section .home-card { padding: var(--phi-s) var(--phi-m); }
+.try-box .try-examples { margin-top: var(--phi-l); }
+/* the green "Keep the Conversation Going" box: same width as the
+   question column above it, padding 1 : 1.618 */
+.keep-going-card, .hero-actions .keep-going-card { padding: var(--phi-m) var(--phi-l); gap: var(--phi-s); }
+.hero .keep-going-card { max-width: 480px; }
+.hero .try-chips-under { max-width: 480px; margin-top: var(--phi-m); }
+@media (max-width: 600px) {
+  .keep-going-card, .hero-actions .keep-going-card { padding: var(--phi-m); }
+}
+@media (max-width: 560px) { .try-form textarea { min-height: 88px; } }
