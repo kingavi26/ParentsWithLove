@@ -2312,3 +2312,7 @@ section.landing-section { padding: var(--phi-xl) 0; }
 .hero .keep-going-card .keep-going-ai-note, .hero .keep-going-card .crisis-988 { font-size: 0.75rem; line-height: 1.35; margin: 0; }
 @media (min-width: 721px) { .hero .keep-going-card { padding: var(--phi-m) var(--phi-l) var(--phi-m); } }
 .hero .keep-going-card .keep-going-cta { align-self: center; }
+/* 19 Dec 2026: speak hint larger and easier to see on the photo */
+.hero .pwl-mic-hint { display: block; width: fit-content; margin: var(--phi-s) auto 0; padding: var(--phi-xs) var(--phi-m); font-size: 1.125rem; font-weight: 700; color: #fff; background: rgba(0, 0, 0, 0.45); border-radius: 999px; text-align: center; }
+.hero .pwl-mic-hint[hidden] { display: none; }
+@media (max-width: 380px) { .hero .pwl-mic-hint { font-size: 1.05rem; padding: var(--phi-xs) var(--phi-s); } }
