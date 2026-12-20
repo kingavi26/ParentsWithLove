@@ -2289,3 +2289,8 @@ section.landing-section { padding: var(--phi-xl) 0; }
   .keep-going-card, .hero-actions .keep-going-card { padding: var(--phi-m); }
 }
 @media (max-width: 560px) { .try-form textarea { min-height: 88px; } }
+/* 19 Dec 2026: the "Ask about your child" label is gone, so the white
+   typing area gets that room (heights step by the golden ratio). */
+.hero-try-row textarea { min-height: 130px; }
+.try-form textarea { min-height: 144px; }
+@media (max-width: 560px) { .try-form textarea { min-height: 104px; } }
