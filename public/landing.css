@@ -2226,3 +2226,7 @@ body.rp-open { overflow: hidden; }
 /* "No sign-up. No email address needed." under the question boxes (19 Dec 2026) */
 .no-signup { display: block; width: fit-content; margin: 0.6rem auto 0; padding: 4px 14px; border-radius: 999px; background: #e6f4f2; color: #1f6f69; font-weight: 700; font-size: 0.92rem; text-align: center; }
 .try-intro + .no-signup { margin: -0.25rem auto 0.75rem; }
+/* 19 Dec 2026: the no sign-up line sits at the top (under the research line
+   on Home, in the dark header on the chatbot page). */
+.no-signup-top { margin: 0.5rem auto 0; }
+.page-header .no-signup-top { background: rgba(255,255,255,0.14); color: #fff; margin-top: 0.75rem; }
