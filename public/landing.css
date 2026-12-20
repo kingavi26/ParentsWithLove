@@ -2294,3 +2294,6 @@ section.landing-section { padding: var(--phi-xl) 0; }
 .hero-try-row textarea { min-height: 130px; }
 .try-form textarea { min-height: 144px; }
 @media (max-width: 560px) { .try-form textarea { min-height: 104px; } }
+/* 19 Dec 2026: no sign-up pill a little larger (body size, phi padding). */
+.no-signup { font-size: 1rem; padding: var(--phi-xs) var(--phi-m); }
+@media (max-width: 380px) { .no-signup { font-size: 0.95rem; padding: var(--phi-xs) var(--phi-s); } }
