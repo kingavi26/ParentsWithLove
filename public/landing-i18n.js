@@ -35,7 +35,7 @@
       "practice-btn": "Practique una conversación difícil con su hijo, antes de la real",
       "practice-btn-desc": "El chatbot actúa como su hijo. Usted practica qué decir antes de la conversación real. Al final, un agente de IA de investigación en desarrollo infantil revisa sus respuestas, le da una calificación y las corrige con mejores palabras.",
       "hero-explore-btn": "Explore 356 preguntas reales de padres y sus respuestas",
-      "hero-try-label": "Pregunte sobre su hijo", "hero-try-send-btn": "Preguntar",
+      "hero-try-label": "Haga su pregunta", "hero-try-send-btn": "Preguntar",
       "hero-beta-label": "¿Quiere la app completa que recuerda a su familia? Únase a la beta gratuita.",
       "hero-cta-btn": "Acceso beta",
       "hero-signup-note": "Gratis durante la beta. Un solo correo cuando haya un lugar para usted. Sin spam; puede darse de baja cuando quiera.",
@@ -62,7 +62,7 @@
       "understand-btn": "Entender a mi hijo",
       "library-heading-356": "356 preguntas reales de padres. Respuestas prácticas basadas en la investigación.",
       "library-subheading-356": "¿Prefiere no usar el chatbot? No hace falta. Explore por categoría o busque entre 356 respuestas listas. Su búsqueda se queda en su dispositivo. (Las respuestas están en inglés.)",
-      _phHero: "Describa lo que pasa y la edad de su hijo…", _phTry: "Pregunte sobre su hijo…",
+      _phHero: "Haga su pregunta…", _phTry: "Haga su pregunta…",
       _notice: "Esta parte de la página está traducida. El chatbot le responderá en español. Algunas secciones más abajo y la biblioteca de preguntas siguen en inglés."
     },
     fr: {
@@ -80,7 +80,7 @@
       "practice-btn": "Entraînez-vous à une conversation difficile avec votre enfant, avant la vraie",
       "practice-btn-desc": "Le chatbot joue le rôle de votre enfant. Vous vous entraînez à ce que vous allez dire avant la vraie conversation. À la fin, un agent IA de recherche en développement de l'enfant examine vos réponses, vous donne une note et les corrige avec de meilleurs mots.",
       "hero-explore-btn": "Découvrez 356 vraies questions de parents et leurs réponses",
-      "hero-try-label": "Posez une question sur votre enfant", "hero-try-send-btn": "Demander",
+      "hero-try-label": "Posez votre question", "hero-try-send-btn": "Demander",
       "hero-beta-label": "Vous voulez l'application complète qui se souvient de votre famille ? Rejoignez la bêta gratuite.",
       "hero-cta-btn": "Accès bêta",
       "hero-signup-note": "Gratuit pendant la bêta. Un seul e-mail quand votre place est prête. Pas de spam, désinscription à tout moment.",
@@ -107,7 +107,7 @@
       "understand-btn": "Comprendre mon enfant",
       "library-heading-356": "356 vraies questions de parents. Des réponses pratiques fondées sur la recherche.",
       "library-subheading-356": "Vous préférez ne pas utiliser le chatbot ? Pas de problème. Parcourez les catégories ou cherchez parmi 356 réponses prêtes. Votre recherche reste sur votre appareil. (Les réponses sont en anglais.)",
-      _phHero: "Décrivez ce qui se passe et l'âge de votre enfant…", _phTry: "Posez une question sur votre enfant…",
+      _phHero: "Posez votre question…", _phTry: "Posez votre question…",
       _notice: "Cette partie de la page est traduite. Le chatbot vous répondra en français. Certaines sections plus bas et la bibliothèque de questions restent en anglais."
     },
     pt: {
@@ -125,7 +125,7 @@
       "practice-btn": "Pratique uma conversa difícil com seu filho, antes da conversa real",
       "practice-btn-desc": "O chatbot faz o papel do seu filho. Você pratica o que dizer antes da conversa real. No final, um agente de IA de pesquisa em desenvolvimento infantil revisa suas respostas, dá uma nota e as corrige com palavras melhores.",
       "hero-explore-btn": "Explore 356 perguntas reais de pais e respostas",
-      "hero-try-label": "Pergunte sobre seu filho", "hero-try-send-btn": "Perguntar",
+      "hero-try-label": "Faça sua pergunta", "hero-try-send-btn": "Perguntar",
       "hero-beta-label": "Quer o app completo que se lembra da sua família? Participe da beta gratuita.",
       "hero-cta-btn": "Acesso beta",
       "hero-signup-note": "Grátis durante a beta. Um único e-mail quando sua vaga abrir. Sem spam, cancele quando quiser.",
@@ -152,7 +152,7 @@
       "understand-btn": "Entender meu filho",
       "library-heading-356": "356 perguntas reais de pais. Respostas práticas baseadas em pesquisas.",
       "library-subheading-356": "Prefere não usar o chatbot? Não precisa. Navegue por categoria ou pesquise entre 356 respostas prontas. Sua pesquisa fica no seu dispositivo. (As respostas estão em inglês.)",
-      _phHero: "Descreva o que está acontecendo e a idade do seu filho…", _phTry: "Pergunte sobre seu filho…",
+      _phHero: "Faça sua pergunta…", _phTry: "Faça sua pergunta…",
       _notice: "Esta parte da página está traduzida. O chatbot vai responder em português. Algumas seções mais abaixo e a biblioteca de perguntas continuam em inglês."
     },
     fa: {
@@ -170,7 +170,7 @@
       "practice-btn": "یک گفت‌وگوی سخت با فرزندتان را تمرین کنید، پیش از گفت‌وگوی واقعی",
       "practice-btn-desc": "چت‌بات نقش فرزند شما را بازی می‌کند. شما پیش از گفت‌وگوی واقعی تمرین می‌کنید چه بگویید. در پایان، یک دستیار پژوهشی هوش مصنوعی در زمینهٔ رشد کودک پاسخ‌های شما را بررسی می‌کند، به شما نمره می‌دهد و پاسخ‌هایتان را با کلمات بهتر اصلاح می‌کند.",
       "hero-explore-btn": "۳۵۶ سؤال واقعی پدر و مادرها و پاسخ‌هایشان را ببینید",
-      "hero-try-label": "دربارهٔ فرزندتان بپرسید", "hero-try-send-btn": "بپرس",
+      "hero-try-label": "سؤال خود را بپرسید", "hero-try-send-btn": "بپرس",
       "hero-beta-label": "اپلیکیشن کاملی را می‌خواهید که خانوادهٔ شما را به خاطر بسپارد؟ به نسخهٔ آزمایشی رایگان بپیوندید.",
       "hero-cta-btn": "دسترسی به نسخهٔ آزمایشی",
       "hero-signup-note": "در دورهٔ آزمایشی رایگان است. وقتی نوبت شما شد فقط یک ایمیل می‌فرستیم. بدون هرزنامه، هر وقت خواستید لغو کنید.",
@@ -197,7 +197,7 @@
       "understand-btn": "فرزندم را درک کنم",
       "library-heading-356": "۳۵۶ سؤال واقعی پدر و مادرها. پاسخ‌های کاربردی و مبتنی بر پژوهش.",
       "library-subheading-356": "نمی‌خواهید از چت‌بات استفاده کنید؟ لازم نیست. بر اساس موضوع مرور کنید یا در میان ۳۵۶ پاسخ آماده جست‌وجو کنید. جست‌وجوی شما روی دستگاه خودتان می‌ماند. (پاسخ‌ها به زبان انگلیسی هستند.)",
-      _phHero: "توضیح دهید چه اتفاقی افتاده و فرزندتان چند سال دارد…", _phTry: "دربارهٔ فرزندتان بپرسید…",
+      _phHero: "سؤال خود را بپرسید…", _phTry: "سؤال خود را بپرسید…",
       _notice: "این بخش از صفحه ترجمه شده است. چت‌بات به فارسی پاسخ می‌دهد. برخی بخش‌های پایین‌تر و کتابخانهٔ سؤال‌ها هنوز به انگلیسی هستند."
     },
     ar: {
@@ -215,7 +215,7 @@
       "practice-btn": "تدرّب على حديث صعب مع طفلك، قبل الحديث الحقيقي",
       "practice-btn-desc": "يؤدي روبوت المحادثة دور طفلك. تتدرّب على ما ستقوله قبل الحديث الحقيقي. وفي النهاية، يراجع وكيل بحثي بالذكاء الاصطناعي متخصص في نمو الطفل إجاباتك، ويمنحك تقييمًا، ويصحّح إجاباتك بكلمات أفضل.",
       "hero-explore-btn": "استكشف 356 سؤالًا حقيقيًا من الآباء والأمهات مع إجاباتها",
-      "hero-try-label": "اسأل عن طفلك", "hero-try-send-btn": "اسأل",
+      "hero-try-label": "اطرح سؤالك", "hero-try-send-btn": "اسأل",
       "hero-beta-label": "هل تريد التطبيق الكامل الذي يتذكر عائلتك؟ انضم إلى النسخة التجريبية المجانية.",
       "hero-cta-btn": "انضم إلى النسخة التجريبية",
       "hero-signup-note": "مجاني خلال الفترة التجريبية. رسالة بريد واحدة فقط عندما يحين دورك. لا رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت.",
@@ -242,7 +242,7 @@
       "understand-btn": "افهم طفلي",
       "library-heading-356": "356 سؤالًا حقيقيًا من الآباء والأمهات. إجابات عملية قائمة على الأبحاث.",
       "library-subheading-356": "لا تريد استخدام روبوت المحادثة؟ لا بأس. تصفّح حسب الفئة أو ابحث في 356 إجابة جاهزة. يبقى بحثك على جهازك. (الإجابات باللغة الإنجليزية.)",
-      _phHero: "صِف ما يحدث وعمر طفلك…", _phTry: "اسأل عن طفلك…",
+      _phHero: "اطرح سؤالك…", _phTry: "اطرح سؤالك…",
       _notice: "هذا الجزء من الصفحة مترجم. سيجيبك روبوت المحادثة بالعربية. بعض الأقسام في الأسفل ومكتبة الأسئلة ما زالت بالإنجليزية."
     },
     zh: {
@@ -260,7 +260,7 @@
       "practice-btn": "在真正开口之前，先和孩子练习一次艰难的谈话",
       "practice-btn-desc": "聊天机器人扮演您的孩子。您可以在真正谈话之前练习该说什么。最后，一个儿童发展研究AI助手会查看您的回答，给您打分，并用更好的说法修改您的回答。",
       "hero-explore-btn": "浏览356个真实的家长问题与解答",
-      "hero-try-label": "询问关于您孩子的问题", "hero-try-send-btn": "提问",
+      "hero-try-label": "请输入您的问题", "hero-try-send-btn": "提问",
       "hero-beta-label": "想要能记住您家庭情况的完整应用？免费加入测试。",
       "hero-cta-btn": "申请测试资格",
       "hero-signup-note": "测试期间免费。轮到您时只发一封邮件。不发垃圾邮件，随时可以退订。",
@@ -287,7 +287,7 @@
       "understand-btn": "理解我的孩子",
       "library-heading-356": "356个真实的家长问题。基于研究的实用解答。",
       "library-subheading-356": "不想使用聊天机器人？没关系。可以按类别浏览，或在356个现成解答中搜索。您的搜索只保留在您的设备上。（解答为英文。）",
-      _phHero: "描述发生了什么以及孩子的年龄…", _phTry: "询问关于您孩子的问题…",
+      _phHero: "请输入您的问题…", _phTry: "请输入您的问题…",
       _notice: "页面的这一部分已翻译。聊天机器人会用中文回答您。下方的部分内容和问题库仍为英文。"
     },
     hi: {
@@ -305,7 +305,7 @@
       "practice-btn": "असली बातचीत से पहले, अपने बच्चे के साथ एक मुश्किल बातचीत का अभ्यास करें",
       "practice-btn-desc": "चैटबॉट आपके बच्चे की तरह बात करता है। आप असली बातचीत से पहले अभ्यास करते हैं कि क्या कहना है। आख़िर में, बाल विकास पर शोध करने वाला एक AI एजेंट आपके जवाबों की समीक्षा करता है, आपको रेटिंग देता है और बेहतर शब्दों के साथ आपके जवाब सुधारता है।",
       "hero-explore-btn": "माता-पिता के 356 असली सवाल और जवाब देखें",
-      "hero-try-label": "अपने बच्चे के बारे में पूछें", "hero-try-send-btn": "पूछें",
+      "hero-try-label": "अपना सवाल पूछें", "hero-try-send-btn": "पूछें",
       "hero-beta-label": "क्या आप पूरा ऐप चाहते हैं जो आपके परिवार को याद रखे? मुफ़्त बीटा में शामिल हों।",
       "hero-cta-btn": "बीटा में शामिल हों",
       "hero-signup-note": "बीटा के दौरान मुफ़्त। आपकी बारी आने पर सिर्फ़ एक ईमेल। कोई स्पैम नहीं, कभी भी सदस्यता छोड़ें।",
@@ -332,7 +332,7 @@
       "understand-btn": "मेरे बच्चे को समझें",
       "library-heading-356": "माता-पिता के 356 असली सवाल। शोध पर आधारित व्यावहारिक जवाब।",
       "library-subheading-356": "चैटबॉट इस्तेमाल नहीं करना चाहते? कोई बात नहीं। श्रेणी के अनुसार देखें या 356 तैयार जवाबों में खोजें। आपकी खोज आपके डिवाइस पर ही रहती है। (जवाब अंग्रेज़ी में हैं।)",
-      _phHero: "बताइए क्या हो रहा है और बच्चे की उम्र…", _phTry: "अपने बच्चे के बारे में पूछें…",
+      _phHero: "अपना सवाल पूछें…", _phTry: "अपना सवाल पूछें…",
       _notice: "पेज का यह हिस्सा अनुवादित है। चैटबॉट आपको हिंदी में जवाब देगा। नीचे के कुछ हिस्से और सवालों की लाइब्रेरी अभी अंग्रेज़ी में हैं।"
     },
     ru: {
@@ -350,7 +350,7 @@
       "practice-btn": "Отрепетируйте трудный разговор с ребёнком до настоящего",
       "practice-btn-desc": "Чат-бот играет роль вашего ребёнка. Вы репетируете, что сказать, до настоящего разговора. В конце ИИ-агент, изучающий детское развитие, оценивает ваши ответы, ставит оценку и предлагает более удачные слова.",
       "hero-explore-btn": "356 реальных вопросов родителей с ответами",
-      "hero-try-label": "Спросите о своём ребёнке", "hero-try-send-btn": "Спросить",
+      "hero-try-label": "Задайте свой вопрос", "hero-try-send-btn": "Спросить",
       "hero-beta-label": "Хотите полное приложение, которое помнит вашу семью? Присоединяйтесь к бесплатной бета-версии.",
       "hero-cta-btn": "Получить доступ",
       "hero-signup-note": "Бесплатно во время бета-тестирования. Одно письмо, когда подойдёт ваша очередь. Без спама, отписаться можно в любой момент.",
@@ -377,7 +377,7 @@
       "understand-btn": "Понять моего ребёнка",
       "library-heading-356": "356 реальных вопросов родителей. Практические ответы, основанные на исследованиях.",
       "library-subheading-356": "Не хотите пользоваться чат-ботом? Не нужно. Выберите категорию или ищите среди 356 готовых ответов. Ваш поиск остаётся на вашем устройстве. (Ответы на английском языке.)",
-      _phHero: "Опишите, что происходит, и возраст ребёнка…", _phTry: "Спросите о своём ребёнке…",
+      _phHero: "Задайте свой вопрос…", _phTry: "Задайте свой вопрос…",
       _notice: "Эта часть страницы переведена. Чат-бот ответит вам по-русски. Некоторые разделы ниже и библиотека вопросов пока на английском."
     },
     tr: {
@@ -395,7 +395,7 @@
       "practice-btn": "Gerçek konuşmadan önce çocuğunuzla zor bir konuşmayı prova edin",
       "practice-btn-desc": "Sohbet botu çocuğunuz gibi davranır. Gerçek konuşmadan önce ne söyleyeceğinizi prova edersiniz. Sonunda, çocuk gelişimi üzerine çalışan bir yapay zekâ araştırma ajanı yanıtlarınızı inceler, size bir puan verir ve yanıtlarınızı daha iyi kelimelerle düzeltir.",
       "hero-explore-btn": "Ebeveynlerin 356 gerçek sorusunu ve yanıtlarını keşfedin",
-      "hero-try-label": "Çocuğunuz hakkında sorun", "hero-try-send-btn": "Sor",
+      "hero-try-label": "Sorunuzu sorun", "hero-try-send-btn": "Sor",
       "hero-beta-label": "Ailenizi hatırlayan tam uygulamayı mı istiyorsunuz? Ücretsiz betaya katılın.",
       "hero-cta-btn": "Beta erişimi",
       "hero-signup-note": "Beta süresince ücretsiz. Sıranız geldiğinde tek bir e-posta. Spam yok, istediğiniz zaman abonelikten çıkın.",
@@ -422,7 +422,7 @@
       "understand-btn": "Çocuğumu anlamak istiyorum",
       "library-heading-356": "Ebeveynlerin 356 gerçek sorusu. Araştırmaya dayalı, pratik yanıtlar.",
       "library-subheading-356": "Sohbet botunu kullanmak istemiyor musunuz? Gerek yok. Kategorilere göz atın veya 356 hazır yanıt arasında arama yapın. Aramanız cihazınızda kalır. (Yanıtlar İngilizcedir.)",
-      _phHero: "Neler olduğunu ve çocuğunuzun yaşını yazın…", _phTry: "Çocuğunuz hakkında sorun…",
+      _phHero: "Sorunuzu sorun…", _phTry: "Sorunuzu sorun…",
       _notice: "Sayfanın bu bölümü çevrildi. Sohbet botu size Türkçe yanıt verecek. Aşağıdaki bazı bölümler ve soru kütüphanesi hâlâ İngilizce."
     }
   };
