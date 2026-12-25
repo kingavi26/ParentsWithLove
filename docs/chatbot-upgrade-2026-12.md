@@ -95,3 +95,24 @@ Ask these on the chatbot page in order, and use "+ New Conversation" between gro
 11. Library: open "My school's new emergency plan includes lockdown drills…" (no ADHD reference any more)
 
 **For Avi:** check the admin dashboard to see whether a custom base-rules override is saved. If one is, the new quality rules still apply on top of it, but the override may be missing improvements made to the default rules since it was saved.
+
+## 6. Follow-up (24 Dec 2026, evening): source gaps
+
+Shahrokh tested a hard question about bedwetting, not sleeping alone and crying at daycare. The answer was good, but "Where did that come from?" said there was no source. The registry had nothing on bedwetting, and the matching showed nothing when the router's labels and the answer's words didn't overlap.
+
+- **8 new checked sources (35 in all):**
+  - Bedwetting (AAP, HealthyChildren.org)
+  - Easing separation anxiety (AAP)
+  - Children and divorce (AACAP)
+  - Grief and children (AACAP)
+  - Lying and children (AACAP)
+  - Depression in children and teens (AACAP)
+  - Stuttering (ASHA)
+  - Protecting youth from vaping (CDC)
+
+  Each one was checked against the live page on 24 Dec 2026.
+- **Vaccines and autism: no source added on purpose.** The CDC's "Autism and Vaccines" page was rewritten in November 2025 in a way that contradicts the scientific consensus. It isn't a reliable source for that answer, so none is shown.
+- **Matching:** when the router's labels and the answer's words don't overlap, the app now shows the sources that match the answer's own words, instead of none. New rules avoid look-alikes: "lying in bed", a parent saying "I'm depressed", and SIDS (sent to safe sleep, not grief).
+- **"No source" line rewritten** in all 10 languages: "I don't have a checked source to show for that answer, so I won't point to one rather than guess…". The old line's "Ask about a specific topic" is gone.
+- **Library:** 31 answers gained a matching source, for example bedwetting, divorce, funerals, vaping, stuttering, lying and daycare drop-off. 178 answers still show no extra reference; each keeps its own source link.
+- **Tests:** 24 pass (3 new). The audit still has 0 must-fix items.

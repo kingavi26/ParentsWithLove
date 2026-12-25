@@ -507,7 +507,15 @@
     ndss: ["National Down Syndrome Society: resources for families", "https://ndss.org/resources"],
     iep: ["Center for Parent Information and Resources: IEP overview", "https://www.parentcenterhub.org/iep-overview/"],
     hearing: ["CDC: hearing loss in children", "https://www.cdc.gov/hearing-loss-children/about/index.html"],
-    bully: ["StopBullying.gov (U.S. Department of Health and Human Services)", "https://www.stopbullying.gov/"]
+    bully: ["StopBullying.gov (U.S. Department of Health and Human Services)", "https://www.stopbullying.gov/"],
+    bedwetting: ["American Academy of Pediatrics: bedwetting (HealthyChildren.org)", "https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/Bedwetting.aspx"],
+    separation: ["American Academy of Pediatrics: easing separation anxiety (HealthyChildren.org)", "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx"],
+    divorce: ["American Academy of Child and Adolescent Psychiatry: children and divorce", "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Children-and-Divorce-001.aspx"],
+    grief: ["American Academy of Child and Adolescent Psychiatry: grief and children", "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Children-And-Grief-008.aspx"],
+    lying: ["American Academy of Child and Adolescent Psychiatry: lying and children", "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Children-And-Lying-044.aspx"],
+    depression: ["American Academy of Child and Adolescent Psychiatry: depression in children and teens", "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/The-Depressed-Child-004.aspx"],
+    stuttering: ["American Speech-Language-Hearing Association: stuttering", "https://www.asha.org/public/speech/disorders/stuttering/"],
+    vaping: ["CDC: protecting youth from the harms of vaping", "https://www.cdc.gov/tobacco/e-cigarettes/protecting-youth.html"]
   };
   var TOPIC_REFS = {
     disability: ["dd", "iep", "ndss", "hearing", "actearly"],

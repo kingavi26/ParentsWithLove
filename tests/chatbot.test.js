@@ -151,7 +151,8 @@ test("unknown reference ids are ignored, never invented", async () => {
     refs: ["made_up_study"]
   });
   assert.equal(out.studies.length, 0);
-  assert.match(out.reply, /wasn't linked to a specific study/);
+  assert.match(out.reply, /don't have a checked source/);
+  assert.doesNotMatch(out.reply, /Ask about a specific topic/);
 });
 
 test("without refs, sources are worked out from the previous question and answer", async () => {
@@ -171,6 +172,32 @@ test("source answers come back in the parent's language", async () => {
     refs: ["tantrum"]
   });
   assert.doesNotMatch(out.reply, /^Here's what/);
+});
+
+test("Shahrokh's hard question (bedwetting, sleep, daycare) now gets matching sources", () => {
+  const reply = "That sounds worrying, and it doesn't mean anything is wrong with her. How old is she? Sudden bedwetting is worth mentioning to her doctor, especially with pain peeing, fever or unusual thirst. Stress, change, tiredness or separation worries can also play a part.";
+  const ids = evidence.selectEvidence(["sleep regression", "emotions"], reply);
+  assert.ok(ids.includes("bedwetting") && ids.includes("separation"), ids.join());
+});
+
+test("new topics map to their checked sources, and look-alikes don't", () => {
+  const has = (t, id) => evidence.idsForText(t).includes(id);
+  assert.ok(has("We're getting a divorce", "divorce"));
+  assert.ok(has("Her grandpa died last week", "grief"));
+  assert.ok(has("My son lies about homework", "lying"));
+  assert.ok(has("My 3-year-old started stuttering", "stuttering"));
+  assert.ok(has("I found a vape in his bag", "vaping"));
+  assert.ok(has("She seems depressed lately", "depression"));
+  assert.ok(!has("She is lying in bed awake", "lying"));
+  assert.ok(!has("I'm depressed and tired", "depression"));
+  assert.ok(!has("What is sudden infant death syndrome?", "grief"));
+});
+
+test("the no-source line is translated into every site language", () => {
+  const en = evidence.buildSourcesReply([], "English").reply;
+  for (const lang of ["Spanish", "French", "Portuguese", "Persian (Farsi)", "Arabic", "Simplified Chinese", "Hindi", "Russian", "Turkish"]) {
+    assert.notEqual(evidence.buildSourcesReply([], lang).reply, en, lang);
+  }
 });
 
 // ---------- Evidence guard on AI answers ----------
