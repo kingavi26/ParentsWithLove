@@ -45,6 +45,8 @@ for (const item of data) {
   if (/night|wake|wakes|waking|asleep|sleep/i.test(item.q)) refs = refs.filter((r) => !["gottman", "naming", "tantrum"].includes(r));
   // Vaccines don't cause autism; autism-therapy research isn't the source for that answer.
   if (/vaccin|immuni[sz]/i.test(item.q)) refs = refs.filter((r) => !["autism", "ndbi"].includes(r));
+  // SIDS is about safe infant sleep, not grief.
+  if (/\bSIDS\b|sudden infant death/i.test(item.q)) refs = ["safesleep"];
   // Crisis questions point to people, not papers.
   if (/suicid|kill (him|her|them)sel|self-harm|wants? to die/i.test(item.q)) refs = [];
   // The ADHD guideline is for diagnosed or suspected ADHD, not any very active child.

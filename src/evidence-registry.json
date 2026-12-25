@@ -284,6 +284,86 @@
       "url": "https://www.stopbullying.gov/",
       "summary": "The U.S. government's guide to preventing and responding to bullying and cyberbullying, and where to get help.",
       "verified_on": "2026-12-24"
+    },
+    "bedwetting": {
+      "title": "Bedwetting: 3 Common Reasons & What Families Can Do",
+      "short": "American Academy of Pediatrics: bedwetting (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "published": "Last updated December 2021",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/Bedwetting.aspx",
+      "summary": "Children who were dry at night can have bouts of bedwetting with stress, upsetting events, illness or constipation; tell your child it isn't their fault, and talk with the doctor if you're concerned.",
+      "verified_on": "2026-12-24"
+    },
+    "separation": {
+      "title": "How to Ease Your Child's Separation Anxiety",
+      "short": "American Academy of Pediatrics: easing separation anxiety (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "authors": "Wendy Sue Swanson, MD, MBE, FAAP",
+      "published": "Last updated May 2026",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx",
+      "summary": "Separation anxiety is a normal sign of attachment that varies by age; short, predictable goodbye rituals and calm, quick transitions help.",
+      "verified_on": "2026-12-24"
+    },
+    "divorce": {
+      "title": "Children and Divorce (Facts for Families No. 1)",
+      "short": "American Academy of Child and Adolescent Psychiatry: children and divorce",
+      "organization": "American Academy of Child and Adolescent Psychiatry",
+      "published": "April 2026",
+      "type": "guidance",
+      "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Children-and-Divorce-001.aspx",
+      "summary": "Tell children honestly and simply, reassure them it isn't their fault, and keep both parents involved while avoiding conflict and pressure to take sides.",
+      "verified_on": "2026-12-24"
+    },
+    "grief": {
+      "title": "Grief and Children (Facts for Families No. 8)",
+      "short": "American Academy of Child and Adolescent Psychiatry: grief and children",
+      "organization": "American Academy of Child and Adolescent Psychiatry",
+      "published": "September 2023",
+      "type": "guidance",
+      "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Children-And-Grief-008.aspx",
+      "summary": "Let children grieve in their own way, spend time with them, find a meaningful way to remember the person who died, and get professional help if serious signs of grief last.",
+      "verified_on": "2026-12-24"
+    },
+    "lying": {
+      "title": "Lying and Children (Facts for Families No. 44)",
+      "short": "American Academy of Child and Adolescent Psychiatry: lying and children",
+      "organization": "American Academy of Child and Adolescent Psychiatry",
+      "published": "July 2017",
+      "type": "guidance",
+      "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Children-And-Lying-044.aspx",
+      "summary": "Young children's tall tales are normal; respond to lying with a calm, serious talk about honesty and better choices, and seek an evaluation if lying becomes a repeated pattern.",
+      "verified_on": "2026-12-24"
+    },
+    "depression": {
+      "title": "Depression in Children and Teens (Facts for Families No. 4)",
+      "short": "American Academy of Child and Adolescent Psychiatry: depression in children and teens",
+      "organization": "American Academy of Child and Adolescent Psychiatry",
+      "published": "October 2018",
+      "type": "guidance",
+      "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/The-Depressed-Child-004.aspx",
+      "summary": "If you think your child may be depressed, ask how they're feeling and get help from their pediatrician, a school counselor or a mental health professional.",
+      "verified_on": "2026-12-24"
+    },
+    "stuttering": {
+      "title": "Stuttering",
+      "short": "American Speech-Language-Hearing Association: stuttering",
+      "organization": "American Speech-Language-Hearing Association (ASHA)",
+      "type": "guidance",
+      "url": "https://www.asha.org/public/speech/disorders/stuttering/",
+      "summary": "Stuttering usually starts between ages 2 and 6; many children have normal bumpy-speech periods lasting under 6 months, and stuttering that lasts longer may need a speech-language pathologist.",
+      "verified_on": "2026-12-24"
+    },
+    "vaping": {
+      "title": "Protecting Youth From the Harms of Vaping",
+      "short": "CDC: protecting youth from the harms of vaping",
+      "organization": "U.S. Centers for Disease Control and Prevention",
+      "published": "Last updated March 2024",
+      "type": "guidance",
+      "url": "https://www.cdc.gov/tobacco/e-cigarettes/protecting-youth.html",
+      "summary": "Start open, patient conversations early and keep them going, using everyday moments to ask what your child thinks, and explain that no tobacco or vape product is safe.",
+      "verified_on": "2026-12-24"
     }
   }
 }
