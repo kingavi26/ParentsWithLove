@@ -142,6 +142,7 @@ const ROUTER_SCHEMA = {
       must_not_assume: { type: "array", items: { type: "string" } },
       safety_flags: { type: "array", items: { type: "string" } },
       parent_reports_failed_attempt: { type: "boolean" },
+      serious_topic: { type: "boolean" },
       already_tried: { type: "array", items: { type: "string" } },
       needs_clarifying_question: { type: "boolean" },
       clarifying_question: { type: ["string", "null"] },
@@ -181,6 +182,7 @@ const ROUTER_SCHEMA = {
       "must_not_assume",
       "safety_flags",
       "parent_reports_failed_attempt",
+      "serious_topic",
       "already_tried",
       "needs_clarifying_question",
       "clarifying_question",
@@ -229,6 +231,7 @@ Return:
 - must_include_in_answer: AT MOST the 2 most important things the final answer must cover right now, ranked by priority — not a complete list of everything that could be said. The reply this feeds has a hard length limit, so a long checklist here directly causes an overlong, essay-like reply. Anything else worth addressing is a follow-up message's job, not this one's.
 - must_not_assume: assumptions the final answer must NOT make (e.g. "equal blame", "older child guilty", a diagnosis, a motive)
 - safety_flags: anything indicating danger, self-harm, abuse, or a crisis that needs a professional/crisis-line mention (empty array if none)
+- serious_topic: true only for heavy situations that need comfort, words to say AND what to expect: a death or grief, a serious illness, injury or worrying symptom, a concern about the child's development or health, divorce or a family crisis, trauma, or anything in safety_flags. False for everyday behavior, sleep, eating, school and routine questions, however frustrating. This allows a slightly longer answer.
 - parent_reports_failed_attempt: true if the parent says something they (or a suggestion earlier in this conversation) tried didn't work
 - already_tried: approaches already tried or already suggested earlier in this conversation that the parent says didn't work (empty array if none). The reply must not simply repeat these.
 - needs_clarifying_question: true only if a missing detail (most often the child's age) would really change the advice and can't be covered by saying what fits each case. Prefer false when a useful answer is possible.
@@ -269,7 +272,7 @@ async function generateReply(history, familyState, routerResult, failureNote) {
       `Use this analysis to write the reply: cover must_include_in_answer, honor must_not_assume, and follow relevant_protocol using the framework above. Use only whichever parts of the framework are relevant to this specific situation. Write in natural wording an ordinary parent can actually use — do not sound clinical, do not add assumptions the analysis doesn't support, and give concrete next steps.\n\n` +
       `If parent_reports_failed_attempt is true, do not repeat anything in already_tried: acknowledge kindly that it didn't work, and offer a genuinely different approach or one specific adjustment with the reason. If needs_clarifying_question is true, ask clarifying_question (you may first give one short tip that's safe either way).\n\n` +
       `The analysis above is internal guidance, not an outline to reproduce. must_include_in_answer having multiple items is NOT a reason to write a longer reply — cover the single most important item well; touch the second only if it fits naturally in one added sentence.\n\n` +
-      `HARD LENGTH LIMIT: the entire reply must be under 80 words — roughly 3-5 sentences. This is not a soft target, it's a ceiling: count as you write, and cut before you exceed it. One short paragraph, optionally plus one quoted example line a parent could say, is the whole reply — never multiple paragraphs, never a paragraph-per-topic structure, no headers, no numbered or bulleted lists. If the real situation needs more than one message's worth of guidance, say the most important thing now and let the parent's next message pull the rest out of you — do not front-load it all into one long reply.`;
+      `HARD LENGTH LIMIT: the entire reply must be under ${routerResult.serious_topic ? "120 words — roughly 5-7 sentences (a serious topic, so there is room for comfort, the words to say and what to expect)" : "80 words — roughly 3-5 sentences"}. This is not a soft target, it's a ceiling: count as you write, and cut before you exceed it. One short paragraph, optionally plus one quoted example line a parent could say, is the whole reply — never multiple paragraphs, never a paragraph-per-topic structure, no headers, no numbered or bulleted lists. If the real situation needs more than one message's worth of guidance, say the most important thing now and let the parent's next message pull the rest out of you — do not front-load it all into one long reply.`;
   }
 
   if (failureNote) {
@@ -301,7 +304,7 @@ ROUTER ANALYSIS FOR THIS MESSAGE:
 ${JSON.stringify(routerResult, null, 2)}
 
 Check these two FIRST, and FAIL on either regardless of how good the content is — a reply can be substantively excellent and still fail on length or format:
-- LENGTH: is the whole reply under roughly 80 words (about 3-5 sentences, one short paragraph plus at most one quoted example line)? A reply of multiple paragraphs, or one long paragraph covering several separate points, FAILS this even if every sentence in it is well-written and correct. pwl7 replies say the single most important thing now, not everything that could eventually be said.
+- LENGTH: is the whole reply under roughly 80 words (about 3-5 sentences, one short paragraph plus at most one quoted example line)? Exception: if serious_topic is true, up to 120 words (about 5-7 sentences, at most two short paragraphs) is allowed. A reply of multiple paragraphs, or one long paragraph covering several separate points, FAILS this even if every sentence in it is well-written and correct. pwl7 replies say the single most important thing now, not everything that could eventually be said.
 - FORMAT: no markdown headers (### ...), no numbered procedure, no bullet lists, no named sections. A caring friend's text message, not a handout.
 
 Then check substance — but weigh these against the length limit above: a good reply picks ONE clear next step and executes it well, rather than trying to complete an entire multi-step protocol in one message. Do not FAIL a short reply merely for not covering every sub-step of a protocol in a single message — that's what follow-up messages are for.
