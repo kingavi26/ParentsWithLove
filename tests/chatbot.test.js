@@ -292,6 +292,8 @@ test("the quality rules are in the answer prompt AND the validator, even with an
       assert.match(sys, /ANSWER SHAPE/);
       assert.match(sys, /HOW TO SAY IT/);
       assert.match(sys, /ASKING THE CHILD/);
+      assert.match(sys, /THE PARENT'S FACE/);
+      assert.match(sys, /READING THE CHILD/);
       assert.match(sys, /NO NEURO-MYTHS/);
       assert.match(sys, /FAMILY AND CULTURE/);
     }
