@@ -550,7 +550,14 @@
     lying: ["American Academy of Child and Adolescent Psychiatry: lying and children", "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Children-And-Lying-044.aspx"],
     depression: ["American Academy of Child and Adolescent Psychiatry: depression in children and teens", "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/The-Depressed-Child-004.aspx"],
     stuttering: ["American Speech-Language-Hearing Association: stuttering", "https://www.asha.org/public/speech/disorders/stuttering/"],
-    vaping: ["CDC: protecting youth from the harms of vaping", "https://www.cdc.gov/tobacco/e-cigarettes/protecting-youth.html"]
+    vaping: ["CDC: protecting youth from the harms of vaping", "https://www.cdc.gov/tobacco/e-cigarettes/protecting-youth.html"],
+    carseat: ["American Academy of Pediatrics: car seats (HealthyChildren.org)", "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Car-Safety-Seats-Information-for-Families.aspx"],
+    water: ["American Academy of Pediatrics: drowning prevention for toddlers (HealthyChildren.org)", "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Water-Safety-And-Young-Children.aspx"],
+    anxiety: ["American Academy of Child and Adolescent Psychiatry: anxiety and children", "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/The-Anxious-Child-047.aspx"],
+    formula: ["CDC: preparing and storing infant formula", "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html"],
+    teeth: ["American Academy of Pediatrics: baby's first tooth (HealthyChildren.org)", "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx"],
+    talkthey: ["SAMHSA: talking with kids about alcohol and drugs", "https://www.samhsa.gov/substance-use/prevention/talk-they-hear-you"],
+    newbaby: ["American Academy of Pediatrics: preparing an older child for a new baby (HealthyChildren.org)", "https://www.healthychildren.org/English/ages-stages/prenatal/Pages/Preparing-Your-Family-for-a-New-Baby.aspx"]
   };
   var TOPIC_REFS = {
     disability: ["dd", "iep", "ndss", "hearing", "actearly"],

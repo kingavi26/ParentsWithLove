@@ -149,3 +149,16 @@ Shahrokh asked for the chatbot to be reviewed as the best pediatrician would rev
   - the Lieberman summary notes it's an adult study, extended to children
   - the Dweck summary notes that later reviews found modest real-world effects
 - **Tests:** 26 pass.
+
+## 9. More checked sources (24 Dec 2026, late)
+
+There are 7 more references, all checked against the live pages on 24 Dec 2026, bringing the total to 42:
+- car seats (AAP)
+- drowning prevention for toddlers (AAP)
+- anxiety and children (AACAP No. 47, Oct 2023)
+- preparing infant formula (CDC)
+- baby's first tooth (AAP)
+- "Talk. They Hear You." on alcohol and drugs (SAMHSA)
+- preparing an older child for a new baby (AAP)
+
+The anxiety rule now points to the AACAP anxiety page first. 14 more library answers gained a matching source, and 164 show none (each still has its own source link). On the chatbot page, the site's other changes that evening were: simpler wording, the Continue card only for returning visitors, a shorter page, two options per answer (try first, then a backup), and every option has to be research-supported.

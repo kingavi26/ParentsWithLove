@@ -47,6 +47,10 @@ for (const item of data) {
   if (/vaccin|immuni[sz]/i.test(item.q)) refs = refs.filter((r) => !["autism", "ndbi"].includes(r));
   // SIDS is about safe infant sleep, not grief.
   if (/\bSIDS\b|sudden infant death/i.test(item.q)) refs = ["safesleep"];
+  // Medicines for ADHD and similar aren't substance misuse.
+  if (/treat|prescri|medicat|adderall|ritalin/i.test(item.q)) refs = refs.filter((r) => r !== "talkthey");
+  // "Lies about brushing his teeth" is about lying, not dental care.
+  if (refs.includes("lying")) refs = refs.filter((r) => r !== "teeth");
   // Crisis questions point to people, not papers.
   if (/suicid|kill (him|her|them)sel|self-harm|wants? to die/i.test(item.q)) refs = [];
   // The ADHD guideline is for diagnosed or suspected ADHD, not any very active child.
