@@ -62,7 +62,7 @@ router.post("/other-issue", otherIssueLimiter, async (req, res) => {
     // Optional earlier turns from this visit (the homepage keeps the last
     // few, so an out-loud conversation can go back and forth). Only the
     // current question is stored.
-    const prior = Array.isArray(req.body && req.body.history) ? req.body.history.slice(-6) : [];
+    const prior = Array.isArray(req.body && req.body.history) ? req.body.history.slice(-10) : []; // 5 exchanges, so "that didn't work" two or three times still sees what was tried
     const history = prior
       .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
       .map((m) => ({ role: m.role, content: m.content.slice(0, 1500) }));
