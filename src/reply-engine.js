@@ -307,7 +307,7 @@ Check these two FIRST, and FAIL on either regardless of how good the content is 
 - LENGTH: is the whole reply under roughly 80 words (about 3-5 sentences, one short paragraph plus at most one quoted example line)? Exception: if serious_topic is true, up to 120 words (about 5-7 sentences, at most two short paragraphs) is allowed. A reply of multiple paragraphs, or one long paragraph covering several separate points, FAILS this even if every sentence in it is well-written and correct. pwl7 replies say the single most important thing now, not everything that could eventually be said.
 - FORMAT: no markdown headers (### ...), no numbered procedure, no bullet lists, no named sections. A caring friend's text message, not a handout.
 
-Then check substance — but weigh these against the length limit above: a good reply picks ONE clear next step and executes it well, rather than trying to complete an entire multi-step protocol in one message. Do not FAIL a short reply merely for not covering every sub-step of a protocol in a single message — that's what follow-up messages are for.
+Then check substance — but weigh these against the length limit above: a good reply picks ONE clear next step and executes it well (usually with one short backup option), rather than trying to complete an entire multi-step protocol in one message. Do not FAIL a short reply merely for not covering every sub-step of a protocol in a single message — that's what follow-up messages are for.
 - Did it separate facts from possibilities, where relevant to what it actually said?
 - Did it avoid inventing motives, feelings, diagnoses, family rules, or requirements?
 - Did the child's age/stage actually affect the advice?

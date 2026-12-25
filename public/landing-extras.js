@@ -27,6 +27,13 @@
   var btn = form.querySelector("button[type=submit]");
   var busy = false;
 
+  // Start at the child's age if the parent saved one on the Home or chatbot page.
+  try {
+    var ageSel = document.getElementById("story-age");
+    var savedChildAge = localStorage.getItem("pwl-child-age");
+    if (ageSel && savedChildAge && /^[2-8]$/.test(savedChildAge)) ageSel.value = savedChildAge;
+  } catch (e) {}
+
   function lang() {
     var sel = document.getElementById("lang-select");
     return (sel && sel.value) || "en";
