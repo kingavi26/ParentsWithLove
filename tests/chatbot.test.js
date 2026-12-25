@@ -1,0 +1,325 @@
+// Chatbot quality tests (Dec 2026 upgrade). Run with: npm test
+//
+// Uses a fake OpenAI client, so the real pipeline (router -> answer ->
+// validator -> evidence guard -> references) runs without an API key or
+// network. It checks the code's behavior, not the AI's judgment: live
+// spot checks with the real AI are listed in docs/chatbot-upgrade-2026-12.md.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+
+process.env.DB_PATH = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pwl-test-")), "test.sqlite");
+delete process.env.OPENAI_API_KEY;
+require("../src/db").initDb();
+
+const evidence = require("../src/evidence");
+const engine = require("../src/reply-engine");
+const prompt = require("../src/prompt");
+const { setBaseRulesOverride } = prompt;
+
+const EMPTY = { children: [], topics: [], notes: [] };
+
+function routerResult(over) {
+  return Object.assign(
+    {
+      primary_situation: "tantrum",
+      secondary_situations: [],
+      relevant_protocol: "emotion coaching",
+      child_age: null,
+      must_include_in_answer: ["stay calm"],
+      must_not_assume: ["age"],
+      safety_flags: [],
+      parent_reports_failed_attempt: false,
+      already_tried: [],
+      needs_clarifying_question: false,
+      clarifying_question: null,
+      extracted_facts: { children: [], topics: [], notes: [] }
+    },
+    over || {}
+  );
+}
+
+// A scripted fake: answers router, validator and generator calls from
+// queues, and records every request so tests can inspect the prompts.
+function fakeClient({ router, answers, verdicts }) {
+  const calls = [];
+  const answerQ = answers.slice();
+  const verdictQ = (verdicts || []).slice();
+  return {
+    calls,
+    chat: {
+      completions: {
+        create: async (req) => {
+          calls.push(req);
+          const name = req.response_format && req.response_format.json_schema && req.response_format.json_schema.name;
+          let content;
+          if (name === "router_analysis") content = JSON.stringify(router);
+          else if (name === "validator_verdict")
+            content = JSON.stringify(verdictQ.shift() || { status: "PASS", failed_rules: [], brief_reason: "" });
+          else content = answerQ.length > 1 ? answerQ.shift() : answerQ[0];
+          return { choices: [{ message: { content } }] };
+        }
+      }
+    }
+  };
+}
+
+const user = (content) => ({ role: "user", content });
+const bot = (content) => ({ role: "assistant", content });
+
+// ---------- Evidence registry ----------
+
+test("every reference in the registry is complete and uses https", () => {
+  const ids = evidence.allIds();
+  assert.ok(ids.length >= 25);
+  for (const id of ids) {
+    const e = evidence.entry(id);
+    // "published" is left out on purpose for pages that show no date,
+    // rather than guessing one.
+    for (const k of ["title", "short", "organization", "type", "url", "summary", "verified_on"]) {
+      assert.ok(e[k], `${id} is missing ${k}`);
+    }
+    assert.match(e.url, /^https:\/\//, id);
+    assert.ok(["research", "guideline", "guidance"].includes(e.type), id);
+    assert.doesNotMatch(e.url, /staging/, id);
+  }
+});
+
+test("the old study list and the page's reference list point to the same links", () => {
+  const lib = fs.readFileSync(path.join(__dirname, "..", "public", "landing-library.js"), "utf8");
+  const research = fs.readFileSync(path.join(__dirname, "..", "public", "research.html"), "utf8");
+  for (const bad of ["abctstaging.abct.org", "melatonin-use-in-children-and-adolescents/\""]) {
+    assert.ok(!lib.includes(bad) && !research.includes(bad), `outdated link still present: ${bad}`);
+  }
+});
+
+// ---------- "Where did that come from?" ----------
+
+test("source requests are recognised in all 10 languages", () => {
+  const yes = [
+    "Where did that come from?", "What is this based on?", "Sources?", "Is this backed by research?",
+    "¿De dónde sale esto?", "D'où vient cette information ?", "De onde vem isso?",
+    "این از کجا آمده؟", "من أين جاء هذا؟", "这个依据是什么？", "यह कहाँ से आया?", "Откуда это?", "Bu nereden geldi?",
+    "(Please reply in Spanish.) ¿De dónde sale esto?"
+  ];
+  for (const t of yes) assert.ok(evidence.isSourceRequest(t), t);
+});
+
+test("new questions that mention research are NOT treated as source requests", () => {
+  const no = [
+    "Is there evidence that time-outs harm kids?",
+    "What research says about screen time for toddlers?",
+    "Where did my daughter learn to bite?",
+    "research on spanking",
+    "Where do babies come from? my 4 year old asks",
+    "that didn't work, she still screamed"
+  ];
+  for (const t of no) assert.ok(!evidence.isSourceRequest(t), t);
+});
+
+test("a source request is answered from the verified list, without calling the AI", async () => {
+  const fake = fakeClient({ router: routerResult(), answers: ["SHOULD NOT BE USED"] });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({
+    history: [user("My toddler has huge tantrums"), bot("Stay close and calm..."), user("Where did that come from?")],
+    familyState: EMPTY,
+    refs: ["tantrum", "naming"]
+  });
+  assert.equal(fake.calls.length, 0);
+  assert.equal(out.kind, "sources");
+  const t = evidence.entry("tantrum");
+  assert.ok(out.reply.includes(t.title) && out.reply.includes(t.organization) && out.reply.includes(t.published));
+  // The exact link is given as a clickable link under the answer.
+  assert.equal(out.studies[0].url, t.url);
+  assert.ok(out.studies[0].title.startsWith(t.title));
+  assert.match(out.reply, /written by our AI/); // research vs AI suggestion
+  assert.deepEqual(out.studies.map((s) => s.id), ["tantrum", "naming"]);
+});
+
+test("a reference with no published date never shows 'undefined'", () => {
+  const out = evidence.buildSourcesReply(["abct", "bully"], "English");
+  assert.doesNotMatch(out.reply, /undefined|null/);
+});
+
+test("unknown reference ids are ignored, never invented", async () => {
+  engine.__setClientForTests(fakeClient({ router: routerResult(), answers: ["x"] }));
+  const out = await engine.getReply({
+    history: [user("q"), bot("a"), user("Sources?")],
+    familyState: EMPTY,
+    refs: ["made_up_study"]
+  });
+  assert.equal(out.studies.length, 0);
+  assert.match(out.reply, /wasn't linked to a specific study/);
+});
+
+test("without refs, sources are worked out from the previous question and answer", async () => {
+  engine.__setClientForTests(null);
+  const out = await engine.getReply({
+    history: [user("Is melatonin safe for my 6 year old?"), bot("Check with your pediatrician before melatonin..."), user("where does this come from?")],
+    familyState: EMPTY
+  });
+  assert.ok(out.studies.some((s) => s.id === "melatonin"), JSON.stringify(out.studies));
+});
+
+test("source answers come back in the parent's language", async () => {
+  engine.__setClientForTests(null);
+  const out = await engine.getReply({
+    history: [user("(Please reply in Spanish.) Rabietas"), bot("..."), user("(Please reply in Spanish.) ¿De dónde sale esto?")],
+    familyState: EMPTY,
+    refs: ["tantrum"]
+  });
+  assert.doesNotMatch(out.reply, /^Here's what/);
+});
+
+// ---------- Evidence guard on AI answers ----------
+
+test("guard catches links, citations, study claims, statistics and guarantees", () => {
+  const kinds = (t) => evidence.checkReply(t).map((p) => p.kind);
+  assert.deepEqual(kinds("See https://example.com for more."), ["link"]);
+  assert.deepEqual(kinds("As Siegel and Bryson (2011) explain, name it."), ["citation"]);
+  assert.deepEqual(kinds("A 2019 study found that naming feelings helps."), ["study_claim"]);
+  assert.deepEqual(kinds("About 80% of toddlers do this."), ["statistic"]);
+  assert.deepEqual(kinds("This will stop the tantrums."), ["guarantee"]);
+});
+
+test("guard leaves ordinary warm answers alone", () => {
+  const fine = [
+    "It's really common at this age. Try getting down to her level and saying, \"You're so mad the tower fell.\" It often takes a few days to see a change.",
+    "Since December 2026 has been busy, a calm bedtime routine may help.",
+    "Many pediatricians recommend a consistent bedtime. If he's under 3, keep it simple.",
+    "There's no guarantee, and a product without a warning isn't guaranteed safe."
+  ];
+  for (const t of fine) assert.deepEqual(evidence.checkReply(t), [], t);
+});
+
+test("an answer that invents a citation is rewritten once with the reason", async () => {
+  const fake = fakeClient({
+    router: routerResult(),
+    answers: ["A 2019 study found naming feelings works. Try: \"You're mad.\"", "Try naming it: \"You're so mad.\" It may help her calm down."]
+  });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("My daughter screams when we leave the park")], familyState: EMPTY });
+  assert.equal(out.reply, "Try naming it: \"You're so mad.\" It may help her calm down.");
+  const rewrite = fake.calls.filter((c) => !c.response_format).pop();
+  assert.match(rewrite.messages[0].content, /Claims what "a study"/);
+});
+
+test("if the rewrite still cites or promises, those sentences are removed", async () => {
+  const fake = fakeClient({
+    router: routerResult(),
+    answers: ["Name the feeling. This will stop the tantrums. Stay close.", "Name the feeling. This will stop the tantrums. Stay close."]
+  });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("tantrums every day")], familyState: EMPTY });
+  assert.equal(out.reply, "Name the feeling. Stay close.");
+});
+
+// ---------- References match the answer ----------
+
+test("references shown match what the answer actually talks about", async () => {
+  const fake = fakeClient({
+    router: routerResult({ primary_situation: "bedtime sleep", relevant_protocol: "sleep routine" }),
+    answers: ["Before bed, try a calm routine and the same bedtime each night; if she wakes, keep it boring and brief."]
+  });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("She won't go to sleep")], familyState: EMPTY });
+  const ids = out.studies.map((s) => s.id);
+  assert.ok(ids.length > 0);
+  assert.ok(ids.every((id) => ["aasm", "mindell", "safesleep", "melatonin", "space"].includes(id)), ids.join());
+  for (const s of out.studies) assert.ok(s.id && s.title && s.url);
+});
+
+test("no references are shown when there's a safety concern", async () => {
+  const fake = fakeClient({
+    router: routerResult({ safety_flags: ["child talks about hurting himself"] }),
+    answers: ["Please call 988 or your doctor today. You don't have to handle this alone."]
+  });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("my son says he wants to die")], familyState: EMPTY });
+  assert.equal(out.studies.length, 0);
+});
+
+// ---------- Instructions and follow-ups ----------
+
+test("the quality rules are in the answer prompt AND the validator, even with an admin override", async () => {
+  setBaseRulesOverride("CUSTOM ADMIN RULES ONLY");
+  try {
+    const fake = fakeClient({ router: routerResult(), answers: ["Stay close and name the feeling."] });
+    engine.__setClientForTests(fake);
+    await engine.getReply({ history: [user("tantrums")], familyState: EMPTY });
+    const gen = fake.calls.find((c) => !c.response_format);
+    const val = fake.calls.find((c) => c.response_format && c.response_format.json_schema.name === "validator_verdict");
+    for (const c of [gen, val]) {
+      const sys = c.messages[0].content;
+      assert.match(sys, /CUSTOM ADMIN RULES ONLY/);
+      assert.match(sys, /NEVER INVENT DETAILS/);
+      assert.match(sys, /WHEN SOMETHING DIDN'T WORK/);
+      assert.match(sys, /EVIDENCE HONESTY/);
+    }
+  } finally {
+    require("../src/db").db.prepare("DELETE FROM app_settings WHERE key = 'base_rules'").run();
+  }
+});
+
+test("the router is asked about failed attempts and missing details, and the schema requires them", async () => {
+  const fake = fakeClient({ router: routerResult(), answers: ["ok"] });
+  engine.__setClientForTests(fake);
+  await engine.getReply({ history: [user("tantrums")], familyState: EMPTY });
+  const r = fake.calls.find((c) => c.response_format && c.response_format.json_schema.name === "router_analysis");
+  const schema = r.response_format.json_schema.schema;
+  for (const k of ["parent_reports_failed_attempt", "already_tried", "needs_clarifying_question", "clarifying_question"]) {
+    assert.ok(schema.properties[k], k);
+    assert.ok(schema.required.includes(k), k);
+  }
+  assert.match(r.messages[0].content, /already_tried/);
+});
+
+test("when the parent says it didn't work, the writer is told not to repeat it, and the validator checks", async () => {
+  const fake = fakeClient({
+    router: routerResult({ parent_reports_failed_attempt: true, already_tried: ["naming the feeling"] }),
+    answers: ["Name the feeling again.", "Since naming it didn't help, try a silly race to the car: \"Bet you can't beat me!\" Some kids need movement, not words."],
+    verdicts: [{ status: "FAIL", failed_rules: ["repeats failed suggestion"], brief_reason: "repeats naming" }]
+  });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({
+    history: [user("She screams leaving the park"), bot("Try naming the feeling..."), user("That didn't work")],
+    familyState: EMPTY
+  });
+  assert.match(out.reply, /silly race/);
+  const gen = fake.calls.find((c) => !c.response_format);
+  assert.match(gen.messages[0].content, /"already_tried": \[\s*"naming the feeling"/);
+  assert.match(gen.messages[0].content, /do not repeat anything in already_tried/);
+  // The whole conversation goes to the writer, so it can see what was suggested.
+  assert.equal(gen.messages.filter((m) => m.role !== "system").length, 3);
+});
+
+test("a missing age is passed on as a clarifying question, not guessed", async () => {
+  const fake = fakeClient({
+    router: routerResult({ needs_clarifying_question: true, clarifying_question: "How old is your son?" }),
+    answers: ["How old is your son? That changes what will help most."]
+  });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("My son won't stop biting")], familyState: EMPTY });
+  assert.match(out.reply, /How old/);
+  const gen = fake.calls.find((c) => !c.response_format);
+  assert.match(gen.messages[0].content, /"clarifying_question": "How old is your son\?"/);
+});
+
+// ---------- Unchanged safety layers ----------
+
+test("the sexual-topics guard still runs first and still sends parents to help", async () => {
+  const fake = fakeClient({ router: routerResult(), answers: ["x"] });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("how do I talk to my kid about sex")], familyState: EMPTY });
+  assert.equal(fake.calls.length, 0);
+  assert.match(out.reply, /1-800-422-4453|pediatrician|therapist/i);
+  assert.match(prompt.DEFAULT_BASE_RULES + prompt.MEDICAL_SCOPE_RULES, /1-800-422-4453/);
+});
+
+test("demo mode (no API key) still answers", async () => {
+  engine.__setClientForTests(null);
+  const out = await engine.getReply({ history: [user("My 3 year old has tantrums at bedtime")], familyState: EMPTY });
+  assert.ok(out.reply && out.reply.length > 20);
+});

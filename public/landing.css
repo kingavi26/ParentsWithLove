@@ -1536,7 +1536,7 @@ html.ig-modal-open { overflow: hidden; }
 .try-log:empty { display: none; }
 .try-msg { max-width: 46em; border-radius: 14px; padding: 0.8rem 1.1rem; line-height: 1.6; }
 .try-msg.from-parent { align-self: flex-end; background: var(--green); color: #fff; border-bottom-right-radius: 4px; white-space: pre-wrap; }
-.try-msg.from-app { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+.try-msg.from-app { align-self: flex-start; overflow-wrap: anywhere; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
 .try-msg.from-app p { margin: 0 0 0.6rem; }
 .try-msg.from-app ol, .try-msg.from-app ul { margin: 0 0 0.6rem; padding-left: 1.3rem; }
 .try-msg.is-thinking { color: var(--muted); font-style: italic; }

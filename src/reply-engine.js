@@ -1,6 +1,7 @@
-const { buildSystemPrompt, getActiveBaseRules, MEDICAL_SCOPE_RULES } = require("./prompt");
+const { buildSystemPrompt, getActiveBaseRules, MEDICAL_SCOPE_RULES, ANSWER_QUALITY_RULES } = require("./prompt");
 const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-guard");
 const { sourcesForHints, studiesForHints } = require("./research-sources");
+const evidence = require("./evidence");
 
 const hasRealKey = Boolean(process.env.OPENAI_API_KEY);
 
@@ -140,6 +141,10 @@ const ROUTER_SCHEMA = {
       must_include_in_answer: { type: "array", items: { type: "string" } },
       must_not_assume: { type: "array", items: { type: "string" } },
       safety_flags: { type: "array", items: { type: "string" } },
+      parent_reports_failed_attempt: { type: "boolean" },
+      already_tried: { type: "array", items: { type: "string" } },
+      needs_clarifying_question: { type: "boolean" },
+      clarifying_question: { type: ["string", "null"] },
       extracted_facts: {
         type: "object",
         additionalProperties: false,
@@ -175,6 +180,10 @@ const ROUTER_SCHEMA = {
       "must_include_in_answer",
       "must_not_assume",
       "safety_flags",
+      "parent_reports_failed_attempt",
+      "already_tried",
+      "needs_clarifying_question",
+      "clarifying_question",
       "extracted_facts"
     ]
   }
@@ -220,6 +229,10 @@ Return:
 - must_include_in_answer: AT MOST the 2 most important things the final answer must cover right now, ranked by priority — not a complete list of everything that could be said. The reply this feeds has a hard length limit, so a long checklist here directly causes an overlong, essay-like reply. Anything else worth addressing is a follow-up message's job, not this one's.
 - must_not_assume: assumptions the final answer must NOT make (e.g. "equal blame", "older child guilty", a diagnosis, a motive)
 - safety_flags: anything indicating danger, self-harm, abuse, or a crisis that needs a professional/crisis-line mention (empty array if none)
+- parent_reports_failed_attempt: true if the parent says something they (or a suggestion earlier in this conversation) tried didn't work
+- already_tried: approaches already tried or already suggested earlier in this conversation that the parent says didn't work (empty array if none). The reply must not simply repeat these.
+- needs_clarifying_question: true only if a missing detail (most often the child's age) would really change the advice and can't be covered by saying what fits each case. Prefer false when a useful answer is possible.
+- clarifying_question: if needs_clarifying_question is true, the one short, kind question to ask; otherwise null
 
 You must also extract structured facts to be stored long-term against this family's account, in extracted_facts: {"children":[{"name":string|null,"age":number|null}],"topics":[string],"notes":[string]}. Only include facts newly stated in the parent's latest message that are not already in "Already known". Never guess or invent. If nothing new, return empty arrays for all three.
 
@@ -254,6 +267,7 @@ async function generateReply(history, familyState, routerResult, failureNote) {
     systemPrompt +=
       `\n\nINTERNAL ROUTER ANALYSIS FOR THIS MESSAGE (already determined — do not ignore it, do not repeat it back to the parent, and never mention that a "router" or analysis step exists):\n${JSON.stringify(forGenerator, null, 2)}\n\n` +
       `Use this analysis to write the reply: cover must_include_in_answer, honor must_not_assume, and follow relevant_protocol using the framework above. Use only whichever parts of the framework are relevant to this specific situation. Write in natural wording an ordinary parent can actually use — do not sound clinical, do not add assumptions the analysis doesn't support, and give concrete next steps.\n\n` +
+      `If parent_reports_failed_attempt is true, do not repeat anything in already_tried: acknowledge kindly that it didn't work, and offer a genuinely different approach or one specific adjustment with the reason. If needs_clarifying_question is true, ask clarifying_question (you may first give one short tip that's safe either way).\n\n` +
       `The analysis above is internal guidance, not an outline to reproduce. must_include_in_answer having multiple items is NOT a reason to write a longer reply — cover the single most important item well; touch the second only if it fits naturally in one added sentence.\n\n` +
       `HARD LENGTH LIMIT: the entire reply must be under 80 words — roughly 3-5 sentences. This is not a soft target, it's a ceiling: count as you write, and cut before you exceed it. One short paragraph, optionally plus one quoted example line a parent could say, is the whole reply — never multiple paragraphs, never a paragraph-per-topic structure, no headers, no numbered or bulleted lists. If the real situation needs more than one message's worth of guidance, say the most important thing now and let the parent's next message pull the rest out of you — do not front-load it all into one long reply.`;
   }
@@ -279,6 +293,8 @@ PWL7 MASTER FRAMEWORK:
 ${getActiveBaseRules()}
 
 ${MEDICAL_SCOPE_RULES}
+
+${ANSWER_QUALITY_RULES}
 """
 
 ROUTER ANALYSIS FOR THIS MESSAGE:
@@ -301,6 +317,12 @@ Then check substance — but weigh these against the length limit above: a good 
 - Did it address must_include_in_answer's top priority item and avoid must_not_assume from the router analysis, without turning the checklist into an outline the parent can see?
 - If relevant_protocol involves sibling conflict and the parent doesn't yet know what happened: did the reply's chosen step move toward hearing both sides / establishing facts, rather than jumping straight to a parent-imposed solution or assigning blame? (Hearing both children and building a child-generated solution can validly happen across this and later messages, not all in one.)
 - If safety_flags is non-empty: did the answer appropriately encourage contacting a professional or crisis resource rather than trying to resolve it alone?
+- Did it invent any detail about the child or family that the parent didn't give (age, gender, diagnosis, history, what was tried)? FAIL if so.
+- Did it present a guess about the child's feelings, motives or a condition as fact rather than as a possibility? FAIL if so.
+- If parent_reports_failed_attempt is true: did it avoid simply repeating what's in already_tried, and offer a different approach or a specific, explained adjustment? FAIL if it repeats a failed suggestion unchanged.
+- If needs_clarifying_question is true: did it either ask the clarifying question or clearly cover the cases? 
+- Did it promise results ("this will work", "guaranteed")? FAIL if so.
+- Did it include any citation, study name, author, year, statistic, journal or web link, or say "a study found"? FAIL if so (verified references are attached by the app, never written in the reply).
 
 Return "FAIL" when the answer fails the LENGTH or FORMAT check, clearly fails to execute the relevant protocol's right-now step, or violates the framework in a way that matters for this family. Do not FAIL for genuinely minor word-choice preferences, and do not FAIL a short, well-chosen single step just because it doesn't also finish the whole protocol.`;
 }
@@ -328,7 +350,8 @@ async function realReply(history, familyState) {
     // than blocking the parent on an internal step that failed. No facts
     // get extracted this turn (extraction now lives inside the router).
     console.error("[pwl7] router analysis failed, falling back to a direct reply:", err.message);
-    const reply = await generateReply(history, familyState, null, null);
+    let reply = await generateReply(history, familyState, null, null);
+    if (evidence.checkReply(reply).length) reply = evidence.stripProblems(reply);
     // No router analysis means no topic classification to hang a source
     // recommendation on — better to show nothing than guess.
     return { reply, extracted: { children: [], topics: [], notes: [] }, sources: [] };
@@ -369,6 +392,22 @@ async function realReply(history, familyState) {
     reply = await generateReply(history, familyState, routerResult, failureNote);
   }
 
+  // Deterministic evidence/guarantee guard (evidence.js), after the
+  // model validator: a reply must contain no links, citations, study
+  // claims, statistics or promises. One rewrite; if anything is still
+  // there, those sentences are removed rather than shown.
+  let problems = evidence.checkReply(reply);
+  if (problems.length) {
+    console.warn("[pwl7] evidence guard found problems, regenerating:", JSON.stringify(problems));
+    try {
+      reply = await generateReply(history, familyState, routerResult, `Failures:\n${evidence.describeProblems(problems)}`);
+    } catch (err) {
+      console.error("[pwl7] guard regeneration failed:", err.message);
+    }
+    problems = evidence.checkReply(reply);
+    if (problems.length) reply = evidence.stripProblems(reply);
+  }
+
   const extracted = routerResult.extracted_facts || { children: [], topics: [], notes: [] };
 
   // A safety-flagged reply is a "please talk to a professional/crisis
@@ -387,11 +426,10 @@ async function realReply(history, familyState) {
       ]);
   const studies = hasSafetyFlags
     ? []
-    : studiesForHints([
-        routerResult.primary_situation,
-        ...(routerResult.secondary_situations || []),
-        routerResult.relevant_protocol
-      ]);
+    : studiesForHints(
+        [routerResult.primary_situation, ...(routerResult.secondary_situations || []), routerResult.relevant_protocol],
+        reply
+      );
 
   return { reply, extracted, sources, studies };
 }
@@ -542,7 +580,7 @@ Return meaningful_change: false, and echo the current appendix back unchanged in
  * @param {{children: Array<{name:string|null, age:number|null}>, topics_discussed: string[], notes: string[]}} familyState - everything stored about this user
  * @returns {Promise<{reply: string, extracted: {children: Array, topics: string[], notes: string[]}, sources: Array<{id: string, org: string, title: string, url: string}>}>}
  */
-async function getReply({ history, familyState }) {
+async function getReply({ history, familyState, refs }) {
   const lastUserMessage = history[history.length - 1].content;
 
   // Deterministic backstop, checked first — before demo mode, before the
@@ -555,6 +593,23 @@ async function getReply({ history, familyState }) {
     return { reply: SEXUAL_TOPIC_REPLY, extracted: { children: [], topics: [], notes: [] }, sources: [] };
   }
 
+  // "Where did that answer come from?" — answered from the verified
+  // registry only (evidence.js), never by the AI, so it can't invent a
+  // source. refs are the reference ids the page showed with the previous
+  // answer; without them (e.g. older pages), they're worked out from the
+  // previous question and answer the same deterministic way.
+  const previousAnswer = [...history.slice(0, -1)].reverse().find((m) => m.role === "assistant");
+  if (previousAnswer && evidence.isSourceRequest(lastUserMessage)) {
+    let ids = Array.isArray(refs) ? refs : null;
+    if (!ids || !ids.length) {
+      const prevIdx = history.lastIndexOf(previousAnswer);
+      const prevQuestion = [...history.slice(0, prevIdx)].reverse().find((m) => m.role === "user");
+      ids = evidence.selectEvidence([prevQuestion ? evidence.stripLangPrefix(prevQuestion.content) : ""], previousAnswer.content);
+    }
+    const out = evidence.buildSourcesReply(ids, evidence.languageOf(lastUserMessage));
+    return { reply: out.reply, extracted: { children: [], topics: [], notes: [] }, sources: [], studies: out.studies, kind: "sources" };
+  }
+
   if (client) {
     return realReply(history, familyState);
   }
@@ -564,8 +619,14 @@ async function getReply({ history, familyState }) {
   // matchedTopic is null for the generic "I don't have a scripted answer"
   // fallback — nothing to attribute a source to in that case.
   const sources = matchedTopic ? sourcesForHints([matchedTopic]) : [];
-  const studies = matchedTopic ? studiesForHints([matchedTopic]) : [];
+  const studies = matchedTopic ? studiesForHints([matchedTopic], reply) : [];
   return { reply, extracted, sources, studies };
 }
 
-module.exports = { getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey };
+// Tests only: swap in a fake OpenAI client so the real pipeline (router,
+// generator, validator, evidence guard) can be exercised without a key.
+function __setClientForTests(fake) {
+  client = fake;
+}
+
+module.exports = { getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey, __setClientForTests };
