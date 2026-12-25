@@ -237,6 +237,22 @@
     // Reference ids shown with the last answer, sent with the next question
     // so "where did that come from?" gets the exact sources.
     var lastRefs = [];
+    // Child's age box (24 Dec 2026): optional, kept on this device only
+    // (localStorage), and sent with every question so answers fit the age
+    // without the parent typing it each time.
+    var AGE_KEY = "pwl-child-age";
+    var ageBox = document.getElementById("try-age");
+    function childAge() {
+      if (!ageBox || ageBox.value === "") return null;
+      var n = parseInt(ageBox.value, 10);
+      return n >= 0 && n <= 17 ? n : null;
+    }
+    if (ageBox) {
+      try { var savedAge = localStorage.getItem(AGE_KEY); if (savedAge !== null) ageBox.value = savedAge; } catch (e) {}
+      ageBox.addEventListener("change", function () {
+        try { if (ageBox.value === "") localStorage.removeItem(AGE_KEY); else localStorage.setItem(AGE_KEY, ageBox.value); } catch (e) {}
+      });
+    }
     // Shows one chatbot answer with its Listen, sources, research, feedback
     // and share rows. Used for new answers and for answers restored when
     // the visitor comes back to the chatbot page in the same visit.
@@ -401,7 +417,8 @@
         body: JSON.stringify({
           text: ((window.PWL_LANG_PREFIX ? window.PWL_LANG_PREFIX() : "") + (brainMode ? BRAIN_PREFIX + text : text)).slice(0, 1000),
           history: tryHistory.slice(-6),
-          refs: lastRefs
+          refs: lastRefs,
+          age: childAge()
         })
       })
         .then(function (res) {

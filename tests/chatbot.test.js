@@ -334,6 +334,21 @@ test("a missing age is passed on as a clarifying question, not guessed", async (
   assert.match(gen.messages[0].content, /"clarifying_question": "How old is your son\?"/);
 });
 
+test("the age box's age reaches the chatbot's instructions, and bad values are ignored", async () => {
+  const { familyStateForAge } = require("../src/routes/other-issue");
+  assert.equal(familyStateForAge(3).children[0].age, 3);
+  assert.equal(familyStateForAge(0).children[0].age, "under 1");
+  for (const bad of [null, undefined, -1, 18, 2.5, "abc", "3; drop", {}]) assert.equal(familyStateForAge(bad).children.length, 0, String(bad));
+  const fake = fakeClient({ router: routerResult(), answers: ["Try naming the feeling."] });
+  engine.__setClientForTests(fake);
+  await engine.getReply({ history: [user("He hits when he's mad")], familyState: familyStateForAge(4) });
+  const gen = fake.calls.find((c) => !c.response_format);
+  assert.match(gen.messages[0].content, /age 4/);
+  assert.match(gen.messages[0].content, /go by the message/);
+  const r = fake.calls.find((c) => c.response_format && c.response_format.json_schema.name === "router_analysis");
+  assert.match(r.messages[1].content, /"age":4/);
+});
+
 // ---------- Unchanged safety layers ----------
 
 test("the sexual-topics guard still runs first and still sends parents to help", async () => {
