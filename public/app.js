@@ -1051,7 +1051,7 @@
     group.appendChild(detail);
 
     // Specific research behind this kind of advice: picked by the server
-    // from a fixed, hand-checked list (src/research-studies.json), never
+    // from a fixed, hand-checked list (src/evidence-registry.json), never
     // written by the AI.
     var validStudies = (studies || []).filter(function (st) { return st && st.title && /^https:\/\//.test(st.url || ""); });
     if (validStudies.length) {

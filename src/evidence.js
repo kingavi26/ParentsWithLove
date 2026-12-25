@@ -1,0 +1,274 @@
+// Evidence layer for the chatbot (Dec 2026 upgrade).
+//
+// Three jobs, all deterministic (no AI involved), so they can be tested and
+// can never invent anything:
+//
+// 1. REGISTRY: the only references the chatbot may ever show live in
+//    evidence-registry.json. Each was opened and checked by hand (title,
+//    publisher, date, link, what it says). The AI never writes a citation;
+//    it can't add to this list.
+// 2. "WHERE DID THIS COME FROM?": when a parent asks for the source of an
+//    answer, buildSourcesReply() answers from the registry entries that were
+//    shown with that answer: exact title, publisher, date, link, what the
+//    source says, and a plain statement of which part is research and which
+//    part is the AI's own practical suggestion.
+// 3. CITATION GUARD: checkReply() finds links, author-year citations and
+//    "a study found..." claims in an AI-written reply (the reply is meant to
+//    contain none; verified references are attached separately), plus
+//    promises of guaranteed results. reply-engine.js regenerates once when
+//    it finds any, and strips what's left as a last resort.
+
+const REGISTRY = require("./evidence-registry.json").entries;
+
+function entry(id) {
+  return Object.prototype.hasOwnProperty.call(REGISTRY, id) ? REGISTRY[id] : null;
+}
+
+function allIds() {
+  return Object.keys(REGISTRY);
+}
+
+// Picks which registry entries to show with an answer. Same deterministic
+// approach as before (from the router's own topic labels, never the raw
+// parent text, so a parent can't steer what gets cited), now with the
+// topic words of the reply itself as a relevance check: a reference is
+// only shown if its topic is really what the answer talked about.
+const MAX_STUDIES = 3;
+const STUDY_RULES = [
+  [/tantrum|meltdown|big feeling|overwhelm|dysregulat|\bemotion|\bcry\b|crying|scream|\banger\b|angry|upset/i, ["gottman", "naming", "tantrum"]],
+  // Child anxiety (not a parent's "I'm worried").
+  [/anxi|fears?\b|(?<!i'm |i am )afraid|scared|nervous|\bshy\b|worries a lot|worrier|phobia|panic/i, ["space", "gottman"]],
+  [/bed ?time|\bsleep(?!over)|\bnap\b|night ?time|wakes? up|waking/i, ["mindell", "aasm"]],
+  [/melatonin/i, ["melatonin"]],
+  [/screen ?time|\bscreens\b|\bscreen\b(?!ing| test)|ipad|tablet|\btv\b|video ?games?|online gam|\bgaming\b|\bphone|social media|\bmedia\b|device/i, ["media"]],
+  [/adhd|\badd\b|attention (span|problem|deficit|issue)|trouble (focusing|paying attention)|can't focus|hyperactiv|impulsiv/i, ["adhd", "abct"]],
+  [/autis|autism|spectrum/i, ["autism", "ndbi"]],
+  [/disab|blind|vision|\biep\b|\b504\b|special need/i, ["dd", "iep"]],
+  [/down syndrome/i, ["ndss", "dd"]],
+  [/\bdeaf|hearing/i, ["hearing"]],
+  [/discipline|boundary|boundaries|consequence|behavior|misbehav|defian|power struggle|\blimit|\bhit|\bbit(e|ing)|sibling|listen|transition/i, ["discipline", "abct"]],
+  [/picky|eating|\beat(s|er|ers)?\b|\bfood|mealtime|vegetable|broccoli/i, ["picky"]],
+  [/potty|toilet/i, ["potty"]],
+  [/infant|newborn|\bbaby|safe sleep/i, ["safesleep", "serve"]],
+  [/bully|bullied/i, ["bully"]],
+  [/develop|milestone|talk(ing)? late|speech|language delay/i, ["actearly", "serve"]],
+  [/praise|motivat|homework|effort/i, ["dweck"]],
+  [/fever|temperature/i, ["fever"]]
+];
+
+// Which registry entries a piece of text is about (used both to pick and
+// to check relevance).
+function idsForText(text) {
+  const ids = [];
+  if (!text) return ids;
+  for (const [regex, keys] of STUDY_RULES) {
+    if (!regex.test(text)) continue;
+    for (const k of keys) if (entry(k) && !ids.includes(k)) ids.push(k);
+  }
+  return ids;
+}
+
+// hints: the router's topic labels. replyText (optional): the answer that
+// will be shown. When a reply is given, a reference picked from the hints
+// is kept only if the reply's own words are about the same topic, so a
+// mislabelled topic can't attach unrelated research.
+function selectEvidence(hints, replyText) {
+  const fromHints = idsForText((hints || []).filter(Boolean).join(" "));
+  if (!replyText) return fromHints.slice(0, MAX_STUDIES);
+  const fromReply = idsForText(replyText);
+  const both = fromHints.filter((id) => fromReply.includes(id));
+  // If the reply's wording doesn't match any rule at all (short or unusual
+  // wording), fall back to the router's labels rather than show nothing.
+  const chosen = both.length ? both : fromReply.length ? [] : fromHints;
+  return chosen.slice(0, MAX_STUDIES);
+}
+
+function publicStudy(id) {
+  const e = entry(id);
+  return e ? { id, title: e.short, url: e.url } : null;
+}
+
+/* ---------------- "Where did this answer come from?" ---------------- */
+
+// Two tiers, so a NEW question that mentions research ("Is there evidence
+// that time-outs harm kids?", "what research says about screens") is
+// answered normally and not mistaken for "where did that come from?":
+// 1. BACK_REFERENCE: clearly about the previous answer (this/that/it/your
+//    answer), any length up to 220 characters.
+// 2. SHORT_SOURCE_WORD: just a source word ("Sources?", "¿Fuentes?",
+//    "منابع؟"), only in a very short message (40 characters or fewer).
+const BACK_REFERENCE_PATTERNS = [
+  // English
+  /\bwhere (did|does|do|'?d) (this|that|it|you|these|those|the (answer|advice|information|info|tips?|idea))\b[^?.!]{0,40}\b(come from|get|find|learn|read)\b/i,
+  /\bwhere('?s| is| are) (this|that|these|those|it) (from|coming from)\b/i,
+  /\b(what|which)('?s| is| are| was| were) (this|that|it|these|those|your (answer|advice)|the (answer|advice))\b[^?.!]{0,20}\b(based on|sources?|references?|citations?|evidence)\b/i,
+  /\b(what|which) (study|studies|research|paper|papers|source|sources|evidence|references?)\b[^?.!]{0,30}\b(this|that|it|your (answer|advice)|the (answer|advice))\b/i,
+  /\b(sources?|references?|citations?|evidence|research|studies)\b[^?.!]{0,10}\b(for|behind|of|on|supporting) (this|that|it|your (answer|advice)|the (answer|advice)|what you said)\b/i,
+  /\b(show|give|send|tell) me (the |your )?(research|study|studies|sources?|evidence|references?|citations?|links?)\s*(please)?\s*[?.!]*\s*$/i,
+  /\bis (this|that|it) (backed|supported|proven|based on (research|science|evidence)|evidence[- ]based|research[- ]based|scientific)\b/i,
+  /\b(how do you know (this|that)|says who|according to (who|whom|what))\b/i,
+  // Spanish
+  /\b(de d[oó]nde (sale|viene|sacaste|sacas) (esto|eso)?|en qu[eé] (estudio|investigaci[oó]n|se basa)|cu[aá]l es la fuente|fuentes? de (esto|eso|tu respuesta))\b/i,
+  // French
+  /\b(d'o[uù] vient (cette|ce|cela|[cç]a)|sur quoi (est-ce que )?(c'est|cela est|tu te bases|vous vous basez)|quelle(s)? (est la |sont les )?(source|sources|[eé]tude))\b/i,
+  // Portuguese
+  /\b(de onde (vem|veio|tirou) (isso|isto|essa)?|qual (é a )?(fonte|estudo)|em que (estudo|pesquisa|se baseia))\b/i,
+  // Persian
+  /(از کجا (آمده|اومده|آوردی|میاد)|منبع (این|آن|اين)|کدام (تحقیق|پژوهش)|بر اساس چه)/,
+  // Arabic
+  /(من أين (جاء|أتى|هذا|هذه)|ما (هو )?مصدر|ما (هي )?المصادر|أي (دراسة|بحث))/,
+  // Chinese
+  /(来源是什么|出处是什么|出自哪里|哪项研究|依据是什么|有什么依据|根据是什么|从哪里来的)/,
+  // Hindi
+  /(यह कहाँ से आया|स्रोत क्या है|कौन सा शोध|किस शोध)/,
+  // Russian
+  /(откуда (это|эта информация|вы это взяли)|какое исследование|какой источник|на чём это основано|на чем это основано)/i,
+  // Turkish
+  /(nereden (geldi|geliyor|buldun)|kaynağı ne|kaynak nedir|hangi araştırma|neye dayanıyor)/i
+];
+const SHORT_SOURCE_WORD = /(\b(sources?|references?|citations?|evidence|research|studies|proof|fuentes?|r[eé]f[eé]rences|fontes?|kaynaklar?|quellen)\b|منبع|منابع|مصدر|مصادر|来源|出处|स्रोत|источник|источники)/i;
+const SOURCE_REQUEST_PATTERNS = BACK_REFERENCE_PATTERNS;
+
+function stripLangPrefix(text) {
+  return String(text || "").replace(/^\(Please reply in [^)]+\.\)\s*/, "");
+}
+
+function languageOf(text) {
+  const m = String(text || "").match(/^\(Please reply in ([^)]+)\.\)/);
+  return m ? m[1] : "English";
+}
+
+// A short message that's mainly asking where the last answer came from,
+// rather than a new parenting question that happens to mention research.
+function isSourceRequest(text) {
+  const t = stripLangPrefix(text).trim();
+  if (!t || t.length > 220) return false;
+  if (BACK_REFERENCE_PATTERNS.some((re) => re.test(t))) return true;
+  return t.length <= 40 && SHORT_SOURCE_WORD.test(t) && !/\b(about|on|for|that|whether|if)\b/i.test(t);
+}
+
+const UI = {
+  English: {
+    intro: "Here's what the last answer drew on:",
+    none: "That answer wasn't linked to a specific study, so I can't point to one. It came from general, widely accepted parenting guidance, and the practical steps were written by our AI. Ask about a specific topic and I'll show the research our answers on it rely on.",
+    what: "What it says",
+    how: "How it relates",
+    howText: "It supports the general approach in the answer. The specific steps and words to say were written by our AI from this kind of guidance, so they're practical suggestions, not quotes from the research.",
+    type: { research: "Research study or review", guideline: "Professional guideline or policy", guidance: "Expert guidance for parents" },
+    pages: "We link to the source itself; we don't yet point to an exact page or paragraph.",
+    note: "This is parenting advice, not medical advice. If anything worries you, check with your child's doctor."
+  },
+  Spanish: { intro: "Esto es en lo que se basó la última respuesta:", what: "Qué dice", how: "Cómo se relaciona", howText: "Respalda el enfoque general de la respuesta. Los pasos concretos y las frases las escribió nuestra IA a partir de este tipo de guía: son sugerencias prácticas, no citas de la investigación.", note: "Es un consejo de crianza, no un consejo médico. Si algo le preocupa, consulte con el médico de su hijo." },
+  French: { intro: "Voici sur quoi s'appuyait la dernière réponse :", what: "Ce que dit la source", how: "Le lien avec la réponse", howText: "Elle soutient l'approche générale de la réponse. Les étapes et les phrases à dire ont été écrites par notre IA à partir de ce type de recommandations : ce sont des suggestions pratiques, pas des citations de la recherche.", note: "Ce sont des conseils de parentalité, pas des conseils médicaux. En cas d'inquiétude, parlez-en au médecin de votre enfant." },
+  Portuguese: { intro: "Isto é o que embasou a última resposta:", what: "O que diz", how: "Como se relaciona", howText: "Apoia a abordagem geral da resposta. Os passos e as frases foram escritos pela nossa IA com base nesse tipo de orientação: são sugestões práticas, não citações da pesquisa.", note: "Este é um conselho de parentalidade, não um conselho médico. Se algo preocupar você, fale com o médico do seu filho." },
+  "Persian (Farsi)": { intro: "پاسخ قبلی بر این منابع تکیه داشت:", what: "آنچه می‌گوید", how: "ارتباط با پاسخ", howText: "این منبع رویکرد کلی پاسخ را پشتیبانی می‌کند. گام‌ها و جمله‌های پیشنهادی را هوش مصنوعی ما بر اساس این نوع راهنمایی نوشته است؛ این‌ها پیشنهادهای عملی‌اند، نه نقل‌قول از پژوهش.", note: "این یک توصیهٔ فرزندپروری است، نه توصیهٔ پزشکی. اگر نگران هستید، با پزشک فرزندتان مشورت کنید." },
+  Arabic: { intro: "هذا ما استندت إليه الإجابة السابقة:", what: "ما يقوله", how: "علاقته بالإجابة", howText: "يدعم النهج العام للإجابة. أما الخطوات والعبارات المقترحة فكتبها الذكاء الاصطناعي لدينا استنادًا إلى هذا النوع من الإرشادات، فهي اقتراحات عملية وليست اقتباسات من البحث.", note: "هذه نصيحة تربوية وليست نصيحة طبية. إذا كان هناك ما يقلقك، استشر طبيب طفلك." },
+  "Simplified Chinese": { intro: "上一个回答参考了以下资料：", what: "内容要点", how: "与回答的关系", howText: "它支持回答中的总体方法。具体步骤和建议说的话是我们的人工智能根据这类指导写的，属于实用建议，不是研究原文。", note: "这是育儿建议，不是医疗建议。如有担心，请咨询孩子的医生。" },
+  Hindi: { intro: "पिछला जवाब इन स्रोतों पर आधारित था:", what: "यह क्या कहता है", how: "जवाब से संबंध", howText: "यह जवाब के सामान्य तरीके का समर्थन करता है। खास कदम और बोलने के शब्द हमारे AI ने इसी तरह के मार्गदर्शन से लिखे हैं; ये व्यावहारिक सुझाव हैं, शोध के उद्धरण नहीं।", note: "यह पालन-पोषण की सलाह है, चिकित्सा सलाह नहीं। चिंता हो तो अपने बच्चे के डॉक्टर से बात करें।" },
+  Russian: { intro: "Вот на что опирался предыдущий ответ:", what: "О чём источник", how: "Как это связано с ответом", howText: "Источник поддерживает общий подход ответа. Конкретные шаги и фразы написал наш ИИ на основе подобных рекомендаций: это практические советы, а не цитаты из исследования.", note: "Это совет по воспитанию, а не медицинская консультация. Если что-то беспокоит, обратитесь к врачу ребёнка." },
+  Turkish: { intro: "Önceki yanıtın dayandığı kaynaklar:", what: "Ne diyor", how: "Yanıtla ilişkisi", howText: "Yanıttaki genel yaklaşımı destekler. Somut adımları ve söylenecek sözleri yapay zekâmız bu tür rehberliğe dayanarak yazdı; bunlar araştırmadan alıntı değil, pratik önerilerdir.", note: "Bu bir ebeveynlik tavsiyesidir, tıbbi tavsiye değildir. Endişeniz varsa çocuğunuzun doktoruna danışın." }
+};
+
+function ui(lang) {
+  return Object.assign({}, UI.English, UI[lang] || {});
+}
+
+// ids: the registry ids shown with the previous answer (sent back by the
+// page). Unknown ids are ignored, so a request can never make the bot show
+// something that isn't in the registry.
+function buildSourcesReply(ids, lang) {
+  const t = ui(lang);
+  const valid = [...new Set((ids || []).filter((id) => typeof id === "string" && entry(id)))].slice(0, MAX_STUDIES);
+  if (!valid.length) return { reply: t.none, studies: [] };
+  const blocks = valid.map((id) => {
+    const e = entry(id);
+    const meta = [e.organization, e.published, e.publication].filter(Boolean).join(" · ");
+    const kind = (UI.English.type[e.type] || "Source");
+    // The link itself is shown, clickable, in the list under the answer
+    // (studies below), so long web addresses don't stretch the bubble.
+    return `**${e.title}**\n${kind}. ${meta}${e.authors ? `. ${e.authors}` : ""}\n${t.what}: ${e.summary}`;
+  });
+  const reply = `${t.intro}\n\n${blocks.join("\n\n")}\n\n${t.how}: ${t.howText}\n\n${t.pages}\n${t.note}`;
+  // Exact titles here (not the short labels), so the links match the text above.
+  return { reply, studies: valid.map((id) => ({ id, title: `${entry(id).title} (${entry(id).organization})`, url: entry(id).url })) };
+}
+
+/* ---------------- Citation and guarantee guard ---------------- */
+
+const URL_RE = /\bhttps?:\/\/\S+|\bwww\.\S+\.\S+/gi;
+// "Smith et al. (2019)", "(Smith, 2019)", "Smith and Jones (2010)", "Smith & Lee, 2004"
+const AUTHOR_YEAR_RE = /\b[A-Z][A-Za-z'-]+(?:\s+(?:et al\.?|and|&)\s*(?:[A-Z][A-Za-z'-]+)?)?,?\s*\(?\b(19[5-9]\d|20[0-3]\d)\b\)?/g;
+const STUDY_CLAIM_RE = /\b(a|one|recent|new|the latest)?\s*(\d{4}\s+)?(study|studies|survey|trial|meta-analysis|research(ers)?)\s+(from|by|at|in|published|found|showed|shows|show|suggests|proved|proves)\b/gi;
+const PERCENT_CLAIM_RE = /\b\d{1,3}(\.\d+)?\s?%\s+of\s+(children|kids|parents|toddlers|teens|babies|families)\b/gi;
+const GUARANTEE_RE = /\b(guarantee[sd]?|always works|will (definitely|certainly|always) (work|stop|fix)|this will (stop|fix|end|solve)|works every time|100% (effective|of the time)|is proven to)\b/gi;
+
+function findAll(re, text) {
+  re.lastIndex = 0;
+  const out = [];
+  let m;
+  while ((m = re.exec(text))) out.push(m[0].trim());
+  return out;
+}
+
+function checkReply(text) {
+  const t = String(text || "");
+  const problems = [];
+  const urls = findAll(URL_RE, t);
+  if (urls.length) problems.push({ kind: "link", items: urls });
+  // Ages ("my 2016 car") are unlikely in parenting replies; years after a
+  // capitalised name are a citation pattern.
+  const cites = findAll(AUTHOR_YEAR_RE, t).filter((c) => !/^(The|This|That|A|An|In|On|By|Since|From|Until|Before|After|January|February|March|April|May|June|July|August|September|October|November|December|Christmas|Easter|Summer|Winter|Spring|Fall|Autumn)\b/.test(c));
+  if (cites.length) problems.push({ kind: "citation", items: cites });
+  const claims = findAll(STUDY_CLAIM_RE, t);
+  if (claims.length) problems.push({ kind: "study_claim", items: claims });
+  const pct = findAll(PERCENT_CLAIM_RE, t);
+  if (pct.length) problems.push({ kind: "statistic", items: pct });
+  // "isn't guaranteed safe" / "there's no guarantee" are honest, not promises.
+  const guarantees = findAll(GUARANTEE_RE, t).filter((g) => {
+    const i = t.indexOf(g);
+    return !/(\bnot|n't|\bno|\bnever|\bcannot)\s+(be\s+)?$/i.test(t.slice(Math.max(0, i - 12), i));
+  });
+  if (guarantees.length) problems.push({ kind: "guarantee", items: guarantees });
+  return problems;
+}
+
+function describeProblems(problems) {
+  const lines = [];
+  for (const p of problems) {
+    if (p.kind === "link") lines.push(`Contains a web link (${p.items.join(", ")}). Replies must contain no links; verified references are attached by the app.`);
+    if (p.kind === "citation") lines.push(`Contains a citation (${p.items.join(", ")}). Never name authors, papers or years; verified references are attached by the app.`);
+    if (p.kind === "study_claim") lines.push(`Claims what "a study"/"research" found (${p.items.join(", ")}). Don't attribute findings to studies; describe the guidance plainly ("many children...", "it often helps to...").`);
+    if (p.kind === "statistic") lines.push(`Contains an unsourced statistic (${p.items.join(", ")}). Remove it.`);
+    if (p.kind === "guarantee") lines.push(`Promises a result (${p.items.join(", ")}). Never guarantee results; say what may help.`);
+  }
+  return lines.join("\n");
+}
+
+// Last-resort cleanup if a regenerated reply still has a problem: drop
+// links, and drop whole sentences that cite or promise.
+function stripProblems(text) {
+  let t = String(text || "").replace(URL_RE, "").replace(/\(\s*\)/g, "");
+  const sentences = t.split(/(?<=[.!?])\s+/);
+  const kept = sentences.filter((s) => {
+    const p = checkReply(s).filter((x) => x.kind !== "link");
+    return p.length === 0;
+  });
+  t = (kept.length ? kept : sentences).join(" ").replace(/\s{2,}/g, " ").trim();
+  return t;
+}
+
+module.exports = {
+  REGISTRY,
+  entry,
+  allIds,
+  idsForText,
+  selectEvidence,
+  publicStudy,
+  isSourceRequest,
+  languageOf,
+  stripLangPrefix,
+  buildSourcesReply,
+  checkReply,
+  describeProblems,
+  stripProblems
+};

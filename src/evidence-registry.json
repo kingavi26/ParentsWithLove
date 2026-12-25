@@ -1,0 +1,289 @@
+{
+  "_about": "Every reference the chatbot can show. Each entry was opened and checked on verified_on (title, publisher, date, link, and what it says). The chatbot never writes citations itself: it can only show entries from this file. To add one, open the source, copy its exact title and date, write one honest sentence of what it says, and set verified_on. See docs/chatbot-upgrade-2026-12.md.",
+  "entries": {
+    "aasm": {
+      "title": "Recommended Amount of Sleep for Pediatric Populations: A Consensus Statement of the American Academy of Sleep Medicine",
+      "short": "American Academy of Sleep Medicine: sleep hours by age (Paruthi et al., 2016)",
+      "organization": "American Academy of Sleep Medicine",
+      "authors": "Paruthi S, et al.",
+      "published": "2016",
+      "publication": "Journal of Clinical Sleep Medicine, 12(6), 785-786",
+      "type": "guideline",
+      "url": "https://jcsm.aasm.org/doi/10.5664/jcsm.5866",
+      "summary": "A consensus statement giving the recommended hours of sleep in each 24 hours for each age group, from infants to teenagers.",
+      "verified_on": "2026-12-24"
+    },
+    "mindell": {
+      "title": "Behavioral treatment of bedtime problems and night wakings in infants and young children",
+      "short": "Mindell et al. (2006): behavioral treatment of bedtime problems and night waking",
+      "organization": "American Academy of Sleep Medicine task force (published in Sleep)",
+      "authors": "Mindell JA, et al.",
+      "published": "October 2006",
+      "publication": "Sleep, 29(10), 1263-1276",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17068979/",
+      "summary": "A review of 52 studies; behavioral approaches to bedtime problems and night waking were effective in almost all of them (94%), with lasting improvements.",
+      "verified_on": "2026-12-24"
+    },
+    "safesleep": {
+      "title": "Sleep-Related Infant Deaths: Updated 2022 Recommendations for Reducing Infant Deaths in the Sleep Environment",
+      "short": "AAP (2022): safe sleep recommendations",
+      "organization": "American Academy of Pediatrics",
+      "authors": "Moon RY, Carlin RF, Hand I; AAP Task Force on SIDS",
+      "published": "July 2022",
+      "publication": "Pediatrics, 150(1), e2022057990",
+      "type": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35726558/",
+      "summary": "The AAP's safe sleep policy: babies sleep on their back, on a firm, flat, non-inclined surface, sharing the room but not the bed, with no soft bedding.",
+      "verified_on": "2026-12-24"
+    },
+    "melatonin": {
+      "title": "Health Advisory: Melatonin Use in Children and Adolescents",
+      "short": "American Academy of Sleep Medicine: melatonin in children",
+      "organization": "American Academy of Sleep Medicine",
+      "published": "2022",
+      "type": "guideline",
+      "url": "https://aasm.org/advocacy/position-statements/melatonin-use-in-children-and-adolescents-health-advisory/",
+      "summary": "Advises parents to talk to a health care professional before giving melatonin or any supplement to a child, because product strength varies and overdoses have risen.",
+      "verified_on": "2026-12-24"
+    },
+    "gottman": {
+      "title": "Emotion coaching, based on John Gottman's research",
+      "short": "Emotion coaching, based on John Gottman's research (Greater Good Science Center)",
+      "organization": "Greater Good Science Center, University of California, Berkeley",
+      "authors": "Christine Carter, PhD",
+      "published": "2009",
+      "type": "guidance",
+      "url": "https://greatergood.berkeley.edu/article/item/emotion_coaching_one_of_the_most_important_parenting_practices_in_the_histo",
+      "summary": "Explains emotion coaching from John Gottman's work: name and validate the child's feelings, set limits on behavior, then solve the problem together.",
+      "verified_on": "2026-12-24"
+    },
+    "bigemo": {
+      "title": "Handling Big Emotions",
+      "short": "American Academy of Pediatrics: helping children with big emotions",
+      "organization": "American Academy of Pediatrics",
+      "published": "Updated April 25, 2024",
+      "type": "guidance",
+      "url": "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/handling-big-emotions",
+      "summary": "Stay calm yourself first, then help a young child name the feeling, offer simple choices, and praise them for using words.",
+      "verified_on": "2026-12-24"
+    },
+    "naming": {
+      "title": "Putting Feelings Into Words",
+      "short": "Lieberman et al. (2007): putting feelings into words",
+      "organization": "Association for Psychological Science (Psychological Science journal)",
+      "authors": "Lieberman MD, Eisenberger NI, Crockett MJ, Tom SM, Pfeifer JH, Way BM",
+      "published": "2007",
+      "publication": "Psychological Science, 18(5)",
+      "type": "research",
+      "url": "https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2007.01916.x/",
+      "summary": "A brain-imaging study in adults: putting a feeling into words reduced activity in the brain's alarm system (the amygdala).",
+      "verified_on": "2026-12-24"
+    },
+    "abct": {
+      "title": "Parenting Programs (fact sheet)",
+      "short": "Evidence-based parenting programs: PCIT, Triple P, Incredible Years (ABCT)",
+      "organization": "Association for Behavioral and Cognitive Therapies",
+      "type": "guidance",
+      "url": "https://www.abct.org/fact-sheets/parenting-programs/",
+      "summary": "Describes parenting programs that teach parents skills to reduce challenging behavior and improve the parent-child relationship.",
+      "verified_on": "2026-12-24"
+    },
+    "discipline": {
+      "title": "Effective Discipline to Raise Healthy Children",
+      "short": "AAP (2018): effective discipline to raise healthy children",
+      "organization": "American Academy of Pediatrics",
+      "authors": "Sege RD, Siegel BS; AAP Council on Child Abuse and Neglect",
+      "published": "November 2018",
+      "publication": "Pediatrics, 142(6), e20183112",
+      "type": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30397164/",
+      "summary": "AAP policy: spanking, yelling and shaming work poorly short-term and not at all long-term; it recommends positive, teaching-based discipline.",
+      "verified_on": "2026-12-24"
+    },
+    "tantrum": {
+      "title": "Temper Tantrums and Outbursts (Facts for Families No. 136)",
+      "short": "American Academy of Child and Adolescent Psychiatry: temper tantrums",
+      "organization": "American Academy of Child and Adolescent Psychiatry",
+      "published": "June 2025",
+      "type": "guidance",
+      "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Temper_Tantrums.aspx",
+      "summary": "Stay calm during a tantrum, because a parent's reaction models how to handle stress, and encourage the child to use words instead of unsafe actions.",
+      "verified_on": "2026-12-24"
+    },
+    "adhd": {
+      "title": "Clinical Practice Guideline for the Diagnosis, Evaluation, and Treatment of Attention-Deficit/Hyperactivity Disorder in Children and Adolescents",
+      "short": "AAP (2019): clinical practice guideline for ADHD",
+      "organization": "American Academy of Pediatrics",
+      "authors": "Wolraich ML, et al.",
+      "published": "October 2019",
+      "publication": "Pediatrics, 144(4), e20192528",
+      "type": "guideline",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31570648/",
+      "summary": "The AAP's guideline for doctors on evaluating and treating ADHD from age 4 to 18, including parent training in behavior management.",
+      "verified_on": "2026-12-24"
+    },
+    "autism": {
+      "title": "About Autism Spectrum Disorder",
+      "short": "CDC: about autism spectrum disorder",
+      "organization": "Centers for Disease Control and Prevention",
+      "published": "Updated April 13, 2026",
+      "type": "guidance",
+      "url": "https://www.cdc.gov/autism/about/index.html",
+      "summary": "Explains that autism is a developmental disability linked to differences in the brain, and that early support can greatly help a child's development.",
+      "verified_on": "2026-12-24"
+    },
+    "ndbi": {
+      "title": "Naturalistic Developmental Behavioral Interventions: Empirically Validated Treatments for Autism Spectrum Disorder",
+      "short": "Schreibman et al. (2015): play-based, child-led support for autistic children",
+      "organization": "Journal of Autism and Developmental Disorders",
+      "authors": "Schreibman L, et al.",
+      "published": "August 2015",
+      "publication": "J Autism Dev Disord, 45(8), 2411-2428",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25737021/",
+      "summary": "Describes play-based, child-led approaches for autistic children that combine behavioral and developmental science.",
+      "verified_on": "2026-12-24"
+    },
+    "actearly": {
+      "title": "Concerned About Your Child's Development?",
+      "short": "CDC: Learn the Signs. Act Early.",
+      "organization": "Centers for Disease Control and Prevention (Learn the Signs. Act Early.)",
+      "published": "Updated February 16, 2026",
+      "type": "guidance",
+      "url": "https://cdc.gov/act-early/families/concerned.html",
+      "summary": "If you're concerned about your child's development, talk to their doctor soon and track milestones with a checklist.",
+      "verified_on": "2026-12-24"
+    },
+    "serve": {
+      "title": "How-to: 5 Steps for Brain-Building Serve and Return",
+      "short": "Harvard Center on the Developing Child: serve and return",
+      "organization": "Center on the Developing Child at Harvard University",
+      "published": "May 15, 2019",
+      "type": "guidance",
+      "url": "https://developingchild.harvard.edu/resources/5-steps-for-brain-building-serve-and-return",
+      "summary": "Back-and-forth exchanges where adults respond to a young child's cues help build the child's developing brain.",
+      "verified_on": "2026-12-24"
+    },
+    "cdctips": {
+      "title": "Positive Parenting Tips: Preschoolers (3-5 years old)",
+      "short": "CDC: positive parenting tips",
+      "organization": "Centers for Disease Control and Prevention",
+      "published": "Updated February 20, 2026",
+      "type": "guidance",
+      "url": "https://www.cdc.gov/child-development/positive-parenting-tips/preschooler-3-5-years.html",
+      "summary": "Typical milestones for ages 3 to 5, with tips on positive discipline, safety, eating, sleep and screen time.",
+      "verified_on": "2026-12-24"
+    },
+    "picky": {
+      "title": "Picky Eating in Toddlers: 10 Tips for Parents",
+      "short": "American Academy of Pediatrics: picky eaters",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "published": "Updated December 21, 2026",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/nutrition/Pages/Picky-Eaters.aspx",
+      "summary": "Stay patient, keep offering healthy foods without pressure, and expect a toddler's appetite to even out over time.",
+      "verified_on": "2026-12-24"
+    },
+    "potty": {
+      "title": "The Right Age to Potty Train",
+      "short": "American Academy of Pediatrics: the right age to toilet train",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "published": "Updated May 24, 2022",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/The-Right-Age-to-Toilet-Train.aspx",
+      "summary": "Start toilet training when the child shows readiness, such as staying dry for a couple of hours and following simple instructions, rather than forcing it early.",
+      "verified_on": "2026-12-24"
+    },
+    "media": {
+      "title": "American Academy of Pediatrics Calls for Creating a Child-Friendly Digital World",
+      "short": "American Academy of Pediatrics: digital media guidance (2026)",
+      "organization": "American Academy of Pediatrics",
+      "published": "January 20, 2026",
+      "type": "guideline",
+      "url": "https://www.aap.org/en/news-room/news-releases/aap/2026/american-academy-of-pediatrics-calls-for-creating-a-child-friendly-digital-world/",
+      "summary": "The AAP's 2026 recommendations for families, schools, industry and policymakers on children's digital media, including child-centred design and safety settings on by default.",
+      "verified_on": "2026-12-24"
+    },
+    "space": {
+      "title": "Supportive parenting can reduce child's anxiety",
+      "short": "NIH: supportive parenting for anxious children (SPACE)",
+      "organization": "National Institutes of Health (NIH Research Matters)",
+      "published": "March 19, 2019",
+      "type": "research",
+      "url": "https://www.nih.gov/news-events/nih-research-matters/supportive-parenting-can-reduce-childs-anxiety",
+      "summary": "Reports a study where teaching parents to respond supportively to their child's anxiety reduced symptoms about as well as therapy for the child.",
+      "verified_on": "2026-12-24"
+    },
+    "dweck": {
+      "title": "Praise for Intelligence Can Undermine Children's Motivation and Performance",
+      "short": "Mueller & Dweck (1998): praise for effort",
+      "organization": "Journal of Personality and Social Psychology",
+      "authors": "Mueller CM, Dweck CS",
+      "published": "1998",
+      "publication": "Journal of Personality and Social Psychology, 75(1), 33-52",
+      "type": "research",
+      "url": "https://www.columbia.edu/cu/psychology/courses/3615/Readings/Mueller_Dweck.pdf",
+      "summary": "Children praised for intelligence, compared with those praised for effort, persisted less, enjoyed tasks less and did worse after a setback.",
+      "verified_on": "2026-12-24"
+    },
+    "fever": {
+      "title": "Fever: When to Call the Pediatrician",
+      "short": "American Academy of Pediatrics: when to call the pediatrician for fever",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "published": "Updated December 2, 2022",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx",
+      "summary": "Keep a child with fever hydrated, watch for signs of serious illness, and call the doctor right away if the child looks very ill.",
+      "verified_on": "2026-12-24"
+    },
+    "dd": {
+      "title": "Developmental Disabilities",
+      "short": "American Academy of Pediatrics: developmental disabilities (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "published": "July 31, 2023",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/developmental-disabilities/Pages/default.aspx",
+      "summary": "Explains when a developmental disability may be suspected (falling far behind on milestones, or losing skills) and links to related articles.",
+      "verified_on": "2026-12-24"
+    },
+    "ndss": {
+      "title": "Resources",
+      "short": "National Down Syndrome Society: resources for families",
+      "organization": "National Down Syndrome Society",
+      "type": "guidance",
+      "url": "https://ndss.org/resources",
+      "summary": "A library of resources for families of people with Down syndrome, by topic, age and language.",
+      "verified_on": "2026-12-24"
+    },
+    "iep": {
+      "title": "The Short-and-Sweet IEP Overview",
+      "short": "Center for Parent Information and Resources: IEP overview",
+      "organization": "Center for Parent Information and Resources",
+      "published": "Current as of April 2022",
+      "type": "guidance",
+      "url": "https://www.parentcenterhub.org/iep-overview/",
+      "summary": "Explains what an Individualized Education Program (IEP) is, who writes it, what it contains and when it is reviewed.",
+      "verified_on": "2026-12-24"
+    },
+    "hearing": {
+      "title": "About Hearing Loss in Children",
+      "short": "CDC: hearing loss in children",
+      "organization": "Centers for Disease Control and Prevention",
+      "published": "Updated May 16, 2024",
+      "type": "guidance",
+      "url": "https://www.cdc.gov/hearing-loss-children/about/index.html",
+      "summary": "Signs, causes, screening and treatment of hearing loss in children; urges parents to ask a doctor for an early hearing screening.",
+      "verified_on": "2026-12-24"
+    },
+    "bully": {
+      "title": "StopBullying.gov",
+      "short": "StopBullying.gov (U.S. Department of Health and Human Services)",
+      "organization": "U.S. Department of Health and Human Services",
+      "type": "guidance",
+      "url": "https://www.stopbullying.gov/",
+      "summary": "The U.S. government's guide to preventing and responding to bullying and cyberbullying, and where to get help.",
+      "verified_on": "2026-12-24"
+    }
+  }
+}

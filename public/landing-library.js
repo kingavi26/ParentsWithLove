@@ -234,6 +234,9 @@
     });
 
     var tryHistory = []; // this visit only; lets an out-loud conversation go back and forth
+    // Reference ids shown with the last answer, sent with the next question
+    // so "where did that come from?" gets the exact sources.
+    var lastRefs = [];
     // Shows one chatbot answer with its Listen, sources, research, feedback
     // and share rows. Used for new answers and for answers restored when
     // the visitor comes back to the chatbot page in the same visit.
@@ -326,6 +329,9 @@
     (function restore() {
       var c = readChat();
       tryHistory = (c.history || []).slice(-12);
+      var lastTurn = (c.turns || [])[(c.turns || []).length - 1];
+      lastRefs = lastTurn && lastTurn.data && lastTurn.data.studies
+        ? lastTurn.data.studies.map(function (st) { return st && st.id; }).filter(Boolean) : [];
       (c.turns || []).forEach(function (t) {
         var me = document.createElement("div");
         me.className = "try-msg from-parent";
@@ -357,6 +363,7 @@
       if (document.body.classList.contains("design-mode-active")) return;
       chatGen++;
       tryHistory = [];
+      lastRefs = [];
       tryLog.innerHTML = "";
       try { sessionStorage.removeItem(CHAT_KEY); } catch (e) {}
       tryText.value = "";
@@ -393,7 +400,8 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           text: ((window.PWL_LANG_PREFIX ? window.PWL_LANG_PREFIX() : "") + (brainMode ? BRAIN_PREFIX + text : text)).slice(0, 1000),
-          history: tryHistory.slice(-6)
+          history: tryHistory.slice(-6),
+          refs: lastRefs
         })
       })
         .then(function (res) {
@@ -416,6 +424,7 @@
             return;
           }
           tryHistory.push({ role: "user", content: text }, { role: "assistant", content: String(result.data.reply).slice(0, 1500) });
+          lastRefs = (result.data.studies || []).map(function (st) { return st && st.id; }).filter(Boolean);
           if (tryHistory.length > 12) tryHistory = tryHistory.slice(-12);
           fillAnswer(bot, text, result.data);
           saveChat(text, result.data);
@@ -474,15 +483,15 @@
   var REFS = {
     aasm: ["American Academy of Sleep Medicine: sleep hours by age (Paruthi et al., 2016)", "https://jcsm.aasm.org/doi/10.5664/jcsm.5866"],
     mindell: ["Mindell et al. (2006): behavioral treatment of bedtime problems and night waking", "https://pubmed.ncbi.nlm.nih.gov/17068979/"],
-    safesleep: ["AAP (2022): safe sleep recommendations", "https://publications.aap.org/pediatrics/article/150/1/e2022057990/188304"],
-    melatonin: ["American Academy of Sleep Medicine: melatonin in children", "https://aasm.org/advocacy/position-statements/melatonin-use-in-children-and-adolescents/"],
+    safesleep: ["AAP (2022): safe sleep recommendations", "https://pubmed.ncbi.nlm.nih.gov/35726558/"],
+    melatonin: ["American Academy of Sleep Medicine: melatonin in children", "https://aasm.org/advocacy/position-statements/melatonin-use-in-children-and-adolescents-health-advisory/"],
     gottman: ["Emotion coaching, based on John Gottman's research (Greater Good Science Center)", "https://greatergood.berkeley.edu/article/item/emotion_coaching_one_of_the_most_important_parenting_practices_in_the_histo"],
     bigemo: ["American Academy of Pediatrics: helping children with big emotions", "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/handling-big-emotions"],
     naming: ["Lieberman et al. (2007): putting feelings into words", "https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2007.01916.x/"],
-    abct: ["Evidence-based parenting programs: PCIT, Triple P, Incredible Years (ABCT)", "https://abctstaging.abct.org/fact-sheets/parenting-programs/"],
-    discipline: ["AAP (2018): effective discipline to raise healthy children", "https://publications.aap.org/pediatrics/article/142/6/e20183112/37480/Effective-Discipline-to-Raise-Healthy-Children"],
+    abct: ["Evidence-based parenting programs: PCIT, Triple P, Incredible Years (ABCT)", "https://www.abct.org/fact-sheets/parenting-programs/"],
+    discipline: ["AAP (2018): effective discipline to raise healthy children", "https://pubmed.ncbi.nlm.nih.gov/30397164/"],
     tantrum: ["American Academy of Child and Adolescent Psychiatry: temper tantrums", "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Temper_Tantrums.aspx"],
-    adhd: ["AAP (2019): clinical practice guideline for ADHD", "https://publications.aap.org/pediatrics/article/144/4/e20192528/81590"],
+    adhd: ["AAP (2019): clinical practice guideline for ADHD", "https://pubmed.ncbi.nlm.nih.gov/31570648/"],
     autism: ["CDC: about autism spectrum disorder", "https://www.cdc.gov/autism/about/index.html"],
     ndbi: ["Schreibman et al. (2015): play-based, child-led support for autistic children", "https://pubmed.ncbi.nlm.nih.gov/25737021/"],
     actearly: ["CDC: Learn the Signs. Act Early.", "https://cdc.gov/act-early/families/concerned.html"],
@@ -600,7 +609,9 @@
         var body = document.createElement("div");
         body.innerHTML = renderMarkdown(o.a);
         box.appendChild(body);
-        var refs = TOPIC_REFS[o.topic] || [];
+        // Per-answer references (scripts/assign-library-refs.js): only ones
+        // about what this question asks, never the whole topic's list.
+        var refs = (o.refs || TOPIC_REFS[o.topic] || []).filter(function (k) { return REFS[k]; });
         if (refs.length) {
           var h = document.createElement("p");
           h.className = "library-src";

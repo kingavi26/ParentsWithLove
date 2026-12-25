@@ -54,13 +54,20 @@ router.post("/other-issue", otherIssueLimiter, async (req, res) => {
     const history = prior
       .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
       .map((m) => ({ role: m.role, content: m.content.slice(0, 1500) }));
+    // Reference ids shown with the previous answer, so "where did that
+    // come from?" can be answered exactly. Only ids that exist in the
+    // verified registry are ever used (see src/evidence.js).
+    const refs = Array.isArray(req.body && req.body.refs)
+      ? req.body.refs.filter((r) => typeof r === "string" && /^[a-z0-9_]{1,40}$/.test(r)).slice(0, 5)
+      : [];
     const result = await getReply({
       history: history.concat([{ role: "user", content: text }]),
-      familyState: EMPTY_FAMILY_STATE
+      familyState: EMPTY_FAMILY_STATE,
+      refs
     });
     reply = result.reply;
     sources = (result.sources || []).map((s) => ({ org: s.org, title: s.title, url: s.url }));
-    studies = (result.studies || []).map((s) => ({ title: s.title, url: s.url }));
+    studies = (result.studies || []).map((s) => ({ id: s.id, title: s.title, url: s.url }));
     db.prepare("UPDATE other_issue_submissions SET reply = ? WHERE id = ?").run(reply, inserted.lastInsertRowid);
   } catch (err) {
     // The submission is already saved either way — a visitor who hits this
