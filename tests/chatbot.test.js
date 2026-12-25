@@ -370,20 +370,22 @@ test("the age box's age reaches the chatbot's instructions, and bad values are i
   assert.match(r.messages[1].content, /"age":4/);
 });
 
-test("serious topics may run to 120 words; everyday ones stay under 80", async () => {
-  for (const [serious, limit] of [[true, /under 120 words/], [false, /under 80 words/]]) {
+test("serious topics may run to 130 words; everyday ones stay under 100", async () => {
+  for (const [serious, limit] of [[true, /under 130 words/], [false, /under 100 words/]]) {
     const fake = fakeClient({ router: routerResult({ serious_topic: serious }), answers: ["I'm so sorry. Say: \"Grandma died.\""] });
     engine.__setClientForTests(fake);
     await engine.getReply({ history: [user("Grandma died, what do I tell my 5-year-old?")], familyState: EMPTY });
     const gen = fake.calls.find((c) => !c.response_format);
     assert.match(gen.messages[0].content, limit);
-    if (!serious) assert.doesNotMatch(gen.messages[0].content, /120 words/);
+    if (!serious) assert.doesNotMatch(gen.messages[0].content, /130 words/);
+    assert.match(gen.messages[0].content, /COMPLETE ANSWER/);
   }
   const fake = fakeClient({ router: routerResult(), answers: ["ok"] });
   engine.__setClientForTests(fake);
   await engine.getReply({ history: [user("x")], familyState: EMPTY });
   const val = fake.calls.find((c) => c.response_format && c.response_format.json_schema.name === "validator_verdict");
-  assert.match(val.messages[0].content + val.messages[1].content, /serious_topic is true, up to 120 words/);
+  assert.match(val.messages[0].content + val.messages[1].content, /serious_topic is true, up to 130 words/);
+  assert.match(val.messages[0].content + val.messages[1].content, /COMPLETENESS/);
 });
 
 // ---------- Unchanged safety layers ----------
