@@ -162,3 +162,12 @@ There are 7 more references, all checked against the live pages on 24 Dec 2026, 
 - preparing an older child for a new baby (AAP)
 
 The anxiety rule now points to the AACAP anxiety page first. 14 more library answers gained a matching source, and 164 show none (each still has its own source link). On the chatbot page, the site's other changes that evening were: simpler wording, the Continue card only for returning visitors, a shorter page, two options per answer (try first, then a backup), and every option has to be research-supported.
+
+## 10. Complete answers (24 Dec 2026, near midnight)
+
+Shahrokh's live test about biting (score about 9/10) was missing a backup option, a "talk about it later" step and an invitation to come back. The fix is for every answer, not just this question:
+- The writer is now required to include all four parts: the main step with words and tone, one backup sentence, a gentle "What happened?" later (when the child did something hurtful), and a closing invitation back.
+- The validator rejects an answer that's missing the backup or the invitation.
+- To make room, everyday answers may now be up to 100 words (was 80) and serious topics up to 130 (was 120).
+- Clarifying-question replies and safety replies are exempt.
+- Tests: 26 pass.
