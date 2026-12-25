@@ -120,3 +120,32 @@ Shahrokh tested a hard question about bedwetting, not sleeping alone and crying 
 ## 7. Child's age box (24 Dec 2026)
 
 There's now an optional "Child's age (optional)" box under the chatbot's question box. Parents pick 'Under 1' or an age from 1 to 17 once. It's saved only in their own browser and sent with every question. The chatbot is told this age, and told to go by the message if the parent writes about a different child or age. Only the age is sent, never a name. Bad values are ignored. The label, the "not set" and "under 1" choices, and the hint can be edited in Design Mode and are translated into all 10 languages. Tests: 25 pass. Checked at 390px and 1280px.
+
+## 8. Pediatrician and researcher habits (24 Dec 2026, night)
+
+Shahrokh asked for the chatbot to be reviewed as the best pediatrician would review it, and as the best child-development researcher would.
+
+- **Pediatrician habits** (always on), each used only where it fits:
+  - comfort first when the news is heavy
+  - ask what has changed lately
+  - say what's normal next
+  - make the words to say fit the child's age
+  - say when to call the doctor
+  - give each caregiver a role when they disagree
+  - one kind line for a parent who's struggling
+- **Researcher habits** (always on):
+  - match confidence to the strength of evidence
+  - no brain myths and no labels on children
+  - expectations fit for skills that are still growing, with supports that fade
+  - adjust the setting to fit the child's temperament
+  - autonomy support, with rewards used briefly and faded
+  - specific, not over-the-top praise
+  - daily child-led one-on-one time
+  - cultural humility, while keeping safety facts firm
+- **Length:** the router now flags serious topics (death or grief, illness, health or development worries, divorce, crisis). Only those may run to 120 words; everyday answers stay under 80.
+- **Corrections:**
+  - picky eating: "often 8–15 tastes"
+  - the screen-time script no longer guilt-trips
+  - the Lieberman summary notes it's an adult study, extended to children
+  - the Dweck summary notes that later reviews found modest real-world effects
+- **Tests:** 26 pass.

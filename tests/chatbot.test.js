@@ -32,6 +32,7 @@ function routerResult(over) {
       must_not_assume: ["age"],
       safety_flags: [],
       parent_reports_failed_attempt: false,
+      serious_topic: false,
       already_tried: [],
       needs_clarifying_question: false,
       clarifying_question: null,
@@ -284,6 +285,12 @@ test("the quality rules are in the answer prompt AND the validator, even with an
       assert.match(sys, /NEVER INVENT DETAILS/);
       assert.match(sys, /WHEN SOMETHING DIDN'T WORK/);
       assert.match(sys, /EVIDENCE HONESTY/);
+      assert.match(sys, /PEDIATRICIAN HABITS/);
+      assert.match(sys, /COMFORT FIRST/);
+      assert.match(sys, /WHEN TO CALL THE DOCTOR/);
+      assert.match(sys, /STRENGTH OF EVIDENCE/);
+      assert.match(sys, /NO NEURO-MYTHS/);
+      assert.match(sys, /FAMILY AND CULTURE/);
     }
   } finally {
     require("../src/db").db.prepare("DELETE FROM app_settings WHERE key = 'base_rules'").run();
@@ -296,7 +303,7 @@ test("the router is asked about failed attempts and missing details, and the sch
   await engine.getReply({ history: [user("tantrums")], familyState: EMPTY });
   const r = fake.calls.find((c) => c.response_format && c.response_format.json_schema.name === "router_analysis");
   const schema = r.response_format.json_schema.schema;
-  for (const k of ["parent_reports_failed_attempt", "already_tried", "needs_clarifying_question", "clarifying_question"]) {
+  for (const k of ["parent_reports_failed_attempt", "serious_topic", "already_tried", "needs_clarifying_question", "clarifying_question"]) {
     assert.ok(schema.properties[k], k);
     assert.ok(schema.required.includes(k), k);
   }
@@ -347,6 +354,22 @@ test("the age box's age reaches the chatbot's instructions, and bad values are i
   assert.match(gen.messages[0].content, /go by the message/);
   const r = fake.calls.find((c) => c.response_format && c.response_format.json_schema.name === "router_analysis");
   assert.match(r.messages[1].content, /"age":4/);
+});
+
+test("serious topics may run to 120 words; everyday ones stay under 80", async () => {
+  for (const [serious, limit] of [[true, /under 120 words/], [false, /under 80 words/]]) {
+    const fake = fakeClient({ router: routerResult({ serious_topic: serious }), answers: ["I'm so sorry. Say: \"Grandma died.\""] });
+    engine.__setClientForTests(fake);
+    await engine.getReply({ history: [user("Grandma died, what do I tell my 5-year-old?")], familyState: EMPTY });
+    const gen = fake.calls.find((c) => !c.response_format);
+    assert.match(gen.messages[0].content, limit);
+    if (!serious) assert.doesNotMatch(gen.messages[0].content, /120 words/);
+  }
+  const fake = fakeClient({ router: routerResult(), answers: ["ok"] });
+  engine.__setClientForTests(fake);
+  await engine.getReply({ history: [user("x")], familyState: EMPTY });
+  const val = fake.calls.find((c) => c.response_format && c.response_format.json_schema.name === "validator_verdict");
+  assert.match(val.messages[0].content + val.messages[1].content, /serious_topic is true, up to 120 words/);
 });
 
 // ---------- Unchanged safety layers ----------
