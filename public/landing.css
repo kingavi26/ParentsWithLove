@@ -19,7 +19,7 @@
   --accent: #c08a2e;
   --accent-tint: #f6ead3;
   --accent-contrast: #ffffff;
-  --green: #3f7a4c;
+  --green: #1f8a83; /* one green across the site (24 Dec 2026; was forest #3f7a4c) */
   --error: #a3372b;
   --shadow: 0 1px 2px rgba(31, 53, 82, 0.08);
   --shadow-lg: 0 12px 32px rgba(31, 53, 82, 0.14);
@@ -1846,22 +1846,22 @@ html.ig-modal-open { overflow: hidden; }
 /* =====================================================================
    "Practice a hard talk" (15 Dec 2026): purple button under the red
    "Ask Your First Question" button, same purple as the Claude preview
-   (#6a35b0, border #4a2380), and the practice window it opens.
+   (#1f8a83, border #176f69), and the practice window it opens.
    ===================================================================== */
 .hero-actions .rpwrap {
   display: flex; flex-direction: column; align-items: stretch; gap: 6px;
   padding: 10px 12px; border-radius: 14px;
-  background: #f3ecfb; border: 1px solid rgba(106, 53, 176, 0.35);
+  background: #e6f4f2; border: 1px solid rgba(31, 138, 131, 0.3);
 }
 .rptop {
   display: inline-flex; align-items: center; justify-content: center; text-align: center;
   font: 700 1rem var(--font-body); cursor: pointer; border-radius: 10px;
-  border: 2px solid #4a2380; padding: 12px 18px; min-height: 50px;
-  background: #6a35b0; color: #fff; box-shadow: 0 3px 10px rgba(74, 35, 128, 0.3);
+  border: 2px solid #176f69; padding: 12px 18px; min-height: 50px;
+  background: #1f8a83; color: #fff; box-shadow: 0 3px 10px rgba(15, 90, 85, 0.3);
 }
-.rptop:hover { background: #7a42c4; }
+.rptop:hover { background: #2aa198; }
 .rptop:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.rptopP { margin: 0; font-size: 0.92rem; line-height: 1.45; font-weight: 600; color: #3a2150; }
+.rptopP { margin: 0; font-size: 0.92rem; line-height: 1.45; font-weight: 600; color: var(--navy); }
 
 .rp-overlay {
   position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
@@ -1871,16 +1871,16 @@ html.ig-modal-open { overflow: hidden; }
 body.rp-open { overflow: hidden; }
 .rp-panel {
   width: 100%; max-width: 680px; max-height: calc(100dvh - 32px); overflow-y: auto;
-  background: var(--surface, #fff); color: var(--navy); border-radius: 16px; border-top: 6px solid #6a35b0;
+  background: var(--surface, #fff); color: var(--navy); border-radius: 16px; border-top: 6px solid #1f8a83;
   padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
 }
 .rp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.rp-head h2 { margin: 0; font-family: var(--font-display); font-size: 1.4rem; color: #4a2380; }
+.rp-head h2 { margin: 0; font-family: var(--font-display); font-size: 1.4rem; color: #176f69; }
 .rp-close {
   font-size: 1.8rem; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--navy);
   min-width: 44px; min-height: 44px; border-radius: 50%;
 }
-.rp-close:hover { background: #f3ecfb; }
+.rp-close:hover { background: #e6f4f2; }
 .rp-hint, .rp-note, .rp-ai { margin: 0; line-height: 1.5; }
 .rp-note, .rp-ai { font-size: 0.88rem; color: var(--muted); }
 .rp-row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -1889,15 +1889,15 @@ body.rp-open { overflow: hidden; }
   font: inherit; font-size: 16px; color: var(--navy); background: #fff;
   border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; min-height: 44px; width: 100%;
 }
-.rp-res summary { cursor: pointer; font-weight: 700; color: #6a35b0; font-size: 0.92rem; }
+.rp-res summary { cursor: pointer; font-weight: 700; color: #1f8a83; font-size: 0.92rem; }
 .rp-res ul { margin: 6px 0 0; padding-left: 20px; font-size: 0.88rem; line-height: 1.5; }
-.rp-res a { color: #6a35b0; }
+.rp-res a { color: #1f8a83; }
 .rp-log { display: flex; flex-direction: column; gap: 8px; }
 .rp-log:empty { display: none; }
 .rp-line { border-radius: 14px; padding: 10px 14px; max-width: 90%; line-height: 1.5; white-space: pre-line; }
-.rp-me { align-self: flex-end; background: #6a35b0; color: #fff; }
-.rp-kid { align-self: flex-start; background: #f3ecfb; border: 1px solid rgba(106, 53, 176, 0.25); }
-.rp-fbk { align-self: stretch; max-width: none; background: #fff; border: 2px solid #2f7a4f; }
+.rp-me { align-self: flex-end; background: #1f8a83; color: #fff; }
+.rp-kid { align-self: flex-start; background: #e6f4f2; border: 1px solid rgba(31, 138, 131, 0.25); }
+.rp-fbk { align-self: stretch; max-width: none; background: #fff; border: 2px solid #1f8a83; }
 .rp-err { align-self: stretch; max-width: none; background: #fdecea; color: #8a1f11; }
 .rp-input-row #rp-in[hidden] { display: none; }
 #rp-in { resize: vertical; }
@@ -1905,9 +1905,9 @@ body.rp-open { overflow: hidden; }
 .rp-go, .rp-fb {
   font: 700 1rem var(--font-body); cursor: pointer; border-radius: 10px; min-height: 46px; padding: 10px 18px;
 }
-.rp-go { background: #6a35b0; color: #fff; border: 2px solid #4a2380; }
-.rp-go:hover { background: #7a42c4; }
-.rp-fb { background: #fff; color: #2f7a4f; border: 2px solid #2f7a4f; }
+.rp-go { background: #1f8a83; color: #fff; border: 2px solid #176f69; }
+.rp-go:hover { background: #2aa198; }
+.rp-fb { background: #fff; color: #1f8a83; border: 2px solid #1f8a83; }
 .rp-go:disabled, .rp-fb:disabled { opacity: 0.6; cursor: default; }
 @media (max-width: 480px) {
   .rp-panel { padding: 14px; max-height: calc(100dvh - 16px); }
@@ -1949,8 +1949,8 @@ body.rp-open { overflow: hidden; }
 .try-form .pwl-mic-note, .rp-input-row .pwl-mic-note { color: var(--navy); }
 .rp-input-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
 .rp-input-row #rp-in { flex: 1 1 0; }
-.rp-input-row .pwl-mic { border-color: #6a35b0; color: #6a35b0; }
-.rp-input-row .pwl-mic.is-recording { background: #6a35b0; border-color: #6a35b0; color: #fff; }
+.rp-input-row .pwl-mic { border-color: #1f8a83; color: #1f8a83; }
+.rp-input-row .pwl-mic.is-recording { background: #1f8a83; border-color: #1f8a83; color: #fff; }
 @media (max-width: 600px) {
   .try-form .pwl-mic { align-self: flex-start; }
 }
@@ -1964,8 +1964,8 @@ body.rp-open { overflow: hidden; }
 }
 .pwl-mic-box .pwl-mic svg { width: 18px; height: 18px; }
 .pwl-mic-box .pwl-mic.is-recording { background: #1f8a83; color: #fff; }
-.rp-input-row .pwl-mic-box .pwl-mic { background: #f3ecfb; border-color: #6a35b0; color: #4a2380; }
-.rp-input-row .pwl-mic-box .pwl-mic.is-recording { background: #6a35b0; color: #fff; }
+.rp-input-row .pwl-mic-box .pwl-mic { background: #e6f4f2; border-color: #1f8a83; color: #176f69; }
+.rp-input-row .pwl-mic-box .pwl-mic.is-recording { background: #1f8a83; color: #fff; }
 .rp-input-row .pwl-mic-box:has(#rp-in[hidden]) { display: none; }
 .pwl-mic-hint { margin: 0.4rem 0 0; font-size: 0.9rem; font-weight: 600; }
 .hero .pwl-mic-hint, .hero-try-form ~ .pwl-mic-hint { color: #fff; }
@@ -1975,15 +1975,15 @@ body.rp-open { overflow: hidden; }
 .pwl-mic-box:has(.pwl-mic[hidden]) textarea { padding-bottom: 0.6rem !important; }
 /* Sources line under each chat answer (17 Dec 2026): visible, with links */
 .try-sources { font-size: 0.88rem !important; color: var(--navy) !important; font-weight: 600; line-height: 1.5; padding-top: 0.5rem; border-top: 1px solid var(--border); }
-.try-sources a { color: var(--green, #2f7a4f); }
+.try-sources a { color: var(--green, #1f8a83); }
 
 /* "Did this help?" + "last updated" (17 Dec 2026) */
 .answer-fb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 0.6rem; font-size: 0.9rem; font-weight: 600; color: var(--navy); }
 .answer-fb button { font-size: 1.05rem; min-width: 44px; min-height: 38px; border-radius: 999px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
-.answer-fb button:hover:not(:disabled) { border-color: #2f7a4f; }
+.answer-fb button:hover:not(:disabled) { border-color: #1f8a83; }
 .answer-fb button:disabled { cursor: default; opacity: 0.55; }
-.answer-fb button[aria-pressed="true"] { opacity: 1; border-color: #2f7a4f; background: #e7f3eb; }
-.answer-fb-thanks { flex-basis: 100%; font-weight: 600; color: #2f7a4f; }
+.answer-fb button[aria-pressed="true"] { opacity: 1; border-color: #1f8a83; background: #e7f3eb; }
+.answer-fb-thanks { flex-basis: 100%; font-weight: 600; color: #1f8a83; }
 .library-updated { margin: 0.6rem 0 0; font-size: 0.82rem; color: var(--muted); }
 .library-updated-head { margin: 0.4rem auto 0; font-size: 0.88rem; color: var(--muted); }
 /* Terms agreement window */
@@ -1991,9 +1991,9 @@ body.rp-open { overflow: hidden; }
 .terms-gate-panel h2 { margin: 0; font-family: var(--font-display); color: var(--navy); font-size: 1.4rem; }
 .terms-gate-panel p { margin: 0; line-height: 1.55; }
 .terms-gate-agree { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; cursor: pointer; }
-.terms-gate-agree input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: #2f7a4f; }
+.terms-gate-agree input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: #1f8a83; }
 .terms-gate-links { font-size: 0.9rem; }
-.terms-gate-links a { color: #2f7a4f; }
+.terms-gate-links a { color: #1f8a83; }
 
 /* Tap-to-try example questions under the hero box (17 Dec 2026) */
 .try-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 0.6rem; max-width: 520px; }
@@ -2022,7 +2022,7 @@ body.rp-open { overflow: hidden; }
 @media (max-width: 480px) { .story-form .story-go { width: 100%; min-width: 0; } .story-out { padding: 1rem; } }
 .try-studies { border-top: 0 !important; padding-top: 0.2rem !important; }
 .try-studies ul { margin: 0.25rem 0 0; padding-left: 1.2rem; font-weight: 500; }
-.try-studies a { color: var(--green, #2f7a4f); }
+.try-studies a { color: var(--green, #1f8a83); }
 
 /* Calm teal instead of red for main buttons (17 Dec 2026): red reads as
    "warning" to worried parents. Purple stays for the practice button. */
@@ -2056,8 +2056,8 @@ body.rp-open { overflow: hidden; }
 .voice-start-btn:hover { background: #d3ece8; }
 .voice-start-light { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: #fff; align-self: stretch; }
 .voice-start-light:hover { background: rgba(255, 255, 255, 0.24); }
-.voice-start-purple { background: #f3ecfb; color: #4a2380; border-color: #6a35b0; }
-.voice-start-purple:hover { background: #e9ddf7; }
+.voice-start-purple { background: #e6f4f2; color: #176f69; border-color: #1f8a83; }
+.voice-start-purple:hover { background: #d3ece9; }
 .try-chat .voice-start-btn, #try-it .voice-start-btn { margin-bottom: 0.6rem; }
 .listen-btn {
   display: inline-flex; align-items: center; gap: 4px; margin-top: 0.5rem; cursor: pointer;
@@ -2094,7 +2094,7 @@ body.rp-open { overflow: hidden; }
   background: #1f8a83; color: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 .voice-start-light .voice-mic-icon { background: #fff; color: #11625d; }
-.voice-start-purple .voice-mic-icon { background: #6a35b0; color: #fff; }
+.voice-start-purple .voice-mic-icon { background: #1f8a83; color: #fff; }
 .rpwrap .voice-start-purple { align-self: stretch; justify-content: center; }
 /* Share this answer (17 Dec 2026) */
 .share-btn {
@@ -2139,11 +2139,11 @@ body.rp-open { overflow: hidden; }
 .home-trust-links a { font-weight: 700; color: #1f8a83; }
 
 .practice-section .practice-intro { max-width: 560px; margin: 0 auto; }
-.practice-section .rpwrap { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; background: #f3ecfb; border: 1px solid rgba(106, 53, 176, 0.35); text-align: center; }
+.practice-section .rpwrap { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 16px; background: #e6f4f2; border: 1px solid rgba(31, 138, 131, 0.3); text-align: center; }
 .practice-steps { list-style: none; counter-reset: pstep; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 900px; margin: 1.4rem auto 0; padding: 0; }
 @media (max-width: 700px) { .practice-steps { grid-template-columns: 1fr; } }
 .practice-steps li { counter-increment: pstep; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem; line-height: 1.5; }
-.practice-steps li::before { content: counter(pstep); display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; margin-right: 6px; border-radius: 50%; background: #6a35b0; color: #fff; font-weight: 700; }
+.practice-steps li::before { content: counter(pstep); display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; margin-right: 6px; border-radius: 50%; background: #1f8a83; color: #fff; font-weight: 700; }
 
 .keep-going-section .keep-going-card { max-width: 620px; align-items: center; text-align: center; }
 .beta-inline { max-width: 620px; margin: 1.2rem auto 0; text-align: center; }
@@ -2334,3 +2334,29 @@ section.landing-section { padding: var(--phi-xl) 0; }
 .hero-ask-btn.hero-ask-heading { background: none; box-shadow: none; padding: 0.2rem 0; margin: 0; cursor: default; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.55); font-size: 1.15rem; transform: none; }
 .hero-ask-btn.hero-ask-heading:hover { background: none; transform: none; }
 .keep-going-returning[hidden] { display: none; }
+
+/* ---------- Visual polish (24 Dec 2026, design review) ----------
+   One teal green everywhere (the purple Practice colours and the forest
+   green above are now teal), matching pill buttons, and tidier spacing. */
+.nav-cta { border-radius: 999px; background: #fff; color: #1f8a83; border: 2px solid #1f8a83; padding: 0.5rem 1rem; }
+.nav-cta:hover { background: #e6f4f2; }
+.signup-btn { border-radius: 999px; background: #1f8a83; color: #fff; }
+.cta-section { padding-left: 20px; padding-right: 20px; }
+.cta-section .signup-form { max-width: 480px; margin-left: auto; margin-right: auto; }
+.hero h1 .accent-text { text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
+@media (max-width: 480px) {
+  .nav-login-link { white-space: nowrap; font-size: 0.85rem; padding: 0.4rem 0.3rem; }
+}
+/* Desktop: the Ask button is a normal-height button at the bottom of the box, not a tall column. */
+@media (min-width: 721px) {
+  .try-form { align-items: flex-end; }
+  .try-form .try-send { align-self: flex-end; height: 52px; }
+}
+/* Chatbot page: less empty space under the age box, and the safety note
+   as one soft box. The "Continue with our chatbot" card is hidden on the
+   chatbot page itself (you're already here). */
+.try-age { margin-bottom: 0; }
+.try-feedback:empty { min-height: 0; }
+.keep-going-section .keep-going-title, .keep-going-section .keep-going-text, .keep-going-section .keep-going-cta { display: none; }
+.keep-going-section .keep-going-card { background: #f1f8f7; color: var(--navy); border: 1px solid #d3e9e6; box-shadow: none; padding: 0.9rem 1.1rem; }
+.keep-going-section .keep-going-ai-note { color: var(--navy); font-size: 0.88rem; margin: 0; }
