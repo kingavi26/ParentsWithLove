@@ -364,6 +364,72 @@
       "url": "https://www.cdc.gov/tobacco/e-cigarettes/protecting-youth.html",
       "summary": "Start open, patient conversations early and keep them going, using everyday moments to ask what your child thinks, and explain that no tobacco or vape product is safe.",
       "verified_on": "2026-12-24"
+    },
+    "carseat": {
+      "title": "Car Seats: Information for Families",
+      "short": "American Academy of Pediatrics: car seats (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Car-Safety-Seats-Information-for-Families.aspx",
+      "summary": "The right car seat depends on the child's age, size and development; it should be installed tightly with the seat belt or LATCH, following both the car's and the seat's manuals.",
+      "verified_on": "2026-12-24"
+    },
+    "water": {
+      "title": "Drowning Prevention for Curious Toddlers: What Parents Need to Know",
+      "short": "American Academy of Pediatrics: drowning prevention for toddlers (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Water-Safety-And-Young-Children.aspx",
+      "summary": "Drowning is the leading cause of death in children aged 1 to 4 and can happen quickly and silently; use several layers of protection, above all blocking unsupervised access to water, such as a four-sided pool fence.",
+      "verified_on": "2026-12-24"
+    },
+    "anxiety": {
+      "title": "Anxiety and Children (Facts for Families No. 47)",
+      "short": "American Academy of Child and Adolescent Psychiatry: anxiety and children",
+      "organization": "American Academy of Child and Adolescent Psychiatry",
+      "published": "October 2023",
+      "type": "guidance",
+      "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/The-Anxious-Child-047.aspx",
+      "summary": "Some fear and anxiety is expected at certain ages; when worries are severe or get in the way of daily life, early help from a professional can stop them getting worse.",
+      "verified_on": "2026-12-24"
+    },
+    "formula": {
+      "title": "Infant Formula Preparation and Storage",
+      "short": "CDC: preparing and storing infant formula",
+      "organization": "U.S. Centers for Disease Control and Prevention",
+      "type": "guidance",
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+      "summary": "Follow the formula container's instructions exactly, use clean bottles and safe water, and use prepared formula within 2 hours of making it and within 1 hour of starting a feed.",
+      "verified_on": "2026-12-24"
+    },
+    "teeth": {
+      "title": "Baby's First Tooth: 7 Facts Parents Should Know",
+      "short": "American Academy of Pediatrics: baby's first tooth (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "authors": "Dina DiMaggio, MD, FAAP & Julie Cernigliaro, DMD",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx",
+      "summary": "Most babies get teeth between 6 and 12 months; brush with fluoride toothpaste (a pea-sized amount from age 3), avoid putting a baby to bed with a bottle, and book the first dental visit when the first tooth appears.",
+      "verified_on": "2026-12-24"
+    },
+    "talkthey": {
+      "title": "\"Talk. They Hear You.\" Underage Drinking Prevention Campaign",
+      "short": "SAMHSA: talking with kids about alcohol and drugs",
+      "organization": "U.S. Substance Abuse and Mental Health Services Administration (SAMHSA)",
+      "published": "Last updated November 2024",
+      "type": "guidance",
+      "url": "https://www.samhsa.gov/substance-use/prevention/talk-they-hear-you",
+      "summary": "Parents strongly influence children's choices about alcohol and drugs; start talking early, keep the conversation going through the teen years, and know the warning signs and where to get help.",
+      "verified_on": "2026-12-24"
+    },
+    "newbaby": {
+      "title": "Preparing Your Older Child for a New Baby: How to Help Siblings Adjust",
+      "short": "American Academy of Pediatrics: preparing an older child for a new baby (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/ages-stages/prenatal/Pages/Preparing-Your-Family-for-a-New-Baby.aspx",
+      "summary": "Talk about the baby in ways that fit your child's age, keep their routines steady, and make sure they still get one-on-one time, because older children may compete for attention or go backwards for a while.",
+      "verified_on": "2026-12-24"
     }
   }
 }

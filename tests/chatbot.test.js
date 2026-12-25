@@ -192,6 +192,14 @@ test("new topics map to their checked sources, and look-alikes don't", () => {
   assert.ok(!has("She is lying in bed awake", "lying"));
   assert.ok(!has("I'm depressed and tired", "depression"));
   assert.ok(!has("What is sudden infant death syndrome?", "grief"));
+  assert.ok(has("We're getting a backyard pool", "water"));
+  assert.ok(has("How do I mix infant formula?", "formula"));
+  assert.ok(has("When will my baby start teething?", "teeth"));
+  assert.ok(has("I think my teen is using drugs", "talkthey"));
+  assert.ok(!has("Can drugs used to treat ADHD cause depression?", "talkthey"));
+  assert.ok(has("We're having a new baby soon", "newbaby"));
+  assert.ok(has("Which car seat is right for my toddler?", "carseat"));
+  assert.ok(has("My son is so anxious before school", "anxiety"));
 });
 
 test("the no-source line is translated into every site language", () => {
