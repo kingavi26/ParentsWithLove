@@ -1736,6 +1736,10 @@ html.ig-modal-open { overflow: hidden; }
   .hero-actions .hero-ask-btn, .hero-actions .hero-explore-btn { min-width: 0; }
 }
 .hero-try-form { margin-top: 0.6rem; }
+/* Home page age box: one quiet line under the question box (24 Dec 2026). */
+.hero-age { display: flex; justify-content: center; align-items: center; gap: 0.5rem; font-size: 0.88rem; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.55); }
+.hero-age label { font-weight: 600; }
+.hero-age select { font: inherit; font-size: 0.88rem; padding: 0.15rem 0.4rem; border: 0; border-radius: 6px; background: rgba(255,255,255,0.92); color: #1f2d4d; min-height: 1.9rem; text-shadow: none; }
 
 /* Hero: beta signup is smaller and set apart under the chat box. */
 .hero-beta {
@@ -2320,3 +2324,8 @@ section.landing-section { padding: var(--phi-xl) 0; }
 .hero .pwl-mic-hint { display: block; width: fit-content; margin: var(--phi-s) auto 0; padding: var(--phi-xs) var(--phi-m); font-size: 1.125rem; font-weight: 700; color: #fff; background: rgba(0, 0, 0, 0.45); border-radius: 999px; text-align: center; }
 .hero .pwl-mic-hint[hidden] { display: none; }
 @media (max-width: 380px) { .hero .pwl-mic-hint { font-size: 1.05rem; padding: var(--phi-xs) var(--phi-s); } }
+
+/* Example questions on one line on wider screens (24 Dec 2026, Shahrokh). */
+@media (min-width: 721px) {
+  .hero .try-chips-under { max-width: 760px; flex-wrap: nowrap; white-space: nowrap; }
+}
