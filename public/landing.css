@@ -2329,3 +2329,8 @@ section.landing-section { padding: var(--phi-xl) 0; }
 @media (min-width: 721px) {
   .hero .try-chips-under { max-width: 760px; flex-wrap: nowrap; white-space: nowrap; }
 }
+
+/* "Ask your first question" is a heading, not a button (24 Dec 2026). */
+.hero-ask-btn.hero-ask-heading { background: none; box-shadow: none; padding: 0.2rem 0; margin: 0; cursor: default; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.55); font-size: 1.15rem; transform: none; }
+.hero-ask-btn.hero-ask-heading:hover { background: none; transform: none; }
+.keep-going-returning[hidden] { display: none; }

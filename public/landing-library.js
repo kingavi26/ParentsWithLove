@@ -116,6 +116,15 @@
   // question is asked there, in the same conversation.
   if (!document.getElementById("try-form")) {
     var hf = document.getElementById("hero-try-form");
+    // "Continue the Conversation" only makes sense if there is one
+    // (24 Dec 2026): show it when this visit has a saved conversation.
+    var returning = document.querySelector(".keep-going-returning");
+    if (returning) {
+      try {
+        var savedChat = JSON.parse(sessionStorage.getItem("pwl-chat-v1") || "null");
+        if (savedChat && savedChat.turns && savedChat.turns.length) returning.hidden = false;
+      } catch (e) {}
+    }
     // Home page age box: same saved age as the chatbot page's box, so the
     // parent only chooses it once.
     var heroAge = document.getElementById("hero-age");
