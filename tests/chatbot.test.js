@@ -288,6 +288,9 @@ test("the quality rules are in the answer prompt AND the validator, even with an
       assert.match(sys, /PEDIATRICIAN HABITS/);
       assert.match(sys, /COMFORT FIRST/);
       assert.match(sys, /WHEN TO CALL THE DOCTOR/);
+      assert.match(sys, /STRENGTH OF EVIDENCE/);
+      assert.match(sys, /NO NEURO-MYTHS/);
+      assert.match(sys, /FAMILY AND CULTURE/);
     }
   } finally {
     require("../src/db").db.prepare("DELETE FROM app_settings WHERE key = 'base_rules'").run();
