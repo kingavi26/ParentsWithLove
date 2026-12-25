@@ -116,6 +116,15 @@
   // question is asked there, in the same conversation.
   if (!document.getElementById("try-form")) {
     var hf = document.getElementById("hero-try-form");
+    // Home page age box: same saved age as the chatbot page's box, so the
+    // parent only chooses it once.
+    var heroAge = document.getElementById("hero-age");
+    if (heroAge) {
+      try { var hs = localStorage.getItem("pwl-child-age"); if (hs !== null) heroAge.value = hs; } catch (e) {}
+      heroAge.addEventListener("change", function () {
+        try { if (heroAge.value === "") localStorage.removeItem("pwl-child-age"); else localStorage.setItem("pwl-child-age", heroAge.value); } catch (e) {}
+      });
+    }
     if (hf) {
       var ht = document.getElementById("hero-try-text");
       ht.addEventListener("keydown", function (e) {
