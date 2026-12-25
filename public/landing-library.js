@@ -434,7 +434,7 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           text: ((window.PWL_LANG_PREFIX ? window.PWL_LANG_PREFIX() : "") + (brainMode ? BRAIN_PREFIX + text : text)).slice(0, 1000),
-          history: tryHistory.slice(-6),
+          history: tryHistory.slice(-10),
           refs: lastRefs,
           age: childAge()
         })

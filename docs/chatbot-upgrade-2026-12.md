@@ -171,3 +171,20 @@ Shahrokh's live test about biting (score about 9/10) was missing a backup option
 - To make room, everyday answers may now be up to 100 words (was 80) and serious topics up to 130 (was 120).
 - Clarifying-question replies and safety replies are exempt.
 - Tests: 26 pass.
+
+## 11. The 50-question check (25 Dec 2026)
+
+Shahrokh asked for 50 varied questions to be put to the chatbot, its weaknesses found and fixed. The live chatbot and the AI service can't be reached from the build workspace, so this is what was done:
+
+- **The 50 questions** are in `tests/eval-questions.json`: 55 turns covering babies to teens, everyday to crisis, follow-ups ("that didn't work" up to three times, "where did that come from?"), Spanish, Farsi and Arabic, the age box (including an age that conflicts with the message), medical, out-of-scope, and missing ages. Each one says what a good answer does.
+- **Checked here, for real:**
+  - source matching, source requests and the sexual-topics guard on every turn
+  - all 55 turns through the full pipeline in demo mode, with no failures
+  - a rule-by-rule review of the chatbot's instructions against each question
+- **Weaknesses found and fixed:**
+  1. A child saying she's fat and skipping meals was matched to picky eating. Added a **body image and eating worries** rule: no weight or diet numbers, no body comments, see the doctor soon, and the National Alliance for Eating Disorders helpline 1-866-662-1235. Added a checked AAP source on eating disorders (updated Dec 2025).
+  2. "Drinking at parties" missed the alcohol source, and a partner spanking missed the AAP discipline policy.
+  3. Any mention of a baby pulled in the infant safe-sleep guideline (for example "baby brother" or a baby's screen time). It now only appears when sleep is the topic.
+  4. Milestone questions ("not crawling", "when will he start talking") now get the CDC milestones source, and sticker or reward questions get the parenting-programs source.
+  5. **Memory:** the chatbot saw only the last 3 exchanges, so after a few "that didn't work" turns it could forget the first idea it suggested. It now sees the last 5.
+- **Not done here:** asking the real AI. `npm run eval:live` (with `OPENAI_API_KEY` set) asks the real chatbot all 50 in a few minutes, on a throwaway database, outside the site's hourly limit. It checks each answer automatically (crisis lines, no references on crisis answers, citations and promises, backup option, invitation back, exact words, disclaimer-first openings, repeated follow-ups) and writes `docs/eval/live-eval-<date>.md` for a person to read.

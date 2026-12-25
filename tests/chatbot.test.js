@@ -201,6 +201,16 @@ test("new topics map to their checked sources, and look-alikes don't", () => {
   assert.ok(has("Which car seat is right for my toddler?", "carseat"));
   assert.ok(has("My son is so anxious before school", "anxiety"));
   assert.ok(has("Her tummy hurts every school morning and she begs to stay home", "anxiety"));
+  // From the 50-question check (25 Dec 2026)
+  assert.ok(has("My 11-year-old daughter says she's fat and stopped eating lunch", "eating"));
+  assert.ok(!has("My 11-year-old daughter says she's fat and stopped eating lunch", "picky"));
+  assert.ok(has("My 15 year old son has been drinking at parties", "talkthey"));
+  assert.ok(has("My husband spanks our son", "discipline"));
+  assert.ok(has("My 10-month-old isn't crawling yet", "actearly"));
+  assert.ok(has("Should I give him stickers for doing chores?", "abct"));
+  assert.ok(!has("She hits her baby brother when I'm feeding him", "safesleep"));
+  assert.ok(!has("Is screen time bad for my baby?", "safesleep"));
+  assert.ok(has("How do I get my baby to sleep through the night?", "safesleep"));
 });
 
 test("the no-source line is translated into every site language", () => {
@@ -305,6 +315,7 @@ test("the quality rules are in the answer prompt AND the validator, even with an
       assert.match(sys, /READING THE CHILD/);
       assert.match(sys, /PLAN B/);
       assert.match(sys, /THE STANDARD TO AIM FOR/);
+      assert.match(sys, /BODY IMAGE AND EATING WORRIES/);
       assert.match(sys, /NO NEURO-MYTHS/);
       assert.match(sys, /FAMILY AND CULTURE/);
     }

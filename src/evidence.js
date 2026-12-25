@@ -44,11 +44,12 @@ const STUDY_RULES = [
   [/(?<!I'm |I am |I've been |I feel )depress|hopeless|hates? (himself|herself|myself)|sad all the time/i, ["depression"]],
   [/stutter|stammer/i, ["stuttering"]],
   [/\bvap(e|es|ing)\b|e-?cig|nicotine|juul/i, ["vaping"]],
+  [/says (she|he|they)('s| is| are) fat|thinks (she|he|they)('s| is| are) fat|body image|stopped eating|skipping meals|skips meals|dieting|on a diet|counting calories|purg|making (her|him)self (sick|throw up)|eating disorder|anorexi|bulimi|lost (a lot of )?weight/i, ["eating"]],
   [/car seat|booster seat/i, ["carseat"]],
   [/drown|\bpools?\b|swim|water safety|bathtub/i, ["water"]],
   [/infant formula|\bformula\b|bottle-?feed/i, ["formula"]],
   [/\bteeth\b|\btooth\b|teething|dentist|cavit/i, ["teeth"]],
-  [/alcohol|drinking problem|underage drinking|\bdrugs?\b(?! used| to treat| for)|marijuana|\bweed\b|substance use/i, ["talkthey"]],
+  [/alcohol|drinking problem|underage drinking|been drinking|drinking at|\bdrunk\b|\bbeer\b|\bdrugs?\b(?! used| to treat| for)|marijuana|\bweed\b|substance use/i, ["talkthey"]],
   [/new baby|new sibling|baby (brother|sister)|pregnan|expecting a baby/i, ["newbaby"]],
   [/tantrum|meltdown|big feeling|overwhelm|dysregulat|\bemotion|\bcry\b|crying|scream|\banger\b|angry|upset/i, ["gottman", "naming", "tantrum"]],
   // Child anxiety (not a parent's "I'm worried").
@@ -61,12 +62,15 @@ const STUDY_RULES = [
   [/disab|blind|vision|\biep\b|\b504\b|special need/i, ["dd", "iep"]],
   [/down syndrome/i, ["ndss", "dd"]],
   [/\bdeaf|hearing/i, ["hearing"]],
-  [/discipline|boundary|boundaries|consequence|behavior|misbehav|defian|power struggle|\blimit|\bhit|\bbit(e|ing)|sibling|listen|transition/i, ["discipline", "abct"]],
+  [/discipline|spank|smack|physical punish|boundary|boundaries|consequence|behavior|misbehav|defian|power struggle|\blimit|\bhit|\bbit(e|ing)|sibling|listen|transition/i, ["discipline", "abct"]],
   [/picky|eating|\beat(s|er|ers)?\b|\bfood|mealtime|vegetable|broccoli/i, ["picky"]],
   [/potty|toilet/i, ["potty"]],
-  [/infant|newborn|\bbaby|safe sleep/i, ["safesleep", "serve"]],
+  // Safe infant sleep only when sleep is the topic; "baby brother" or a
+  // baby's screen time isn't about safe sleep (found in the 50-question check).
+  [/safe sleep|(infant|newborn|\bbaby)[^.?!]{0,40}\b(sleep|crib|bassinet|nap)|(sleep|crib|bassinet|nap)[^.?!]{0,40}(infant|newborn|\bbaby)/i, ["safesleep"]],
+  [/sticker chart|reward chart|\bstickers?\b|\brewards?\b|\bbribe/i, ["abct"]],
   [/bully|bullied/i, ["bully"]],
-  [/develop|milestone|talk(ing)? late|speech|language delay/i, ["actearly", "serve"]],
+  [/develop|milestone|talk(ing)? late|speech|language delay|crawl|not walking|isn't walking|first words|not talking|(begin|start)s? (to )?talk(ing)?|selective mutism/i, ["actearly", "serve"]],
   [/praise|motivat|homework|effort/i, ["dweck"]],
   [/fever|temperature/i, ["fever"]]
 ];
@@ -80,6 +84,8 @@ function idsForText(text) {
     if (!regex.test(text)) continue;
     for (const k of keys) if (entry(k) && !ids.includes(k)) ids.push(k);
   }
+  // Body-image or restricting worries are not picky eating.
+  if (ids.includes("eating")) return ids.filter((k) => k !== "picky");
   return ids;
 }
 
