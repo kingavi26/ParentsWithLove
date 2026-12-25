@@ -116,3 +116,7 @@ Shahrokh tested a hard question about bedwetting, not sleeping alone and crying 
 - **"No source" line rewritten** in all 10 languages: "I don't have a checked source to show for that answer, so I won't point to one rather than guess…". The old line's "Ask about a specific topic" is gone.
 - **Library:** 31 answers gained a matching source, for example bedwetting, divorce, funerals, vaping, stuttering, lying and daycare drop-off. 178 answers still show no extra reference; each keeps its own source link.
 - **Tests:** 24 pass (3 new). The audit still has 0 must-fix items.
+
+## 7. Child's age box (24 Dec 2026)
+
+There's now an optional "Child's age (optional)" box under the chatbot's question box. Parents pick 'Under 1' or an age from 1 to 17 once. It's saved only in their own browser and sent with every question. The chatbot is told this age, and told to go by the message if the parent writes about a different child or age. Only the age is sent, never a name. Bad values are ignored. The label, the "not set" and "under 1" choices, and the hint can be edited in Design Mode and are translated into all 10 languages. Tests: 25 pass. Checked at 390px and 1280px.

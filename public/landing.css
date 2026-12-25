@@ -1553,6 +1553,10 @@ html.ig-modal-open { overflow: hidden; }
   background: #1f8a83; border: 0; border-radius: 12px; padding: 0 1.4rem; min-height: 52px; cursor: pointer;
 }
 .try-send:disabled { opacity: 0.5; cursor: default; }
+.try-age { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin: 0.6rem 0 0.2rem; font-size: 0.9rem; }
+.try-age label { font-weight: 600; }
+.try-age select { font: inherit; padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: inherit; min-height: 2.2rem; }
+.try-age-hint { color: var(--muted); font-size: 0.82rem; }
 .try-feedback { margin: 0; min-height: 1.2em; font-weight: 600; font-size: 0.9rem; }
 .try-feedback.is-error { color: var(--error); }
 .try-note { margin: 0; font-size: 0.85rem; color: var(--muted); }

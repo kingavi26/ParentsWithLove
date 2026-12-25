@@ -15,6 +15,18 @@ const MAX_LEN = 1000;
 // just without any personalization to draw on yet.
 const EMPTY_FAMILY_STATE = { children: [], topics_discussed: [], notes: [] };
 
+// The optional age box on the chatbot page sends a whole number 0-17
+// (0 = under 1). Anything else is ignored. Only the age is used: no name.
+function familyStateForAge(age) {
+  const n = typeof age === "number" ? age : typeof age === "string" && /^\d{1,2}$/.test(age) ? Number(age) : NaN;
+  if (!Number.isInteger(n) || n < 0 || n > 17) return EMPTY_FAMILY_STATE;
+  return {
+    children: [{ name: null, age: n === 0 ? "under 1" : n }],
+    topics_discussed: [],
+    notes: [{ text: "The parent chose this age in the app's age box. If their message is clearly about a different child or a different age, go by the message." }]
+  };
+}
+
 // Public, unauthenticated on purpose — same reasoning as /api/beta-signup
 // (src/routes/beta.js): this is the landing page's "Other" card. Rate
 // limited more tightly than beta-signup/other endpoints, though, because
@@ -62,7 +74,7 @@ router.post("/other-issue", otherIssueLimiter, async (req, res) => {
       : [];
     const result = await getReply({
       history: history.concat([{ role: "user", content: text }]),
-      familyState: EMPTY_FAMILY_STATE,
+      familyState: familyStateForAge(req.body && req.body.age),
       refs
     });
     reply = result.reply;
@@ -99,3 +111,4 @@ router.get("/admin/other-issues", requireAdminAuth, (req, res) => {
 });
 
 module.exports = router;
+module.exports.familyStateForAge = familyStateForAge; // for tests
