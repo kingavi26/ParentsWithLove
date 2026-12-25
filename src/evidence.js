@@ -52,7 +52,7 @@ const STUDY_RULES = [
   [/new baby|new sibling|baby (brother|sister)|pregnan|expecting a baby/i, ["newbaby"]],
   [/tantrum|meltdown|big feeling|overwhelm|dysregulat|\bemotion|\bcry\b|crying|scream|\banger\b|angry|upset/i, ["gottman", "naming", "tantrum"]],
   // Child anxiety (not a parent's "I'm worried").
-  [/anxi|fears?\b|(?<!i'm |i am )afraid|scared|nervous|\bshy\b|worries a lot|worrier|phobia|panic/i, ["anxiety", "space"]],
+  [/anxi|fears?\b|(?<!i'm |i am )afraid|scared|nervous|\bshy\b|worries a lot|worrier|worrying about|phobia|panic|tumm?y ?aches?|stomach ?aches?|tummy hurts|school refusal|won't go to school|stay home from school|begs to stay home/i, ["anxiety", "space"]],
   [/bed ?time|\bsleep(?!over)|\bnap\b|night ?time|wakes? up|waking/i, ["mindell", "aasm"]],
   [/melatonin/i, ["melatonin"]],
   [/screen ?time|\bscreens\b|\bscreen\b(?!ing| test)|ipad|tablet|\btv\b|video ?games?|online gam|\bgaming\b|\bphone|social media|\bmedia\b|device/i, ["media"]],

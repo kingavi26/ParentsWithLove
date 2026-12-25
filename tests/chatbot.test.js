@@ -200,6 +200,7 @@ test("new topics map to their checked sources, and look-alikes don't", () => {
   assert.ok(has("We're having a new baby soon", "newbaby"));
   assert.ok(has("Which car seat is right for my toddler?", "carseat"));
   assert.ok(has("My son is so anxious before school", "anxiety"));
+  assert.ok(has("Her tummy hurts every school morning and she begs to stay home", "anxiety"));
 });
 
 test("the no-source line is translated into every site language", () => {
