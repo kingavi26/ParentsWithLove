@@ -405,7 +405,11 @@ function withAgePage(ids, question, hints) {
   const page = agePage(question) || agePage((hints || []).join(" "));
   if (!page) return ids;
   const rest = ids.filter((id) => !["actearly", "responsivecare", page].includes(id));
-  return [...rest.slice(0, 1), page, ...rest.slice(1)];
+  // CDC's 2 to 3 page is the one about saying no, tantrums and independence,
+  // so a 3-year-old's "no" shows it before the 3 to 5 page.
+  const three = page === "cdctips" && /\b(3|three)[- ]?(years?|yrs?|yo)\b/i.test(`${question} ${(hints || []).join(" ")}`) && /\bno\b|defian|tantrum|refus|stubborn|independen|won'?t (listen|cooperate)/i.test(question);
+  const pages = three ? ["ages2to3", page] : [page];
+  return [...rest.slice(0, 1), ...pages, ...rest.slice(1)];
 }
 
 function selectForQuestion(hints, question, childAge) {
