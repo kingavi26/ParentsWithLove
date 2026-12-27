@@ -62,6 +62,7 @@ const STUDY_RULES = [
   [/\b(steal(s|ing)?|stole|stolen|shoplift\w*|took (money|something|candy|a toy) from|tak(es|ing) (money|things) from)\b(?![^.?!]{0,20}(show|spotlight|attention))/i, ["stealing", "positivediscipline"]],
   [/(solve|sort out|work out|settle)[^.?!]{0,25}(fights?|arguments?|problems?|conflicts?)[^.?!]{0,25}(themselves|on their own|together|without me)|(solve|settle) their own (fights?|arguments?|problems?)|always the (referee|judge)/i, ["siblingthesis", "siblingmediation", "siblings"]],
   // Parents playing with their children (Shahrokh, 27 Dec 2026).
+  [/\b(work|working|works)\b[^.?!]{0,40}\b(long hours|all day|a lot|too much|late|nights|two jobs|full[- ]time)\b|\b(little|no|not enough|not much|so little) time\b[^.?!]{0,20}\b(i have|we have|to play|together|(with|for) (my|our|him|her|them|the kids))\b|\bspend (more |enough )?time with (my|him|her|them)\b/i, ["parenttime", "playtrial", "loveways"]],
   [/\b(husband|dad|daddy|father)\b[^.?!]{0,40}\bplays?(ing)?\b[^.?!]{0,20}\b(with|kids|children|him|her|son|daughter)\b/i, ["fatherplay", "fathers", "playtrial"]],
   [/\bboard ?games?\b|card games?|family game|games? (can|to|should) (i|we|play)|what (games?|can i|can we|should we) [^.?!]{0,15}\bplay/i, ["boardgames", "guidedplay", "powerofplay"]],
   [/\b(which|what|best|buy|good|too many|educational|electronic) (\w+ )?toys?\b/i, ["simpletoys", "guidedplay", "powerofplay"]],

@@ -1006,3 +1006,8 @@ test("ending tablet time names the next thing together, not a timer (Shahrokh, 2
   assert.match(src, /Always name that next thing and say it in the words for the child/);
   assert.match(src, /not a timer or a countdown/);
 });
+
+test("a parent with little time gets the time and play studies (Shahrokh's screenshot, 27 Dec 2026)", () => {
+  assert.equal(evidence.selectForQuestion([], "I work long hours and feel guilty. How can I connect with my 4-year-old in the little time I have?").join(), "parenttime,playtrial,loveways");
+  assert.ok(!evidence.selectForQuestion([], "My son has no time for homework").includes("parenttime"));
+});
