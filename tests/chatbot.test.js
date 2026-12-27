@@ -427,12 +427,12 @@ test("read-aloud uses the warm female voice with speaking instructions, and fall
   assert.equal(buf.length, 3);
   assert.equal(calls[0].model, "gpt-4o-mini-tts");
   assert.equal(calls[0].voice, "sage");
-    assert.match(calls[0].instructions, /tender, loving and motherly/);
+    assert.match(calls[0].instructions, /full of a mother.s warmth/);
   assert.match(calls[0].instructions, /no firmness at all/);
   assert.match(calls[0].instructions, /native speaker/);
   assert.equal(calls[1].model, "gpt-4o-mini-tts");
   assert.equal(calls[1].voice, "marin");
-  assert.match(calls[1].instructions, /motherly/);
+  assert.match(calls[1].instructions, /most motherly/);
 });
 
 test("read-aloud falls all the way back to tts-1 / nova if needed", async () => {

@@ -14,6 +14,34 @@
   var VOICE = { available: false, speak: speak };
   window.PWL_VOICE = VOICE;
 
+  // Louder answers (Shahrokh, 26 Dec: "the voice is still too low"). The
+  // answer audio goes through a compressor and a gain boost. Browsers only
+  // let sound run after a tap, so the audio context starts on the first
+  // tap or key press; if it isn't running, audio plays the normal way.
+  var boostCtx = null;
+  function startBoost() {
+    try {
+      var Ctor = window.AudioContext || window.webkitAudioContext;
+      if (!Ctor) return;
+      if (!boostCtx) boostCtx = new Ctor();
+      if (boostCtx.state === "suspended") boostCtx.resume();
+    } catch (e) { boostCtx = null; }
+  }
+  document.addEventListener("pointerdown", startBoost, true);
+  document.addEventListener("keydown", startBoost, true);
+  function louder(a) {
+    try {
+      if (!boostCtx || boostCtx.state !== "running") return;
+      var src = boostCtx.createMediaElementSource(a);
+      var comp = boostCtx.createDynamicsCompressor();
+      comp.threshold.value = -26; comp.knee.value = 12; comp.ratio.value = 4;
+      comp.attack.value = 0.003; comp.release.value = 0.25;
+      var gain = boostCtx.createGain();
+      gain.gain.value = 2.2;
+      src.connect(comp); comp.connect(gain); gain.connect(boostCtx.destination);
+    } catch (e) {}
+  }
+
   var canRecord = Boolean(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
   var bar = document.getElementById("voice-bar");
   var barText = document.getElementById("voice-bar-text");
@@ -50,6 +78,7 @@
           var url = URL.createObjectURL(blob);
           var a = new Audio(url);
           try { a.preservesPitch = true; a.playbackRate = 0.88; } catch (e) {}
+          louder(a);
           audio = a;
           var done = function () { URL.revokeObjectURL(url); if (audio === a) stopAudio(); resolve(); };
           a.addEventListener("ended", done);
@@ -225,6 +254,7 @@
         var a = new Audio(url);
         // A little slower, so it sounds calm, not rushed (Shahrokh, 26 Dec).
         try { a.preservesPitch = true; a.playbackRate = 0.88; } catch (e) {}
+        louder(a);
         audio = a;
         var done = function () { URL.revokeObjectURL(url); if (audio === a) { audio = null; if (!mode && bar) bar.hidden = true; } };
         a.addEventListener("ended", done);
