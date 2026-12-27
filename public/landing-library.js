@@ -320,7 +320,8 @@
       all.href = "/sources.html"; all.target = "_blank"; all.rel = "noopener";
       all.textContent = "See all our sources";
       p.appendChild(all);
-      bot.appendChild(p);
+      // A "call the doctor" reply isn't based on research, so it shows no source line.
+      if (data.kind !== "health") bot.appendChild(p);
       var studies = (data.studies || []).filter(function (st) { return st && st.title && /^https:\/\//.test(st.url || ""); });
       if (studies.length) {
         var sp = document.createElement("div");
@@ -372,7 +373,7 @@
     function saveChat(text, data) {
       try {
         var c = readChat();
-        c.turns.push({ q: text, data: { reply: data.reply, sources: data.sources || [], studies: data.studies || [] } });
+        c.turns.push({ q: text, data: { reply: data.reply, sources: data.sources || [], studies: data.studies || [], kind: data.kind } });
         c.turns = c.turns.slice(-10);
         c.history = tryHistory.slice(-12);
         sessionStorage.setItem(CHAT_KEY, JSON.stringify(c));
