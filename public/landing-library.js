@@ -527,6 +527,9 @@
 
   // Research and expert guidance behind each topic, as in the artifact.
   var REFS = {
+    evalrights: ["Understood.org: your child's evaluation rights (IDEA)", "https://www.understood.org/en/articles/evaluation-rights-what-you-need-to-know"],
+    earlystart: ["California DDS: Early Start early intervention (birth to 3)", "https://www.dds.ca.gov/services/early-start/"],
+    ssikids: ["Social Security: SSI for children with disabilities", "https://www.ssa.gov/faqs/en/questions/KA-10055.html"],
     aasm: ["American Academy of Sleep Medicine: sleep hours by age (Paruthi et al., 2016)", "https://jcsm.aasm.org/doi/10.5664/jcsm.5866"],
     mindell: ["Mindell et al. (2006): behavioral treatment of bedtime problems and night waking", "https://pubmed.ncbi.nlm.nih.gov/17068979/"],
     safesleep: ["AAP (2022): safe sleep recommendations", "https://pubmed.ncbi.nlm.nih.gov/35726558/"],

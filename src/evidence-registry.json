@@ -440,6 +440,36 @@
       "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Eating-Disorders-Anorexia.aspx",
       "summary": "Eating disorders can start subtly and children may hide them; if your child's eating patterns change, talk with their doctor right away, without waiting for your child to admit there is a problem.",
       "verified_on": "2026-12-25"
+    },
+    "evalrights": {
+      "title": "Evaluation rights: What you need to know",
+      "short": "Understood.org: your child's evaluation rights (IDEA)",
+      "organization": "Understood.org",
+      "published": "Online guide",
+      "type": "guidance",
+      "url": "https://www.understood.org/en/articles/evaluation-rights-what-you-need-to-know",
+      "summary": "Explains parents' rights when asking the school to evaluate a child for special education, including the 60-day timeline under IDEA (or the state's own timeline) and the school's duty to explain its decision in writing.",
+      "verified_on": "2026-12-26"
+    },
+    "earlystart": {
+      "title": "Early Start",
+      "short": "California DDS: Early Start early intervention (birth to 3)",
+      "organization": "California Department of Developmental Services",
+      "published": "Program page",
+      "type": "guidance",
+      "url": "https://www.dds.ca.gov/services/early-start/",
+      "summary": "California's early intervention program for infants and toddlers with developmental delays or at risk of a developmental disability; families can contact the Early Start BabyLine or their Regional Center.",
+      "verified_on": "2026-12-26"
+    },
+    "ssikids": {
+      "title": "Can children with disabilities get Supplemental Security Income (SSI)?",
+      "short": "Social Security: SSI for children with disabilities",
+      "organization": "U.S. Social Security Administration",
+      "published": "FAQ",
+      "type": "guidance",
+      "url": "https://www.ssa.gov/faqs/en/questions/KA-10055.html",
+      "summary": "Children under 18 who are blind or have a qualifying disability may receive SSI if they have limited income and resources; the income and resources of family members in the household are counted.",
+      "verified_on": "2026-12-26"
     }
   }
 }
