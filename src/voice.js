@@ -37,7 +37,7 @@ const TTS_INSTRUCTIONS =
   [
     "Voice Affect: the calmest, most soothing and kindest voice in the world: deeply calm, tender, loving and motherly, like a kind mother softly comforting her own grown child who is having a hard day. Pure warmth and kindness in every word.",
     "Tone: gentle, soothing, reassuring and humble; a caring friend sitting close, speaking from the heart. She speaks as an equal; suggestions are soft, loving invitations (\"maybe you could...\"), with no firmness at all.",
-    "Emotion: deep compassion and affection, with a soft smile you can hear. The parent should feel loved, understood and calm.",
+    "Emotion: deep motherly love, warmth and compassion, like a mother holding her child's hand and saying \"it's okay, I'm here\"; a warm, tender smile you can hear in every sentence; calm and unhurried. The parent should feel loved, understood and calm.",
     "Delivery: a natural, relaxed conversation, not reading; a clear, full, normal speaking volume that is easy to hear (gentle in tone, never quiet or whispery); gentle, relaxed pauses; sentence endings that soften and trail off warmly.",
     "Pronunciation: speak as a native speaker of the text's language, with a natural, standard accent and every word pronounced correctly and clearly. Never use an English accent for another language.",
     "Words a parent could say to their child (often in quotes) are said lovingly and warmly, as if to the child, at the same clear volume."
