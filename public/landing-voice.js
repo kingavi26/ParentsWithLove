@@ -31,7 +31,8 @@
   document.addEventListener("keydown", startBoost, true);
   function louder(a) {
     try {
-      if (!boostCtx || boostCtx.state !== "running") return;
+      if (a._pwlBoosted || !boostCtx || boostCtx.state !== "running") return;
+      a._pwlBoosted = true;
       var src = boostCtx.createMediaElementSource(a);
       var comp = boostCtx.createDynamicsCompressor();
       comp.threshold.value = -26; comp.knee.value = 12; comp.ratio.value = 4;
@@ -78,11 +79,11 @@
           var url = URL.createObjectURL(blob);
           var a = new Audio(url);
           try { a.preservesPitch = true; a.playbackRate = 0.88; } catch (e) {}
-          louder(a);
           audio = a;
           var done = function () { URL.revokeObjectURL(url); if (audio === a) stopAudio(); resolve(); };
           a.addEventListener("ended", done);
           a.addEventListener("error", done);
+          louder(a);
           a.play().catch(done);
         });
       })
@@ -254,11 +255,11 @@
         var a = new Audio(url);
         // A little slower, so it sounds calm, not rushed (Shahrokh, 26 Dec).
         try { a.preservesPitch = true; a.playbackRate = 0.88; } catch (e) {}
-        louder(a);
         audio = a;
         var done = function () { URL.revokeObjectURL(url); if (audio === a) { audio = null; if (!mode && bar) bar.hidden = true; } };
         a.addEventListener("ended", done);
         a.addEventListener("error", done);
+        louder(a);
         a.play().catch(function () {
           // Sound needs a tap first on this browser: offer one, in the bar
           // AND right under the answer, where the parent is looking.
@@ -266,6 +267,7 @@
             barText.textContent = readText(0);
             if (bar) bar.hidden = false;
             document.querySelectorAll(".answer-tap").forEach(function (b) { b.remove(); });
+            louder(a);
             a.play().catch(done);
           };
           var tap = document.createElement("button");
