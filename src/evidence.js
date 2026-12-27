@@ -37,6 +37,19 @@ const MAX_STUDIES = 3;
 const HEAD_INJURY = /concussion|head injur(y|ies)|(hit|hits|bumped|banged|hurt) (his|her|their) head|(fell|landed) on (his|her|their) head/i;
 const PARENT_LOW = /feel(ing)? nothing (for|when i (hold|look at)|toward)|postpartum|post-partum/i;
 const PARENTS_FIGHT = /(husband|wife|partner|spouse|we|his (dad|father)|her (dad|father))[^.?!]{0,50}\b(scream(ed|ing)?|yell(ed|ing)?|fight(s|ing)?|fought|argu(e|ed|ing))\b[^.?!]{0,30}(each other|in front of|with me)/i;
+// Two children of the family in conflict, however it's worded: "my 4-year-old
+// and 9-year-old fight", "my son and daughter argue", "my kids hit each other".
+const CHILD = "(?:\\d{1,2}[- ]?(?:year|yr|month)s?[- ]?olds?|sons?|daughters?|kids?|children|boys?|girls?|twins?|brothers?|sisters?|siblings?|toddler|baby|teen(?:ager)?)";
+const FIGHT = "(?:fight(?:s|ing)?|fought|argu(?:e|es|ing)|bicker(?:s|ing)?|quarrel\\w*|hit(?:s|ting)?|jealous|compet\\w*|tak(?:e|es|ing) sides)";
+const SIBLING_FIGHT = new RegExp(
+  `\\b${CHILD}\\b[^.?!]{0,25}\\b(?:and|with)\\b[^.?!]{0,25}\\b${CHILD}\\b[^.?!]{0,50}\\b${FIGHT}\\b|` +
+  `\\b${CHILD}\\b[^.?!]{0,30}\\b${FIGHT}\\b[^.?!]{0,30}\\b(?:with|each other|(?:his|her|their|my|the) (?:little |big |older |younger |baby )*(?:brother|sister|sibling|twin|\\d{1,2}[- ]?year))|` +
+  `\\b(?:kids|children|sons|daughters|boys|girls|twins|siblings)\\b[^.?!]{0,30}\\b${FIGHT}\\b`, "i");
+// Where or over what it happens, not what the question is about, once another
+// topic matches too: a fight over the TV is about the fight.
+const SCREEN_IDS = new Set(["media", "techtips", "digitalthrive", "firstphone", "socialmediamh", "socialdesign"]);
+const SCREEN_IS_TOPIC = /screen ?time|until \d|(on|glued to) (his|her|their|the) (phone|tablet|ipad|screen)|addict|too much|how (much|long|many hours)|all day|hours (a|on)|(limit|take|taking|turn|turning) (away |off )?(the |his |her |their )?(screen|tv|tablet|ipad|phone|video|game)|(wants?|get|first|own) (a |an |his |her )?(phone|instagram|tiktok|account)|social media|online/i;
+
 const STUDY_RULES = [
   // Health and danger first (27 Dec 2026): these must never be hidden by a
   // parenting page. See ONLY_THESE in idsForText.
@@ -258,6 +271,16 @@ function idsForText(text) {
   if (/vaccin|immuni[sz]/i.test(text)) {
     for (const k of ["autism", "ndbi"]) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
   }
+  // The main topic first (Shahrokh, 27 Dec 2026).
+  if (SIBLING_FIGHT.test(text) && !/without (a |any )?fight|other (kids|children)|\b(fight|argue|hit)(s|ing)? (with )?(me|us)\b/i.test(text)) {
+    for (const k of ["siblingplay", "siblings"]) {
+      const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1);
+      if (entry(k)) ids.unshift(k);
+    }
+  }
+  if (ids.some((k) => SCREEN_IDS.has(k)) && ids.some((k) => !SCREEN_IDS.has(k)) && !SCREEN_IS_TOPIC.test(text)) {
+    ids.sort((x, y) => SCREEN_IDS.has(x) - SCREEN_IDS.has(y));
+  }
   // Body-image or restricting worries are not picky eating.
   if (ids.includes("eating")) return ids.filter((k) => k !== "picky");
   return ids;
@@ -267,6 +290,15 @@ function idsForText(text) {
 // will be shown. When a reply is given, a reference picked from the hints
 // is kept only if the reply's own words are about the same topic, so a
 // mislabelled topic can't attach unrelated research.
+// For the parent's question, before the answer is written: the question's own
+// main topic leads, and the router's labels only fill what is left (or stand
+// in for it when the question isn't in English or matches no rule).
+function selectForQuestion(hints, question) {
+  const own = idsForText(question);
+  const fromHints = idsForText((hints || []).filter(Boolean).join(" "));
+  return [...own, ...fromHints.filter((id) => !own.includes(id))].slice(0, MAX_STUDIES);
+}
+
 function selectEvidence(hints, replyText) {
   const fromHints = idsForText((hints || []).filter(Boolean).join(" "));
   if (!replyText) return fromHints.slice(0, MAX_STUDIES);
@@ -482,7 +514,7 @@ function stripProblems(text) {
   return t;
 }
 
-module.exports = {
+module.exports = { selectForQuestion,
   REGISTRY,
   entry,
   allIds,

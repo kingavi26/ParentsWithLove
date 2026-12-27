@@ -690,3 +690,15 @@ test("ordinary parenting questions are not sent to the doctor", () => {
     assert.match(r.crisis, /988/, lang);
   }
 });
+
+test("the question's main topic picks the sources first, not where it happens", () => {
+  const pick = (t) => require("../src/evidence").selectForQuestion(["screen_time_conflict"], t);
+  assert.deepEqual(pick("My 4-year-old and 9-year-old fight every day over toys and the TV. How do I stop it without always taking sides?").slice(0, 2), ["siblings", "siblingplay"]);
+  assert.deepEqual(pick("My son and daughter argue over the iPad").slice(0, 2), ["siblings", "siblingplay"]);
+  assert.equal(pick("My son lies about how long he plays video games")[0], "lying");
+  assert.equal(pick("My 7-year-old is on the tablet all day")[0], "media");
+  assert.equal(pick("My 14-year-old is on her phone until 2am")[0], "media");
+  assert.ok(!pick("My daughter fights with me about homework").includes("siblings"));
+  assert.ok(!pick("How do I get my kids to do chores without a fight?").includes("siblings"));
+  assert.ok(pick("بچه‌هام سر تلویزیون دعوا می‌کنند").length > 0, "the router's label stands in for other languages");
+});
