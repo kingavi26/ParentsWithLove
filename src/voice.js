@@ -24,9 +24,10 @@ const TRANSCRIBE_MODEL = process.env.TRANSCRIBE_MODEL || "whisper-1";
 // still "not kind enough". marin is OpenAI's most natural voice; if it's
 // unavailable we try shimmer, then tts-1/nova.
 // Later still: marin's pace and sound were good; trying "sage", a calmer,
-// warmer female voice, with marin as the first fallback.
+// warmer female voice, with marin as the first fallback. sage came out too
+// quiet, so back to marin (good pace and sound) with the warm description.
 const TTS_MODEL = process.env.TTS_MODEL || "gpt-4o-mini-tts";
-const TTS_VOICE = process.env.TTS_VOICE || "sage";
+const TTS_VOICE = process.env.TTS_VOICE || "marin";
 const TTS_FALLBACK_MODEL = "tts-1";
 const TTS_FALLBACK_VOICE = "nova";
 // How the voice should sound (Shahrokh, 26 Dec: "like a real, caring person,
@@ -123,8 +124,8 @@ async function synthesizeSpeech(text) {
   } catch (err) {
     console.warn("[pwl7] TTS with", TTS_MODEL, TTS_VOICE, "failed:", err && err.message);
     try {
-      // Same model, the voice Shahrokh liked before (marin).
-      response = await client.audio.speech.create({ model: "gpt-4o-mini-tts", voice: "marin", input: text, instructions: instructionsFor(text), response_format: "mp3" });
+      // Same model, a soft voice that has always been available.
+      response = await client.audio.speech.create({ model: "gpt-4o-mini-tts", voice: "shimmer", input: text, instructions: instructionsFor(text), response_format: "mp3" });
     } catch (err2) {
       console.warn("[pwl7] TTS falling back to", TTS_FALLBACK_MODEL + ":", err2 && err2.message);
       response = await client.audio.speech.create({ model: TTS_FALLBACK_MODEL, voice: TTS_FALLBACK_VOICE, input: text, response_format: "mp3", speed: 0.9 });

@@ -426,12 +426,12 @@ test("read-aloud uses the warm female voice with speaking instructions, and fall
   const buf = await voice.synthesizeSpeech("I love you.");
   assert.equal(buf.length, 3);
   assert.equal(calls[0].model, "gpt-4o-mini-tts");
-  assert.equal(calls[0].voice, "sage");
+  assert.equal(calls[0].voice, "marin");
     assert.match(calls[0].instructions, /full of a mother.s warmth/);
   assert.match(calls[0].instructions, /no firmness at all/);
   assert.match(calls[0].instructions, /native speaker/);
   assert.equal(calls[1].model, "gpt-4o-mini-tts");
-  assert.equal(calls[1].voice, "marin");
+  assert.equal(calls[1].voice, "shimmer");
   assert.match(calls[1].instructions, /most motherly/);
 });
 
@@ -440,7 +440,7 @@ test("read-aloud falls all the way back to tts-1 / nova if needed", async () => 
   const calls = [];
   voice.__setClientForTests({ audio: { speech: { create: async (r) => { calls.push(r); if (calls.length < 3) throw new Error("nope"); return { arrayBuffer: async () => new ArrayBuffer(2) }; } } } });
   await voice.synthesizeSpeech("Hi.");
-  assert.deepEqual(calls.map((c) => c.model + "/" + c.voice), ["gpt-4o-mini-tts/sage", "gpt-4o-mini-tts/marin", "tts-1/nova"]);
+  assert.deepEqual(calls.map((c) => c.model + "/" + c.voice), ["gpt-4o-mini-tts/marin", "gpt-4o-mini-tts/shimmer", "tts-1/nova"]);
   assert.equal(calls[2].instructions, undefined);
 });
 
