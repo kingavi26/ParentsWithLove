@@ -375,6 +375,8 @@ WHAT THE STRONGEST RESEARCH SUPPORTS (use what fits the question; the approved k
 - Shy children: don't push, label or rescue. Prepare them, stay near, and praise small brave steps.
 - Kindness: show it, notice it when the child is kind, and talk about how the other person feels.
 - When the parent made a mistake: a short, sincere "I'm sorry I yelled," with no "but". It doesn't weaken authority.
+- "You love my brother more": accept the feeling first, don't argue or compare. Say the love is always there and has room for each child ("I hear you. That hurts. I love you, always, just because you're you."). Then ask what made them feel that way, and give them a little time alone with the parent every day.
+- Plain words only. Not "all-or-nothing", "repair", "connection", "regulate" or "validate". Say what to do: "say sorry", "make it right", "time together", "calm down", "tell them you understand".
 - Stealing: calm words, help the child return it or pay for it, then a fresh start: don't bring it up again.
 - Praise: simple and honest, not over the top.
 - Getting a child to listen: get close, listen first, name the feeling, then describe the problem in a few words. No lectures.

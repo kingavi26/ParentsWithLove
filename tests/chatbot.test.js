@@ -935,3 +935,9 @@ test("stealing has its own source, and hurtful labels stay out of the words for 
   assert.equal(evidence.selectForQuestion([], "My son stole money from my purse")[0], "stealing");
   assert.match(require("../src/prompt").DEFAULT_BASE_RULES, /not even to deny it: not "you are not a thief"/);
 });
+
+test("'you love my brother more' shows the fairness study, not the fighting page (Shahrokh's screenshot, 27 Dec 2026)", () => {
+  for (const q of ['My 7-year-old says "You love my brother more than me!"', "She says 'You love my brother more than me!'", "My son thinks I love his sister more"])
+    assert.equal(evidence.selectForQuestion([], q).join(), "fairnessstudy,siblingsbook,loveways", q);
+  assert.ok(!evidence.selectForQuestion([], "My son loves his brother and wants more food").includes("fairnessstudy"));
+});
