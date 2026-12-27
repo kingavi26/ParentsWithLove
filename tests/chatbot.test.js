@@ -426,8 +426,9 @@ test("read-aloud uses the warm female voice with speaking instructions, and fall
   const buf = await voice.synthesizeSpeech("I love you.");
   assert.equal(buf.length, 3);
   assert.equal(calls[0].model, "gpt-4o-mini-tts");
-  assert.equal(calls[0].voice, "coral");
-  assert.match(calls[0].instructions, /real person, not an AI/);
+  assert.equal(calls[0].voice, "shimmer");
+  assert.match(calls[0].instructions, /not an AI/);
+  assert.match(calls[0].instructions, /never authoritative/);
   assert.match(calls[0].instructions, /native speaker/);
   assert.equal(calls[1].model, "tts-1");
   assert.equal(calls[1].voice, "nova");
