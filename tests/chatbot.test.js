@@ -763,3 +763,22 @@ test("crying at night: comforting sources, likely reasons in the prompt, and a b
   for (const t of ["My baby never cries, is that normal?", "My newborn hardly ever cries", "Why doesn't my baby cry?", "My 3-week-old rarely cries"]) assert.equal(healthLevel(t), "health", t);
   for (const t of ["Why does my baby cry at night?", "My 3-year-old cries at bedtime. Why?", "How do I put my son to bed so he doesn't cry?", "My 7-year-old never cries when he is sad"]) assert.equal(healthLevel(t), null, t);
 });
+
+test("when a parent asks why, the writer offers likely feelings as guesses, by age and situation", async () => {
+  const ask = async (over) => {
+    const fake = fakeClient({ router: routerResult(over), answers: ["He may feel left out, or tired after school. Nobody can know for sure, and you know him best. Which sounds like him?"] });
+    engine.__setClientForTests(fake);
+    const out = await engine.getReply({ history: [user("Why does my 6-year-old get so angry after school?")], familyState: EMPTY });
+    return { out, gen: fake.calls.find((c) => !c.response_format).messages[0].content, all: JSON.stringify(fake.calls) };
+  };
+  const why = await ask({ asks_why: true });
+  assert.match(why.gen, /THE PARENT IS ASKING WHY/);
+  assert.match(why.gen, /under 150 words/);
+  assert.match(why.gen, /nobody can know for sure/);
+  assert.match(why.all, /WHY QUESTIONS/);
+  assert.match(why.out.reply, /may feel left out/);
+  const plain = await ask({ asks_why: false });
+  assert.doesNotMatch(plain.gen, /THE PARENT IS ASKING WHY/);
+  assert.match(plain.gen, /under 100 words/);
+  engine.__setClientForTests(null);
+});
