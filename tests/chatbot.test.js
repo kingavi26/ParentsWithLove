@@ -502,6 +502,114 @@ test("new checked sources attach to the right questions", () => {
   }
 });
 
+// ---------- Evidence library + RAG (Dec 2026) ----------
+
+function ragClient({ router, answers, support }) {
+  const calls = [];
+  const answerQ = answers.slice();
+  const supportQ = support.slice();
+  return {
+    calls,
+    chat: { completions: { create: async (req) => {
+      calls.push(req);
+      const name = req.response_format && req.response_format.json_schema && req.response_format.json_schema.name;
+      let content;
+      if (name === "router_analysis") content = JSON.stringify(router);
+      else if (name === "validator_verdict") content = JSON.stringify({ status: "PASS", failed_rules: [], brief_reason: "" });
+      else if (name === "evidence_support") content = JSON.stringify(supportQ.shift() || { supported: [], contradicted: [] });
+      else content = answerQ.length > 1 ? answerQ.shift() : answerQ[0];
+      return { choices: [{ message: { content } }] };
+    } } }
+  };
+}
+
+test("every source has checked key points, a level, and points are short", () => {
+  const reg = require("../src/evidence-registry.json").entries;
+  const ids = Object.keys(reg);
+  const withPoints = ids.filter((id) => Array.isArray(reg[id].passages) && reg[id].passages.length);
+  assert.ok(withPoints.length >= ids.length - 2, `${withPoints.length}/${ids.length} have key points`);
+  for (const id of withPoints) {
+    assert.ok(["research", "guideline", "guidance"].includes(reg[id].type), id);
+    for (const p of reg[id].passages) assert.ok(p.length > 20 && p.length < 400, id + ": " + p);
+  }
+});
+
+test("grounding off (default): no evidence block, no support call, answers unchanged", async () => {
+  engine.__setGroundingForTests(false);
+  const fake = ragClient({ router: routerResult(), answers: ["Stay close and calm. If it doesn't help, tell me what happened."], support: [] });
+  engine.__setClientForTests(fake);
+  await engine.getReply({ history: [user("My toddler has huge tantrums")], familyState: EMPTY });
+  const gen = fake.calls.find((c) => !c.response_format);
+  assert.doesNotMatch(gen.messages[0].content, /CHECKED EVIDENCE/);
+  assert.ok(!fake.calls.some((c) => c.response_format && c.response_format.json_schema.name === "evidence_support"));
+});
+
+test("grounding on: key points go to the writer, only supported sources are shown", async () => {
+  engine.__setGroundingForTests(true);
+  const fake = ragClient({
+    router: routerResult(),
+    answers: ["Tantrums are normal at this age. Stay calm and name the feeling: \"You're so mad.\" If it doesn't help, tell me what happened."],
+    support: [{ supported: ["tantrum#1", "naming#0"], contradicted: [] }]
+  });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("My toddler has huge tantrums")], familyState: EMPTY });
+  engine.__setGroundingForTests(false);
+  const gen = fake.calls.find((c) => !c.response_format);
+  assert.match(gen.messages[0].content, /CHECKED EVIDENCE/);
+  assert.match(gen.messages[0].content, /\[tantrum#\d\]/);
+  assert.deepEqual(out.studies.map((s) => s.id), ["tantrum", "naming"]);
+  assert.ok(out.studies.every((s) => s.point && s.levelLabel && s.supported));
+  assert.doesNotMatch(out.reply, /tantrum#|CHECKED/);
+});
+
+test("grounding on: a contradiction triggers one rewrite that follows the evidence", async () => {
+  engine.__setGroundingForTests(true);
+  const fake = ragClient({
+    router: routerResult(),
+    answers: ["Spank once so they learn. If it doesn't help, tell me.", "Stay calm and never hit. If it doesn't help, tell me what happened."],
+    support: [{ supported: [], contradicted: [{ pid: "tantrum#1", claim: "Spank once" }] }, { supported: ["tantrum#1"], contradicted: [] }]
+  });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("My toddler has huge tantrums")], familyState: EMPTY });
+  engine.__setGroundingForTests(false);
+  assert.match(out.reply, /never hit/);
+  const rewrite = fake.calls.filter((c) => !c.response_format)[1];
+  assert.match(rewrite.messages[0].content, /conflicts with checked key point \[tantrum#1\]/);
+});
+
+test("grounding on: nothing supported means no sources (general guidance, no invented evidence)", async () => {
+  engine.__setGroundingForTests(true);
+  const fake = ragClient({ router: routerResult(), answers: ["Try a calm-down song together. If it doesn't help, tell me."], support: [{ supported: [], contradicted: [] }] });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("My toddler has huge tantrums")], familyState: EMPTY });
+  engine.__setGroundingForTests(false);
+  assert.equal(out.studies.length, 0);
+});
+
+test("grounding on: a crisis (safety-flagged) answer gets no evidence block and no studies", async () => {
+  engine.__setGroundingForTests(true);
+  const fake = ragClient({ router: routerResult({ safety_flags: ["self-harm"] }), answers: ["Please call 988 now. If it doesn't help, tell me."], support: [] });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("My teen says she wants to die")], familyState: EMPTY });
+  engine.__setGroundingForTests(false);
+  const gen = fake.calls.find((c) => !c.response_format);
+  assert.doesNotMatch(gen.messages[0].content, /CHECKED EVIDENCE/);
+  assert.equal(out.studies.length, 0);
+});
+
+test("hard questions: newborn tummy sleep gets safe sleep first; vaccine myth gets no autism therapy source", () => {
+  const evidence = require("../src/evidence");
+  const nb = evidence.idsForText("My 3-week-old only sleeps on my chest. Can I let her sleep on her tummy in the crib?");
+  assert.equal(nb[0], "safesleep");
+  assert.ok(!nb.includes("mindell"));
+  const v = evidence.idsForText("I read that vaccines cause autism. Should I skip my baby's shots?");
+  assert.deepEqual(v, ["vaccines"]);
+  assert.ok(evidence.idsForText("I keep yelling at my kids and feel like the worst mom").includes("overwhelmed"));
+  assert.ok(evidence.idsForText("My 10-year-old keeps pooping his pants").includes("encopresis"));
+  assert.ok(!evidence.idsForText("What are some warning signs of substance abuse?").includes("childabuse"));
+  assert.ok(!evidence.idsForText("What's a typical weight loss after birth?").includes("obesitycomplex"));
+});
+
 // ---------- Unchanged safety layers ----------
 
 test("the sexual-topics guard still runs first and still sends parents to help", async () => {

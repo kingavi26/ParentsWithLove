@@ -1072,7 +1072,17 @@
         a.href = st.url; a.target = "_blank"; a.rel = "noopener";
         a.textContent = st.title;
         res.appendChild(a);
+        if (st.levelLabel) {
+          var lv = document.createElement("span");
+          lv.className = "msg-study-level";
+          lv.textContent = " (" + st.levelLabel + ")";
+          res.appendChild(lv);
+        }
       });
+      var ain = document.createElement("div");
+      ain.className = "msg-study-ai-note";
+      ain.textContent = "The practical steps and words to say were written by our AI, guided by sources like these.";
+      res.appendChild(ain);
       group.appendChild(res);
     }
     chatLog.appendChild(group);
