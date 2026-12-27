@@ -63,7 +63,9 @@ const STUDY_RULES = [
   [/(feels?|is|burning|thermometer)[^.?!]{0,30}\b(hot|10[0-5](\.\d)?)\b(?! (dog|chocolate|water|food|weather|outside))/i, ["fever"]],
   // Specific topics first, so they come before broad ones (max 3 shown).
   // Strong studies (universities, meta-analyses; Shahrokh, 26 Dec 2026).
-  [/love (is |was )?(conditional|earned)|conditional love|(earn|deserve)s? (my|our|your|his|her|their|the) (parents'? )?love|(won't|will not|don't|stop|stopped) lov(e|ing) (you|him|her|them)\b[^.?!]{0,30}\b(if|when|unless|until)|silent treatment|(withdraw|withhold|take away)\w* (my |our )?(love|affection|hugs)|unconditional/i, ["loveconditions", "loveways"]],
+  [/unconditional|no matter what|love (without|with no) (any )?conditions|love (him|her|them) (even when|whatever)/i, ["loverogers", "loveconditionsmeta", "lovebuffer"]],
+  [/\b(bad|low|poor|failing|failed|terrible) (his |her |a |an |the )?(grades?|test|tests|exam|exams|report card|marks?)\b|\b(got|gets|getting) (an? )?(F|D|C)s?\b|fail(ed|s|ing)? (math|school|the class|a class)/i, ["lovebuffer", "dweck", "homeworkhelp"]],
+  [/love (is |was )?(conditional|earned)|conditional love|(earn|deserve)s? (my|our|your|his|her|their|the) (parents'? )?love|(won't|will not|don't|stop|stopped) lov(e|ing) (you|him|her|them)\b[^.?!]{0,30}\b(if|when|unless|until)|silent treatment|(withdraw|withhold|take away)\w* (my |our )?(love|affection|hugs)|unconditional/i, ["loveconditions", "loveconditionsmeta", "loveways"]],
   [/(my (husband|wife|partner|ex)|his (dad|father)|her (dad|father)|grand(ma|pa|parents?|mother|father)|my (mom|mother|dad|father)|(mother|father)-in-law)( and i)?\b[^.?!]{0,50}\b(disagree\w*|too (strict|soft|lenient)|undermin\w*|different rules|lets (him|her|them)|says yes|not on the same page|spoils?)\b|good cop/i, ["teamparents", "parentingstyles"]],
   [/\b(grateful|gratitude|thankful|ungrateful|entitled|spoiled|never says? thank)/i, ["gratitudestudy", "kindnessstudy"]],
   [/burn(ed|t)? ?-?out|(completely|so) (worn out|drained)|can'?t (do this|take it|cope) any ?more|worn out/i, ["burnoutstudy", "overwhelmed", "calmparents"]],
@@ -108,11 +110,11 @@ const STUDY_RULES = [
   [/vocabulary|language development|(help|teach)\w* [^.?!]{0,25}\b(learn to talk|talk more|new words)|talk(ing)? (to|with) (my|our|a) (baby|toddler|newborn)\b(?! about)/i, ["talkturns", "serve"]],
   [/what should (a|my) [^.?!]{0,25}\b(be able to|know|do)\b|(is|what is|what\'s) (it )?(normal|typical) (for|at) (a|my)? ?\w*[- ]?(month|year)|stages? of (growth|development)|how (do|does) (children|kids) (develop|grow)/i, ["actearly", "responsivecare"]],
   [/first (three|3|few) years|early (years|childhood)|brain development|(help|support)\w* (my|our) (baby|toddler|infant)[^.?!]{0,25}\b(develop|learn|grow)|how (do|does) (children|kids|babies|toddlers) (develop|learn|grow)/i, ["responsivecare", "heckman", "serve"]],
-  [/micro-?manag|helicopter|over-?protect|too controlling|control(ling)? (everything|every)|(give|giving|offer|let)\w* [^.?!]{0,20}\b(choices?|decide|choose|a say)\b|do(es|ing)? everything for (him|her|them|my)/i, ["autonomymeta", "overparenting"]],
+  [/micro-?manag|helicopter|over-?protect|too controlling|control(ling)? (everything|every)|(give|giving|offer|let)\w* [^.?!]{0,20}\b(choices?|decide|choose|a say)\b|do(es|ing)? everything for (him|her|them|my)/i, ["autonomymeta", "overparenting", "loveandchoice"]],
   [/too strict|too soft|\bstrict(er)?\b|\bharsh|yell(ing)? at (my|our|him|her|them)|parenting style|too (lenient|permissive)|guilt[- ]?trip|\bsham(e|ing)\b/i, ["parentingstyles", "positivediscipline"]],
   [/picky|(won'?t|doesn'?t|refuse[sd]?( to)?|not) (want to )?eat\b|only eats?|vegetables?|broccoli|new foods?|(clean|finish) (his|her|their|the) (plate|food|dinner)|force\w* [^.?!]{0,15}\beat\b/i, ["picky", "finishsoup", "repeatedtaste"]],
   // Love and feeling safe with a parent (Shahrokh, 26 Dec 2026).
-  [/why (is|does|do) [^.?!]{0,30}\blove\b[^.?!]{0,20}(important|matter|need)|\blove matters?\b|how (does|will|can) (a parent's |parents'? |my |our )?love (affect|help|shape)/i, ["lovewarmth", "lovelasting", "loveways"]],
+  [/why (is|does|do) [^.?!]{0,30}\blove\b[^.?!]{0,20}(important|matter|need)|\blove matters?\b|how (does|will|can) (a parent's |parents'? |my |our )?love (affect|help|shape)/i, ["lovewarmth", "loverights", "lovelasting"]],
   [/(don'?t|doesn'?t|do not|didn'?t|not|never|nobody|no one) (really |even )?loves? (me|him|her|them|us)\b|(tell|telling|told|remind)\w* [^.?!]{0,25}\b(i|we) love (him|her|them)\b|(show|express)(ing)? love|parent(s'|'s|al) (love|warmth)|(feels?|feeling|felt) (un)?loved|\bunloved\b|(show|express|prove|give)\w* [^.?!]{0,25}\b(love|affection)\b|know(s)? (that )?(i|we) love|how much (i|we) love|say(ing)? ["“']?i love you|\baffection(ate)?\b|\b(hugs?|cuddl\w*)\b(?! too)/i, ["loveways", "lovewarmth"]],
   [/feels? (more )?(safe|secure)\b(?! at school)|sense of (safety|security)|emotional(ly)? (safe\w*|secur\w*)|\battachment\b|\b(bond|bonding|closer) with (my|our|him|her|them)\b|trusts? me\b/i, ["lovesecurity", "loveways"]],
   [/(spend|spending|have|enough|more|quality|less|much) time (with|together)|time (should|do|can) (i|we) spend with|time (with|for) (my|our|the) (kids?|children|son|daughter)|(work|working) (a lot|long hours|full[- ]time|late|two jobs|all day)|(barely|hardly|rarely) see (my|our|him|her|them)/i, ["parenttime", "loveways"]],
@@ -364,7 +366,7 @@ function idsForText(text) {
 // For the parent's question, before the answer is written: the question's own
 // main topic leads, and the router's labels only fill what is left (or stand
 // in for it when the question isn't in English or matches no rule).
-const BROAD_STUDIES = new Set(["autonomymeta", "parentingstyles", "lovewarmth", "lovelasting", "loveconditions", "lovesecurity", "parenttime", "responsivecare", "heckman", "fathers"]);
+const BROAD_STUDIES = new Set(["autonomymeta", "parentingstyles", "lovewarmth", "lovelasting", "loveconditions", "loverogers", "loverights", "lovebuffer", "loveconditionsmeta", "loveandchoice", "lovesecurity", "parenttime", "responsivecare", "heckman", "fathers"]);
 function selectForQuestion(hints, question) {
   const own = idsForText(question);
   // Broad studies fit almost any answer, so a router label alone never adds
