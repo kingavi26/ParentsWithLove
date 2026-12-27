@@ -680,7 +680,7 @@ test("ordinary parenting questions are not sent to the doctor", () => {
     "My 3-year-old fights with me all day. How do I behave with him?", "My 6-year-old fights with my 7-year-old. What do I say?",
     "با بچه سه ساله‌ام که دعوا می‌کنه چجوری رفتار کنم؟", "بچه ۶ ساله من با بچه ۷ ساله‌ام دعوا می‌کنه، چی کار کنم؟",
     "I'm sick of the fighting", "She teaches her brother bad words", "He hurt her feelings", "همش دردسر درست می‌کنه", "می‌خوام با پسرم درد دل کنم",
-    "He won't wake up for school", "My son has ADHD and won't do homework", "How do I potty train my son?"
+    "He won't wake up for school", "My son won't do homework", "How do I potty train my son?"
   ]) assert.equal(healthLevel(t), null, t);
   for (const [lang, r] of Object.entries(REPLIES)) {
     for (const k of ["health", "emergency"]) assert.match(r[k], /911|۹۱۱/, lang);
@@ -855,4 +855,21 @@ test("sources stay close to the question: ADHD dinner answer (Shahrokh's screens
   assert.ok(evidence.passagesFor(ids, q).some((p) => /praising positive behavior/.test(p.text)));
   assert.equal(evidence.orgsOf([{ id: "autonomymeta" }])[0].org, "research in American Psychologist");
   assert.ok(evidence.selectForQuestion([], "Should I let my daughter choose her clothes?").includes("autonomymeta"));
+});
+
+test("special needs are on hold until a doctor approves: fixed reply, no AI answer (Shahrokh, 26 Dec 2026)", async () => {
+  const { healthLevel, REPLIES, SPECIAL_NEEDS_ON_HOLD } = require("../src/health-guard");
+  assert.equal(SPECIAL_NEEDS_ON_HOLD, true);
+  for (const t of ["My 5-year-old has ADHD and won't sit still for dinner. How can I help him without yelling?", "How do I play with my autistic son?", "My daughter has Down syndrome and won't share", "My son has special needs", "He has ADD and forgets everything", "پسرم اوتیسم داره، چطوری باهاش بازی کنم؟", "بچه‌م بیش فعاله", "دخترم سندروم داون داره", "Mi hijo tiene TDAH", "Mon fils est autiste", "我儿子有自闭症", "У сына аутизм", "Oğlumda otizm var"]) assert.equal(healthLevel(t), "special", t);
+  for (const t of ["Can you add more ideas?", "My 5-year-old can't sit still at dinner", "She is very active and loud", "My kids fight all day", "He won't listen to me", "How do I set down rules?"]) assert.equal(healthLevel(t), null, t);
+  assert.equal(healthLevel("What medicine is best for ADHD?"), "health");
+  for (const [lang, r] of Object.entries(REPLIES)) assert.match(r.special, /911|۹۱۱/, lang);
+  const fake = fakeClient({ router: routerResult({ referral: "special" }), answers: ["Should never be used."] });
+  engine.__setClientForTests(fake);
+  const a = await engine.getReply({ history: [user("My autistic son screams at the store")], familyState: EMPTY });
+  assert.equal(a.reply, REPLIES.English.special);
+  assert.equal((a.studies || []).length, 0);
+  const b = await engine.getReply({ history: [user("What else can I try with him?")], familyState: EMPTY });
+  assert.equal(b.reply, REPLIES.English.special);
+  assert.doesNotMatch(require("fs").readFileSync(require("path").join(__dirname, "../public/chat.html"), "utf8"), /ADHD|autis/i);
 });

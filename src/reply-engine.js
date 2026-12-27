@@ -1,6 +1,6 @@
 const { buildSystemPrompt, getActiveBaseRules, MEDICAL_SCOPE_RULES, ANSWER_QUALITY_RULES, FIRST_RULES } = require("./prompt");
 const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-guard");
-const { healthReply, referralReply } = require("./health-guard");
+const { healthReply, referralReply, SPECIAL_NEEDS_ON_HOLD } = require("./health-guard");
 const { sourcesForHints, studiesForHints, safetyStudiesFor } = require("./research-sources");
 const evidence = require("./evidence");
 
@@ -197,7 +197,7 @@ const ROUTER_SCHEMA = {
       must_include_in_answer: { type: "array", items: { type: "string" } },
       must_not_assume: { type: "array", items: { type: "string" } },
       asks_why: { type: "boolean" },
-      referral: { type: "string", enum: ["none", "sleep", "health", "emergency", "crisis"] },
+      referral: { type: "string", enum: ["none", "sleep", "special", "health", "emergency", "crisis"] },
       safety_flags: { type: "array", items: { type: "string" } },
       parent_reports_failed_attempt: { type: "boolean" },
       serious_topic: { type: "boolean" },
@@ -296,8 +296,9 @@ Return:
   "emergency": it could be dangerous right now: trouble breathing, choking, a child who can't be woken or is limp or stiff and shaking, a seizure, a head injury with sleepiness, vomiting or confusion, something poisonous or a battery, magnet or medicine swallowed, heavy bleeding, a bad burn, a severe allergic reaction.
   "health": any other question about the body, health or physical safety: a baby who hardly cries or is unusually quiet, crying that sounds like pain or can't be comforted, any pain, symptom, illness, injury, bite, skin, eye, ear or tooth problem, medicine, supplement or remedy, vaccine, feeding or caring for a baby's body, weight or diet, a possible diagnosis, therapy or treatment, a mental illness, or whether something is physically safe.
   "sleep": any question about a child's sleep: can't fall or stay asleep, won't go to bed, bedtime battles, waking or crying at night, naps, how much sleep, nightmares, being afraid to sleep alone, sharing a bed, sleep training. Not when sleep is only mentioned in passing ("he hit his sister at bedtime", "she is tired because of homework").
-  "none": everyday parenting, however hard: behavior, tantrums, hitting or biting other children, siblings fighting, rules, ordinary daytime fears and worries, shyness, friends, bullying, school, homework, screens and online safety, picky eating, potty training and bedwetting habits, chores, lying, divorce, grief, a new baby in the family, a parent's stress or guilt, and everyday parenting of a child who already has a diagnosis such as ADHD or autism (but not their symptoms, medicine or treatment).
-  If the message holds both, choose the sleep, health, emergency or crisis value (health over sleep). If you are truly unsure whether it is about the body or health, choose "health".
+  "special": ${SPECIAL_NEEDS_ON_HOLD ? 'any question about a child with ADHD, autism, Down syndrome, a learning or developmental disability or other special needs, even an everyday parenting one, including a follow-up when the parent named the condition earlier in this conversation. Not when a behavior only sounds like one of these and the parent names no condition.' : 'never use this value.'}
+  "none": everyday parenting, however hard: behavior, tantrums, hitting or biting other children, siblings fighting, rules, ordinary daytime fears and worries, shyness, friends, bullying, school, homework, screens and online safety, picky eating, potty training and bedwetting habits, chores, lying, divorce, grief, a new baby in the family, a parent's stress or guilt, ${SPECIAL_NEEDS_ON_HOLD ? "and other family life" : "and everyday parenting of a child who already has a diagnosis such as ADHD or autism (but not their symptoms, medicine or treatment)"}.
+  If the message holds both, choose the sleep, special, health, emergency or crisis value (health over special, special over sleep). If you are truly unsure whether it is about the body or health, choose "health".
 - safety_flags: anything indicating danger, self-harm, abuse, or a crisis that needs a professional/crisis-line mention, AND any message whose main question is about health: a symptom, illness, cold, fever, injury or fall, medicine or supplement, something swallowed, or a mental-health worry about the child or parent (empty array if none). A parenting question that only mentions health in passing is not flagged
 - serious_topic: true only for heavy situations that need comfort, words to say AND what to expect: a death or grief, a serious illness, injury or worrying symptom, a concern about the child's development or health, divorce or a family crisis, trauma, or anything in safety_flags. False for everyday behavior, sleep, eating, school and routine questions, however frustrating. This allows a slightly longer answer.
 - parent_reports_failed_attempt: true if the parent says something they (or a suggestion earlier in this conversation) tried didn't work
