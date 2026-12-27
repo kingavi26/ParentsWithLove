@@ -33,10 +33,11 @@ const TTS_FALLBACK_VOICE = "nova";
 const TTS_INSTRUCTIONS =
   process.env.TTS_INSTRUCTIONS ||
   [
-    "Affect: the kindest, warmest, softest voice possible: a deeply kind, loving woman, like a caring older sister or a gentle mother comforting someone she loves. A real person, not an AI, a narrator, a teacher or an expert.",
-    "Emotion: tenderness, compassion and warmth in every sentence. She truly cares about this parent and wants them to feel held, understood and not judged. Never authoritative, firm, instructive or lecturing; she is on the parent's side, never above them. Suggestions sound like loving ideas from a friend (\"you could try...\"), never like rules.",
-    "Tone: soft, intimate and reassuring, as if sitting close and speaking quietly to a tired, worried parent. After hearing her, the parent should feel calm, comforted and less alone.",
-    "Pacing: slow and relaxed, with soft, gentle pauses between sentences. Sentence endings are light, soft and warm, rising gently or trailing off kindly, never dropping hard or sounding final.",
+    "Affect: the kindest, warmest, softest voice possible: a deeply loving, motherly woman gently comforting someone she loves. A real person, not an AI, a narrator, a teacher or an expert.",
+    "Conversation, not reading: she is NOT reading a text aloud. She is talking in a quiet, one-on-one conversation with a parent sitting right next to her, thinking of the words as she says them, like a real phone call or a chat over tea. Natural conversational rhythm, the small natural rises and falls of real talk, as if she is listening and answering.",
+    "Emotion: motherly tenderness, compassion and warmth in every sentence. She truly cares about this parent and wants them to feel held, understood and not judged. Never authoritative, firm, instructive or lecturing; she is on the parent's side, never above them. Suggestions sound like loving ideas (\"you could try...\"), never like rules.",
+    "Tone: very calm, soft and intimate, almost hushed, as if speaking quietly to a tired, worried parent. After hearing her, the parent should feel calm, comforted and less alone.",
+    "Pacing: slow, calm and unhurried, slower than normal speech, with soft, relaxed pauses between sentences, the way a calm mother talks. Sentence endings are light, soft and warm, trailing off gently, never dropping hard or sounding final.",
     "Voice quality: very soft, smooth and silky, flowing gently from word to word with no sharp edges, no emphasis that sounds strict, and a warm smile in the voice. Never robotic, flat, newsreader-like, formal, salesy or overly cheerful.",
     "Pronunciation: speak as a native speaker of the text's language, with a natural, standard accent and every word pronounced correctly and clearly. Never use an English accent for another language.",
     "Words a parent could say to their child (often in quotes) are said very softly and lovingly, as if to the child."
