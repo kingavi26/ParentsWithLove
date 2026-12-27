@@ -61,6 +61,11 @@ const STUDY_RULES = [
   [/\blov(e|es|ed) [^.?!]{0,30}(brother|sister|sibling|baby|twin) (so much |a lot |way )?(more|better|most)\b|\blov(e|es|ed) (him|her|them) more than me|favou?rite (child|kid|son|daughter|one)\b|play(ing)? favou?rites/i, ["fairnessstudy", "siblingsbook", "loveways"]],
   [/\b(steal(s|ing)?|stole|stolen|shoplift\w*|took (money|something|candy|a toy) from|tak(es|ing) (money|things) from)\b(?![^.?!]{0,20}(show|spotlight|attention))/i, ["stealing", "positivediscipline"]],
   [/(solve|sort out|work out|settle)[^.?!]{0,25}(fights?|arguments?|problems?|conflicts?)[^.?!]{0,25}(themselves|on their own|together|without me)|(solve|settle) their own (fights?|arguments?|problems?)|always the (referee|judge)/i, ["siblingthesis", "siblingmediation", "siblings"]],
+  // Parents playing with their children (Shahrokh, 27 Dec 2026).
+  [/\b(husband|dad|daddy|father)\b[^.?!]{0,40}\bplays?(ing)?\b[^.?!]{0,20}\b(with|kids|children|him|her|son|daughter)\b/i, ["fatherplay", "fathers", "playtrial"]],
+  [/\bboard ?games?\b|card games?|family game|games? (can|to|should) (i|we|play)|what (games?|can i|can we|should we) [^.?!]{0,15}\bplay/i, ["boardgames", "guidedplay", "powerofplay"]],
+  [/\b(which|what|best|buy|good|too many|educational|electronic) (\w+ )?toys?\b/i, ["simpletoys", "guidedplay", "powerofplay"]],
+  [/\bplay(s|ing)? (with|together with) (my|our|the|his|her|their|him|them)( own)? ?(\d+[- ]?(year|month)s?[- ]?old|baby|toddler|kids?|child(ren)?|son|daughter|boy|girl)?\b(?![^.?!]{0,20}\b(food|hair|phone|fire|knife|brother|sister|privates?)\b)|\bplay with me\b|wants me to play|\bplay(ing)? together\b|don'?t (like|enjoy) playing|hate playing with|play (by|on) (himself|herself|themselves|their own|his own|her own|alone)/i, ["playtrial", "guidedplay", "playfeelings"]],
   // Learning, hobbies and chess (Shahrokh, 27 Dec 2026).
   [/\bchess\b[^.?!]{0,60}\b(smart\w*|iq|grades?|school|maths?|brain)\b|\b(smart\w*|iq|grades?|maths?|brain)\b[^.?!]{0,60}\bchess\b/i, ["chessschools", "chessjoy"]],
   [/\bchess\b[^.?!]{0,60}\b(los(e|es|ing)|lost|quits?|quit|gives? up|cr(y|ies)|angry|mad)\b|\b(los(e|es|ing)|lost|quits?|gives? up|cr(y|ies)|angry|mad)\b[^.?!]{0,60}\bchess\b/i, ["chessjoy", "hobbypassion", "cheating"]],
