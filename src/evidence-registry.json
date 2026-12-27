@@ -4285,6 +4285,157 @@
         "Playing with numbers at home, such as counting, cooking and board games, is linked to slightly better math skills."
       ],
       "passages_checked_on": "2026-12-26"
+    },
+    "gardenerbook": {
+      "title": "The Gardener and the Carpenter",
+      "short": "The Gardener and the Carpenter (book by Alison Gopnik, PhD, 2016)",
+      "organization": "Alison Gopnik, PhD, University of California, Berkeley",
+      "authors": "Gopnik A.",
+      "published": "2016",
+      "publication": "Book; interview in the APA Monitor on Psychology, 2017",
+      "type": "book",
+      "url": "https://www.apa.org/monitor/2017/03/conversation-gopnik",
+      "summary": "A child development professor's book: parents don't shape a child like wood. They give a safe, loving place where the child can grow in their own way.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "A parent's job is less like building a child to a plan, and more like tending a garden: give love, safety and room to play and explore.",
+        "Small everyday parenting choices matter less than a secure, loving home. Children can grow well in many different ways."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "parentingmatters": {
+      "title": "Parenting Matters: Supporting Parents of Children Ages 0-8",
+      "short": "Parenting Matters (book by the National Academies of Sciences, 2016)",
+      "organization": "National Academies of Sciences, Engineering, and Medicine",
+      "authors": "Gadsden VL, Ford M, Breiner H, editors.",
+      "published": "2016",
+      "publication": "The National Academies Press",
+      "type": "book",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK402024/",
+      "summary": "A committee of experts reviewed the research on parents of children up to age 8 and named the everyday habits linked to children doing well.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "The everyday habits linked to children up to age 8 doing well: warmth, answering the child's signals, routines, talking and reading together, and less harsh discipline.",
+        "It helps when parents are generally consistent with each other in what they expect."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "kohnbook": {
+      "title": "Unconditional Parenting: Moving from Rewards and Punishments to Love and Reason",
+      "short": "Unconditional Parenting (book by Alfie Kohn, 2005)",
+      "organization": "Alfie Kohn, author and educator",
+      "authors": "Kohn A.",
+      "published": "2005",
+      "publication": "Atria Books",
+      "type": "book",
+      "url": "https://greatergood.berkeley.edu/article/item/book_review_unconditional_parenting",
+      "summary": "An educator's book: children need to feel loved for who they are, not only when they behave or succeed. Its view that all praise and consequences are harmful is debated.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Children need to know they are loved even when they make mistakes or fall short, not only when they please their parents."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "siblingsbook": {
+      "title": "Siblings Without Rivalry",
+      "short": "Siblings Without Rivalry (book by Adele Faber and Elaine Mazlish)",
+      "organization": "Adele Faber and Elaine Mazlish, parenting authors",
+      "authors": "Faber A, Mazlish E.",
+      "published": "1987",
+      "publication": "Book; tips summarized by a pediatrician at ChildrensMD",
+      "type": "book",
+      "url": "https://childrensmd.org/?p=1865",
+      "summary": "A well-known parenting book: accept each child's feelings, don't compare them, and don't put them in fixed roles. This is experienced advice, not a study.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Accept a child's angry feelings about a brother or sister, and stop the hurtful actions.",
+        "Don't compare children or give them fixed roles such as \"the smart one\". Talk about what this child did or needs."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "howtotalk": {
+      "title": "Evaluating the Impact of the How-to Parenting Program on Child Mental Health: A Randomized Controlled Trial in Grade Schools",
+      "short": "Talking so children listen: a trial of the How to Talk book's program, 293 parents (Joussemet et al., 2025)",
+      "organization": "Family Process",
+      "authors": "Joussemet M, Mageau GA, Larose MP, Robichaud JM, et al.",
+      "published": "2025",
+      "publication": "Family Process, 64, e70081",
+      "type": "research",
+      "url": "https://doi.org/10.1111/famp.70081",
+      "summary": "293 parents of children aged 5 to 12 took a program based on the book How to Talk So Kids Will Listen: fewer behavior problems for about 6 months. The difference had faded after a year, and worries and sadness didn't change.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Listen with full attention, name the child's feeling, then describe the problem in a few words instead of blaming or lecturing.",
+        "Parents of children aged 5 to 12 who learned this way of talking saw fewer behavior problems for about 6 months. It needs practice to last."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "siblingthesis": {
+      "title": "Explaining Variability in Sibling Conflict Resolution Strategies during Middle Childhood",
+      "short": "How brothers and sisters solve fights: 62 pairs (Holly Recchia, PhD thesis, 2009)",
+      "organization": "Concordia University, Montreal",
+      "authors": "Recchia HE.",
+      "published": "2009",
+      "publication": "PhD thesis in Psychology, Concordia University",
+      "type": "thesis",
+      "url": "https://spectrum.library.concordia.ca/id/eprint/976345/",
+      "summary": "62 pairs of brothers and sisters aged 4 to 10: when parents helped them understand each other and plan for next time, the children used better ways to solve fights themselves.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "When parents help brothers and sisters understand each other and plan for next time, children aged 4 to 10 use better ways to solve fights on their own.",
+        "This works best when the children also have good times together."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "screenthesis": {
+      "title": "Parents' knowledge, understanding, and mediation practices of digital device use among children",
+      "short": "Parents and screen rules (Stephanie Milford, PhD thesis, 2025)",
+      "organization": "Edith Cowan University, Australia",
+      "authors": "Milford S.",
+      "published": "2025",
+      "publication": "PhD thesis, Edith Cowan University",
+      "type": "thesis",
+      "url": "https://ro.ecu.edu.au/theses/2903/",
+      "summary": "Four studies with parents: many struggle to keep screen limits, and shame or fear of being judged makes it harder. Parents who feel more confident report less screen use.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Many parents find screen limits hard to keep, and it often causes family arguments. Shame makes it harder, so be kind to yourself.",
+        "Parents who feel more confident about screen rules report less screen use. Start with one small rule you can keep."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "eatingthesis": {
+      "title": "Parental modelling of eating behaviours",
+      "short": "Children copy how parents eat (Zoe Palfreyman, university thesis, 2013)",
+      "organization": "Loughborough University, UK",
+      "authors": "Palfreyman Z.",
+      "published": "2013",
+      "publication": "Thesis, Loughborough University",
+      "type": "thesis",
+      "url": "https://repository.lboro.ac.uk/articles/thesis/Parental_modelling_of_eating_behaviours/9608636",
+      "summary": "When parents showed healthy eating themselves, their children enjoyed food more and were less fussy. Children copied unhealthy eating too. Early findings, a link and not proof.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Children whose parents show healthy eating themselves tend to enjoy food more and be less fussy. They can copy unhealthy eating too."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "worriedfeeding": {
+      "title": "Concern Explaining Nonresponsive Feeding: A Study of Mothers' and Fathers' Response to Their Child's Fussy Eating",
+      "short": "When worry turns into pressure at meals (Harris et al., 2018, PhD research)",
+      "organization": "Queensland University of Technology",
+      "authors": "Harris HA, Jansen E, Mallan KM, Daniels L, Thorpe K.",
+      "published": "2018",
+      "publication": "Journal of Nutrition Education and Behavior, 50(8), 757-764",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30196882/",
+      "summary": "A survey of mothers and fathers: worry about a fussy eater can lead parents to push food or use it as a reward, which can make fussy eating worse.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Worry about a fussy eater can lead parents to push or to use food as a reward, and that can make fussy eating worse.",
+        "Eat your own meal with the child, stay relaxed, and don't focus on how much they eat."
+      ],
+      "passages_checked_on": "2026-12-27"
     }
   }
 }

@@ -83,7 +83,7 @@ test("every reference in the registry is complete and uses https", () => {
       assert.ok(e[k], `${id} is missing ${k}`);
     }
     assert.match(e.url, /^https:\/\//, id);
-    assert.ok(["research", "guideline", "guidance"].includes(e.type), id);
+    assert.ok(["research", "guideline", "guidance", "book", "thesis"].includes(e.type), id);
     assert.doesNotMatch(e.url, /staging/, id);
   }
 });
@@ -540,7 +540,7 @@ test("every source has checked key points, a level, and points are short", () =>
   const withPoints = ids.filter((id) => Array.isArray(reg[id].passages) && reg[id].passages.length);
   assert.ok(withPoints.length >= ids.length - 2, `${withPoints.length}/${ids.length} have key points`);
   for (const id of withPoints) {
-    assert.ok(["research", "guideline", "guidance"].includes(reg[id].type), id);
+    assert.ok(["research", "guideline", "guidance", "book", "thesis"].includes(reg[id].type), id);
     for (const p of reg[id].passages) assert.ok(p.length > 20 && p.length < 400, id + ": " + p);
   }
 });
@@ -916,4 +916,16 @@ test("the talk-it-through line is only for something the child did (Shahrokh, 27
   const src = require("fs").readFileSync(require("path").join(__dirname, "../src/reply-engine.js"), "utf8");
   assert.match(src, /\(c\) ONLY when the parent describes something the child did/);
   assert.match(src, /Leave \(c\) out completely when the question is about the parents themselves/);
+});
+
+test("books and university theses are matched and labelled honestly (Shahrokh, 27 Dec 2026)", () => {
+  const pick = (t) => evidence.selectForQuestion([], t);
+  for (const [q, id] of [
+    ["Am I a bad mom?", "gardenerbook"], ["Can you suggest a parenting book?", "parentingmatters"], ["I keep comparing my son to his brother", "siblingsbook"],
+    ["How do I get my kids to listen?", "howtotalk"], ["I feel guilty about screen time", "screenthesis"], ["I bribe him with dessert to eat vegetables", "worriedfeeding"],
+    ["We never eat vegetables ourselves, how can he start eating healthy?", "eatingthesis"], ["How do I teach my kids to solve their own fights?", "siblingthesis"]
+  ]) assert.ok(pick(q).includes(id), q + " -> " + pick(q));
+  const reg = require("../src/evidence-registry.json").entries;
+  for (const id of ["gardenerbook", "parentingmatters", "kohnbook", "siblingsbook"]) assert.equal(reg[id].type, "book");
+  for (const id of ["siblingthesis", "screenthesis", "eatingthesis"]) assert.equal(reg[id].type, "thesis");
 });
