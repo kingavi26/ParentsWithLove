@@ -4024,6 +4024,86 @@
         "A good relationship with a stepparent is linked to better well-being, behavior and schoolwork for the child."
       ],
       "passages_checked_on": "2026-12-26"
+    },
+    "loverogers": {
+      "title": "Positive Regard and Caregiving",
+      "short": "Unconditional love: psychologist Carl Rogers' idea of unconditional positive regard (EBSCO Research Starters)",
+      "organization": "EBSCO Research Starters, on the work of psychologist Carl Rogers",
+      "published": "Reference article",
+      "url": "https://www.ebsco.com/research-starters/psychology/positive-regard-and-caregiving",
+      "summary": "Explains Carl Rogers' idea from the 1950s: valuing a person without conditions. For parents: the child is loved however they perform. It does not mean approving of every behavior.",
+      "passages": [
+        "Psychologist Carl Rogers described unconditional positive regard: a person is valued for who they are, not for what they achieve.",
+        "For parents it means the child always has their love, even when they expect a lot from the child.",
+        "Loving a child without conditions does not mean accepting every behavior. Parents still decide what is okay."
+      ],
+      "type": "guidance",
+      "verified_on": "2026-12-26",
+      "passages_checked_on": "2026-12-26"
+    },
+    "loverights": {
+      "title": "Convention on the Rights of the Child",
+      "short": "United Nations: every child should grow up with love (Convention on the Rights of the Child, 1989)",
+      "organization": "United Nations (UNICEF)",
+      "published": "1989",
+      "url": "https://www.unicef.org/child-rights-convention/convention-text",
+      "summary": "The United Nations convention says in its opening that a child should grow up in a family with happiness, love and understanding.",
+      "passages": [
+        "The United Nations says every child should grow up in a family with happiness, love and understanding."
+      ],
+      "type": "guidance",
+      "verified_on": "2026-12-26",
+      "passages_checked_on": "2026-12-26"
+    },
+    "lovebuffer": {
+      "title": "Unconditional Regard Buffers Children's Negative Self-Feelings",
+      "short": "Feeling valued without conditions: an experiment with 247 children (Brummelman et al., 2014)",
+      "organization": "Utrecht University",
+      "authors": "Brummelman E, Thomaes S, Walton GM, et al.",
+      "published": "2014",
+      "publication": "Pediatrics, 134(6), 1119-1126",
+      "url": "https://doi.org/10.1542/peds.2013-3698",
+      "summary": "247 children aged 11 to 15: those who had thought for 15 minutes about a time they were valued without conditions felt less bad about themselves after low grades three weeks later. It was about being valued by others, not only by parents.",
+      "passages": [
+        "In an experiment, children aged 11 to 15 who had thought about a time when others valued them without conditions felt less bad about themselves after low grades.",
+        "After a bad grade or a failure, a child needs to know they are valued just the same."
+      ],
+      "type": "research",
+      "verified_on": "2026-12-26",
+      "passages_checked_on": "2026-12-26"
+    },
+    "loveconditionsmeta": {
+      "title": "Parental conditional regard: A meta-analysis",
+      "short": "When love has conditions: 31 groups of young people (Haines & Schutte, 2023)",
+      "organization": "University of New England, Australia",
+      "authors": "Haines JE, Schutte NS.",
+      "published": "2023",
+      "publication": "Journal of Adolescence, 95(2), 195-223",
+      "url": "https://doi.org/10.1002/jad.12111",
+      "summary": "Puts together 31 groups of young people: when parents' affection depended on behavior or results, they had shakier self-worth, more signs of depression and felt less close to others. It shows a link, not proof of cause.",
+      "passages": [
+        "When children feel that a parent's love depends on behavior or results, their self-worth is shakier and they feel less close to others.",
+        "This is true for taking love away, and also for giving extra love only when the child does well. Praise what the child did, and keep the love the same."
+      ],
+      "type": "research",
+      "verified_on": "2026-12-26",
+      "passages_checked_on": "2026-12-26"
+    },
+    "loveandchoice": {
+      "title": "The Role of Unconditional Parental Regard in Autonomy-Supportive Parenting",
+      "short": "Love without conditions and giving choices (Roth, Kanat-Maymon & Assor, 2016)",
+      "organization": "Ben-Gurion University",
+      "authors": "Roth G, Kanat-Maymon Y, Assor A.",
+      "published": "2016",
+      "publication": "Journal of Personality, 84(6), 716-725",
+      "url": "https://cris.bgu.ac.il/en/publications/the-role-of-unconditional-parental-regard-in-autonomy-supportive/",
+      "summary": "Two studies with 125 teens and 128 students and their mothers: giving choices and reasons seemed to work better when young people also felt loved without conditions.",
+      "passages": [
+        "Giving a child choices and reasons seems to work better when the child also feels loved without conditions."
+      ],
+      "type": "research",
+      "verified_on": "2026-12-26",
+      "passages_checked_on": "2026-12-26"
     }
   }
 }
