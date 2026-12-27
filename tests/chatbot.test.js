@@ -744,7 +744,7 @@ test("no sleep training anywhere: sources, ready answers, prompt and validator (
   assert.equal(reg.mindell, undefined);
   for (const [id, e] of Object.entries(reg)) for (const p of e.passages || []) assert.doesNotMatch(p, re, id);
   for (const x of require("../public/question-library.json")) { assert.doesNotMatch(x.a, re, x.id); assert.ok(!(x.refs || []).includes("mindell")); }
-  assert.match(prompt.buildSystemPrompt({ children: [], topics: [], notes: [] }), /NO SLEEP TRAINING/);
+  assert.match(prompt.buildSystemPrompt({ children: [], topics: [], notes: [] }), /NO SLEEP TRAINING[\s\S]*still can't fall asleep or keeps waking[^\n]*talk with the child's doctor/);
   for (const t of ["My 5-year-old is scared to sleep alone and cries every night.", "My baby wakes up at night", "My son keeps getting out of bed"]) {
     for (const id of evidence.idsForText(t)) assert.ok(reg[id], id);
   }
