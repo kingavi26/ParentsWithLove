@@ -38,7 +38,7 @@ const STUDY_RULES = [
   // Specific topics first, so they come before broad ones (max 3 shown).
   [/bed-?wet|wet(s|ting)? the bed|wetting (the bed|again|at night)|enuresis|night-?time accidents/i, ["bedwetting"]],
   [/self-?harm|self-?injur|cutting (herself|himself|themselves)|cuts? (herself|himself|themselves)|hurt(s|ing)? (herself|himself|themselves) on purpose/i, ["selfharm", "crisis988"]],
-  [/suicid|kill (himself|herself|myself|themselves)|wants? to die|wanting to die|end (his|her|their) life/i, ["crisis988", "depression"]],
+  [/suicid|kill (himself|herself|myself|themselves)|wants? to die|wanting to die|end (his|her|their) life|(doesn't|does not|don't) want to (be alive|live)|not want to be alive/i, ["crisis988", "depression"]],
   [/postpartum|post-partum|baby blues|had (my|the|a) baby[^?!]{0,60}(cry|sad|depress|nothing)|feel nothing for (her|him|the baby)/i, ["postpartum"]],
   [/vaccin|immuni[sz]/i, ["vaccines"]],
   [/colic|cries for hours|crying for no (obvious )?reason|how much crying|inconsolab/i, ["colic"]],
@@ -46,7 +46,7 @@ const STUDY_RULES = [
   [/solid foods?|start(ing)? (eating )?solids|baby food|pur[eé]es?|cow'?s milk/i, ["solids"]],
   [/chok(e|es|ed|ing)\b/i, ["choking"]],
   [/poison|swallowed (a|some)|ingested/i, ["poison"]],
-  [/(teen|son|daughter|\b1[5-8]-year-old)[^.?!]{0,40}\bdriv(e|es|ing)\b|\bdriv(e|es|ing)\b[^.?!]{0,20}(teen)|learner'?s permit|driver'?s license/i, ["teendriving"]],
+  [/(teen|son|daughter|\b1[5-8]-year-old)[^.?!]{0,40}\bdriv(e|es|ing)\b|\bdriv(e|es|ing)\b[^.?!]{0,20}(teen)|learner'?s permit|driver'?s license|(got|gets|getting|get) (her|his|their|a) (driver'?s )?licen[cs]e/i, ["teendriving"]],
   [/substance (use|abuse)|substance abuser|using drugs|on drugs|signs of (drug|substance)/i, ["substance", "talkthey"]],
   [/separation|drop(ping)? (him|her|them) off|daycare drop|goodbyes?\b|clingy|cries when I leave|homesick/i, ["separation"]],
   [/divorc|separated parents|co-?parent|custody|\bmy ex\b|two homes/i, ["divorce"]],
@@ -62,7 +62,7 @@ const STUDY_RULES = [
   [/\bteeth\b|\btooth\b|teething|dentist|cavit/i, ["teeth"]],
   [/alcohol|drinking problem|underage drinking|been drinking|drinking at|\bdrunk\b|\bbeer\b|\bdrugs?\b(?! used| to treat| for)|marijuana|\bweed\b|substance use/i, ["talkthey"]],
   [/new baby|new sibling|baby (brother|sister)|pregnan|expecting a baby/i, ["newbaby"]],
-  [/tantrum|meltdown|big feeling|overwhelm|dysregulat|\bemotion|\bcry\b|crying|scream|\banger\b|angry|upset/i, ["gottman", "naming", "tantrum"]],
+  [/tantrum|meltdown|melts? down|big feeling|overwhelm|dysregulat|\bemotion|\bcry\b|crying|scream|\banger\b|angry|upset/i, ["gottman", "naming", "tantrum"]],
   // Child anxiety (not a parent's "I'm worried").
   [/anxi|fears?\b|(?<!i'm |i am )afraid|scared|nervous|\bshy\b|worries a lot|worrier|worrying about|worries (about|constantly)|worries everything|perfectionis|\bocd\b|obsess|intrusive thoughts|phobia|panic|tumm?y ?aches?|stomach ?aches?|tummy hurts|school refusal|won't go to school|stay home from school|begs to stay home/i, ["anxiety", "space"]],
   [/bed ?time|\bsleep(?!over)|\bnap\b|night ?time|wakes? up|waking/i, ["mindell", "aasm"]],
@@ -82,12 +82,108 @@ const STUDY_RULES = [
   [/potty|toilet/i, ["potty"]],
   // Safe infant sleep only when sleep is the topic; "baby brother" or a
   // baby's screen time isn't about safe sleep (found in the 50-question check).
-  [/safe sleep|(infant|newborn|\bbaby)[^.?!]{0,40}\b(sleep|crib|bassinet|nap)|(sleep|crib|bassinet|nap)[^.?!]{0,40}(infant|newborn|\bbaby)/i, ["safesleep"]],
+  [/safe sleep|(infant|newborn|\bbaby|\b\d+[- ]?(week|month)s?[- ]?old)[^.?!]{0,40}\b(sleep|sleeps|crib|bassinet|nap)|(sleep|crib|bassinet|nap)[^.?!]{0,40}(infant|newborn|\bbaby|\d+[- ]?(week|month)s?[- ]?old)|(tummy|stomach|belly) (to sleep|sleep)|sleep on (her|his|their) (tummy|stomach)/i, ["safesleep"]],
   [/sticker chart|reward chart|\bstickers?\b|\brewards?\b|\bbribe/i, ["abct"]],
   [/bully|bullied/i, ["bully"]],
   [/develop|milestone|talk(ing)? late|speech|language delay|crawl|not walking|isn't walking|first words|not talking|(begin|start)s? (to )?talk(ing)?|selective mutism/i, ["actearly", "serve"]],
   [/praise|motivat|homework|effort/i, ["dweck"]],
-  [/fever|temperature/i, ["fever"]]
+  [/fever|temperature/i, ["fever"]],
+  // ---- Evidence library additions (26 Dec 2026), most specific first ----
+  [/encopresis|soil(s|ing|ed)? (his|her|their)? ?(pants|underwear)|poop(s|ing)? (in )?(his|her|their) (pants|underwear)|fecal/i, ["encopresis", "constipation"]],
+  [/wet(s|ting)? (his|her|their) pants|daytime (wetting|accidents)|accidents? at school|pee(s|ing)? (in )?(his|her|their) pants/i, ["daytimewetting", "accidents"]],
+  [/constipat|hard (poop|stool)|hasn't pooped|not pooping|won't poop/i, ["constipation", "infantconstipation", "infantpoop"]],
+  [/\bpoop(s|ing)?\b.*\b(baby|newborn|infant)|(baby|newborn|infant).{0,40}\bpoop|poop colou?r|how (often|many times).{0,30}poop/i, ["infantpoop", "newbornweek"]],
+  [/diaper rash|nappy rash/i, ["diaperrash"]],
+  [/umbilical|cord stump|belly button/i, ["umbilical", "bathing"]],
+  [/\bbath(e|es|ing)?\b.*\b(baby|newborn|infant)|(baby|newborn|infant).{0,30}\bbath/i, ["bathing"]],
+  [/newborn|first week (home|after birth)|bringing (the )?baby home/i, ["newbornweek", "newbornfeeding"]],
+  [/breast ?feed|breast ?milk|nursing|latch/i, ["breastsupport", "breastfreq", "latch"]],
+  [/how much (formula|milk)|ounces|bottle ?feed|feeding schedule|how often.{0,20}(feed|eat)|eaten enough|eating enough/i, ["howmucheat", "formulaamount", "bottlebasics"]],
+  [/\bhoney\b|cow'?s milk|whole milk|nonfat milk|skim milk/i, ["babyfoodavoid", "milkalternatives"]],
+  [/only (wants|drinks) milk|drinks (a lot of|lots of|too much) milk|milk all day/i, ["milkonly", "picky"]],
+  [/\bjuice\b|\bsnack(s|ing)?\b/i, ["toddlerfood"]],
+  [/vitamin|supplement|multivitamin/i, ["supplements"]],
+  [/colds?\b|runny nose|cough(ing)?\b|cold medicine|flu\b|influenza/i, ["coldsflu", "colds", "medsafety"]],
+  [/\brsv\b/i, ["rsv"]],
+  [/stay home from (school|daycare|child ?care)|too sick (for|to go to) (school|daycare)|keep (him|her|them|my child) home|sick day/i, ["schoolsick", "childcaresick"]],
+  [/medicine safety|medication safety|lock up (the )?medicine|overdose/i, ["medsafety", "poison"]],
+  [/concussion|head injur(y|ies)|hit (his|her) head/i, ["concussion"]],
+  [/weight ?(lift|train)|strength train|resistance train|lifting weights/i, ["strength"]],
+  [/burn ?out|overtrain|too many sports|quit (the )?team|play(s|ing)? (too much|every day)/i, ["burnout", "sportsmental"]],
+  [/physical activity|exercise|hates sports|not active|couch|how active/i, ["activity", "activityenc"]],
+  [/sportsmanship|sore loser|cheat(s|ing)? (at|in|when)|quits? when (losing|he loses|she loses)|hates losing/i, ["cheating", "selfesteem"]],
+  [/insect|mosquito|\bticks?\b|bug spray|deet\b/i, ["repellent", "backyard"]],
+  [/\bguns?\b|firearm/i, ["gunsafety", "gunplaydate"]],
+  [/imaginary friend|invisible friend/i, ["imaginaryfriend"]],
+  [/thumb[- ]?suck|sucks (his|her|their) thumb|pacifier|binky|dummy\b/i, ["pacifier", "habits"]],
+  [/security blanket|lovey|stuffed animal everywhere|comfort object/i, ["lovey"]],
+  [/hair[- ]?(pull|twirl)|nail[- ]?bit|head[- ]?bang|body[- ]?rock|\bhabit\b/i, ["habits"]],
+  [/stranger anxiety|scared of strangers|uneasy around strangers/i, ["childcaredrop", "separation"]],
+  [/nightmare|night terror|sleep ?walk|sleep ?talk/i, ["nightmares"]],
+  [/swear|curs(e|es|ing)\b|bad words|\bcussing\b/i, ["swearing", "pottytalk"]],
+  [/potty (talk|words|humou?r)|bathroom (talk|words)/i, ["pottytalk"]],
+  [/\bwhin(e|es|ing|y)\b|nag(s|ging)?\b/i, ["positivediscipline", "shapebehavior"]],
+  [/talks? back|back-?talk|disrespect|\brude\b|rolls? (her|his) eyes|won't (follow|listen)|doesn't listen|disobe/i, ["disobedient", "positivediscipline"]],
+  [/\b(hit|hits|hitting|bite|bites|biting)\b|kick(s|ing)? (me|us|her|him|other|kids|children|his|her)|aggressi|violen(ce|t) (towards|toward|to|with) (me|us|her|him|his|their|siblings?)/i, ["aggression", "positivediscipline"]],
+  [/sibling|brother|sister/i, ["siblings", "siblingplay"]],
+  [/stepparent|step-?parent|stepfamily|blended family|remarr|stepson|stepdaughter|stepsibling|step-?brother|step-?sister/i, ["stepfamily", "stepsiblings"]],
+  [/adopt(ed|ion|ive)/i, ["adoptiontalk", "adoptiontell", "adoptionteen"]],
+  [/deploy(ed|ment)|military/i, ["deployment"]],
+  [/\bmov(e|ing) (to|house|homes?|cities|away)|new (city|town|school|house)|relocat/i, ["stress", "newsevents"]],
+  [/single (parent|mom|mother|dad|father)|raising (them|him|her|kids) alone|on my own with/i, ["singleparent", "overwhelmed"]],
+  [/overwhelm|exhausted|burned out|burnt out|stressed out|at my wit|losing my temper|i (keep )?yell|yelling at (my|the) (kids|children|son|daughter)|terrible (parent|mom|mother|dad|father)|bad (parent|mom|mother)/i, ["overwhelmed", "stresstimes", "selfcaremom"]],
+  [/new (mom|mother|parent|dad)|first[- ]time (mom|parent|dad)|new baby.{0,30}(hard|exhaust|tired)/i, ["newparent"]],
+  [/break ?up|broke up|heart ?broken|heartbreak/i, ["heartbreak", "teenmh"]],
+  [/independen(t|ce)|in no hurry|launch|moving out|young adult/i, ["adulthood", "checkup14"]],
+  [/teen.{0,40}(room|alone|privacy|secretive|withdraw)|spends? (a lot of|all) (his|her) time in (his|her) room/i, ["teenpositive", "teenmh"]],
+  [/volunteer|community service/i, ["teencommunity"]],
+  [/mental health|struggling emotionally|therapy|therapist|counsel(or|ing)/i, ["mhtalk", "teenmh", "talkmh"]],
+  [/suicid|kill (himself|herself|themselves)|wants? to die|wanting to die/i, ["suicideprev", "crisis988"]],
+  [/self-?harm|cutting (herself|himself|themselves)|cuts? (herself|himself)/i, ["selfharmaap", "selfharm", "crisis988"]],
+  [/trauma|ptsd|witness(ed)? (violence|an accident)|scary event|flashback/i, ["ptsd", "violenceexposure"]],
+  [/domestic violence|violence (at home|between (the )?(adults|parents)|in (our|the) home)|abus(e|ive) (partner|husband|wife)/i, ["violenceexposure", "stresstimes"]],
+  [/child abuse|(?<!substance |drug |alcohol )\babused\b|being abused|neglected\b|child neglect|being hurt by an adult/i, ["childabuse"]],
+  [/news|shooting|tragedy|war\b|disaster|lockdown drill|school (shooting|safety|emergency)/i, ["newsevents", "schoolcrisis"]],
+  [/\bstress(ed)?\b|pressure|grades? and college|college (applications|admission)/i, ["stress", "teen5r"]],
+  [/teen.{0,40}(anxi|worr|panic)|(anxi|worr|panic).{0,40}teen/i, ["teenanxiety"]],
+  [/teen.{0,40}(depress|sad|hopeless)|(depress|sad).{0,40}teen/i, ["depressionaap", "teenmh"]],
+  [/autis[a-z]* teen|teen.{0,30}autis/i, ["autismteen"]],
+  [/perfectionis|melts? down over (small )?mistakes|can't stand (making )?mistakes/i, ["anxietyhome", "selfesteem"]],
+  [/\bshy\b|shyness|won't talk to (other )?(kids|people)|slow to warm/i, ["shyness", "shyhelp", "temperament"]],
+  [/no friends|doesn't have (any )?friends|make friends|making friends|friendship|left out|nobody (likes|plays with)/i, ["friendsupport", "hsfriends", "preschoolsocial"]],
+  [/\bshar(e|es|ing)\b/i, ["preschoolsocial", "friendsupport"]],
+  [/self-?esteem|confidence|thinks (she|he)'?s (stupid|dumb|not smart)|not as smart|hates (himself|herself)|says (she|he)'?s (mean|bad|stupid)/i, ["selfesteem", "dweck"]],
+  [/temperament|strong-?willed|difficult (child|kid)|spirited/i, ["temperament", "difficultchild"]],
+  [/chores?\b|allowance|homework routine/i, ["buildingblocks"]],
+  [/(teased|bullied|teasing|made fun of).{0,40}(weight|fat|body)|(weight|fat|body).{0,40}(teased|bullied|teasing)/i, ["weightteasing", "obesitycomplex"]],
+  [/overweight|obes|\bbmi\b|(gaining|gained|put on) (a lot of )?weight|weight (problem|gain)\b/i, ["obesitycomplex", "weighttalk"]],
+  [/body image|looks? fat|appearance|selfie/i, ["bodyimagesocial", "holidaybody"]],
+  [/social media|instagram|tiktok|snapchat|scroll/i, ["socialmediamh", "socialdesign"]],
+  [/(first|own|get|ready for a) (cell ?)?phone|cell ?phone|smartphone/i, ["firstphone", "digitalthrive"]],
+  [/online (safety|predator|stranger)|sextortion|groom(ing)? online|youtuber|influencer|internet safety/i, ["onlinepredators", "techtips"]],
+  [/challenge(s)? (online|on tiktok|on social)|tiktok challenge|internet challenge/i, ["challenges"]],
+  [/tantrum.{0,40}(screen|tablet|ipad|tv)|(screen|tablet|ipad|tv).{0,40}(tantrum|meltdown)/i, ["screentantrum"]],
+  [/\bscreen|tablet|ipad|video games?|gaming|\btv\b/i, ["techtips", "digitalthrive"]],
+  [/read(ing)? to (my|our|the) (baby|toddler|child|son|daughter)|books? (with|to) (my|the) baby|love (of )?reading|reading aloud/i, ["babybooks", "lovereading"]],
+  [/learn(ing)? to read|ready to read|reading (level|problem|struggl)|dyslexi|can't read|trouble reading/i, ["readingdisorders", "readyread"]],
+  [/learning (disabilit|difference|problem)|struggling (in|at) school|falling behind|not retaining|neuropsych/i, ["learningdis", "evalrights"]],
+  [/kindergarten (readiness|ready)|ready for (kindergarten|school)|school readiness/i, ["smarterbaby", "readyread"]],
+  [/bilingual|two languages|second language|multiple languages|more than one language|(farsi|persian|spanish|arabic|chinese|french|hindi|russian|turkish|portuguese) and english|english and (farsi|persian|spanish|arabic|chinese|french|hindi|russian|turkish|portuguese)/i, ["bilingual", "speechdos"]],
+  [/sign language|late talker|talking late|not talking|doesn't (talk|speak)|only says a few words|few words|says (about |only )?\d+ words|speech delay|language delay/i, ["languagedelay", "speechdos", "milestones2"]],
+  [/babbl|coo(ing)?\b/i, ["babylanguage"]],
+  [/cerebral palsy|\bcp\b/i, ["cptreat", "cpabout"]],
+  [/\b504\b|accommodations?/i, ["ocr504", "adhd504"]],
+  [/special (health )?needs|disabilit(y|ies)|chronic (illness|condition)|medically complex/i, ["nonmedical", "carecoord", "chronicillness"]],
+  [/home health|home nursing|nurse at home|nursing care at home/i, ["homehealth"]],
+  [/respite|caregiver burnout/i, ["epilepsy", "nonmedical"]],
+  [/epilep|seizure/i, ["epilepsy"]],
+  [/sibling.{0,40}(disab|special|sick|ill)|(disab|special needs|sick|ill).{0,40}sibling/i, ["siblingsdisability"]],
+  [/(choos|find|pick|quality|good|best|select)[a-z]*.{0,25}(child ?care|daycare|day care|preschool|nanny|babysitter)|(child ?care|daycare) (center|director|provider).{0,30}(ask|questions)/i, ["childcarecenter", "childcarequality"]],
+  [/(choose|find|new) (a )?(pediatrician|doctor)/i, ["choosepediatrician", "medicalhome"]],
+  [/appointment|well-?child visit|check-?up/i, ["apptips", "vitd"]],
+  [/behavior (therapy|training)|parent training|adhd (treatment|medicine|medication)|treat(ing)? (his|her|my (son|daughter)'?s) adhd/i, ["adhdbt", "adhdtx"]],
+  [/developmental[- ]behavioral pediatrician|developmental pediatrician/i, ["dbped"]],
+  [/act early|developmental (delay|concern|screening)|behind (other|his|her) (kids|peers)|milestone/i, ["whyactearly", "actearly"]],
 ];
 
 // Which registry entries a piece of text is about (used both to pick and
@@ -112,6 +208,17 @@ function idsForText(text) {
       !/picky|won't eat|will only eat|only eats?|refus/i.test(text)) {
     ids.splice(ids.indexOf("picky"), 1);
   }
+  // Newborns and young babies: safe sleep comes first, and sleep-training
+  // research (for older babies and children) doesn't apply.
+  if (ids.includes("safesleep") && /newborn|\b\d+[- ]?weeks?[- ]?old|\b[1-3][- ]?months?[- ]?old/i.test(text)) {
+    for (const k of ["mindell", "aasm"]) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
+    ids.splice(ids.indexOf("safesleep"), 1);
+    ids.unshift("safesleep");
+  }
+  // Vaccines don't cause autism; autism-therapy research isn't the source for that answer.
+  if (/vaccin|immuni[sz]/i.test(text)) {
+    for (const k of ["autism", "ndbi"]) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
+  }
   // Body-image or restricting worries are not picky eating.
   if (ids.includes("eating")) return ids.filter((k) => k !== "picky");
   return ids;
@@ -134,9 +241,37 @@ function selectEvidence(hints, replyText) {
   return chosen.slice(0, MAX_STUDIES);
 }
 
-function publicStudy(id) {
+// What kind of evidence a source is, in plain words for parents (Dec 2026:
+// tell verified research apart from guidance and from the AI's own tips).
+const LEVEL_LABEL = { research: "Research study", guideline: "Clinical guideline", guidance: "Expert guidance for parents" };
+function levelOf(e) {
+  return e && LEVEL_LABEL[e.type] ? e.type : "guidance";
+}
+
+// The checked key points of the given sources that best fit a text.
+// Returns [{pid: "id#n", id, n, text, level}] at most `max`, up to
+// `perSource` from each source, keeping the sources' order.
+function passagesFor(ids, text, { perSource = 5, max = 12 } = {}) {
+  const retrieval = require("./evidence-retrieval");
+  const ranked = retrieval.searchPassages(text || "", { limit: 400 });
+  const out = [];
+  for (const id of ids || []) {
+    const e = entry(id);
+    if (!e || !Array.isArray(e.passages) || !e.passages.length) continue;
+    const mine = ranked.filter((p) => p.id === id).slice(0, perSource);
+    // No word overlap at all: fall back to the source's first key points.
+    const pick = mine.length ? mine.map((p) => p.n) : e.passages.slice(0, 1).map((_, i) => i);
+    for (const n of pick) out.push({ pid: `${id}#${n}`, id, n, text: e.passages[n], level: levelOf(e) });
+  }
+  return out.slice(0, max);
+}
+
+function publicStudy(id, point) {
   const e = entry(id);
-  return e ? { id, title: e.short, url: e.url } : null;
+  if (!e) return null;
+  const s = { id, title: e.short, url: e.url, level: levelOf(e), levelLabel: LEVEL_LABEL[levelOf(e)] };
+  if (point) s.point = point;
+  return s;
 }
 
 /* ---------------- "Where did this answer come from?" ---------------- */
@@ -314,6 +449,9 @@ module.exports = {
   allIds,
   idsForText,
   selectEvidence,
+  passagesFor,
+  levelOf,
+  LEVEL_LABEL,
   publicStudy,
   isSourceRequest,
   languageOf,

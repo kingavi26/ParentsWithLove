@@ -28,6 +28,64 @@ const GENERATOR_MODEL = process.env.GENERATOR_MODEL || PIPELINE_MODEL;
 const VALIDATOR_MODEL = process.env.VALIDATOR_MODEL || PIPELINE_MODEL;
 const MAX_REGENERATIONS = 1;
 
+// Evidence library + retrieval (RAG), Dec 2026. When on, the checked key
+// points of the matching sources are given to the writer before it answers,
+// and a support check afterwards keeps only sources whose points the answer
+// actually agrees with. Off unless EVIDENCE_GROUNDING=on, so it can be
+// compared with the current answers before it goes live.
+let EVIDENCE_GROUNDING = /^(on|1|true|yes)$/i.test(process.env.EVIDENCE_GROUNDING || "");
+function __setGroundingForTests(on) { EVIDENCE_GROUNDING = Boolean(on); }
+const SUPPORT_MODEL = process.env.SUPPORT_MODEL || VALIDATOR_MODEL;
+
+const SUPPORT_SCHEMA = {
+  name: "evidence_support",
+  strict: true,
+  schema: {
+    type: "object",
+    additionalProperties: false,
+    properties: {
+      supported: { type: "array", items: { type: "string" } },
+      contradicted: {
+        type: "array",
+        items: {
+          type: "object",
+          additionalProperties: false,
+          properties: { pid: { type: "string" }, claim: { type: "string" } },
+          required: ["pid", "claim"]
+        }
+      }
+    },
+    required: ["supported", "contradicted"]
+  }
+};
+
+function evidenceBlock(passages) {
+  if (!passages || !passages.length) return "";
+  return `\n\nCHECKED EVIDENCE FOR THIS QUESTION (key points from trusted sources, checked by a person; use only the ones that are relevant):\n` +
+    passages.map((p) => `[${p.pid}] (${evidence.LEVEL_LABEL[p.level]}) ${p.text}`).join("\n") +
+    `\nBase the WHY and any factual statement (ages, amounts, safety rules, warning signs, when to call the doctor) on these points when they apply, and never contradict them. If none apply, answer from general, widely accepted guidance as usual, without suggesting research backs it. Practical steps and the exact words to say still come from the answer rules above. Never mention these notes, their codes, sources or studies in the answer: the app shows the sources.`;
+}
+
+async function checkSupport(reply, passages) {
+  const completion = await client.chat.completions.create({
+    model: SUPPORT_MODEL,
+    response_format: { type: "json_schema", json_schema: SUPPORT_SCHEMA },
+    messages: [
+      {
+        role: "system",
+        content: "You check a parenting answer against checked key points from trusted sources. List in supported the codes of key points that a statement in the answer clearly agrees with (same fact or same advice; not merely the same topic). List in contradicted any statement in the answer that conflicts with a key point, with that point's code. Practical tips that no key point covers are fine and need no listing. Use only the codes given."
+      },
+      { role: "user", content: `Key points:\n${passages.map((p) => `[${p.pid}] ${p.text}`).join("\n")}\n\nAnswer:\n${reply}` }
+    ]
+  });
+  const parsed = JSON.parse(completion.choices[0].message.content);
+  const valid = new Set(passages.map((p) => p.pid));
+  return {
+    supported: (parsed.supported || []).filter((x) => valid.has(x)),
+    contradicted: (parsed.contradicted || []).filter((x) => x && valid.has(x.pid))
+  };
+}
+
 /* ------------------------------------------------------------------ *
  * DEMO_MODE: scripted replies + regex-based fact-spotting.
  * Used automatically whenever OPENAI_API_KEY is not set, so you can
@@ -261,7 +319,7 @@ async function routerAnalyze(history, familyState) {
   return JSON.parse(completion.choices[0].message.content);
 }
 
-async function generateReply(history, familyState, routerResult, failureNote) {
+async function generateReply(history, familyState, routerResult, failureNote, passages) {
   let systemPrompt = buildSystemPrompt(familyState);
 
   if (routerResult) {
@@ -275,6 +333,8 @@ async function generateReply(history, familyState, routerResult, failureNote) {
       `The analysis above is internal guidance, not an outline to reproduce. must_include_in_answer having multiple items is NOT a reason to write a longer reply — cover the single most important item well; touch the second only if it fits naturally in one added sentence.\n\n` +
       `HARD LENGTH LIMIT: the entire reply must be under ${routerResult.serious_topic ? "150 words — roughly 6-9 sentences (a serious topic, so there is room for comfort, the words to say, what to expect and safety signs)" : "100 words — roughly 4-6 sentences"}. This is a ceiling, so plan the answer to fit BEFORE you write it. Always finish every sentence: never stop in the middle of a sentence or list, and always end with the closing invitation line. If space runs short, shorten or drop the backup option instead. One short paragraph, optionally plus one quoted example line a parent could say, is the whole reply — never multiple paragraphs, never a paragraph-per-topic structure, no headers, no numbered or bulleted lists. If the real situation needs more than one message's worth of guidance, say the most important thing now and let the parent's next message pull the rest out of you — do not front-load it all into one long reply.`;
   }
+
+  systemPrompt += evidenceBlock(passages);
 
   if (failureNote) {
     systemPrompt += `\n\nThe previous answer failed an internal quality check.\n${failureNote}\nRewrite the answer to correct these specific failures while preserving everything that was already good. Never mention validation, a rewrite, or this process to the parent.`;
@@ -378,7 +438,18 @@ async function realReply(history, familyState) {
     return { reply, extracted: { children: [], topics: [], notes: [] }, sources: [] };
   }
 
-  let reply = await generateReply(history, familyState, routerResult, null);
+  const routerHints = [routerResult.primary_situation, ...(routerResult.secondary_situations || []), routerResult.relevant_protocol];
+  const safetyFlagged = Array.isArray(routerResult.safety_flags) && routerResult.safety_flags.length > 0;
+  const lastUserText = evidence.stripLangPrefix(String(history[history.length - 1].content || ""));
+  // Evidence for this question: sources chosen by the checked topic rules
+  // from the question and the router's topic labels, then their key points.
+  let passages = [];
+  if (EVIDENCE_GROUNDING && !safetyFlagged) {
+    const ids = evidence.selectEvidence(routerHints, lastUserText);
+    passages = evidence.passagesFor(ids, lastUserText);
+  }
+
+  let reply = await generateReply(history, familyState, routerResult, null, passages);
 
   // Validates the current reply; on FAIL, regenerates and validates again
   // (up to MAX_REGENERATIONS times) — a rewrite is re-checked, not just
@@ -410,7 +481,7 @@ async function realReply(history, familyState) {
     const failureNote = `Failures:\n${(verdict.failed_rules || []).map((f) => `- ${f}`).join("\n")}${
       verdict.brief_reason ? `\nReason: ${verdict.brief_reason}` : ""
     }`;
-    reply = await generateReply(history, familyState, routerResult, failureNote);
+    reply = await generateReply(history, familyState, routerResult, failureNote, passages);
   }
 
   // Deterministic evidence/guarantee guard (evidence.js), after the
@@ -421,12 +492,32 @@ async function realReply(history, familyState) {
   if (problems.length) {
     console.warn("[pwl7] evidence guard found problems, regenerating:", JSON.stringify(problems));
     try {
-      reply = await generateReply(history, familyState, routerResult, `Failures:\n${evidence.describeProblems(problems)}`);
+      reply = await generateReply(history, familyState, routerResult, `Failures:\n${evidence.describeProblems(problems)}`, passages);
     } catch (err) {
       console.error("[pwl7] guard regeneration failed:", err.message);
     }
     problems = evidence.checkReply(reply);
     if (problems.length) reply = evidence.stripProblems(reply);
+  }
+
+  // Does the answer agree with the checked key points it was given? One
+  // rewrite if it contradicts one; the sources shown are the ones whose
+  // points the answer actually agrees with.
+  let support = null;
+  if (passages.length) {
+    try {
+      support = await checkSupport(reply, passages);
+      if (support.contradicted.length) {
+        console.warn("[pwl7] answer contradicted checked evidence, regenerating:", JSON.stringify(support.contradicted));
+        const note = "Failures:\n" + support.contradicted.map((c) => `- "${c.claim}" conflicts with checked key point [${c.pid}]. Follow the checked key point.`).join("\n");
+        reply = await generateReply(history, familyState, routerResult, note, passages);
+        if (evidence.checkReply(reply).length) reply = evidence.stripProblems(reply);
+        support = await checkSupport(reply, passages);
+      }
+    } catch (err) {
+      console.error("[pwl7] evidence support check failed:", err.message);
+      support = null;
+    }
   }
 
   // Never show an answer that stops mid-sentence (24-26 Dec 2026: a long,
@@ -435,7 +526,7 @@ async function realReply(history, familyState) {
   if (!endsComplete(reply)) {
     console.warn("[pwl7] reply ended mid-sentence, regenerating");
     try {
-      reply = await generateReply(history, familyState, routerResult, "Failures:\n- The answer stopped in the middle of a sentence. Write the whole answer again, a little shorter, and finish every sentence, ending with the closing invitation line.");
+      reply = await generateReply(history, familyState, routerResult, "Failures:\n- The answer stopped in the middle of a sentence. Write the whole answer again, a little shorter, and finish every sentence, ending with the closing invitation line.", passages);
       if (evidence.checkReply(reply).length) reply = evidence.stripProblems(reply);
     } catch (err) {
       console.error("[pwl7] cut-off regeneration failed:", err.message);
@@ -459,12 +550,27 @@ async function realReply(history, familyState) {
         ...(routerResult.secondary_situations || []),
         routerResult.relevant_protocol
       ]);
-  const studies = hasSafetyFlags
-    ? []
-    : studiesForHints(
-        [routerResult.primary_situation, ...(routerResult.secondary_situations || []), routerResult.relevant_protocol],
-        reply
-      );
+  let studies;
+  if (hasSafetyFlags) studies = [];
+  else if (support && support.supported.length) {
+    // Grounded: only sources the answer agrees with, each with the key point.
+    const seen = new Set();
+    studies = [];
+    for (const pid of support.supported) {
+      const p = passages.find((x) => x.pid === pid);
+      if (!p || seen.has(p.id)) continue;
+      seen.add(p.id);
+      const st = evidence.publicStudy(p.id, p.text);
+      if (st) studies.push({ ...st, supported: true });
+    }
+    studies = studies.slice(0, 3);
+  } else if (support && !support.supported.length) {
+    // Checked, and nothing the answer says is backed by a key point:
+    // general guidance, shown honestly with no sources.
+    studies = [];
+  } else {
+    studies = studiesForHints(routerHints, reply);
+  }
 
   return { reply, extracted, sources, studies };
 }
@@ -664,4 +770,4 @@ function __setClientForTests(fake) {
   client = fake;
 }
 
-module.exports = { getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey, __setClientForTests, endsComplete, trimToLastSentence };
+module.exports = { getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey, __setClientForTests, endsComplete, trimToLastSentence, __setGroundingForTests };

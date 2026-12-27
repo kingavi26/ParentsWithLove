@@ -163,7 +163,14 @@ function allSources() {
 const evidence = require("./evidence");
 
 function studiesForHints(hints, replyText) {
-  return evidence.selectEvidence(hints, replyText).map(evidence.publicStudy).filter(Boolean);
+  // Each source with its key point that best fits the answer, when it has any.
+  return evidence
+    .selectEvidence(hints, replyText)
+    .map((id) => {
+      const p = evidence.passagesFor([id], replyText || "", { perSource: 1, max: 1 })[0];
+      return evidence.publicStudy(id, p && p.text);
+    })
+    .filter(Boolean);
 }
 
 module.exports = { sourcesForHints, studiesForHints, allSources };
