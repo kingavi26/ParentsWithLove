@@ -846,3 +846,13 @@ test("more studies: homework, chores, honesty, bullying, teens, divorce, books, 
   const reg = require("../src/evidence-registry.json").entries;
   for (const [id, x] of Object.entries(reg)) if (x.type === "research") assert.ok(/^https:/.test(x.url) && x.summary && (x.passages || []).length, id);
 });
+
+test("sources stay close to the question: ADHD dinner answer (Shahrokh's screenshot, 26 Dec 2026)", () => {
+  const q = "My 5-year-old has ADHD and won't sit still for dinner. How can I help him without yelling?";
+  const ids = evidence.selectForQuestion(["offer choices and let him decide", "too strict"], q);
+  assert.deepEqual(ids.slice(0, 2), ["adhd", "abct"]);
+  assert.ok(!ids.includes("autonomymeta") && !ids.includes("parentingstyles"), ids.join());
+  assert.ok(evidence.passagesFor(ids, q).some((p) => /praising positive behavior/.test(p.text)));
+  assert.equal(evidence.orgsOf([{ id: "autonomymeta" }])[0].org, "research in American Psychologist");
+  assert.ok(evidence.selectForQuestion([], "Should I let my daughter choose her clothes?").includes("autonomymeta"));
+});
