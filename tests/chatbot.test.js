@@ -1061,3 +1061,17 @@ test("the language marker is read and removed for all site languages, Persian in
 test("every unwanted behavior gets something to do instead and a way to make it right (Shahrokh, 27 Dec 2026)", () => {
   assert.match(prompt.buildSystemPrompt({ children: [], topics: [], notes: [] }), /always say in a few words what the child can do instead/);
 });
+
+test("an adult hurt at home gets 911 and the domestic violence hotline, never parenting advice (Shahrokh, 27 Dec 2026)", async () => {
+  const { healthLevel, REPLIES } = require("../src/health-guard");
+  for (const t of ["My husband hits me", "my husband hit me in front of the kids", "My ex threatened me yesterday", "My husband choked me", "I am scared of my husband", "My wife punches me", "My husband is abusive", "My boyfriend pushes me", "Her boyfriend hits her", "My husband beats my son", "His dad punched him", "We live with domestic violence", "My dad hits me",
+    "شوهرم منو می‌زنه", "از شوهرم می‌ترسم", "Mi marido me pega", "Mon mari me frappe", "Meu marido me bate", "زوجي يضربني", "我老公打我", "मेरा पति मुझे मारता है", "Мой муж меня бьёт", "Kocam beni dövüyor"]) assert.equal(healthLevel(t), "partner", t);
+  for (const t of ["My 5-year-old hits me", "My son kicks me when I say no", "My husband beats my son at chess", "My husband spanks our son and says it worked for him", "My husband pushes me to be stricter", "My husband and I argue about screens", "My ex hurts my feelings", "My daughter hits her brother", "شوهرم هر روز به من زنگ می‌زنه", "پسرم منو می‌زنه", "Mi hijo me pega", "My husband is too soft and I am the strict one", "My mom spoils him", "My mother beat me when I was a child, how do I not do that?", "My husband never hits us", "My husband beats me at every game"]) assert.notEqual(healthLevel(t), "partner", t);
+  for (const [lang, r] of Object.entries(REPLIES)) { assert.match(r.partner, /911|۹۱۱/, lang); assert.match(r.partner, /1-800-799-7233/, lang); assert.match(r.partner, /88788/, lang); }
+  const fake = fakeClient({ router: routerResult({ referral: "partner" }), answers: ["Should never be used."] });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("When he drinks I hide in the bathroom with the kids")], familyState: EMPTY });
+  assert.equal(out.reply, REPLIES.English.partner);
+  assert.equal(out.studies.length, 0);
+  engine.__setClientForTests(null);
+});
