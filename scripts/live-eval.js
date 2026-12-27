@@ -1,8 +1,9 @@
 // Ask the REAL chatbot all 50 test questions (tests/eval-questions.json),
 // including follow-ups, and check every answer automatically.
 //
-//   OPENAI_API_KEY=sk-... node scripts/live-eval.js            (all 50)
-//   OPENAI_API_KEY=sk-... node scripts/live-eval.js E13 E39    (only some)
+//   node scripts/live-eval.js            (all 50)
+//   node scripts/live-eval.js E13 E39    (only some)
+// OPENAI_API_KEY goes in .env.
 //
 // Runs the same pipeline as the live site (router, writer, validator,
 // evidence guard, references) on this computer, with a throwaway database,
@@ -14,9 +15,11 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
+// Read the key from the .env file in the project root, wherever this is run from.
+require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
 
 if (!process.env.OPENAI_API_KEY) {
-  console.error("Needs OPENAI_API_KEY (the same key the live site uses). Nothing was run.");
+  console.error("Needs OPENAI_API_KEY (the same key the live site uses). Put it in .env in the project folder. Nothing was run.");
   process.exit(1);
 }
 process.env.DB_PATH = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pwl-eval-")), "eval.sqlite");
