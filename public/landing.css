@@ -2363,3 +2363,5 @@ section.landing-section { padding: var(--phi-xl) 0; }
 
 /* "Tap to hear the answer" inside the voice bar (spoken answers, 26 Dec 2026). */
 .voice-bar-tap { font: inherit; font-weight: 700; color: inherit; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; padding: 0.35rem 0.9rem; cursor: pointer; }
+.answer-tap { display: block; width: 100%; margin: 0 0 0.7rem; font: inherit; font-weight: 700; font-size: 1.02rem; color: #fff; background: #1f8a83; border: 0; border-radius: 999px; padding: 0.7rem 1rem; cursor: pointer; }
+.answer-tap:hover { background: #176f69; }

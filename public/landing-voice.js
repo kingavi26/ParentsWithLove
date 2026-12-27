@@ -227,17 +227,31 @@
         a.addEventListener("ended", done);
         a.addEventListener("error", done);
         a.play().catch(function () {
-          // Sound needs a tap first on this browser: offer one.
+          // Sound needs a tap first on this browser: offer one, in the bar
+          // AND right under the answer, where the parent is looking.
+          var play = function () {
+            barText.textContent = readText(0);
+            if (bar) bar.hidden = false;
+            document.querySelectorAll(".answer-tap").forEach(function (b) { b.remove(); });
+            a.play().catch(done);
+          };
           var tap = document.createElement("button");
           tap.type = "button";
           tap.className = "voice-bar-tap";
           tap.textContent = readText(1);
           barText.textContent = "";
           barText.appendChild(tap);
-          tap.addEventListener("click", function () {
-            barText.textContent = readText(0);
-            a.play().catch(done);
-          });
+          tap.addEventListener("click", play);
+          var answers = document.querySelectorAll(".try-msg.from-app");
+          var last = answers[answers.length - 1];
+          if (last) {
+            var t2 = document.createElement("button");
+            t2.type = "button";
+            t2.className = "answer-tap";
+            t2.textContent = readText(1);
+            t2.addEventListener("click", play);
+            last.insertBefore(t2, last.firstChild);
+          }
         });
       })
       .catch(function () { if (!mode && bar) bar.hidden = true; });
