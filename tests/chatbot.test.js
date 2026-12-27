@@ -967,3 +967,10 @@ test("'is this normal?' shows the page for the child's own age, a specific sourc
   const reg = require("../src/evidence-registry.json").entries;
   assert.equal(new Set(["ages1to2", "ages2to3", "cdctips", "ages6to8", "ages9to11", "ages12to14", "ages15to17"].map((k) => reg[k].url)).size, 7);
 });
+
+test("a 3-year-old's 'no' shows CDC's 2 to 3 page first (Shahrokh, 27 Dec 2026)", () => {
+  const pick = (q) => evidence.selectForQuestion([], q).join();
+  assert.equal(pick("My 3-year-old says no to everything. Is it normal?"), "ages2to3,cdctips");
+  assert.equal(pick("My 5-year-old says no to everything. Is it normal?"), "cdctips");
+  assert.equal(pick("What should a 3-year-old be able to do?"), "cdctips");
+});
