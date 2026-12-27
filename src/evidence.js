@@ -56,6 +56,7 @@ const SCREEN_IDS = new Set(["media", "techtips", "digitalthrive", "firstphone", 
 const SCREEN_IS_TOPIC = /screen ?time|until \d|(on|glued to) (his|her|their|the) (phone|tablet|ipad|screen)|addict|too much|how (much|long|many hours)|all day|hours (a|on)|(limit|take|taking|turn|turning) (away |off )?(the |his |her |their )?(screen|tv|tablet|ipad|phone|video|game)|(wants?|get|first|own) (a |an |his |her )?(phone|instagram|tiktok|account)|social media|online/i;
 
 const STUDY_RULES = [
+  [/(?<!\b(husband|wife|partner|spouse|boyfriend|girlfriend|ex|father|stepdad|he|she|man)\b( (always|often|sometimes|just|also|has|even))? )\b(hits?|hitting|kick(s|ed|ing)?|bit(e|es|ing)|slaps?|punch(es|ed|ing)?|scratch(es|ed|ing)?|throws? (things|toys) at) (at )?(me|us|mom|mommy|dad|daddy)\b/i, ["aggression", "loveways", "positivediscipline"]],
   [/show[_ ]suitability[^.?!]{0,60}\b(toddler|baby|[1-5][- ]?year|preschool)|\b(toddler|preschool\w*|[3-5][- ]?year)[^.?!]{0,60}\b(cartoons?|violent show)\b/i, ["tvratings", "mediadiet", "fastcartoon"]],
   [SHOW_CHOICE, ["commonsense", "tvratings", "mediadiet"]],
   [/\blov(e|es|ed) [^.?!]{0,30}(brother|sister|sibling|baby|twin) (so much |a lot |way )?(more|better|most)\b|\blov(e|es|ed) (him|her|them) more than me|favou?rite (child|kid|son|daughter|one)\b|play(ing)? favou?rites/i, ["fairnessstudy", "siblingsbook", "loveways"]],
