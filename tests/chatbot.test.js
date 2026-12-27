@@ -832,3 +832,17 @@ test("strong studies are matched to fights, tablets, food and growing up (Shahro
   assert.ok(!pick("My daughter says she is fat and won't eat").some((id) => ["picky", "finishsoup"].includes(id)));
   assert.match(prompt.ANSWER_QUALITY_RULES, /WHAT THE STRONGEST RESEARCH SUPPORTS/);
 });
+
+test("more studies: homework, chores, honesty, bullying, teens, divorce, books, languages (Shahrokh, 26 Dec 2026)", () => {
+  const pick = (t) => evidence.selectForQuestion([], t);
+  for (const [q, id] of [
+    ["How do I help my son with homework without doing it for him?", "homeworkhelp"], ["What chores can my 6-year-old do?", "choresstudy"],
+    ["My 5-year-old lies about everything", "honestystudy"], ["My daughter is being bullied at school", "bullyparenting"],
+    ["My 14-year-old won't talk to me anymore", "teendisclosure"], ["I keep yelling at my teen", "yellteens"],
+    ["We are getting a divorce. How do I help my kids?", "divorceconflict"], ["Is reading to my baby worth it?", "bookshare"],
+    ["We speak two languages at home, will it confuse her?", "bilingualscience"], ["Should I give my son a reward for reading?", "rewardstudies"],
+    ["My 6-year-old doesn't listen to me", "whatworks"], ["He plays video games for hours", "screencircle"]
+  ]) assert.ok(pick(q).includes(id), q + " -> " + pick(q));
+  const reg = require("../src/evidence-registry.json").entries;
+  for (const [id, x] of Object.entries(reg)) if (x.type === "research") assert.ok(/^https:/.test(x.url) && x.summary && (x.passages || []).length, id);
+});
