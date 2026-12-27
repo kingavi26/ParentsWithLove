@@ -339,9 +339,13 @@ function idsForText(text) {
 // For the parent's question, before the answer is written: the question's own
 // main topic leads, and the router's labels only fill what is left (or stand
 // in for it when the question isn't in English or matches no rule).
+const BROAD_STUDIES = new Set(["autonomymeta", "parentingstyles", "lovewarmth", "lovelasting", "loveconditions", "lovesecurity", "parenttime", "responsivecare", "heckman", "fathers"]);
 function selectForQuestion(hints, question) {
   const own = idsForText(question);
-  const fromHints = idsForText((hints || []).filter(Boolean).join(" "));
+  // Broad studies fit almost any answer, so a router label alone never adds
+  // one to a question that already has its own sources (26 Dec 2026: "giving
+  // children a say" showed under an ADHD dinner question).
+  const fromHints = idsForText((hints || []).filter(Boolean).join(" ")).filter((id) => !own.length || !BROAD_STUDIES.has(id));
   return [...own, ...fromHints.filter((id) => !own.includes(id))].slice(0, MAX_STUDIES);
 }
 
@@ -375,9 +379,10 @@ function passagesFor(ids, text, { perSource = 5, max = 12 } = {}) {
   for (const id of ids || []) {
     const e = entry(id);
     if (!e || !Array.isArray(e.passages) || !e.passages.length) continue;
-    const mine = ranked.filter((p) => p.id === id).slice(0, perSource);
-    // No word overlap at all: fall back to the source's first key points.
-    const pick = mine.length ? mine.map((p) => p.n) : e.passages.slice(0, 1).map((_, i) => i);
+    const mine = ranked.filter((p) => p.id === id).slice(0, perSource).map((p) => p.n);
+    // Best word match first, then the source's other key points: "praise good
+    // behavior" shares no word with "won't sit still", but it is the advice.
+    const pick = [...mine, ...e.passages.map((_, i) => i).filter((i) => !mine.includes(i))].slice(0, perSource);
     for (const n of pick) out.push({ pid: `${id}#${n}`, id, n, text: e.passages[n], level: levelOf(e) });
   }
   return out.slice(0, max);
@@ -398,7 +403,9 @@ function orgsOf(studies) {
   for (const st of studies || []) {
     const e = entry(st.id);
     if (!e || !e.organization) continue;
-    const org = e.organization.replace(/\s*\((?:HealthyChildren\.org|NIH Research Matters|Learn the Signs\. Act Early\.|published in Sleep)\)$/, "").replace(/^U\.S\. (?=Centers for Disease)/, "");
+    let org = e.organization.replace(/\s*\((?:HealthyChildren\.org|NIH Research Matters|Learn the Signs\. Act Early\.|published in Sleep)\)$/, "").replace(/^U\.S\. (?=Centers for Disease)/, "");
+    // A journal isn't who gives the guidance: say it is research published there.
+    if (e.type === "research" && String(e.publication || "").startsWith(e.organization)) org = `research in ${org}`;
     if (!out.has(org)) out.set(org, { id: st.id, org, title: e.short, url: e.url });
   }
   return [...out.values()];
