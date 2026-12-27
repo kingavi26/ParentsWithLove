@@ -4612,6 +4612,123 @@
         "Show affection, spend time on things you both enjoy, and respect their opinion."
       ],
       "passages_checked_on": "2026-12-27"
+    },
+    "chessjoy": {
+      "title": "Practice, intelligence, and enjoyment in novice chess players: A prospective study at the earliest stage of a chess career",
+      "short": "Children learning chess: joy goes with practice (de Bruin et al., 2014)",
+      "organization": "Intelligence",
+      "authors": "de Bruin ABH, Kok EM, Leppink J, Camp G.",
+      "published": "2014",
+      "publication": "Intelligence, 45, 18-25",
+      "type": "research",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0160289613000974",
+      "summary": "24 children aged 6 to 11 in their first chess course: children who enjoyed it practiced more, and practice helped them play better whatever their IQ. A very small study.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Children who enjoyed chess practiced it more, and practice helped them play better, whatever their IQ.",
+        "Children who cared about getting better, more than about winning, enjoyed chess practice more. This was a very small study of 24 beginners."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "chessschools": {
+      "title": "Chess in Primary Schools: a randomised controlled trial",
+      "short": "Chess in 100 schools: 4,009 children (Education Endowment Foundation, 2016)",
+      "organization": "Education Endowment Foundation",
+      "authors": "Jerrim J, Macmillan L, Micklewright J, Sawtell M, Wiggins M.",
+      "published": "2016",
+      "publication": "Education Endowment Foundation evaluation report",
+      "type": "research",
+      "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/chess-in-primary-schools",
+      "summary": "About 4,000 children in 100 English schools: a year of chess lessons didn't raise math, reading or science scores a year later. Children liked playing with friends most, and long talking by the teacher least.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Children liked playing chess games with friends the most, and adults talking too much the least.",
+        "A year of chess lessons did not raise school test scores a year later. Play chess because it is fun, not to get better grades."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "hobbypassion": {
+      "title": "On the Development of Harmonious and Obsessive Passion: The Role of Autonomy Support, Activity Specialization, and Identification With the Activity",
+      "short": "Letting a child own the hobby: three studies (Mageau et al., 2009)",
+      "organization": "University of Montreal",
+      "authors": "Mageau GA, Vallerand RJ, Charest J, et al.",
+      "published": "2009",
+      "publication": "Journal of Personality, 77(3), 601-646",
+      "type": "research",
+      "url": "https://www.eurekalert.org/news-releases/720747",
+      "summary": "Three studies of hobbies such as music and sport: a child who has a say is more likely to grow a healthy love for it. Pressure is linked to an unhealthy, anxious kind of passion.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "A child who has a say in a hobby is more likely to grow a healthy love for it.",
+        "When a child feels approval depends on doing well, a hobby can turn into worry instead of joy."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "takeover": {
+      "title": "Children Persist Less When Adults Take Over",
+      "short": "Letting a child try: three studies (Leonard et al., 2021)",
+      "organization": "University of Pennsylvania",
+      "authors": "Leonard JA, Martinez DN, Dashineau SC, Park AT, Mackey AP.",
+      "published": "2021",
+      "publication": "Child Development",
+      "type": "research",
+      "url": "https://doi.org/10.1111/cdev.13492",
+      "summary": "In experiments with 150 children aged 4 to 5, children gave up sooner on the next hard task after an adult finished one for them. Hints and questions did not have this effect.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Children aged 4 to 5 gave up sooner on the next hard task when an adult had finished one for them.",
+        "Give a hint or ask a question instead of doing it for the child."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "curiositystudy": {
+      "title": "Early Childhood Curiosity and Kindergarten Reading and Math Academic Achievement",
+      "short": "Curious children: 6,200 children (Shah et al., 2018)",
+      "organization": "University of Michigan",
+      "authors": "Shah PE, Weeks HM, Richards B, Kaciroti N.",
+      "published": "2018",
+      "publication": "Pediatric Research, 84(3), 380-386",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6203666/",
+      "summary": "6,200 children: more curious children did slightly better in reading and math in kindergarten, especially children from families with less money. A link, not proof of cause.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "More curious children did slightly better in reading and math in kindergarten. Welcome a child's questions and follow what interests them."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "sportparents": {
+      "title": "The role of parents in the motivation of young athletes: a systematic review",
+      "short": "Supporting without pushing: 29 studies (Gao et al., 2024)",
+      "organization": "Frontiers in Psychology",
+      "authors": "Gao Z, Chee CS, Norjali Wazir MRW, et al.",
+      "published": "2024",
+      "publication": "Frontiers in Psychology, 14, 1291711",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10800670/",
+      "summary": "A review of 29 studies on young athletes: children stay keen when parents give them a say, are involved but not too much, and care about learning more than results.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Young athletes stay keen when parents give them a say, are involved but not too much, and care about learning more than winning."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "motivationmeta": {
+      "title": "Pathways to Student Motivation: A Meta-Analysis of Antecedents of Autonomous and Controlled Motivations",
+      "short": "What makes children want to learn: 144 studies (Bureau et al., 2022)",
+      "organization": "Review of Educational Research",
+      "authors": "Bureau JS, Howard JL, Chong JXY, Guay F.",
+      "published": "2022",
+      "publication": "Review of Educational Research, 92(1), 46-72",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8935530/",
+      "summary": "144 studies with more than 79,000 students: wanting to learn goes most with feeling \"I can do this\", then with having a say, then with feeling close to others.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Wanting to learn goes most with feeling \"I can do this\", then with having a say, and then with feeling close to others.",
+        "So start easy, let the child succeed, give choices, and do it together."
+      ],
+      "passages_checked_on": "2026-12-27"
     }
   }
 }

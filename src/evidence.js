@@ -61,6 +61,13 @@ const STUDY_RULES = [
   [/\blov(e|es|ed) [^.?!]{0,30}(brother|sister|sibling|baby|twin) (so much |a lot |way )?(more|better|most)\b|\blov(e|es|ed) (him|her|them) more than me|favou?rite (child|kid|son|daughter|one)\b|play(ing)? favou?rites/i, ["fairnessstudy", "siblingsbook", "loveways"]],
   [/\b(steal(s|ing)?|stole|stolen|shoplift\w*|took (money|something|candy|a toy) from|tak(es|ing) (money|things) from)\b(?![^.?!]{0,20}(show|spotlight|attention))/i, ["stealing", "positivediscipline"]],
   [/(solve|sort out|work out|settle)[^.?!]{0,25}(fights?|arguments?|problems?|conflicts?)[^.?!]{0,25}(themselves|on their own|together|without me)|(solve|settle) their own (fights?|arguments?|problems?)|always the (referee|judge)/i, ["siblingthesis", "siblingmediation", "siblings"]],
+  // Learning, hobbies and chess (Shahrokh, 27 Dec 2026).
+  [/\bchess\b[^.?!]{0,60}\b(smart\w*|iq|grades?|school|maths?|brain)\b|\b(smart\w*|iq|grades?|maths?|brain)\b[^.?!]{0,60}\bchess\b/i, ["chessschools", "chessjoy"]],
+  [/\bchess\b[^.?!]{0,60}\b(los(e|es|ing)|lost|quits?|quit|gives? up|cr(y|ies)|angry|mad)\b|\b(los(e|es|ing)|lost|quits?|gives? up|cr(y|ies)|angry|mad)\b[^.?!]{0,60}\bchess\b/i, ["chessjoy", "hobbypassion", "cheating"]],
+  [/\bchess\b/i, ["chessjoy", "chessschools", "hobbypassion"]],
+  [/(practi[cs]e|lessons?|play(ing)?|quit(s|ting)?|learn(s|ing)?) (the |his |her |their )?(piano|violin|guitar|music|instrument|drums?|swimming|soccer|tennis|ballet|dance|karate|coding|drawing)\b|\b(piano|violin|guitar|music|swimming|soccer|tennis|ballet|dance|karate|coding|drawing) (practi[cs]e|lessons?|class(es)?)\b|\b(hobby|hobbies)\b/i, ["hobbypassion", "sportparents", "motivationmeta"]],
+  [/(encourag\w*|motivat\w*|get|help|inspir\w*|teach)[^.?!]{0,40}\b(to learn|learning|love (of )?learning|want to learn|interested in (learning|new things))\b|\b(make|making|makes) learning (more )?fun|love (of|for) learning|(doesn'?t|won'?t|not) (want|like|care about|interested in)[^.?!]{0,15}\blearn/i, ["motivationmeta", "curiositystudy", "rewardstudies"]],
+  [/\bcurious|curiosity|asks? (too many|so many|a lot of|endless) questions|asks why all/i, ["curiositystudy", "talkturns"]],
   // Health and danger first (27 Dec 2026): these must never be hidden by a
   // parenting page. See ONLY_THESE in idsForText.
   [HEAD_INJURY, ["concussion"]],
@@ -292,7 +299,7 @@ const STUDY_RULES = [
   [/\binterrupt(s|ing)?\b/i, ["positivediscipline", "shapebehavior"]],
   [/(hates?|refuses|won't|doesn't like) (reading|to read)|read(ing)? aloud/i, ["readingdisorders", "lovereading"]],
   [/(nobody|no one) (played|wants to play|talks to|sits with)|\bbossy\b/i, ["friendsupport", "hsfriends"]],
-  [/\bquits? (every|everything|all)|gives up (easily|on everything)/i, ["selfesteem", "dweck"]],
+  [/\bquits? (every|everything|all)|gives up (easily|on everything)|(stops|gives up) (when|if|as soon as)[^.?!]{0,20}(hard|difficult)/i, ["takeover", "dweck", "selfesteem"]],
   [/procrastinat|until the last (night|minute|day)/i, ["buildingblocks"]],
   [/\bcurfew\b|read (her|his) (diary|journal|texts|messages)/i, ["teenpositive"]],
   [/stranger[^.?!]{0,30}(online|\bgame)|(online|\bgame)[^.?!]{0,40}stranger/i, ["onlinepredators", "techtips"]],

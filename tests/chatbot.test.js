@@ -974,3 +974,13 @@ test("a 3-year-old's 'no' shows CDC's 2 to 3 page first (Shahrokh, 27 Dec 2026)"
   assert.equal(pick("My 5-year-old says no to everything. Is it normal?"), "cdctips");
   assert.equal(pick("What should a 3-year-old be able to do?"), "cdctips");
 });
+
+test("learning and chess questions get their own studies, with no promise that chess makes a child smarter (Shahrokh, 27 Dec 2026)", () => {
+  const pick = (q) => evidence.selectForQuestion([], q);
+  for (const [q, id] of [["How do I get my 6-year-old interested in chess?", "chessjoy"], ["My son quits chess when he loses", "chessjoy"], ["Will chess make my daughter smarter?", "chessschools"], ["My 8-year-old doesn't want to practice piano", "hobbypassion"],
+    ["How do I encourage my daughter to learn?", "motivationmeta"], ["How do I make learning fun?", "motivationmeta"], ["My daughter gives up easily", "takeover"], ["My 4-year-old asks so many questions", "curiositystudy"]])
+    assert.equal(pick(q)[0], id, q + " -> " + pick(q));
+  assert.ok(pick("How do I encourage my daughter to learn?").includes("rewardstudies"));
+  for (const q of ["My 18-month-old does not talk yet", "My son fell and hit his head at soccer practice"]) assert.ok(!pick(q).includes("hobbypassion") && !pick(q).includes("motivationmeta"), q + " -> " + pick(q));
+  assert.match(require("fs").readFileSync(require("path").join(__dirname, "../src/prompt.js"), "utf8"), /Never promise that chess makes a child smarter/);
+});
