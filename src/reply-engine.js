@@ -446,7 +446,7 @@ async function realReply(history, familyState) {
   // from the question and the router's topic labels, then their key points.
   let passages = [];
   if (EVIDENCE_GROUNDING && !safetyFlagged) {
-    const ids = evidence.selectEvidence(routerHints, lastUserText);
+    const ids = evidence.selectForQuestion(routerHints, lastUserText);
     passages = evidence.passagesFor(ids, lastUserText);
   }
 
