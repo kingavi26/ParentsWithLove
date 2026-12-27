@@ -1095,3 +1095,19 @@ test("the words around an answer are in the answer's language, right-to-left whe
     for (const s of ['src="/landing-library.js', 'src="/app.js']) if (h.includes(s)) assert.ok(h.includes('src="/answer-i18n.js') && h.indexOf('src="/answer-i18n.js') < h.indexOf(s), f);
   }
 });
+
+test("Persian answers show the sources' key points in Persian, never an outdated translation (Shahrokh, 27 Dec 2026)", () => {
+  const { REGISTRY, publicStudy } = require("../src/evidence");
+  const FA = require("../src/evidence-points-fa.json");
+  let shown = 0;
+  for (const [pid, row] of Object.entries(FA)) {
+    const [id, n] = pid.split("#");
+    const point = REGISTRY[id].passages[n];
+    assert.equal(publicStudy(id, point).pointFa, row.fa, pid + ": the English changed, translate it again");
+    assert.match(row.fa, /[\u0600-\u06ff]/, pid);
+    shown++;
+  }
+  assert.ok(shown >= 400);
+  assert.equal(publicStudy("siblings", "Some other text").pointFa, undefined);
+  assert.match(publicStudy("siblingmediation", REGISTRY.siblingmediation.passages[0]).pointFa, /۵ تا ۱۰ ساله/);
+});

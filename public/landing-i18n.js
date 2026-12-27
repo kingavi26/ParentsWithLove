@@ -461,6 +461,7 @@
       if (!ta) return;
       if (!(p[0] in origPh)) origPh[p[0]] = ta.getAttribute("placeholder");
       ta.setAttribute("placeholder", dict ? dict[p[1]] : origPh[p[0]]);
+      ta.classList.toggle("ph-rtl", !!(dict && RTL[lang]));
     });
     var notice = document.getElementById("lang-notice");
     if (notice) {
