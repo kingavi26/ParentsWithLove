@@ -24,9 +24,46 @@ const TTS_MODEL = process.env.TTS_MODEL || "gpt-4o-mini-tts";
 const TTS_VOICE = process.env.TTS_VOICE || "coral";
 const TTS_FALLBACK_MODEL = "tts-1";
 const TTS_FALLBACK_VOICE = "nova";
+// How the voice should sound (Shahrokh, 26 Dec: "like a real, caring person,
+// not robotic, not AI; parents should feel calm hearing it; correct
+// pronunciation; the same in every language, English too").
 const TTS_INSTRUCTIONS =
   process.env.TTS_INSTRUCTIONS ||
-  "Speak as a warm, calm, loving parenting coach talking to a tired parent. Gentle, reassuring and natural, at an unhurried conversational pace, with soft pauses between sentences. Never robotic or overly cheerful. Speak the text in its own language with natural, native pronunciation. When reading words a parent could say to their child, say them softly and kindly.";
+  [
+    "Voice: a warm, gentle woman in her thirties or forties who has raised children and works with parents. She is a real person, not an AI or a narrator.",
+    "Tone: caring, calm and reassuring, like a close friend who understands. The parent listening may be tired or worried; they should feel calmer and less alone after hearing her.",
+    "Delivery: natural and conversational, the way people really talk, never read-aloud, robotic, flat, salesy or overly cheerful. Unhurried pace, a little slower than normal speech, with soft natural pauses between sentences and a smile in the voice where it fits.",
+    "Pronunciation: speak as a native speaker of the text's language, with a natural, standard accent and every word pronounced correctly and clearly. Never use an English accent for another language.",
+    "Words a parent could say to their child (often in quotes) are said softly and lovingly, as if to the child."
+  ].join(" ");
+
+// A line about the language itself, so non-English text gets a native voice.
+const LANGUAGE_HINTS = [
+  [/[\u067e\u0686\u0698\u06af\u06a9\u06cc]/, "The text is Persian (Farsi). Speak it like a native Tehrani Persian speaker, warm and colloquial in feeling, with correct Persian pronunciation and stress (not Arabic pronunciation)."],
+  [/[\u0600-\u06ff]/, "The text is Arabic. Speak it like a native Arabic speaker with clear, correct pronunciation."],
+  [/[\u0590-\u05ff]/, "The text is Hebrew. Speak it like a native Israeli Hebrew speaker."],
+  [/[\u0400-\u04ff]/, "The text is in a Cyrillic-script language. Speak it like a native speaker."],
+  [/[\u3040-\u30ff]/, "The text is Japanese. Speak it like a native Japanese speaker."],
+  [/[\u4e00-\u9fff]/, "The text is Chinese. Speak it like a native Mandarin speaker with correct tones."],
+  [/[\uac00-\ud7af]/, "The text is Korean. Speak it like a native Korean speaker."],
+  [/[\u0900-\u097f]/, "The text is Hindi. Speak it like a native Hindi speaker."]
+];
+function instructionsFor(text) {
+  const hit = LANGUAGE_HINTS.find(([re]) => re.test(text));
+  return hit ? TTS_INSTRUCTIONS + " " + hit[1] : TTS_INSTRUCTIONS;
+}
+
+// Remove what a person wouldn't say out loud: emoji, links, source lists.
+function prepareForSpeech(text) {
+  return String(text || "")
+    .replace(/https?:\/\/\S+/g, "")
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, "")
+    .replace(/[*_#>`|]/g, "")
+    .replace(/\s*[-–—]\s*/g, (m) => (/\s/.test(m) ? ", " : m))
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n{2,}/g, "\n")
+    .trim();
+}
 
 function extFromMimeType(mimeType) {
   if (!mimeType) return "webm";
@@ -72,9 +109,10 @@ async function synthesizeSpeech(text) {
   }
   let response;
   try {
+    text = prepareForSpeech(text);
     const req = { model: TTS_MODEL, voice: TTS_VOICE, input: text, response_format: "mp3" };
     // Only the newer models accept speaking instructions.
-    if (!/^tts-1/.test(TTS_MODEL)) req.instructions = TTS_INSTRUCTIONS;
+    if (!/^tts-1/.test(TTS_MODEL)) req.instructions = instructionsFor(text);
     response = await client.audio.speech.create(req);
   } catch (err) {
     console.warn("[pwl7] TTS with", TTS_MODEL, "failed, falling back to", TTS_FALLBACK_MODEL + ":", err && err.message);
@@ -86,4 +124,4 @@ async function synthesizeSpeech(text) {
 
 function __setClientForTests(fake) { client = fake; }
 
-module.exports = { transcribeAudio, synthesizeSpeech, isVoiceAvailable: hasRealKey, __setClientForTests };
+module.exports = { transcribeAudio, synthesizeSpeech, isVoiceAvailable: hasRealKey, __setClientForTests, prepareForSpeech, instructionsFor };
