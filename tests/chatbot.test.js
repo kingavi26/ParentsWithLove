@@ -1021,3 +1021,43 @@ test("a child who hits a parent: words instead, love right away, and the source 
   assert.match(src, /Even when I say no, I love you/);
   assert.match(src, /Don't suggest walking away from the child/);
 });
+
+test("sources are found for questions in every site language, through the English version", async () => {
+  const english = "My 4-year-old and 9-year-old fight every day over toys and the TV.";
+  const asked = {
+    "Persian (Farsi)": "بچه چهارساله و نه‌ساله‌ام هر روز سر اسباب‌بازی دعوا می‌کنند", Spanish: "Mis hijos de 4 y 9 años pelean todos los días",
+    French: "Mes enfants de 4 et 9 ans se disputent tous les jours", Portuguese: "Meus filhos de 4 e 9 anos brigam todos os dias",
+    Arabic: "أطفالي يتشاجرون كل يوم على الألعاب", "Simplified Chinese": "我四岁和九岁的孩子每天为玩具吵架",
+    Hindi: "मेरे बच्चे हर दिन खिलौनों के लिए लड़ते हैं", Russian: "Мои дети каждый день ссорятся из-за игрушек", Turkish: "Çocuklarım her gün oyuncaklar için kavga ediyor"
+  };
+  engine.__setGroundingForTests(true);
+  for (const [lang, q] of Object.entries(asked)) {
+    for (const text of [`(Please reply in ${lang}.) ${q}`, q]) {
+      const fake = ragClient({ router: routerResult({ primary_situation: "family_conflict", question_in_english: english, referral: "none" }), answers: ["OK. If it doesn't help, tell me."], support: [{ supported: ["siblings#0"], contradicted: [] }] });
+      engine.__setClientForTests(fake);
+      const out = await engine.getReply({ history: [user(text)], familyState: EMPTY });
+      assert.deepEqual(out.studies.map((s) => s.id), ["siblings"], lang);
+      const gen = fake.calls.find((c) => !c.response_format);
+      assert.ok(gen.messages[0].content.includes(require("../src/evidence-registry.json").entries.siblings.passages[0]), lang);
+      assert.equal(gen.messages[gen.messages.length - 1].content, text, "the writer still sees the parent's own words");
+    }
+  }
+  // A health question the list misses in the parent's language is caught in English, and answered in that language.
+  const fake = ragClient({ router: routerResult({ question_in_english: "My daughter's ear is bothering her", referral: "none" }), answers: ["NO"], support: [] });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("(Please reply in Turkish.) Kızım kulağını tutup duruyor")], familyState: EMPTY });
+  assert.equal(out.reply, require("../src/health-guard").REPLIES.Turkish.health);
+  engine.__setGroundingForTests(false);
+  engine.__setClientForTests(null);
+});
+
+test("the language marker is read and removed for all site languages, Persian included", () => {
+  for (const l of ["Spanish", "French", "Portuguese", "Persian (Farsi)", "Arabic", "Simplified Chinese", "Hindi", "Russian", "Turkish"]) {
+    assert.equal(evidence.languageOf(`(Please reply in ${l}.) x y`), l);
+    assert.equal(evidence.stripLangPrefix(`(Please reply in ${l}.) x (y).`), "x (y).");
+  }
+});
+
+test("every unwanted behavior gets something to do instead and a way to make it right (Shahrokh, 27 Dec 2026)", () => {
+  assert.match(prompt.buildSystemPrompt({ children: [], topics: [], notes: [] }), /always say in a few words what the child can do instead/);
+});
