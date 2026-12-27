@@ -34,6 +34,11 @@ function allIds() {
 // topic words of the reply itself as a relevance check: a reference is
 // only shown if its topic is really what the answer talked about.
 const MAX_STUDIES = 3;
+// "Can my 8-year-old watch this show?" (Shahrokh, 27 Dec 2026): a show, movie,
+// game or app together with a question about whether it fits the child.
+const MEDIA_THING = "(?:(?:tv )?shows?|movies?|films?|cartoons?|series|anime|episodes?|youtube(?:r|rs)?|(?:video ?)?games?|apps?|roblox|fortnite|minecraft)";
+const FITS = "(?:ok|okay|appropriate|suitable|allowed|right for|good for|bad for|safe for|too (?:scary|violent|old|grown|mature)|let (?:him|her|them|my)|wants? to (?:watch|see|play|download)|should (?:he|she|they|i let)|what age|how old)";
+const SHOW_CHOICE = new RegExp(`\\b${FITS}\\b[^.!]{0,70}\\b${MEDIA_THING}\\b|\\b${MEDIA_THING}\\b[^.!]{0,70}\\b${FITS}\\b|\\bwants? to watch\\b|\\b(?:can|should|let) (?:he|she|they|him|her|them|my [^.?!]{1,30}) watch\\b|show[_ ]suitability`, "i");
 const HEAD_INJURY = /concussion|head injur(y|ies)|(hit|hits|bumped|banged|hurt) (his|her|their) head|(fell|landed) on (his|her|their) head/i;
 const PARENT_LOW = /feel(ing)? nothing (for|when i (hold|look at)|toward)|postpartum|post-partum/i;
 const PARENTS_FIGHT = /(husband|wife|partner|spouse|we|his (dad|father)|her (dad|father))[^.?!]{0,50}\b(scream(ed|ing)?|yell(ed|ing)?|fight(s|ing)?|fought|argu(e|ed|ing))\b[^.?!]{0,30}(each other|in front of|with me)/i;
@@ -51,6 +56,8 @@ const SCREEN_IDS = new Set(["media", "techtips", "digitalthrive", "firstphone", 
 const SCREEN_IS_TOPIC = /screen ?time|until \d|(on|glued to) (his|her|their|the) (phone|tablet|ipad|screen)|addict|too much|how (much|long|many hours)|all day|hours (a|on)|(limit|take|taking|turn|turning) (away |off )?(the |his |her |their )?(screen|tv|tablet|ipad|phone|video|game)|(wants?|get|first|own) (a |an |his |her )?(phone|instagram|tiktok|account)|social media|online/i;
 
 const STUDY_RULES = [
+  [/show[_ ]suitability[^.?!]{0,60}\b(toddler|baby|[1-5][- ]?year|preschool)|\b(toddler|preschool\w*|[3-5][- ]?year)[^.?!]{0,60}\b(cartoons?|violent show)\b/i, ["tvratings", "mediadiet", "fastcartoon"]],
+  [SHOW_CHOICE, ["commonsense", "tvratings", "mediadiet"]],
   [/\blov(e|es|ed) [^.?!]{0,30}(brother|sister|sibling|baby|twin) (so much |a lot |way )?(more|better|most)\b|\blov(e|es|ed) (him|her|them) more than me|favou?rite (child|kid|son|daughter|one)\b|play(ing)? favou?rites/i, ["fairnessstudy", "siblingsbook", "loveways"]],
   [/\b(steal(s|ing)?|stole|stolen|shoplift\w*|took (money|something|candy|a toy) from|tak(es|ing) (money|things) from)\b(?![^.?!]{0,20}(show|spotlight|attention))/i, ["stealing", "positivediscipline"]],
   [/(solve|sort out|work out|settle)[^.?!]{0,25}(fights?|arguments?|problems?|conflicts?)[^.?!]{0,25}(themselves|on their own|together|without me)|(solve|settle) their own (fights?|arguments?|problems?)|always the (referee|judge)/i, ["siblingthesis", "siblingmediation", "siblings"]],

@@ -4453,6 +4453,72 @@
         "With the right steps, most children stop as they grow. If stealing keeps happening, ask for professional help."
       ],
       "passages_checked_on": "2026-12-27"
+    },
+    "tvratings": {
+      "title": "TV Ratings: A Guide for Parents",
+      "short": "American Academy of Pediatrics: a guide to TV ratings (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics",
+      "published": "January 2024",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/family-life/Media/pages/TV-Ratings-A-Guide-for-Parents.aspx",
+      "summary": "What the rating on a show, movie or game tells a parent, why a rating is only a guide, and how to check before a child watches.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Look at the age rating and the content notes on the screen: TV-Y is for all children, TV-Y7 for age 7 and up, TV-14 is not meant for children under 14, and TV-MA is for adults.",
+        "A rating is only a guide. Watch some of it first when you can, and watch together.",
+        "Many online videos have no rating, so check them before the child watches."
+      ],
+      "passages_checked_on": "2026-12-27",
+      "authors": "Cross C."
+    },
+    "commonsense": {
+      "title": "How We Rate and Review",
+      "short": "Common Sense Media: look up the age rating of a show, movie, game or app",
+      "organization": "Common Sense Media",
+      "published": "n.d.",
+      "type": "guidance",
+      "url": "https://www.commonsensemedia.org/",
+      "summary": "An independent nonprofit that reviews shows, movies, games and apps by age, from 2 to 18, and says what is in each one. The American Academy of Pediatrics sends parents there.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Look the title up by name on Common Sense Media to see the suggested age and what is in it, such as violence, scary scenes, language and good messages.",
+        "Every child is different, so the parent makes the final choice."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "mediadiet": {
+      "title": "Modifying media content for preschool children: a randomized controlled trial",
+      "short": "What children watch matters: 565 families (Christakis et al., 2013)",
+      "organization": "Seattle Children's Research Institute",
+      "published": "2013",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3581844/",
+      "summary": "An experiment with 565 parents of children aged 3 to 5: swapping violent shows for kind, educational ones led to slightly better behavior, without less screen time.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Children aged 3 to 5 copy what they see on screen, both kind and aggressive behavior.",
+        "Swapping violent shows for kind, educational ones led to slightly better behavior in children aged 3 to 5, even with the same screen time."
+      ],
+      "passages_checked_on": "2026-12-27",
+      "authors": "Christakis DA, Garrison MM, Herrenkohl T, et al.",
+      "publication": "Pediatrics, 131(3), 431-438"
+    },
+    "fastcartoon": {
+      "title": "The immediate impact of different types of television on young children's executive function",
+      "short": "Fast cartoons and 4-year-olds: 60 children (Lillard & Peterson, 2011)",
+      "organization": "University of Virginia",
+      "published": "2011",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9923845/",
+      "summary": "A small experiment with sixty 4-year-olds: right after 9 minutes of a very fast cartoon, children did worse at focusing and self-control tasks. It did not test lasting effects.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Right after a very fast-paced cartoon, 4-year-olds found it harder to focus and control themselves. This was a small study of the short-term effect only.",
+        "Slower shows made for the child's age are a better choice for young children."
+      ],
+      "passages_checked_on": "2026-12-27",
+      "authors": "Lillard AS, Peterson J.",
+      "publication": "Pediatrics, 128(4), 644-649"
     }
   }
 }
