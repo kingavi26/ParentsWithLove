@@ -1000,3 +1000,9 @@ test("losing at chess offers key points an answer can really use (Shahrokh's scr
   const points = evidence.passagesFor(ids, q).map((p) => p.text).join(" ");
   for (const re of [/Keep chess fun/, /name|feeling/i, /Give the child a say/]) assert.match(points, re);
 });
+
+test("ending tablet time names the next thing together, not a timer (Shahrokh, 27 Dec 2026)", () => {
+  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/prompt.js"), "utf8");
+  assert.match(src, /Always name that next thing and say it in the words for the child/);
+  assert.match(src, /not a timer or a countdown/);
+});
