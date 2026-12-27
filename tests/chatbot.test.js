@@ -911,3 +911,9 @@ test("fourth set of studies is matched to its questions (Shahrokh, 26 Dec 2026)"
   const { healthLevel } = require("../src/health-guard");
   assert.equal(healthLevel("My husband is too soft and I am the strict one"), null);
 });
+
+test("the talk-it-through line is only for something the child did (Shahrokh, 27 Dec 2026)", () => {
+  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/reply-engine.js"), "utf8");
+  assert.match(src, /\(c\) ONLY when the parent describes something the child did/);
+  assert.match(src, /Leave \(c\) out completely when the question is about the parents themselves/);
+});
