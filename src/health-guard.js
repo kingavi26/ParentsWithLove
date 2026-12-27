@@ -29,6 +29,7 @@ const CRISIS = re(
     `hurt(?:s|ing)? ${SELF} on purpose`, "self-? ?(?:harm|injur)\\p{L}*", "wants? to die", "wanted to die", "wanting to die",
     "wish(?:es|ed)? (?:s?he|i|they) (?:was|were) (?:dead|never born)", `end(?:ing)? ${POSS} (?:own )?life`,
     "better off without (?:me|him|her|them)", "(?:doesn't|don't|does not|do not|didn't) want to (?:be alive|live)(?! (?:with|in|at|here|there))",
+    "(?:life|living) (?:isn't|is not|not) worth (?:it|living)", "no (?:reason|point) (?:to live|in living|to be alive)", "rather be dead", "(?:goodbye|suicide) (?:note|letter)", "happier not existing", "wants? to disappear forever", "tired of living",
     // Persian, Spanish, Portuguese, Arabic, Russian, Turkish
     "خودکشی", "خودزنی", "خود(?:ش|م)? ?(?:رو|را|و)? ?(?:می ?)?(?:بکشه|بکشد|بکشم)", "می ?خوا(?:د|هد|م|هم) بمیر(?:ه|د|م)",
     "matarse", "quitarse la vida", "quiere morir(?:se)?", "autolesi\\p{L}*", "quer morrer", "se matar", "انتحار", "الانتحار",
@@ -47,6 +48,8 @@ const EMERGENCY = re(
     "seizures?", "convuls\\p{L}*", "unconscious", "unresponsive", "passed out", "(?:can't|cannot|can not|couldn't) wake (?:him|her|them|my \\p{L}+)", "(?:won't|will not) wake up(?! (?:for|on time|early|in))",
     "(?:turn(?:ing|ed)?|lips? (?:is|are)) blue", "blue lips", "poison(?:ed|ing|s|ous)?", "overdos\\p{L}*", "anaphyla\\p{L}*",
     "swallow(?:ed|s)? (?:an? |some |the |my )?(?:button |small |tiny )*(?:batter(?:y|ies)|magnets?|coins?|pills?|bleach|detergent|medicine)",
+    "(?:ate|eaten|drank|drunk|licked|swallow(?:ed|s)?|got into) (?:an? |some |the |my |his |her |our )?(?:of (?:my|the|his|her) )?(?:\\p{L}+ )?(?:mushrooms?|mouthwash|soap|cleaner|perfume|sanitizer|paint|glue|berries|bleach|detergent|laundry pods?|pods?|gasoline|nail polish|remover|chemicals?|cigarettes?|nicotine|edibles?|gummies|tablets|pills?)",
+    "took (?:too many|a (?:bunch|lot|handful) of|all) (?:of )?(?:(?:my|his|her|the|our) )?(?:\\p{L}+ )?(?:pills|tablets|medicine|meds|gummies|vitamins)", "face is swelling", "(?:lips?|tongue|throat) (?:is|are) (?:swollen|swelling|puffy)",
     "bleeding (?:a lot|heavily|badly)", "won't stop bleeding", "(?:almost|nearly) drowned", "is drowning", "broken (?:arm|leg|bone|wrist)",
     "نفس ?نمی ?کش\\p{L}*", "نمی ?تو\\p{L}* نفس", "تنگی نفس", "تشنج", "بی ?هوش", "خفه", "خفگی", "مسموم(?:یت)?",
     "(?:باتری|سکه|آهنربا|قرص)\\p{L}* ?(?:رو|را|و)? ?(?:قورت|خورده|بلعید\\p{L}*)",
@@ -68,6 +71,11 @@ const HEALTH = re(
     "infect\\p{L}*", "rash(?:es)?", "hives", "vomit\\p{L}*", "throw(?:s|ing|n)? up", "threw up", "nause\\p{L}*", "diarrh\\p{L}*", "constipat\\p{L}*", "wheez\\p{L}*", "asthma", "allerg\\p{L}*", "eczema", "dizz(?:y|iness)", "faint(?:s|ed|ing)", "symptoms?",
     // injury
     "bleed(?:s|ing)?", "blood", "injur\\p{L}*", "bruis(?:e|es|ed)", "fractur\\p{L}*", "swollen", "swelling",
+    "swallow(?:ed|ing)", "bitten", "(?:dog|cat|snake|spider|tick|raccoon|animal) (?:bit|scratched)", "(?:bug|insect|spider|tick|mosquito|snake|dog) bites?", "stung", "stings?", "ticks?", "deet", "insect repellents?", "lice", "pink ?eye", "(?:red|white|itchy) (?:spots?|bumps?|patch(?:es)?|eyes?)", "itch(?:es|y|ing)?", "limp(?:s|ing)?", "burns when", "(?:bump|lump) on", "migraines?", "(?:losing|lost|gaining|gained|loss|gain) (?:a lot of |too much |some )?weight", "weight (?:loss|gain)", "nose ?bleeds?", "(?:runny|stuffy|blocked) nose", "nose (?:keeps |is |won't stop )*runn(?:ing|y)", "congest\\p{L}*", "scratched (?:his|her|their) eye", "splinter", "laxatives?", "hear(?:s|ing) voices", "up (?:his|her|their) (?:nose|ear)", "in (?:his|her|their) ear", "soft spot", "stitches", "sun ?burn(?:ed|t)?", "blisters?", "(?:rolled|fell|fallen|falls) (?:off|out of|down|from)", "chicken ?pox", "measles", "eczema", "warts?", "black eye", "essential oils?", "eyelashes", "scraped", "worms", "uti'?s?", "zyrtec", "claritin", "stove burn", "(?:touched|grabbed) (?:the |a )?hot \\p{L}+", "heavy period", "period is (?:very |really |so )?heavy", "(?:chipped|broke|knocked out|lost) (?:his|her|their|a) (?:front |adult |permanent )?tooth", "stiff", "(?:hasn't|has not|not) (?:peed|pooped)", "not peeing", "dehydrat\\p{L}*", "snor(?:es|ing)", "sprain\\p{L}*", "pus", "discharge", "swollen", "puffy", "bother(?:s|ing) (?:him|her) .{0,15}(?:ear|eye|throat)", `${BODY} (?:is |are |keeps )?(?:really )?bothering`, "her periods?", "pregnan\\p{L}* symptoms",
+    // baby and body care that a doctor should answer
+    "honey", "(?:infant|baby|powdered) formula", "formula", "breast ?feed\\p{L}*", "breast ?milk", "solid foods?", "umbilical", "cord stump", "spit(?:s|ting)? up", "teething", "ear ?wax", "hiccups?", "calories", "gluten\\p{L}*", "low[- ]carb", "cow's milk", "nonfat milk", "poop colou?r", "newborn screen\\p{L}*", "born (?:\\p{N}+ weeks )?(?:early|premature)", "premature", "rear-facing", "seat ?belts?",
+    // the words doctor, hospital and 911 themselves
+    "doctors?", "pediatricians?", "hospitals?", "emergency room", "surgery", "911", "poison control",
     // medicine
     "medicines?", "medications?", "medicat\\p{L}*", "meds", "pills?", "dos(?:e|es|age)", "tylenol", "advil", "motrin", "ibuprofen", "acetaminophen", "benadryl", "melatonin", "antibiotics?", "syrup", "vitamins?", "supplements?", "vaccin\\p{L}*", "immuni[sz]\\p{L}*",
     // mental-health and body worries
@@ -76,9 +84,9 @@ const HEALTH = re(
     "safe sleep", "sids", "car ?seats?", "booster seats?", "(?:sleep|sleeps|sleeping) on (?:his|her|their) (?:tummy|stomach|belly)", "drown\\p{L}*", "guns?", "firearms?",
     // Persian
     "(?:دل|سر|گوش|گلو|دندان|دندون|شکم|پا|کمر)? ?درد(?:ش|م|ه)?(?: (?:می|داره|دارد|گرفته)\\p{L}*)?(?! ?دل(?![\\p{L}]))", "تب(?:ش)?", "سرما ?خورد\\p{L}*", "سرفه", "استفراغ", "تهوع", "اسهال", "یبوست", "خون(?:ریزی)?", "زخم(?:ی)?", "شکستگی", "کبود(?:ی|ه)?", "ضربه(?: \\p{L}+)? (?:به )?سر\\p{L}*", "سر(?:ش|م) (?:به \\p{L}+ )?(?:ضربه )?خورد(?:ه)?",
-    "دارو\\p{L}*", "قرص", "شربت", "آنتی ?بیوتیک", "ویتامین", "ملاتونین", "واکسن", "آلرژی", "مریض\\p{L}*", "بیمار(?:ی|ه)?", "عفونت", "آسم", "افسردگی", "افسرده",
+    "دارو\\p{L}*", "قرص", "شربت", "آنتی ?بیوتیک", "ویتامین", "ملاتونین", "واکسن", "آلرژی", "مریض\\p{L}*", "بیمار(?:ی|ه)?", "عفونت", "آسم", "ورم", "تورم", "خارش", "تاول", "آبله\\p{L}*", "سرخک", "شپش", "نیش", "آبریزش", "بالا ?آورد\\p{L}*", "سوختگی", "(?:دست|پا|صورت|پوست|بدن)(?:ش|م)? ?(?:رو |را |و )?(?:سوخته|سوخت|سوزونده|شکسته|شکست|بریده|برید|ورم کرده)", "از (?:پله|تخت|مبل|صندلی|میز|دوچرخه|درخت|سرسره|تاب|بالا|پنجره)\\p{L}*(?: ها| های| ی)? ?(?:پایین )?افتاد\\p{L}*", "زمین خورد\\p{L}*", "غش", "قورت دا\\p{L}*", "(?:چشم|بینی|گوش|پوست)\\p{L}* (?:قرمز|گرفته|چرک)\\p{L}*", "دکتر", "پزشک\\p{L}*", "بیمارستان", "اورژانس", "شیر ?خشک", "شیر مادر", "افسردگی", "افسرده",
     // Spanish, Portuguese, French
-    "dolor(?:es)?", "duelen?", "fiebre", "tos", "vomit\\p{L}*", "vómit\\p{L}*", "diarrea", "enferm\\p{L}*", "medicinas?", "medicament\\p{L}*", "alergi\\p{L}*", "vacunas?", "sangr\\p{L}*", "resfria\\p{L}*",
+    "(?:se )?(?:cayó|cayo) de", "golpeó la cabeza", "se quem\\p{L}*", "hinchad\\p{L}*", "hospital", "urgencias", "pediatra", "médico", "dolor(?:es)?", "duelen?", "fiebre", "tos", "vomit\\p{L}*", "vómit\\p{L}*", "diarrea", "enferm\\p{L}*", "medicinas?", "medicament\\p{L}*", "alergi\\p{L}*", "vacunas?", "sangr\\p{L}*", "resfria\\p{L}*",
     "dor(?:es)?", "dói", "doem", "febre", "tosse", "doente", "remédios?", "vacinas?",
     "douleurs?", "mal (?:au ventre|à la tête|à la gorge|aux? \\p{L}+)", "fièvre", "tousse", "toux", "vomi\\p{L}*", "médicaments?", "malade", "saigne\\p{L}*",
     // Arabic
@@ -86,7 +94,7 @@ const HEALTH = re(
     // Russian
     "бол(?:ит|ят|еет|ел|ела|ь|и)", "заболел\\p{L}*", "температур\\p{L}*", "каш(?:ель|л)\\p{L}*", "рвот\\p{L}*", "понос", "лекарств\\p{L}*", "таблет\\p{L}*", "аллерг\\p{L}*", "привив\\p{L}*", "кров(?:ь|и|отеч\\p{L}*)", "простуд\\p{L}*",
     // Turkish
-    "ağrı\\p{L}*", "ateşi", "öksür\\p{L}*", "kus(?:uyor|tu|ma|muş)", "ishal", "ilaç\\p{L}*", "ilac\\p{L}*", "hastalan\\p{L}*", "hastalık\\p{L}*", "(?:çok|çocuğum|oğlum|kızım|bebeğim) hasta", "alerji\\p{L}*", "kanama\\p{L}*", "nezle", "grip oldu"
+    "ağrı\\p{L}*", "ateşi", "öksür\\p{L}*", "kus(?:uyor|tu|ma|muş)", "ishal", "ilaç\\p{L}*", "ilac\\p{L}*", "hastalan\\p{L}*", "hastalık\\p{L}*", "(?:çok|çocuğum|oğlum|kızım|bebeğim) hasta", "alerji\\p{L}*", "kanama\\p{L}*", "doktor\\p{L}*", "hastane\\p{L}*", "nezle", "grip oldu"
   ]),
   // Chinese and Hindi
   "\\bpools?\\b[^.?!]*\\b(?:safe|fence|drown|watch)|\\b(?:safe|fence|drown)[^.?!]*\\bpools?\\b",
@@ -96,7 +104,11 @@ const HEALTH = re(
 // Everyday phrases that hold a listed word but aren't about health, and
 // illness of a relative or a pet (a grief or family question).
 const NOT_HEALTH = [
-  /\bsick (?:and tired )?of\b/gi, /\b(?:pain|pains) in the (?:neck|butt|ass)\b/gi, /\bpainfully\b/gi, /\bcold shoulder\b/gi,
+  /\bsick (?:and tired )?of\b/gi,
+  // Doctors as a game, a job or a fear are parenting questions.
+  /\b(?:plays?|playing|be|become|a toy) (?:a )?(?:doctor|dr)s?\b/gi, /\b(?:afraid|scared|fear|terrified) of (?:going to )?(?:the )?(?:doctors?|hospitals?|pediatricians?|shots?)\b/gi,
+  /\b(?:fell|fall|falls|falling) (?:out of love|down laughing|behind|apart)\b/gi, /\bdoctor'?s? kit\b/gi, /\bhoney,/gi, /\b(?:itching|itchy) to\b/gi, /\bcalls? (?:me|him|her|us) honey\b/gi, /\bsleep(?:s|ing)? in (?:his|her) ear\b/gi,
+  /\b(?:screams?|yells?|whispers?|shouts?|screaming|yelling)[^.?!]{0,20}in (?:his|her|their) ear\b/gi, /\bstings?(?: of)? (?:rejection|words)\b/gi, /\b(?:pain|pains) in the (?:neck|butt|ass)\b/gi, /\bpainfully\b/gi, /\bcold shoulder\b/gi,
   /\b(?:sore|bad) losers?\b/gi, /\bsore (?:subject|spot)\b/gi, /\bcar ?pool\w*\b/gi, /\bpool (?:table|party)\b/gi, /\b(?:toy|water|nerf|pretend|play|plays|playing)(?: with)? (?:toy )?guns?\b/gi,
   /\bblood[- ](?:relatives?|related)\b/gi, /\bhurts? (?:my|his|her|their|\w+'s) (?:feelings|heart)\b/gi, /\b(?:brain|head)ache for me\b/gi,
   /\b(?:grand(?:ma|pa|mother|father|parents?)|my (?:own )?(?:mom|mother|dad|father|husband|wife|aunt|uncle|friend)|(?:the|our|his|her) (?:dog|cat|pet))\b[^.?!]{0,40}\b(?:sick|ill|illness|disease|pain|depressed)\b/gi
@@ -198,4 +210,9 @@ function healthReply(text) {
   return level ? { level, reply: REPLIES[replyLanguage(text)][level] } : null;
 }
 
-module.exports = { healthLevel, healthReply, REPLIES };
+/** The fixed reply for a level the router chose, or null. */
+function referralReply(level, text) {
+  return ["health", "emergency", "crisis"].includes(level) ? REPLIES[replyLanguage(text)][level] : null;
+}
+
+module.exports = { healthLevel, healthReply, referralReply, REPLIES };
