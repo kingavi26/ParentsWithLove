@@ -428,6 +428,7 @@ test("read-aloud uses the warm female voice with speaking instructions, and fall
   assert.equal(calls[0].model, "gpt-4o-mini-tts");
   assert.equal(calls[0].voice, "marin");
   assert.match(calls[0].instructions, /not an AI/);
+  assert.match(calls[0].instructions, /NOT reading a text aloud/);
   assert.match(calls[0].instructions, /never authoritative/i);
   assert.match(calls[0].instructions, /native speaker/);
   assert.equal(calls[1].model, "gpt-4o-mini-tts");
