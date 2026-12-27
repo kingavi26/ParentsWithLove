@@ -65,7 +65,7 @@
       "summary": "Explains emotion coaching from John Gottman's work: name and validate the child's feelings, set limits on behavior, then solve the problem together.",
       "verified_on": "2026-12-24",
       "passages": [
-        "John Gottman's research suggests it is not enough to be warm and loving; parents also need to emotion-coach their children.",
+        "Warmth and love matter, and children also need parents to help them understand and handle their feelings.",
         "The first step of emotion coaching is to name the feeling your child is having and show that you understand it."
       ],
       "passages_checked_on": "2026-12-26"
@@ -3807,6 +3807,221 @@
       "passages": [
         "It can be a circle: more screen time is linked to slightly more emotional and behavior problems, and children who are struggling turn to screens more.",
         "The links were stronger for video games than for other uses. A child who is always on a screen may need comfort and attention, not only a limit."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "mediarules": {
+      "title": "Does parental mediation of media influence child outcomes? A meta-analysis on media time, aggression, substance use, and sexual behavior",
+      "short": "Rules and talk about phones and media: 57 studies (Collier et al., 2016)",
+      "organization": "Brigham Young University researchers",
+      "authors": "Collier KM, Coyne SM, Rasmussen EE, et al.",
+      "published": "2016",
+      "publication": "Developmental Psychology, 52(5), 798-812",
+      "type": "research",
+      "url": "https://scholarsarchive.byu.edu/facpub/4021",
+      "summary": "57 studies: clear rules, using media together and talking about it were each linked to small benefits for children and teens.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Clear family rules about phones and media, and using media together, are linked to small benefits for children and teens.",
+        "Talking with children about what they see online, not only limiting it, is linked to less aggression."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "apologystudy": {
+      "title": "Should parents apologize to their adolescents to mend their parent-adolescent relationship? A multi-method, multi-phase investigation",
+      "short": "When a parent says sorry: a study with 288 teens (Robichaud et al., 2025)",
+      "organization": "Journal of Research on Adolescence",
+      "authors": "Robichaud JM, et al.",
+      "published": "2025",
+      "publication": "Journal of Research on Adolescence, 2025",
+      "type": "research",
+      "url": "https://doi.org/10.1111/jora.70024",
+      "summary": "A study with 288 teens: when parents said sorry by thinking of the teen's hurt, teens forgave more and were happier with the relationship than after a defensive apology or none.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Teens forgave more, and felt better about the relationship, when a parent's apology was about the teen's hurt than when it was defensive or missing.",
+        "Saying sorry had little link with a parent losing authority. So say sorry without defending yourself or adding \"but you...\"."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "fairnessstudy": {
+      "title": "Parental favoritism isn't a myth",
+      "short": "Fairness between brothers and sisters: 19,000 people (American Psychological Association, 2025)",
+      "organization": "American Psychological Association",
+      "authors": "Jensen AC, Jorgensen-Wells MA.",
+      "published": "2025",
+      "publication": "Psychological Bulletin",
+      "type": "research",
+      "url": "https://www.apa.org/news/press/releases/2025/01/parental-favoritism",
+      "summary": "Data from more than 19,000 people: parents often treat children a little differently, such as favoring the easier child, and being treated differently can affect children for a long time.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Many parents treat their children a little differently without meaning to, for example being warmer with the child who is easier to raise.",
+        "Being treated differently by parents can affect a child for a long time, so notice when a child says it isn't fair."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "newsibling": {
+      "title": "Family Transitions Following the Birth of a Sibling: An Empirical Review of Changes in the Firstborn's Adjustment",
+      "short": "When a new baby comes: a review of studies (Volling, 2012)",
+      "organization": "University of Michigan",
+      "authors": "Volling BL.",
+      "published": "2012",
+      "publication": "Psychological Bulletin",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3341504/",
+      "summary": "A review of studies on first children after a baby is born. Children react in very different ways, and for most it is not a lasting crisis.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Children react to a new baby in very different ways. Some become less affectionate with their mother for a while, and many adjust well.",
+        "What parents do, and how things are at home, helps shape how well the older child adjusts."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "griefparenting": {
+      "title": "Family Bereavement Program: long-term follow-up of a randomized trial",
+      "short": "After a parent dies: 244 children followed for 15 years (Sandler et al.)",
+      "organization": "Arizona State University",
+      "authors": "Sandler I, Tein JY, Wolchik S, Ayers TS, et al.",
+      "published": "2010-2018",
+      "publication": "Randomized trial with 6- and 15-year follow-ups",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6166649/",
+      "summary": "244 children who lost a parent: a program that supported warm, steady parenting led to fewer emotional problems up to 15 years later.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "When a parent has died, a warm and steady relationship with the parent or caregiver who remains helps protect the child for years.",
+        "Support for the grieving parent helps the child too."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "kindnessstudy": {
+      "title": "Parenting and prosocial behaviors: A meta-analysis",
+      "short": "Raising kind children: 124 studies (Wong, Konishi & Kong, 2021)",
+      "organization": "Social Development",
+      "authors": "Wong TKY, Konishi C, Kong X.",
+      "published": "2021",
+      "publication": "Social Development, 30(2), 343-373",
+      "type": "research",
+      "url": "https://doi.org/10.1111/sode.12481",
+      "summary": "124 studies: warm parenting with clear limits went with more helping and sharing; harsh, controlling parenting with less. The links are small.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Children raised with warmth and clear limits tend to help and share a little more. Harsh, controlling parenting is linked to less kindness."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "shystudy": {
+      "title": "Cool Little Kids translational trial to prevent internalising: two-year outcomes",
+      "short": "Shy preschoolers: a trial with 545 families (Bayer et al., 2020)",
+      "organization": "University of Melbourne and Macquarie University researchers",
+      "authors": "Bayer JK, Prendergast LA, Brown A, et al.",
+      "published": "2020",
+      "publication": "Child and Adolescent Mental Health; summary by ACAMH",
+      "type": "research",
+      "url": "https://www.acamh.org/research-digest/cool-little-kids-helps-reduce-later-anxiety-symptoms-but-not-broader-internalising-problems/",
+      "summary": "545 families of shy four-year-olds: with a parenting program, children had fewer anxiety signs at age 6, but other emotional problems did not change.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Protecting a shy child too much, or being harsh about shyness, can make worries more likely later.",
+        "When parents of shy four-year-olds got support, the children had fewer signs of anxiety at age 6. Other emotional problems did not change."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "calmparents": {
+      "title": "The Effect of Mindfulness Interventions for Parents on Parenting Stress and Youth Psychological Outcomes: A Systematic Review and Meta-Analysis",
+      "short": "Calmer parents: a review of studies (Burgdorf, Szabó & Abbott, 2019)",
+      "organization": "University of Sydney",
+      "authors": "Burgdorf V, Szabó M, Abbott MJ.",
+      "published": "2019",
+      "publication": "Frontiers in Psychology, 10, 1336",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6562566/",
+      "summary": "Studies together: parents who practiced calm, kind attention felt less stressed, and their children did slightly better. Many studies were weak.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Parents who practiced pausing and paying calm, kind attention felt less stressed, and their children did slightly better too. Many of these studies were small or weak."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "tantrumtime": {
+      "title": "Temper tantrums in young children: 2. Tantrum duration and temporal organization",
+      "short": "How long tantrums last: 335 children (Potegal, Kosorok & Davidson, 2003)",
+      "organization": "University of Minnesota and University of Wisconsin researchers",
+      "authors": "Potegal M, Kosorok MR, Davidson RJ.",
+      "published": "2003",
+      "publication": "Journal of Developmental and Behavioral Pediatrics, 24(3), 148-154",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12806226/",
+      "summary": "Parents of 335 children aged 18 months to 5 years described a tantrum: three out of four were over within 5 minutes. Anger peaks early; sadness and wanting comfort grow.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "In children aged 18 months to 5 years, three out of four tantrums were over within 5 minutes.",
+        "Anger is strongest near the start. Crying and wanting comfort grow later, so staying near for comfort fits how tantrums unfold."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "friendsstudy": {
+      "title": "The future is present in the past: A meta-analysis on the longitudinal associations of parent-adolescent relationships with peer and romantic relationships",
+      "short": "Parents and teens' friendships: 54 studies over time (Schulz et al., 2023)",
+      "organization": "Utrecht University",
+      "authors": "Schulz S, Nelemans S, Hadiwijaya H, et al.",
+      "published": "2023",
+      "publication": "Child Development, 94(1), 7",
+      "type": "research",
+      "url": "https://academic.oup.com/chidev/article/94/1/7/8255154",
+      "summary": "54 studies that followed teens over time: a supportive relationship with parents went with more supportive friendships later.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Teens who have a supportive relationship with their parents tend to have more supportive friendships later."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "praisetoddlers": {
+      "title": "Parent Praise to 1-3 Year-Olds Predicts Children's Motivational Frameworks 5 Years Later",
+      "short": "Praising effort in toddlers (Gunderson et al., 2013)",
+      "organization": "Universities of Chicago and Stanford researchers",
+      "authors": "Gunderson EA, Gripshover SJ, Romero C, Dweck CS, Goldin-Meadow S, Levine SC.",
+      "published": "2013",
+      "publication": "Child Development, 84(5), 1526-1541",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3655123/",
+      "summary": "53 families filmed at home: toddlers who heard more praise for effort liked challenges more five years later. It is a small study and shows a link.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "In a small study, toddlers who heard more praise for what they did (\"you worked hard on that\") liked challenges more at age 7 or 8."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "routinestudy": {
+      "title": "Routines and child development: A systematic review",
+      "short": "Daily routines: a review of 170 studies (Selman & Dilworth-Bart, 2023)",
+      "organization": "University of Wisconsin-Madison researchers",
+      "authors": "Selman SB, Dilworth-Bart JE.",
+      "published": "2023",
+      "publication": "Journal of Family Theory & Review",
+      "type": "research",
+      "url": "https://doi.org/10.1111/jftr.12549",
+      "summary": "170 studies: regular family routines were mostly linked to better learning, self-control and well-being.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Regular daily routines are linked to better self-control, learning and emotional well-being in children."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "stepstudy": {
+      "title": "Stepparent-Child Relationships and Child Outcomes: A Systematic Review and Meta-Analysis",
+      "short": "Stepparents and children: 56 studies (Jensen, 2022)",
+      "organization": "University of North Carolina at Chapel Hill",
+      "authors": "Jensen TM.",
+      "published": "2022",
+      "publication": "Journal of Family Nursing, 28(4), 321-340",
+      "type": "research",
+      "url": "https://cpc.unc.edu/resources/publications/bib/16812",
+      "summary": "56 studies: a good relationship with a stepparent was linked to better well-being, behavior and schoolwork.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "A good relationship with a stepparent is linked to better well-being, behavior and schoolwork for the child."
       ],
       "passages_checked_on": "2026-12-26"
     }

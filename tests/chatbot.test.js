@@ -873,3 +873,17 @@ test("special needs are on hold until a doctor approves: fixed reply, no AI answ
   assert.equal(b.reply, REPLIES.English.special);
   assert.doesNotMatch(require("fs").readFileSync(require("path").join(__dirname, "../public/chat.html"), "utf8"), /ADHD|autis/i);
 });
+
+test("third set of studies, and a teen's phone shows phone sources (Shahrokh's screenshots, 26 Dec 2026)", () => {
+  const pick = (t) => evidence.selectForQuestion([], t);
+  assert.equal(pick("My 13-year-old daughter is always on her phone and gets angry when I ask her to put it down. How do I talk to her?").slice(0, 2).join(), "media,mediarules");
+  for (const [q, id] of [
+    ['My 8-year-old says "I hate you" when I say no to sweets. What should I say back?', "gottman"], ["I yelled at my daughter and feel awful. Should I apologize?", "apologystudy"],
+    ["My daughter says I love her brother more", "fairnessstudy"], ["My 3-year-old is jealous of the new baby", "newsibling"], ["My husband died. How do I help my son?", "griefparenting"],
+    ["How do I teach my son to be kind?", "kindnessstudy"], ["My son is shy and won't join other kids", "shystudy"], ["I am so tired and lose my patience", "calmparents"],
+    ["My 2-year-old has tantrums every day. Is it normal?", "tantrumtime"], ["My 15-year-old has no friends", "friendsstudy"], ["How do I praise my toddler?", "praisetoddlers"],
+    ["Mornings are chaos every day", "routinestudy"], ["My stepson won't talk to me", "stepstudy"], ["We just moved and my son is sad", "routinestudy"]
+  ]) assert.ok(pick(q).includes(id), q + " -> " + pick(q));
+  assert.equal(pick("Grandpa died. How do I tell my 5-year-old?")[0], "grief");
+  assert.ok(!pick("My 3-year-old screams when I take the tablet").includes("mediarules"));
+});

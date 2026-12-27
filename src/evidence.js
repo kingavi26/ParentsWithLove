@@ -64,6 +64,22 @@ const STUDY_RULES = [
   // Specific topics first, so they come before broad ones (max 3 shown).
   // Strong studies (universities, meta-analyses; Shahrokh, 26 Dec 2026).
   [/love (is |was )?(conditional|earned)|conditional love|(earn|deserve)s? (my|our|your|his|her|their|the) (parents'? )?love|(won't|will not|don't|stop|stopped) lov(e|ing) (you|him|her|them)\b[^.?!]{0,30}\b(if|when|unless|until)|silent treatment|(withdraw|withhold|take away)\w* (my |our )?(love|affection|hugs)|unconditional/i, ["loveconditions", "loveways"]],
+  // A teen and a phone: the phone comes before the anger (26 Dec 2026).
+  [/(teen\w*|\b1[0-7][- ]?year)[^.?!]{0,80}\b(phones?|screens?|social media|tiktok|instagram|gaming|video ?games?)\b|\b(phones?|screens?|social media|tiktok|instagram)\b[^.?!]{0,60}(teen\w*|\b1[0-7][- ]?year)/i, ["media", "mediarules", "teendisclosure"]],
+  [/\bi hate you\b|\bhates? me\b|you'?re (the worst|mean)|says (mean|hurtful) things/i, ["gottman", "emotioncoachtrial", "lovesecurity"]],
+  [/say(ing)? sorry|apologi[sz]e|\bi (yelled|shouted|screamed|snapped|lost (it|my temper))|felt? (awful|terrible|guilty) (about|for|after)/i, ["apologystudy", "loveways", "overwhelmed"]],
+  [/favou?rite|love (her|his) (brother|sister) more|(not|isn'?t|unfair|it'?s not) fair|treat (them|the kids|my kids|each) (the same|differently|equally)|more attention (to|than)/i, ["fairnessstudy", "siblings"]],
+  [/new (baby|sibling)|baby (brother|sister)|(jealous|upset) [^.?!]{0,20}\bbaby\b/i, ["newbaby", "newsibling"]],
+  [/(his|her|their|my (son|daughter|child|kids?)'?s?) (mom|mother|dad|father|parent)[^.?!]{0,15}\b(died|passed away|is dying|death)\b|\bmy (husband|wife|partner)[^.?!]{0,15}\b(died|passed away|death)\b/i, ["grief", "griefparenting"]],
+  [/\b(kind|kinder|kindness|empathy|caring|generous|help others|considerate|selfish)\b(?! of)/i, ["kindnessstudy", "preschoolsocial"]],
+  [/\bshy\b|shyness|slow to warm|won'?t (join|talk to) (in|other|the other)/i, ["shyness", "shystudy", "shyhelp"]],
+  [/(lose|losing|lost|no|out of) (my |all |any )?patience|(so|too|always) (tired|exhausted|stressed)|(i'?m|i am|feel) (overwhelmed|exhausted|burn(ed|t) out|stressed)|stay(ing)? calm/i, ["overwhelmed", "calmparents", "stresstimes"]],
+  [/\b([1-5]|one|two|three|four|five|1[89]|2[0-9]|3[0-6])[- ]?(year|month)s?[- ]?old[^.?!]{0,60}\btantrums?\b|\btantrums?\b[^.?!]{0,40}\b(toddler|how long|every day|daily|normal)|toddler[^.?!]{0,40}\btantrums?\b/i, ["tantrum", "tantrumtime", "naming"]],
+  [/(teen\w*|\b1[2-7][- ]?year)[^.?!]{0,60}\b(friends?|friendships?)\b/i, ["hsfriends", "friendsstudy", "friendsupport"]],
+  [/\bprais(e|ing)\b/i, ["dweck", "praisetoddlers"]],
+  [/\broutines?\b|mornings?[^.?!]{0,30}\b(chaos|hard|rush\w*|late|fight|battle|stress\w*|disaster)|(get(ting)?|be) ready (for|in|on)|daily schedule/i, ["routinestudy", "buildingblocks"]],
+  [/step ?-?(parent|mom|mother|dad|father|son|daughter|child|kids?|family)|blended family/i, ["stepfamily", "stepstudy"]],
+  [/\b(we|just|recently) (just )?moved\b|\bmoving (to|house|home|away)|new (city|town|neighbou?rhood|country)/i, ["stress", "routinestudy"]],
   [/(yell|shout|scream)\w* at (my|our) (teen\w*|1[0-9][- ]?year)|\b1[1-7][- ]?year[- ]?old[^.?!]{0,60}\b(i|we) (keep |always )?(yell|shout|scream)/i, ["yellteens", "overwhelmed"]],
   [/(teen\w*|1[1-7][- ]?year[- ]?old)[^.?!]{0,60}\b(won'?t|doesn'?t|never|stopped|refuses to) (talk|tell|open up|share|speak)/i, ["teendisclosure", "teenpositive"]],
   [/\b(prize|bribe|reward|pay(ing)?|money) [^.?!]{0,30}\b(for|to) (good |reading|grades?|homework|chores|behav)|sticker chart|reward chart|\brewards?\b|\bbrib(e|es|ing)\b/i, ["abct", "rewardstudies"]],

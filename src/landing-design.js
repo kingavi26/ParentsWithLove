@@ -485,7 +485,7 @@ const ALLOWED_REORDER_GROUPS = {
       { id: "stages", label: "Is this normal? (emotional stages)" },
       { id: "help-story", label: "Bedtime story for a hard moment" },
       { id: "try-it", label: "Try the chatbot" },
-      { id: "library", label: "Question library (213 questions)" },
+      { id: "library", label: "Question library (192 questions)" },
       { id: "trust", label: "Trust: research and love (short)" },
       { id: "sample-questions", label: "Real parenting questions" },
       { id: "why-parents", label: "Why parents use it" },
