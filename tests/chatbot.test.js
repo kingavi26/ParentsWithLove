@@ -412,7 +412,7 @@ test("serious topics may run to 150 words; everyday ones stay under 100", async 
   engine.__setClientForTests(fake);
   await engine.getReply({ history: [user("x")], familyState: EMPTY });
   const val = fake.calls.find((c) => c.response_format && c.response_format.json_schema.name === "validator_verdict");
-  assert.match(val.messages[0].content + val.messages[1].content, /serious_topic is true, up to 150 words/);
+  assert.match(val.messages[0].content + val.messages[1].content, /serious_topic or asks_why is true, up to 150 words/);
   assert.match(val.messages[0].content + val.messages[1].content, /COMPLETENESS/);
 });
 
