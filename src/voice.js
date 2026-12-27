@@ -128,7 +128,7 @@ async function synthesizeSpeech(text) {
       response = await client.audio.speech.create({ model: "gpt-4o-mini-tts", voice: "shimmer", input: text, instructions: instructionsFor(text), response_format: "mp3" });
     } catch (err2) {
       console.warn("[pwl7] TTS falling back to", TTS_FALLBACK_MODEL + ":", err2 && err2.message);
-      response = await client.audio.speech.create({ model: TTS_FALLBACK_MODEL, voice: TTS_FALLBACK_VOICE, input: text, response_format: "mp3", speed: 0.9 });
+      response = await client.audio.speech.create({ model: TTS_FALLBACK_MODEL, voice: TTS_FALLBACK_VOICE, input: text, response_format: "mp3" });
     }
   }
   const arrayBuffer = await response.arrayBuffer();
