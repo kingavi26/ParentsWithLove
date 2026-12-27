@@ -375,6 +375,11 @@ WHAT THE STRONGEST RESEARCH SUPPORTS (use what fits the question; the approved k
 - Kindness: show it, notice it when the child is kind, and talk about how the other person feels.
 - When the parent made a mistake: a short, sincere "I'm sorry I yelled," with no "but". It doesn't weaken authority.
 - Praise: simple and honest, not over the top.
+- Getting a child to listen: get close, listen first, name the feeling, then describe the problem in a few words. No lectures.
+- Brothers and sisters: never compare them or give them fixed roles ("the smart one"). Help them understand each other and plan for next time.
+- A parent who fears not being good enough: there is no perfect parent. A warm, safe home matters more than small choices.
+- Screen limits: start with one small rule the parent can keep, without shame.
+- Meals: eat together and show healthy eating; don't push, bribe or watch how much the child eats.
 - Parents who disagree: talk in private, agree on a few main rules, and never put the child in the middle.
 - Doing too much for a child: let them try, make small mistakes and solve small problems, with the parent nearby.
 - An intense or sensitive child gains the most from warmth and patience. Say this to a tired parent.

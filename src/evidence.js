@@ -51,6 +51,7 @@ const SCREEN_IDS = new Set(["media", "techtips", "digitalthrive", "firstphone", 
 const SCREEN_IS_TOPIC = /screen ?time|until \d|(on|glued to) (his|her|their|the) (phone|tablet|ipad|screen)|addict|too much|how (much|long|many hours)|all day|hours (a|on)|(limit|take|taking|turn|turning) (away |off )?(the |his |her |their )?(screen|tv|tablet|ipad|phone|video|game)|(wants?|get|first|own) (a |an |his |her )?(phone|instagram|tiktok|account)|social media|online/i;
 
 const STUDY_RULES = [
+  [/(solve|sort out|work out|settle)[^.?!]{0,25}(fights?|arguments?|problems?|conflicts?)[^.?!]{0,25}(themselves|on their own|together|without me)|(solve|settle) their own (fights?|arguments?|problems?)|always the (referee|judge)/i, ["siblingthesis", "siblingmediation", "siblings"]],
   // Health and danger first (27 Dec 2026): these must never be hidden by a
   // parenting page. See ONLY_THESE in idsForText.
   [HEAD_INJURY, ["concussion"]],
@@ -75,6 +76,12 @@ const STUDY_RULES = [
   [/(do|doing) (well|better|badly|poorly) (at|in) school|(interested in|cares? about|motivat\w* (for|about)) school|\b(bad|poor|low|failing) (grades?|marks?|report card)|parent-?teacher/i, ["schoolinterest", "homeworkhelp"]],
   [/(difficult|sensitive|intense|spirited|strong-?willed) (child|kid|boy|girl|son|daughter|toddler)|feels everything|overreacts/i, ["temperament", "sensitivekids", "difficultchild"]],
   [/\bmaths?\b(?! homework)|learn (to count|numbers)|counting (games?|skills)/i, ["mathtalk", "guidedplay"]],
+  [/parenting books?|(books?|read) (about|on) (parenting|raising)|(good|perfect|bad|better) (parent|mom|mother|dad|father)\b|what matters most|(turn|turns) out (well|ok|okay|right)|parenting (mistakes|wrong)/i, ["parentingmatters", "gardenerbook", "kohnbook"]],
+  [/compar(e|es|ing) (my |our |the )?(\w+ )?(to |with )?(his |her |their )?(brother|sister|sibling|kids|children|each other|them|him|her)|why can'?t you be (more )?like|the (smart|good|bad|difficult) one\b/i, ["siblingsbook", "fairnessstudy"]],
+  [/(get|getting|make) (my|our|the) (\w+ )?(kids?|child|children|son|daughter|toddler)s?( \w+)? to listen|(repeat|repeating) myself|\bnag(ging)?\b|ignores? me|lectur(e|ing)/i, ["howtotalk", "disobedient", "whatworks"]],
+  [/(guilty|ashamed|judged|hard|struggl\w*|can'?t (keep|stick))[^.?!]{0,50}\b(screens?|screen ?time|tablet|ipad)\b|\b(screens?|screen ?time|tablet|ipad)\b[^.?!]{0,50}(guilty|ashamed|judged|rules?|limits?)|\b(rules?|limits?) (on|for|about|around) [^.?!]{0,20}\b(screens?|screen ?time|tablet|ipad)\b/i, ["screenthesis", "media", "screenend"]],
+  [/(worr\w*|stress\w*|scared)[^.?!]{0,50}\b(eat|eats|eating|food)\b|(brib\w*|dessert|reward)[^.?!]{0,40}\b(eat|eats|eating|food|vegetables?|dinner)\b|\b(eat|vegetables?|dinner)\b[^.?!]{0,40}(brib\w*|dessert|reward)/i, ["worriedfeeding", "finishsoup", "picky"]],
+  [/\b(i|we|husband|wife|dad|mom)\b[^.?!]{0,20}(don'?t|doesn'?t|never) (eat|like) (healthy|vegetables?|salad|fruit)|(eat|eating) (healthy|healthier)|healthy eating|copies (how|what) (i|we) eat/i, ["eatingthesis", "mealsstudy", "picky"]],
   // A teen and a phone: the phone comes before the anger (26 Dec 2026).
   [/(teen\w*|\b1[0-7][- ]?year)[^.?!]{0,80}\b(phones?|screens?|social media|tiktok|instagram|gaming|video ?games?)\b|\b(phones?|screens?|social media|tiktok|instagram)\b[^.?!]{0,60}(teen\w*|\b1[0-7][- ]?year)/i, ["media", "mediarules", "teendisclosure"]],
   [/\bi hate you\b|\bhates? me\b|you'?re (the worst|mean)|says (mean|hurtful) things/i, ["gottman", "emotioncoachtrial", "lovesecurity"]],
@@ -133,7 +140,7 @@ const STUDY_RULES = [
   [/separation|drop(ping)? (him|her|them) off|daycare drop|goodbyes?\b|clingy|cries when I leave|homesick/i, ["separation"]],
   [/divorc|separated parents|co-?parent|custody|\bmy ex\b|two homes/i, ["divorce"]],
   [/\bgrie(f|ving)|(?<!infant )death|\bdied\b|dying|funeral|passed away|bereave/i, ["grief"]],
-  [/\b(hit|hits|hitting|kick\w*|push\w*|bit(e|es|ing)) (his|her|their) (\w+ )?(brother|sister|sibling)/i, ["siblings", "siblingmediation"]],
+  [/\b(hit|hits|hitting|kick\w*|push\w*|bit(e|es|ing)) (his|her|their) (\w+ )?(brother|sister|sibling)/i, ["siblings", "siblingmediation", "siblingthesis"]],
   [/divorc|separated parents|co-?parent|custody|\bmy ex\b|two homes/i, ["divorceconflict"]],
   [/\b(lies|lied|liar)\b|\blying\b(?! (down|in bed|awake|on|there))|tell(s|ing)? (the )?truth|dishonest/i, ["lying", "honestystudy"]],
   [/(?<!I'm |I am |I've been |I feel )depress|hopeless|hates? (himself|herself|myself)|sad all the time/i, ["depression"]],
@@ -208,7 +215,7 @@ const STUDY_RULES = [
   [/\bwhin(e|es|ing|y)\b|nag(s|ging)?\b/i, ["positivediscipline", "shapebehavior"]],
   [/talks? back|back-?talk|disrespect|\brude\b|rolls? (her|his) eyes|won't (follow|listen)|doesn't listen|disobe/i, ["disobedient", "whatworks", "positivediscipline"]],
   [/\b(hit|hits|hitting|bite|bites|biting)\b|kick(s|ing)? (me|us|her|him|other|kids|children|his|her)|aggressi|violen(ce|t) (towards|toward|to|with) (me|us|her|him|his|their|siblings?)/i, ["aggression", "positivediscipline"]],
-  [/sibling|brother|sister/i, ["siblings", "siblingplay"]],
+  [/sibling|brother|sister/i, ["siblings", "siblingplay", "siblingthesis"]],
   [/stepparent|step-?parent|stepfamily|blended family|remarr|stepson|stepdaughter|stepsibling|step-?brother|step-?sister/i, ["stepfamily", "stepsiblings"]],
   [/adopt(ed|ion|ive)/i, ["adoptiontalk", "adoptiontell", "adoptionteen"]],
   [/deploy(ed|ment)|military/i, ["deployment"]],
@@ -264,7 +271,7 @@ const STUDY_RULES = [
   [/(choos|find|pick|quality|good|best|select)[a-z]*.{0,25}(child ?care|daycare|day care|preschool|nanny|babysitter)|(child ?care|daycare) (center|director|provider).{0,30}(ask|questions)/i, ["childcarecenter", "childcarequality"]],
   [/(choose|find|new) (a )?(pediatrician|doctor)/i, ["choosepediatrician", "medicalhome"]],
   // ---- Everyday parenting gaps (27 Dec 2026, found with 50 new questions) ----
-  [/\btwins\b|(kids|children|boys|girls|sons?|daughters?)( are| keep| always| constantly)* fight(s|ing)?\b(?! (with )?(me|us)\b)|fight(s|ing)? with each other/i, ["siblings", "siblingplay"]],
+  [/\btwins\b|(kids|children|boys|girls|sons?|daughters?)( are| keep| always| constantly)* fight(s|ing)?\b(?! (with )?(me|us)\b)|fight(s|ing)? with each other/i, ["siblings", "siblingplay", "siblingthesis"]],
   [PARENTS_FIGHT, ["stresstimes", "overwhelmed"]],
   [/(tak|grab|snatch)(e|es|ing|s)? (toys|other (kids|children))/i, ["preschoolsocial", "friendsupport"]],
   [/(climb|get|com|sneak)(s|es|ing|ting)? out of (his |her |their )?bed\b|stay in (his |her |their )?(own )?bed/i, ["aasm", "lovey"]],
@@ -339,7 +346,7 @@ function idsForText(text) {
   }
   // The main topic first (Shahrokh, 27 Dec 2026).
   if (SIBLING_FIGHT.test(text) && !/without (a |any )?fight|other (kids|children)|\b(fight|argue|hit)(s|ing)? (with )?(me|us)\b/i.test(text)) {
-    for (const k of ["siblingmediation", "siblingplay", "siblings"]) {
+    for (const k of ids[0] === "siblingthesis" ? ["siblingmediation", "siblingthesis", "siblings"] : ["siblingmediation", "siblingplay", "siblings"]) {
       const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1);
       if (entry(k)) ids.unshift(k);
     }
@@ -349,7 +356,7 @@ function idsForText(text) {
   }
   // The study on ending screen time was about children aged 1 to 5.
   if (ids.includes("screenend") && /\bteen\w*\b|\b([6-9]|1[0-9])[- ]?years?[- ]?old/i.test(text)) ids.splice(ids.indexOf("screenend"), 1);
-  const PICKY = ["picky", "finishsoup", "repeatedtaste"];
+  const PICKY = ["picky", "finishsoup", "repeatedtaste", "worriedfeeding"];
   // Allergies, intolerances and starting solids aren't picky eating.
   if (/allerg|intoleran|solid foods?|food labels?/i.test(text) && !/picky|won't eat|will only eat|only eats?|refus/i.test(text)) {
     for (const k of PICKY) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
@@ -391,7 +398,7 @@ function selectEvidence(hints, replyText) {
 
 // What kind of evidence a source is, in plain words for parents (Dec 2026:
 // tell verified research apart from guidance and from the AI's own tips).
-const LEVEL_LABEL = { research: "Research study", guideline: "Clinical guideline", guidance: "Expert guidance for parents" };
+const LEVEL_LABEL = { book: "Book", thesis: "University thesis", research: "Research study", guideline: "Clinical guideline", guidance: "Expert guidance for parents" };
 function levelOf(e) {
   return e && LEVEL_LABEL[e.type] ? e.type : "guidance";
 }
@@ -504,7 +511,7 @@ const UI = {
     what: "What it says",
     how: "How it relates",
     howText: "It supports the general approach in the answer. The specific steps and words to say were written by our AI from this kind of guidance, so they're practical suggestions, not quotes from the research.",
-    type: { research: "Research study or review", guideline: "Professional guideline or policy", guidance: "Expert guidance for parents" },
+    type: { book: "Book", thesis: "University thesis", research: "Research study or review", guideline: "Professional guideline or policy", guidance: "Expert guidance for parents" },
     pages: "We link to the source itself; we don't yet point to an exact page or paragraph.",
     note: "This is parenting advice, not medical advice. If anything worries you, check with your child's doctor."
   },
