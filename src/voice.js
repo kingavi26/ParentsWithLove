@@ -20,9 +20,11 @@ const TRANSCRIBE_MODEL = process.env.TRANSCRIBE_MODEL || "whisper-1";
 // warmer"). gpt-4o-mini-tts can be told HOW to speak; "coral" is a warm
 // female voice. If that model is ever unavailable, we fall back to the
 // older tts-1 with the female "nova" voice so read-aloud keeps working.
-// 26 Dec (later): coral sounded a bit authoritative; shimmer is softer.
+// 26 Dec (later): coral sounded a bit authoritative; shimmer was softer but
+// still "not kind enough". marin is OpenAI's most natural voice; if it's
+// unavailable we try shimmer, then tts-1/nova.
 const TTS_MODEL = process.env.TTS_MODEL || "gpt-4o-mini-tts";
-const TTS_VOICE = process.env.TTS_VOICE || "shimmer";
+const TTS_VOICE = process.env.TTS_VOICE || "marin";
 const TTS_FALLBACK_MODEL = "tts-1";
 const TTS_FALLBACK_VOICE = "nova";
 // How the voice should sound (Shahrokh, 26 Dec: "like a real, caring person,
@@ -31,9 +33,11 @@ const TTS_FALLBACK_VOICE = "nova";
 const TTS_INSTRUCTIONS =
   process.env.TTS_INSTRUCTIONS ||
   [
-    "Voice: a soft, warm, gentle woman, a kind friend who has raised children herself. A real person, not an AI, a narrator, a teacher or an expert.",
-    "Tone: tender, encouraging and comforting, never authoritative, instructive, firm or lecturing. She is on the parent's side, not above them. Every suggestion sounds like a gentle, loving idea offered by a friend (\"you could try...\"), never like an instruction or a rule. The parent listening may be tired, worried or feeling guilty; after hearing her they should feel calmer, understood and less alone.",
-    "Delivery: relaxed and conversational, the way a caring friend talks over a cup of tea. Soft volume, a gentle smile in the voice, slightly slower than normal speech, with soft natural pauses between sentences. Warm, light endings to sentences, never clipped or falling hard. Never robotic, flat, newsreader-like, salesy or overly cheerful.",
+    "Affect: a deeply kind, loving woman, like a caring older sister or a gentle mother comforting someone she loves. A real person, not an AI, a narrator, a teacher or an expert.",
+    "Emotion: tenderness, compassion and warmth in every sentence. She truly cares about this parent and wants them to feel held, understood and not judged. Never authoritative, firm, instructive or lecturing; she is on the parent's side, never above them. Suggestions sound like loving ideas from a friend (\"you could try...\"), never like rules.",
+    "Tone: soft, intimate and reassuring, as if sitting close and speaking quietly to a tired, worried parent. After hearing her, the parent should feel calm, comforted and less alone.",
+    "Pacing: slow and relaxed, with soft, gentle pauses between sentences. Sentence endings are light, soft and warm, rising gently or trailing off kindly, never dropping hard or sounding final.",
+    "Voice quality: breathy-soft and gentle, with a warm smile in the voice. Never robotic, flat, newsreader-like, formal, salesy or overly cheerful.",
     "Pronunciation: speak as a native speaker of the text's language, with a natural, standard accent and every word pronounced correctly and clearly. Never use an English accent for another language.",
     "Words a parent could say to their child (often in quotes) are said very softly and lovingly, as if to the child."
   ].join(" ");
@@ -116,8 +120,14 @@ async function synthesizeSpeech(text) {
     if (!/^tts-1/.test(TTS_MODEL)) req.instructions = instructionsFor(text);
     response = await client.audio.speech.create(req);
   } catch (err) {
-    console.warn("[pwl7] TTS with", TTS_MODEL, "failed, falling back to", TTS_FALLBACK_MODEL + ":", err && err.message);
-    response = await client.audio.speech.create({ model: TTS_FALLBACK_MODEL, voice: TTS_FALLBACK_VOICE, input: text, response_format: "mp3" });
+    console.warn("[pwl7] TTS with", TTS_MODEL, TTS_VOICE, "failed:", err && err.message);
+    try {
+      // Same model, softer voice that has always been available.
+      response = await client.audio.speech.create({ model: "gpt-4o-mini-tts", voice: "shimmer", input: text, instructions: instructionsFor(text), response_format: "mp3" });
+    } catch (err2) {
+      console.warn("[pwl7] TTS falling back to", TTS_FALLBACK_MODEL + ":", err2 && err2.message);
+      response = await client.audio.speech.create({ model: TTS_FALLBACK_MODEL, voice: TTS_FALLBACK_VOICE, input: text, response_format: "mp3" });
+    }
   }
   const arrayBuffer = await response.arrayBuffer();
   return Buffer.from(arrayBuffer);
