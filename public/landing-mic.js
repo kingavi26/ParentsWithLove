@@ -53,6 +53,8 @@
         if (!r.ok) { showNote(box, r.d.error || "Couldn't hear that clearly. Please try again or type your question."); return; }
         if (r.d.text) {
           box.value = box.value.trim() ? box.value.trim() + " " + r.d.text : r.d.text;
+          // Spoken question: its answer will be read aloud (landing-voice.js).
+          box.dataset.spoken = "1";
           box.dispatchEvent(new Event("input", { bubbles: true }));
           showNote(box, "");
           box.focus();

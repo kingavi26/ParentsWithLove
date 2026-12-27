@@ -2360,3 +2360,6 @@ section.landing-section { padding: var(--phi-xl) 0; }
 .keep-going-section .keep-going-title, .keep-going-section .keep-going-text, .keep-going-section .keep-going-cta { display: none; }
 .keep-going-section .keep-going-card { background: #f1f8f7; color: var(--navy); border: 1px solid #d3e9e6; box-shadow: none; padding: 0.9rem 1.1rem; }
 .keep-going-section .keep-going-ai-note { color: var(--navy); font-size: 0.88rem; margin: 0; }
+
+/* "Tap to hear the answer" inside the voice bar (spoken answers, 26 Dec 2026). */
+.voice-bar-tap { font: inherit; font-weight: 700; color: inherit; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; padding: 0.35rem 0.9rem; cursor: pointer; }

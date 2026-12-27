@@ -185,7 +185,64 @@
     speak(text).then(function () { if (mode) turn(); });
   }
 
-  document.addEventListener("pwl:answer", function (e) { if (mode === "chat") replyArrived(e.detail.text); });
+  document.addEventListener("pwl:answer", function (e) {
+    if (mode === "chat") replyArrived(e.detail.text);
+    else if (e.detail && e.detail.spoken) readAnswer(e.detail.text);
+  });
+
+  /* ---------- spoken question -> spoken answer (26 Dec 2026) ----------
+     When a parent asks with the microphone, the answer is read aloud
+     automatically. Typed questions stay silent. If the browser blocks
+     sound that wasn't started by a tap, a "Tap to hear" button appears in
+     the bar instead. The bar's End button stops the reading. */
+  var READ_TEXT = {
+    en: ["\uD83D\uDD0A Reading the answer aloud\u2026", "\uD83D\uDD0A Tap to hear the answer"],
+    es: ["\uD83D\uDD0A Leyendo la respuesta en voz alta\u2026", "\uD83D\uDD0A Toque para escuchar la respuesta"],
+    fr: ["\uD83D\uDD0A Lecture de la réponse à voix haute\u2026", "\uD83D\uDD0A Touchez pour écouter la réponse"],
+    pt: ["\uD83D\uDD0A Lendo a resposta em voz alta\u2026", "\uD83D\uDD0A Toque para ouvir a resposta"],
+    fa: ["\uD83D\uDD0A در حال خواندن پاسخ\u2026", "\uD83D\uDD0A برای شنیدن پاسخ بزنید"],
+    ar: ["\uD83D\uDD0A جارٍ قراءة الإجابة بصوت عالٍ\u2026", "\uD83D\uDD0A اضغط لسماع الإجابة"],
+    zh: ["\uD83D\uDD0A 正在朗读回答\u2026", "\uD83D\uDD0A 点击收听回答"],
+    hi: ["\uD83D\uDD0A जवाब पढ़कर सुनाया जा रहा है\u2026", "\uD83D\uDD0A जवाब सुनने के लिए टैप करें"],
+    ru: ["\uD83D\uDD0A Читаю ответ вслух\u2026", "\uD83D\uDD0A Нажмите, чтобы прослушать ответ"],
+    tr: ["\uD83D\uDD0A Yanıt sesli okunuyor\u2026", "\uD83D\uDD0A Yanıtı dinlemek için dokunun"]
+  };
+  function readText(i) { return (READ_TEXT[lang()] || READ_TEXT.en)[i]; }
+
+  function readAnswer(text) {
+    if (!VOICE.available || !text) return;
+    stopAudio();
+    setBar(readText(0));
+    fetch("/api/voice/speak-public", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: String(text).slice(0, 1500) })
+    })
+      .then(function (res) { if (!res.ok) throw new Error("speak"); return res.blob(); })
+      .then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var a = new Audio(url);
+        audio = a;
+        var done = function () { URL.revokeObjectURL(url); if (audio === a) { audio = null; if (!mode && bar) bar.hidden = true; } };
+        a.addEventListener("ended", done);
+        a.addEventListener("error", done);
+        a.play().catch(function () {
+          // Sound needs a tap first on this browser: offer one.
+          var tap = document.createElement("button");
+          tap.type = "button";
+          tap.className = "voice-bar-tap";
+          tap.textContent = readText(1);
+          barText.textContent = "";
+          barText.appendChild(tap);
+          tap.addEventListener("click", function () {
+            barText.textContent = readText(0);
+            a.play().catch(done);
+          });
+        });
+      })
+      .catch(function () { if (!mode && bar) bar.hidden = true; });
+  }
+  VOICE.readAnswer = readAnswer;
   document.addEventListener("pwl:answer-failed", function () { if (mode === "chat") end("Sorry, the answer didn't come through. Please try again."); });
   document.addEventListener("pwl:practice-reply", function (e) { if (mode === "practice") replyArrived(e.detail.text); });
   document.addEventListener("pwl:practice-feedback", function (e) {

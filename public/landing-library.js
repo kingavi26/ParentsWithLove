@@ -146,7 +146,11 @@
         e.preventDefault();
         var q = (ht.value || "").trim();
         if (!q) { ht.focus(); return; }
-        try { sessionStorage.setItem("pwl-pending-q", q); } catch (err) {}
+        try {
+          sessionStorage.setItem("pwl-pending-q", q);
+          if (ht.dataset.spoken === "1") sessionStorage.setItem("pwl-pending-spoken", "1");
+          else sessionStorage.removeItem("pwl-pending-spoken");
+        } catch (err) {}
         location.href = "/chat" + (window.sessionStorage ? "" : "?q=" + encodeURIComponent(q));
       });
     }
@@ -377,7 +381,11 @@
         tryLog.appendChild(bot);
       });
       var pending = null;
-      try { pending = sessionStorage.getItem("pwl-pending-q"); sessionStorage.removeItem("pwl-pending-q"); } catch (e) {}
+      try {
+        pending = sessionStorage.getItem("pwl-pending-q"); sessionStorage.removeItem("pwl-pending-q");
+        if (sessionStorage.getItem("pwl-pending-spoken") === "1") tryText.dataset.spoken = "1";
+        sessionStorage.removeItem("pwl-pending-spoken");
+      } catch (e) {}
       if (pending) {
         tryText.value = pending;
         scrollToAnswer = true;
@@ -411,6 +419,9 @@
       var text = (tryText.value || "").trim();
       if (!text || tryBtn.disabled) return;
       var gen = chatGen;
+      // Asked with the microphone? Then the answer is read aloud (26 Dec 2026).
+      var spoken = tryText.dataset.spoken === "1";
+      delete tryText.dataset.spoken;
 
       var me = document.createElement("div");
       me.className = "try-msg from-parent";
@@ -463,7 +474,7 @@
           if (tryHistory.length > 12) tryHistory = tryHistory.slice(-12);
           fillAnswer(bot, text, result.data);
           saveChat(text, result.data);
-          document.dispatchEvent(new CustomEvent("pwl:answer", { detail: { text: String(result.data.reply) } }));
+          document.dispatchEvent(new CustomEvent("pwl:answer", { detail: { text: String(result.data.reply), spoken: spoken } }));
           if (follow) me.scrollIntoView({ block: "start" });
         })
         .catch(function () {
