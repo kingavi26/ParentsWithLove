@@ -1011,3 +1011,13 @@ test("a parent with little time gets the time and play studies (Shahrokh's scree
   assert.equal(evidence.selectForQuestion([], "I work long hours and feel guilty. How can I connect with my 4-year-old in the little time I have?").join(), "parenttime,playtrial,loveways");
   assert.ok(!evidence.selectForQuestion([], "My son has no time for homework").includes("parenttime"));
 });
+
+test("a child who hits a parent: words instead, love right away, and the source on hitting (Shahrokh, 27 Dec 2026)", () => {
+  const pick = (q) => evidence.selectForQuestion([], q);
+  assert.equal(pick('My 5-year-old hits me, then says "you don\'t love me" when I stop him. What do I do?').slice(0, 2).join(), "aggression,loveways");
+  assert.equal(pick("My kid hit me and kicks me")[0], "aggression");
+  assert.ok(!pick("My husband hits me").includes("loveways"));
+  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/prompt.js"), "utf8");
+  assert.match(src, /Even when I say no, I love you/);
+  assert.match(src, /Don't suggest walking away from the child/);
+});
