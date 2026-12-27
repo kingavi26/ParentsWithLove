@@ -267,14 +267,13 @@ test("if the rewrite still cites or promises, those sentences are removed", asyn
 
 test("references shown match what the answer actually talks about", async () => {
   const fake = fakeClient({
-    router: routerResult({ primary_situation: "bedtime sleep", relevant_protocol: "sleep routine" }),
-    answers: ["Before bed, try a calm routine and the same bedtime each night; if she wakes, keep it boring and brief."]
+    router: routerResult({ primary_situation: "picky eating", relevant_protocol: "feeding" }),
+    answers: ["Serve one food he already likes with one new vegetable, and let him decide how much to eat."]
   });
   engine.__setClientForTests(fake);
-  const out = await engine.getReply({ history: [user("She won't go to sleep")], familyState: EMPTY });
-  const ids = out.studies.map((s) => s.id);
-  assert.ok(ids.length > 0);
-  assert.ok(ids.every((id) => ["aasm", "lovey", "safesleep", "melatonin", "space"].includes(id)), ids.join());
+  const out = await engine.getReply({ history: [user("My 4-year-old won't eat vegetables")], familyState: EMPTY });
+  assert.notEqual(out.kind, "health");
+  assert.ok(out.studies.length > 0);
   for (const s of out.studies) assert.ok(s.id && s.title && s.url);
 });
 
@@ -291,15 +290,13 @@ test("a safety concern shows only official safety pages (crisis line), never str
   assert.ok(out.studies.some((s) => s.id === "crisis988"));
 });
 
-test("a safety-flagged newborn tummy-sleep question shows the AAP safe sleep guideline", async () => {
-  const fake = fakeClient({
-    router: routerResult({ safety_flags: ["infant unsafe sleep position"] }),
-    answers: ["Tummy sleeping is unsafe for a 3-week-old; place her on her back. If it doesn't help, tell me."]
-  });
+test("a newborn tummy-sleep question goes to the doctor without an AI answer", async () => {
+  const fake = fakeClient({ router: routerResult(), answers: ["Should never be used."] });
   engine.__setClientForTests(fake);
-  const out = await engine.getReply({ history: [user("My 3-week-old only sleeps well tummy down and my mother says it's fine. Is it really that dangerous for a baby in the crib?")], familyState: EMPTY });
-  assert.deepEqual(out.studies.map((s) => s.id), ["safesleep"]);
-  assert.equal(out.studies[0].levelLabel, "Clinical guideline");
+  const out = await engine.getReply({ history: [user("My 3-week-old only sleeps well tummy down. Is it really that dangerous for a baby in the crib?")], familyState: EMPTY });
+  assert.equal(out.kind, "health");
+  assert.match(out.reply, /doctor/);
+  assert.doesNotMatch(out.reply, /Should never/);
 });
 
 // ---------- Instructions and follow-ups ----------
@@ -683,7 +680,7 @@ test("ordinary parenting questions are not sent to the doctor", () => {
     "My 3-year-old fights with me all day. How do I behave with him?", "My 6-year-old fights with my 7-year-old. What do I say?",
     "با بچه سه ساله‌ام که دعوا می‌کنه چجوری رفتار کنم؟", "بچه ۶ ساله من با بچه ۷ ساله‌ام دعوا می‌کنه، چی کار کنم؟",
     "I'm sick of the fighting", "She teaches her brother bad words", "He hurt her feelings", "همش دردسر درست می‌کنه", "می‌خوام با پسرم درد دل کنم",
-    "He won't wake up for school", "My son has ADHD and won't do homework", "How do I potty train my son?", "Mi hija no duerme hasta tarde"
+    "He won't wake up for school", "My son has ADHD and won't do homework", "How do I potty train my son?"
   ]) assert.equal(healthLevel(t), null, t);
   for (const [lang, r] of Object.entries(REPLIES)) {
     for (const k of ["health", "emergency"]) assert.match(r[k], /911|۹۱۱/, lang);
@@ -744,7 +741,7 @@ test("no sleep training anywhere: sources, ready answers, prompt and validator (
   assert.equal(reg.mindell, undefined);
   for (const [id, e] of Object.entries(reg)) for (const p of e.passages || []) assert.doesNotMatch(p, re, id);
   for (const x of require("../public/question-library.json")) { assert.doesNotMatch(x.a, re, x.id); assert.ok(!(x.refs || []).includes("mindell")); }
-  assert.match(prompt.buildSystemPrompt({ children: [], topics: [], notes: [] }), /NO SLEEP TRAINING[\s\S]*still can't fall asleep or keeps waking[^\n]*talk with the child's doctor/);
+  assert.match(prompt.buildSystemPrompt({ children: [], topics: [], notes: [] }), /CHILDREN'S SLEEP IS NOT OUR SUBJECT[^\n]*never suggest sleep training[^\n]*question for the child's doctor/);
   for (const t of ["My 5-year-old is scared to sleep alone and cries every night.", "My baby wakes up at night", "My son keeps getting out of bed"]) {
     for (const id of evidence.idsForText(t)) assert.ok(reg[id], id);
   }
@@ -758,10 +755,11 @@ test("crying at night: comforting sources, likely reasons in the prompt, and a b
   assert.ok(!pick("My 2-year-old cries when I leave her at daycare").includes("sleepseparation"));
   assert.ok(!pick("My baby cries at night in her crib").includes("lovey"));
   assert.ok(!pick("My daughter is afraid of sleepovers").includes("nightmares"));
-  assert.match(prompt.buildSystemPrompt({ children: [], topics: [], notes: [] }), /WHY A CHILD CRIES AT BEDTIME/);
+  assert.match(prompt.buildSystemPrompt({ children: [], topics: [], notes: [] }), /WHY A CHILD CRIES \(in the daytime\)/);
   const { healthLevel } = require("../src/health-guard");
   for (const t of ["My baby never cries, is that normal?", "My newborn hardly ever cries", "Why doesn't my baby cry?", "My 3-week-old rarely cries"]) assert.equal(healthLevel(t), "health", t);
-  for (const t of ["Why does my baby cry at night?", "My 3-year-old cries at bedtime. Why?", "How do I put my son to bed so he doesn't cry?", "My 7-year-old never cries when he is sad"]) assert.equal(healthLevel(t), null, t);
+  for (const t of ["Why does my baby cry at night?", "My 3-year-old cries at bedtime. Why?"]) assert.equal(healthLevel(t), "sleep", t);
+  for (const t of ["Why does my toddler cry when I leave the room?", "My 7-year-old never cries when he is sad"]) assert.equal(healthLevel(t), null, t);
 });
 
 test("when a parent asks why, the writer offers likely feelings as guesses, by age and situation", async () => {
@@ -782,4 +780,17 @@ test("when a parent asks why, the writer offers likely feelings as guesses, by a
   assert.doesNotMatch(plain.gen, /THE PARENT IS ASKING WHY/);
   assert.match(plain.gen, /under 100 words/);
   engine.__setClientForTests(null);
+});
+
+test("children's sleep goes to the doctor; fights, tablets, food and growing up are answered (Shahrokh, 26 Dec 2026)", async () => {
+  const { healthLevel, REPLIES } = require("../src/health-guard");
+  for (const t of ["My child can't sleep","My son won't go to bed","She wakes up every night","He is scared to sleep alone","How much sleep does a teen need?","Should I drop the nap?","Bedtime is a battle","He keeps climbing out of bed","My baby cries all night","My 3-year-old has nightmares","How do I sleep train my baby?","بچه‌م خوابش نمی‌بره","پسرم نمی‌خواد بره بخوابه","Mi hijo no puede dormir","Mon fils ne dort pas","我的孩子不睡觉","मेरा बच्चा सोता नहीं है","ابني لا ينام","Мой ребёнок не спит","Çocuğum uyumuyor","My daughter comes into our bed every night","He won't stay in his room at night"]) assert.equal(healthLevel(t), "sleep", t);
+  for (const t of ["My kids fight all day over toys. What do I do?","How do I take the tablet away without a meltdown?","My son won't give back the iPad","My daughter refuses to eat vegetables","My 4-year-old won't eat dinner. How do I talk to him about it?","How do I get my picky eater to try new food?","He only eats pasta and bread","What should a 2-year-old be able to do?","How do children develop between 3 and 5?","When do kids start to share?","Is it normal for a 3-year-old to talk to himself?","My 18-month-old isn't talking much yet, what is typical?","He hits his sister while I'm putting the baby to sleep","She had a sleepover and now wants a phone","Which bedtime story helps with sharing?","چطوری تبلت رو از دست بچه بگیرم؟","بچه‌م غذا نمی‌خوره، چطوری باهاش حرف بزنم؟","بچه‌هام همیشه با هم دعوا می‌کنن","بچه سه ساله باید چه کارهایی بلد باشه؟","رشد بچه‌ها چه مرحله‌هایی داره؟","¿Cómo le quito la tablet a mi hijo?","Mi hija no quiere comer verduras","My teen is on his phone all night","He keeps getting out of his seat at dinner","My child screams every time I say no","Mon fils ne veut pas manger","我的孩子不吃饭怎么办","孩子们总是打架"]) assert.equal(healthLevel(t), null, t);
+  for (const [lang, r] of Object.entries(REPLIES)) assert.match(r.sleep, /911|۹۱۱/, lang);
+  assert.ok(!require("../public/question-library.json").some((x) => x.topic === "sleep" || healthLevel(x.q) === "sleep" && x.id !== "Q376"));
+  // the router catches what the word list doesn't
+  const fake = fakeClient({ router: routerResult({ referral: "sleep" }), answers: ["Should never be used."] });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("She is up until midnight and I'm worn out")], familyState: EMPTY });
+  assert.equal(out.reply, REPLIES.English.sleep);
 });

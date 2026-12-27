@@ -413,7 +413,6 @@
   // the exact strings the server validates against and stores as a
   // remembered topic, so the chip label and the saved fact are identical.
   var INTAKE_CONCERNS = [
-    "Bedtime & sleep",
     "Tantrums & big emotions",
     "Sibling conflict",
     "Screen time & tech",
@@ -879,7 +878,7 @@
       ? "Welcome back!" +
         (lastDate ? " We last talked on " + lastDate + "." : "") +
         " I remember a bit about your family already — feel free to keep going, or ask something new."
-      : "Hi! I'm the parenting help chatbot. Tell me what's going on, or ask about tantrums, screen time, bedtime, or sibling conflict.";
+      : "Hi! I'm the parenting help chatbot. Tell me what's going on, or ask about tantrums, screen time, mealtimes, or sibling conflict.";
     addMessage(text, "bot");
   }
 

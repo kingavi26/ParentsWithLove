@@ -110,12 +110,6 @@ const DEMO_TOPICS = {
     reply:
       "A 5-minute warning plus a consistent 'next thing' to move to (not just 'no more iPad') usually makes stopping screens much smoother than an abrupt cutoff."
   },
-  bedtime: {
-    match: /(bed|sleep|night|nap)/i,
-    label: "bedtime",
-    reply:
-      "Bedtime stalling responds well to a short, identical routine every night — predictability lowers the anxiety that drives the stalling."
-  },
   siblings: {
     match: /(sibling|brother|sister|fight|hit)/i,
     label: "sibling conflict",
@@ -203,7 +197,7 @@ const ROUTER_SCHEMA = {
       must_include_in_answer: { type: "array", items: { type: "string" } },
       must_not_assume: { type: "array", items: { type: "string" } },
       asks_why: { type: "boolean" },
-      referral: { type: "string", enum: ["none", "health", "emergency", "crisis"] },
+      referral: { type: "string", enum: ["none", "sleep", "health", "emergency", "crisis"] },
       safety_flags: { type: "array", items: { type: "string" } },
       parent_reports_failed_attempt: { type: "boolean" },
       serious_topic: { type: "boolean" },
@@ -301,8 +295,9 @@ Return:
   "crisis": thoughts of suicide, not wanting to exist, a goodbye note, or self-harm, in the child or the parent.
   "emergency": it could be dangerous right now: trouble breathing, choking, a child who can't be woken or is limp or stiff and shaking, a seizure, a head injury with sleepiness, vomiting or confusion, something poisonous or a battery, magnet or medicine swallowed, heavy bleeding, a bad burn, a severe allergic reaction.
   "health": any other question about the body, health or physical safety: a baby who hardly cries or is unusually quiet, crying that sounds like pain or can't be comforted, any pain, symptom, illness, injury, bite, skin, eye, ear or tooth problem, medicine, supplement or remedy, vaccine, feeding or caring for a baby's body, weight or diet, a possible diagnosis, therapy or treatment, a mental illness, or whether something is physically safe.
-  "none": everyday parenting, however hard: behavior, tantrums, hitting or biting other children, siblings fighting, rules, bedtime battles, a child who cries at bedtime or at night without other signs, ordinary fears and worries, shyness, friends, bullying, school, homework, screens and online safety, picky eating, potty training and bedwetting habits, chores, lying, divorce, grief, a new baby in the family, a parent's stress or guilt, and everyday parenting of a child who already has a diagnosis such as ADHD or autism (but not their symptoms, medicine or treatment).
-  If the message holds both, choose the health, emergency or crisis value. If you are truly unsure whether it is about the body or health, choose "health".
+  "sleep": any question about a child's sleep: can't fall or stay asleep, won't go to bed, bedtime battles, waking or crying at night, naps, how much sleep, nightmares, being afraid to sleep alone, sharing a bed, sleep training. Not when sleep is only mentioned in passing ("he hit his sister at bedtime", "she is tired because of homework").
+  "none": everyday parenting, however hard: behavior, tantrums, hitting or biting other children, siblings fighting, rules, ordinary daytime fears and worries, shyness, friends, bullying, school, homework, screens and online safety, picky eating, potty training and bedwetting habits, chores, lying, divorce, grief, a new baby in the family, a parent's stress or guilt, and everyday parenting of a child who already has a diagnosis such as ADHD or autism (but not their symptoms, medicine or treatment).
+  If the message holds both, choose the sleep, health, emergency or crisis value (health over sleep). If you are truly unsure whether it is about the body or health, choose "health".
 - safety_flags: anything indicating danger, self-harm, abuse, or a crisis that needs a professional/crisis-line mention, AND any message whose main question is about health: a symptom, illness, cold, fever, injury or fall, medicine or supplement, something swallowed, or a mental-health worry about the child or parent (empty array if none). A parenting question that only mentions health in passing is not flagged
 - serious_topic: true only for heavy situations that need comfort, words to say AND what to expect: a death or grief, a serious illness, injury or worrying symptom, a concern about the child's development or health, divorce or a family crisis, trauma, or anything in safety_flags. False for everyday behavior, sleep, eating, school and routine questions, however frustrating. This allows a slightly longer answer.
 - parent_reports_failed_attempt: true if the parent says something they (or a suggestion earlier in this conversation) tried didn't work
@@ -394,7 +389,7 @@ Then check substance — but weigh these against the length limit above: a good 
 - Did it avoid inventing motives, feelings, diagnoses, family rules, or requirements?
 - Did the child's age/stage actually affect the advice?
 - Are the lines for the parent to say right for the child's age? FAIL if a quoted line meant for a child under 6 (or for several children when the youngest is under 6) has any sentence longer than about 7 words, or joins ideas with a semicolon.
-- Sleep: FAIL if it suggests leaving a child to cry, not going back to a crying or scared child, "cry it out", extinction, Ferber or timed checks (a parent at breaking point stepping away for a few minutes from a baby who is safe in the crib is allowed).
+- Sleep: FAIL if it gives any advice, reason, schedule or method about a child's sleep, bedtime, naps or night waking instead of pointing to the child's doctor, or suggests leaving a child to cry (safe-sleep position for a baby, and a parent at breaking point stepping away from a baby who is safe in the crib, are allowed).
 - Did it preserve appropriate autonomy?
 - Did it maintain genuinely necessary responsibilities/boundaries?
 - Was the step it chose to take actually the right first/next step for this situation and protocol (not necessarily the whole protocol)?
