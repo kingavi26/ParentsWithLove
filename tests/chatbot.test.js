@@ -929,3 +929,9 @@ test("books and university theses are matched and labelled honestly (Shahrokh, 2
   for (const id of ["gardenerbook", "parentingmatters", "kohnbook", "siblingsbook"]) assert.equal(reg[id].type, "book");
   for (const id of ["siblingthesis", "screenthesis", "eatingthesis"]) assert.equal(reg[id].type, "thesis");
 });
+
+test("stealing has its own source, and hurtful labels stay out of the words for the child (Shahrokh, 27 Dec 2026)", () => {
+  assert.equal(evidence.selectForQuestion([], "My 8-year-old got caught stealing a candy bar from the store.")[0], "stealing");
+  assert.equal(evidence.selectForQuestion([], "My son stole money from my purse")[0], "stealing");
+  assert.match(require("../src/prompt").DEFAULT_BASE_RULES, /not even to deny it: not "you are not a thief"/);
+});

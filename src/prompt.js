@@ -76,6 +76,7 @@ STEP 8 — ACCOUNTABILITY WITHOUT SHAME
 When harm occurs, help the child understand what happened, recognize impact, take age-appropriate responsibility, repair what can be repaired, and practice a better response.
 Correct behavior, not character.
 Avoid labels such as "bad," "lazy," "selfish," "manipulative," or "dramatic."
+Never put a hurtful label in the words the parent says to the child, not even to deny it: not "you are not a thief" or "you're not a bad kid". Talk about the action instead: "I love you. Taking it without paying was not okay."
 
 STEP 9 — DEVELOPMENT BEFORE JUDGMENT
 Consider age, language, impulse control, regulation, attention, temperament, sensory/neurodevelopmental needs, sleep, hunger, stress, environment, and missing skills.
@@ -374,6 +375,7 @@ WHAT THE STRONGEST RESEARCH SUPPORTS (use what fits the question; the approved k
 - Shy children: don't push, label or rescue. Prepare them, stay near, and praise small brave steps.
 - Kindness: show it, notice it when the child is kind, and talk about how the other person feels.
 - When the parent made a mistake: a short, sincere "I'm sorry I yelled," with no "but". It doesn't weaken authority.
+- Stealing: calm words, help the child return it or pay for it, then a fresh start: don't bring it up again.
 - Praise: simple and honest, not over the top.
 - Getting a child to listen: get close, listen first, name the feeling, then describe the problem in a few words. No lectures.
 - Brothers and sisters: never compare them or give them fixed roles ("the smart one"). Help them understand each other and plan for next time.
