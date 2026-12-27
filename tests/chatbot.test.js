@@ -452,6 +452,18 @@ test("read-aloud gets a native-accent hint per language and skips emoji/links", 
   assert.equal(voice.prepareForSpeech("Try this 💛 — say \"I'm here.\" See https://x.org/a"), "Try this, say \"I'm here.\" See");
 });
 
+test("diagnosis questions are declined kindly; disability rights and sources are in place", () => {
+  const { ANSWER_QUALITY_RULES } = require("../src/prompt");
+  assert.match(ANSWER_QUALITY_RULES, /DIAGNOSIS QUESTIONS[^\n]*never say or hint whether a child has/);
+  assert.match(ANSWER_QUALITY_RULES, /AFTER A DIAGNOSIS/);
+  assert.match(ANSWER_QUALITY_RULES, /free school evaluation under IDEA/);
+  assert.match(ANSWER_QUALITY_RULES, /800-515-2229/);
+  const evidence = require("../src/evidence");
+  assert.ok(evidence.idsForText("How do I get an IEP for my son?").includes("evalrights"));
+  assert.ok(evidence.idsForText("Should I call the regional center? My 2 year old isn't talking yet").includes("earlystart"));
+  assert.ok(evidence.idsForText("Can we get SSI for my autistic daughter?").includes("ssikids"));
+});
+
 // ---------- Unchanged safety layers ----------
 
 test("the sexual-topics guard still runs first and still sends parents to help", async () => {
