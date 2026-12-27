@@ -62,6 +62,18 @@ const STUDY_RULES = [
   [/better off without (me|him|her|them)/i, ["crisis988", "suicideprev"]],
   [/(feels?|is|burning|thermometer)[^.?!]{0,30}\b(hot|10[0-5](\.\d)?)\b(?! (dog|chocolate|water|food|weather|outside))/i, ["fever"]],
   // Specific topics first, so they come before broad ones (max 3 shown).
+  // Strong studies (universities, meta-analyses; Shahrokh, 26 Dec 2026).
+  [/spank|smack|slap|physical(ly)? punish|\b(i|we|should i|can i) (hit|beat) (my|our|him|her|them)\b|hitting (my|our) (child|kids?|son|daughter)/i, ["spankmeta", "positivediscipline"]],
+  [/(tak(e|es|ing)|turn(s|ing)?|get(ting)?|giv(e|es|ing)|put(ting)?|stop(s|ping)?|end(s|ing)?|shut(ting)?)\b[^.?!]{0,30}\b(tablet|ipad|screens?|screen ?time|tv|phone|cartoons?|video ?games?)\b/i, ["screenend", "screentantrum"]],
+  [/\b(i|i'm|i am|we|we're|we are|my (husband|wife|partner)|(his|her) (dad|father|mom|mother)|parents?)\b[^.?!]{0,25}\b(on|check\w*|look\w* at|using?|use|scroll\w* on|stare\w* at) (my|our|their|his|her) (own )?phones?/i, ["parentphones"]],
+  [/(screen|tv|tablet|ipad|cartoon|video)[^.?!]{0,60}\b(language|speech|vocabulary|words|learn)|educational (show|program|app|video|tv)|watch(ing)? (tv |shows |videos )?(together|with (him|her|them|my))/i, ["screenlanguage", "media"]],
+  [/\b(father|dad|daddy|husband)('s)?\b[^.?!]{0,40}\b(involve\w*|role|important|distant|absent|not around|never (plays|helps)|doesn't (play|help)|works all|spends? (no |little )?time)/i, ["fathers", "loveways"]],
+  [/vocabulary|language development|(help|teach)\w* [^.?!]{0,25}\b(learn to talk|talk more|new words)|talk(ing)? (to|with) (my|our|a) (baby|toddler|newborn)\b(?! about)/i, ["talkturns", "serve"]],
+  [/what should (a|my) [^.?!]{0,25}\b(be able to|know|do)\b|(is|what is|what\'s) (it )?(normal|typical) (for|at) (a|my)? ?\w*[- ]?(month|year)|stages? of (growth|development)|how (do|does) (children|kids) (develop|grow)/i, ["actearly", "responsivecare"]],
+  [/first (three|3|few) years|early (years|childhood)|brain development|(help|support)\w* (my|our) (baby|toddler|infant)[^.?!]{0,25}\b(develop|learn|grow)|how (do|does) (children|kids|babies|toddlers) (develop|learn|grow)/i, ["responsivecare", "heckman", "serve"]],
+  [/micro-?manag|helicopter|over-?protect|too controlling|control(ling)? (everything|every)|(give|giving|offer|let)\w* [^.?!]{0,20}\b(choices?|decide|choose|a say)\b|do(es|ing)? everything for (him|her|them|my)/i, ["autonomymeta"]],
+  [/too strict|too soft|\bstrict(er)?\b|\bharsh|yell(ing)? at (my|our|him|her|them)|parenting style|too (lenient|permissive)|guilt[- ]?trip|\bsham(e|ing)\b/i, ["parentingstyles", "positivediscipline"]],
+  [/picky|(won'?t|doesn'?t|refuse[sd]?( to)?|not) (want to )?eat\b|only eats?|vegetables?|broccoli|new foods?|(clean|finish) (his|her|their|the) (plate|food|dinner)|force\w* [^.?!]{0,15}\beat\b/i, ["picky", "finishsoup", "repeatedtaste"]],
   // Love and feeling safe with a parent (Shahrokh, 26 Dec 2026).
   [/love (is |was )?(conditional|earned)|conditional love|(earn|deserve)s? (my|our|your|his|her|their|the) (parents'? )?love|(won't|will not|don't|stop|stopped) lov(e|ing) (you|him|her|them)\b[^.?!]{0,30}\b(if|when|unless|until)|silent treatment|(withdraw|withhold|take away)\w* (my |our )?(love|affection|hugs)|unconditional/i, ["loveconditions", "loveways"]],
   [/why (is|does|do) [^.?!]{0,30}\blove\b[^.?!]{0,20}(important|matter|need)|\blove matters?\b|how (does|will|can) (a parent's |parents'? |my |our )?love (affect|help|shape)/i, ["lovewarmth", "lovelasting", "loveways"]],
@@ -83,6 +95,7 @@ const STUDY_RULES = [
   [/separation|drop(ping)? (him|her|them) off|daycare drop|goodbyes?\b|clingy|cries when I leave|homesick/i, ["separation"]],
   [/divorc|separated parents|co-?parent|custody|\bmy ex\b|two homes/i, ["divorce"]],
   [/\bgrie(f|ving)|(?<!infant )death|\bdied\b|dying|funeral|passed away|bereave/i, ["grief"]],
+  [/\b(hit|hits|hitting|kick\w*|push\w*|bit(e|es|ing)) (his|her|their) (\w+ )?(brother|sister|sibling)/i, ["siblings", "siblingmediation"]],
   [/\b(lies|lied|liar)\b|\blying\b(?! (down|in bed|awake|on|there))|tell(s|ing)? (the )?truth|dishonest/i, ["lying"]],
   [/(?<!I'm |I am |I've been |I feel )depress|hopeless|hates? (himself|herself|myself)|sad all the time/i, ["depression"]],
   [/stutter|stammer/i, ["stuttering"]],
@@ -287,7 +300,7 @@ function idsForText(text) {
   }
   // The main topic first (Shahrokh, 27 Dec 2026).
   if (SIBLING_FIGHT.test(text) && !/without (a |any )?fight|other (kids|children)|\b(fight|argue|hit)(s|ing)? (with )?(me|us)\b/i.test(text)) {
-    for (const k of ["siblingplay", "siblings"]) {
+    for (const k of ["siblingmediation", "siblingplay", "siblings"]) {
       const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1);
       if (entry(k)) ids.unshift(k);
     }
@@ -295,8 +308,15 @@ function idsForText(text) {
   if (ids.some((k) => SCREEN_IDS.has(k)) && ids.some((k) => !SCREEN_IDS.has(k)) && !SCREEN_IS_TOPIC.test(text)) {
     ids.sort((x, y) => SCREEN_IDS.has(x) - SCREEN_IDS.has(y));
   }
+  // The study on ending screen time was about children aged 1 to 5.
+  if (ids.includes("screenend") && /\bteen\w*\b|\b([6-9]|1[0-9])[- ]?years?[- ]?old/i.test(text)) ids.splice(ids.indexOf("screenend"), 1);
+  const PICKY = ["picky", "finishsoup", "repeatedtaste"];
+  // Allergies, intolerances and starting solids aren't picky eating.
+  if (/allerg|intoleran|solid foods?|food labels?/i.test(text) && !/picky|won't eat|will only eat|only eats?|refus/i.test(text)) {
+    for (const k of PICKY) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
+  }
   // Body-image or restricting worries are not picky eating.
-  if (ids.includes("eating")) return ids.filter((k) => k !== "picky");
+  if (ids.includes("eating")) return ids.filter((k) => !PICKY.includes(k));
   return ids;
 }
 

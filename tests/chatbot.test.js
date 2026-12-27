@@ -811,3 +811,24 @@ test("first rules: safety, then unconditional love, then suggestions, then the d
   const { healthLevel } = require("../src/health-guard");
   for (const t of ["How do I show my son I love him?", "How can I help my child feel safe with me?", "چطور به بچه‌م نشون بدم دوستش دارم؟"]) assert.equal(healthLevel(t), null, t);
 });
+
+test("strong studies are matched to fights, tablets, food and growing up (Shahrokh, 26 Dec 2026)", () => {
+  const pick = (t) => evidence.selectForQuestion([], t);
+  const want = [
+    ["My 6-year-old and 8-year-old fight every day", "siblingmediation"],
+    ["My 7-year-old says the divorce is his fault and started hitting his younger brother", "siblingmediation"],
+    ["How do I take the tablet away from my 3-year-old without a fight?", "screenend"],
+    ["My 4-year-old won't eat dinner. How do I talk to him about it?", "finishsoup"],
+    ["My daughter refuses to eat vegetables", "repeatedtaste"],
+    ["How do children develop between 3 and 5?", "responsivecare"],
+    ["Is it ok to spank my son?", "spankmeta"],
+    ["Am I too strict with my daughter?", "parentingstyles"],
+    ["Their dad is never around and doesn't help", "fathers"],
+    ["I'm always on my phone when my toddler plays", "parentphones"]
+  ];
+  for (const [q, id] of want) assert.ok(pick(q).includes(id), q + " -> " + pick(q));
+  assert.equal(pick("We are getting a divorce and he started hitting his younger brother")[0], "divorce");
+  assert.ok(!pick("How do I take the phone away from my 14-year-old?").includes("screenend"));
+  assert.ok(!pick("My daughter says she is fat and won't eat").some((id) => ["picky", "finishsoup"].includes(id)));
+  assert.match(prompt.ANSWER_QUALITY_RULES, /WHAT THE STRONGEST RESEARCH SUPPORTS/);
+});
