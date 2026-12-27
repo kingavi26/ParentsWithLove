@@ -887,3 +887,13 @@ test("third set of studies, and a teen's phone shows phone sources (Shahrokh's s
   assert.equal(pick("Grandpa died. How do I tell my 5-year-old?")[0], "grief");
   assert.ok(!pick("My 3-year-old screams when I take the tablet").includes("mediarules"));
 });
+
+test("unconditional love has its own sources (Shahrokh, 26 Dec 2026)", () => {
+  const pick = (t) => evidence.selectForQuestion([], t);
+  assert.deepEqual(pick("How do I show unconditional love to my son?").slice(0, 2), ["loverogers", "loveconditionsmeta"]);
+  assert.equal(pick("My son got a bad grade. What do I say?")[0], "lovebuffer");
+  assert.equal(pick("Is it ok to use the silent treatment when he misbehaves?")[0], "loveconditions");
+  assert.ok(pick("Why is love important for a child?").includes("loverights"));
+  assert.match(prompt.FIRST_RULES, /never save extra love or hugs for good behavior/);
+  assert.ok(!pick("My daughter had a bad day").includes("lovebuffer"));
+});
