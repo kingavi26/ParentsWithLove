@@ -57,6 +57,14 @@ Open http://localhost:3000. With no API keys, the app runs in **demo mode**: cha
 - Write clear commit messages that say what changed and why.
 - After a deploy, check the live site. If a change doesn't appear, check the Deploys tab in Render.
 
+## Read-aloud voice (approved by Shahrokh, 2026-12-26 — keep as is)
+Shahrokh tuned the spoken answers by ear and asked to keep exactly this until he says otherwise:
+- `gpt-4o-mini-tts`, voice **marin** (fallbacks: shimmer, then tts-1/nova), set in `src/voice.js`.
+- The warm, motherly speaking description in `TTS_INSTRUCTIONS` (warmth first, calm, kind, conversational, clear normal volume, native accent per language).
+- Playback at **0.95x** speed with a compressor + 2.2x gain boost, in `public/landing-voice.js`.
+- Don't set `TTS_MODEL` / `TTS_VOICE` / `TTS_INSTRUCTIONS` in Render, since they would override this.
+Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (too slow).
+
 ## Environment variables (names only; values live in Render)
 `SESSION_SECRET`, `OPENAI_API_KEY`, `APP_BASE_URL`, `DB_PATH`, `NODE_ENV`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`. Optional: `INSTAGRAM_ACCESS_TOKEN`, model, voice and `TWILIO_*` settings. See `.env.example`.
 
