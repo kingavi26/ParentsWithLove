@@ -64,6 +64,15 @@ const STUDY_RULES = [
   // Specific topics first, so they come before broad ones (max 3 shown).
   // Strong studies (universities, meta-analyses; Shahrokh, 26 Dec 2026).
   [/love (is |was )?(conditional|earned)|conditional love|(earn|deserve)s? (my|our|your|his|her|their|the) (parents'? )?love|(won't|will not|don't|stop|stopped) lov(e|ing) (you|him|her|them)\b[^.?!]{0,30}\b(if|when|unless|until)|silent treatment|(withdraw|withhold|take away)\w* (my |our )?(love|affection|hugs)|unconditional/i, ["loveconditions", "loveways"]],
+  [/(my (husband|wife|partner|ex)|his (dad|father)|her (dad|father)|grand(ma|pa|parents?|mother|father)|my (mom|mother|dad|father)|(mother|father)-in-law)( and i)?\b[^.?!]{0,50}\b(disagree\w*|too (strict|soft|lenient)|undermin\w*|different rules|lets (him|her|them)|says yes|not on the same page|spoils?)\b|good cop/i, ["teamparents", "parentingstyles"]],
+  [/\b(grateful|gratitude|thankful|ungrateful|entitled|spoiled|never says? thank)/i, ["gratitudestudy", "kindnessstudy"]],
+  [/burn(ed|t)? ?-?out|(completely|so) (worn out|drained)|can'?t (do this|take it|cope) any ?more|worn out/i, ["burnoutstudy", "overwhelmed", "calmparents"]],
+  [/self-?control|can'?t wait\b|impulsive|impulse|wait (his|her|their) turn|patien(t|ce) (for|with) (his|her) turn|grabs everything/i, ["selfcontrol", "positivediscipline"]],
+  [/(cry|crying|cried|upset|sad|stressed) in front of (my|the|him|her|them)|hide (my|our) (feelings|stress|tears|sadness)|show (my|our) (feelings|emotions)/i, ["honestfeelings", "naming"]],
+  [/(in|into|time in|love) nature\b|\b(outdoors?|go outside|play outside|park every day|fresh air)\b/i, ["naturetime", "activity"]],
+  [/(do|doing) (well|better|badly|poorly) (at|in) school|(interested in|cares? about|motivat\w* (for|about)) school|\b(bad|poor|low|failing) (grades?|marks?|report card)|parent-?teacher/i, ["schoolinterest", "homeworkhelp"]],
+  [/(difficult|sensitive|intense|spirited|strong-?willed) (child|kid|boy|girl|son|daughter|toddler)|feels everything|overreacts/i, ["temperament", "sensitivekids", "difficultchild"]],
+  [/\bmaths?\b(?! homework)|learn (to count|numbers)|counting (games?|skills)/i, ["mathtalk", "guidedplay"]],
   // A teen and a phone: the phone comes before the anger (26 Dec 2026).
   [/(teen\w*|\b1[0-7][- ]?year)[^.?!]{0,80}\b(phones?|screens?|social media|tiktok|instagram|gaming|video ?games?)\b|\b(phones?|screens?|social media|tiktok|instagram)\b[^.?!]{0,60}(teen\w*|\b1[0-7][- ]?year)/i, ["media", "mediarules", "teendisclosure"]],
   [/\bi hate you\b|\bhates? me\b|you'?re (the worst|mean)|says (mean|hurtful) things/i, ["gottman", "emotioncoachtrial", "lovesecurity"]],
@@ -76,7 +85,7 @@ const STUDY_RULES = [
   [/(lose|losing|lost|no|out of) (my |all |any )?patience|(so|too|always) (tired|exhausted|stressed)|(i'?m|i am|feel) (overwhelmed|exhausted|burn(ed|t) out|stressed)|stay(ing)? calm/i, ["overwhelmed", "calmparents", "stresstimes"]],
   [/\b([1-5]|one|two|three|four|five|1[89]|2[0-9]|3[0-6])[- ]?(year|month)s?[- ]?old[^.?!]{0,60}\btantrums?\b|\btantrums?\b[^.?!]{0,40}\b(toddler|how long|every day|daily|normal)|toddler[^.?!]{0,40}\btantrums?\b/i, ["tantrum", "tantrumtime", "naming"]],
   [/(teen\w*|\b1[2-7][- ]?year)[^.?!]{0,60}\b(friends?|friendships?)\b/i, ["hsfriends", "friendsstudy", "friendsupport"]],
-  [/\bprais(e|ing)\b/i, ["dweck", "praisetoddlers"]],
+  [/\bprais(e|ing)\b/i, ["dweck", "praisetoddlers", "inflatedpraise"]],
   [/\broutines?\b|mornings?[^.?!]{0,30}\b(chaos|hard|rush\w*|late|fight|battle|stress\w*|disaster)|(get(ting)?|be) ready (for|in|on)|daily schedule/i, ["routinestudy", "buildingblocks"]],
   [/step ?-?(parent|mom|mother|dad|father|son|daughter|child|kids?|family)|blended family/i, ["stepfamily", "stepstudy"]],
   [/\b(we|just|recently) (just )?moved\b|\bmoving (to|house|home|away)|new (city|town|neighbou?rhood|country)/i, ["stress", "routinestudy"]],
@@ -99,7 +108,7 @@ const STUDY_RULES = [
   [/vocabulary|language development|(help|teach)\w* [^.?!]{0,25}\b(learn to talk|talk more|new words)|talk(ing)? (to|with) (my|our|a) (baby|toddler|newborn)\b(?! about)/i, ["talkturns", "serve"]],
   [/what should (a|my) [^.?!]{0,25}\b(be able to|know|do)\b|(is|what is|what\'s) (it )?(normal|typical) (for|at) (a|my)? ?\w*[- ]?(month|year)|stages? of (growth|development)|how (do|does) (children|kids) (develop|grow)/i, ["actearly", "responsivecare"]],
   [/first (three|3|few) years|early (years|childhood)|brain development|(help|support)\w* (my|our) (baby|toddler|infant)[^.?!]{0,25}\b(develop|learn|grow)|how (do|does) (children|kids|babies|toddlers) (develop|learn|grow)/i, ["responsivecare", "heckman", "serve"]],
-  [/micro-?manag|helicopter|over-?protect|too controlling|control(ling)? (everything|every)|(give|giving|offer|let)\w* [^.?!]{0,20}\b(choices?|decide|choose|a say)\b|do(es|ing)? everything for (him|her|them|my)/i, ["autonomymeta"]],
+  [/micro-?manag|helicopter|over-?protect|too controlling|control(ling)? (everything|every)|(give|giving|offer|let)\w* [^.?!]{0,20}\b(choices?|decide|choose|a say)\b|do(es|ing)? everything for (him|her|them|my)/i, ["autonomymeta", "overparenting"]],
   [/too strict|too soft|\bstrict(er)?\b|\bharsh|yell(ing)? at (my|our|him|her|them)|parenting style|too (lenient|permissive)|guilt[- ]?trip|\bsham(e|ing)\b/i, ["parentingstyles", "positivediscipline"]],
   [/picky|(won'?t|doesn'?t|refuse[sd]?( to)?|not) (want to )?eat\b|only eats?|vegetables?|broccoli|new foods?|(clean|finish) (his|her|their|the) (plate|food|dinner)|force\w* [^.?!]{0,15}\beat\b/i, ["picky", "finishsoup", "repeatedtaste"]],
   // Love and feeling safe with a parent (Shahrokh, 26 Dec 2026).
