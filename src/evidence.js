@@ -62,6 +62,12 @@ const STUDY_RULES = [
   [/better off without (me|him|her|them)/i, ["crisis988", "suicideprev"]],
   [/(feels?|is|burning|thermometer)[^.?!]{0,30}\b(hot|10[0-5](\.\d)?)\b(?! (dog|chocolate|water|food|weather|outside))/i, ["fever"]],
   // Specific topics first, so they come before broad ones (max 3 shown).
+  // Love and feeling safe with a parent (Shahrokh, 26 Dec 2026).
+  [/love (is |was )?(conditional|earned)|conditional love|(earn|deserve)s? (my|our|your|his|her|their|the) (parents'? )?love|(won't|will not|don't|stop|stopped) lov(e|ing) (you|him|her|them)\b[^.?!]{0,30}\b(if|when|unless|until)|silent treatment|(withdraw|withhold|take away)\w* (my |our )?(love|affection|hugs)|unconditional/i, ["loveconditions", "loveways"]],
+  [/why (is|does|do) [^.?!]{0,30}\blove\b[^.?!]{0,20}(important|matter|need)|\blove matters?\b|how (does|will|can) (a parent's |parents'? |my |our )?love (affect|help|shape)/i, ["lovewarmth", "lovelasting", "loveways"]],
+  [/(don'?t|doesn'?t|do not|didn'?t|not|never|nobody|no one) (really |even )?loves? (me|him|her|them|us)\b|(tell|telling|told|remind)\w* [^.?!]{0,25}\b(i|we) love (him|her|them)\b|(show|express)(ing)? love|parent(s'|'s|al) (love|warmth)|(feels?|feeling|felt) (un)?loved|\bunloved\b|(show|express|prove|give)\w* [^.?!]{0,25}\b(love|affection)\b|know(s)? (that )?(i|we) love|how much (i|we) love|say(ing)? ["“']?i love you|\baffection(ate)?\b|\b(hugs?|cuddl\w*)\b(?! too)/i, ["loveways", "lovewarmth"]],
+  [/feels? (more )?(safe|secure)\b(?! at school)|sense of (safety|security)|emotional(ly)? (safe\w*|secur\w*)|\battachment\b|\b(bond|bonding|closer) with (my|our|him|her|them)\b|trusts? me\b/i, ["lovesecurity", "loveways"]],
+  [/(spend|spending|have|enough|more|quality|less|much) time (with|together)|time (should|do|can) (i|we) spend with|time (with|for) (my|our|the) (kids?|children|son|daughter)|(work|working) (a lot|long hours|full[- ]time|late|two jobs|all day)|(barely|hardly|rarely) see (my|our|him|her|them)/i, ["parenttime", "loveways"]],
   [/bed-?wet|wet(s|ting)? the bed|wetting (the bed|again|at night)|enuresis|night-?time accidents/i, ["bedwetting"]],
   [/self-?harm|self-?injur|cutting (herself|himself|themselves)|cuts? (herself|himself|themselves)|hurt(s|ing)? (herself|himself|themselves) on purpose/i, ["selfharm", "crisis988"]],
   [/suicid|kill (himself|herself|myself|themselves)|wants? to die|wanting to die|end (his|her|their) life|(doesn't|does not|don't) want to (be alive|live)|not want to be alive/i, ["crisis988", "depression"]],
