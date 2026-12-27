@@ -1,4 +1,4 @@
-const { buildSystemPrompt, getActiveBaseRules, MEDICAL_SCOPE_RULES, ANSWER_QUALITY_RULES } = require("./prompt");
+const { buildSystemPrompt, getActiveBaseRules, MEDICAL_SCOPE_RULES, ANSWER_QUALITY_RULES, FIRST_RULES } = require("./prompt");
 const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-guard");
 const { healthReply, referralReply } = require("./health-guard");
 const { sourcesForHints, studiesForHints, safetyStudiesFor } = require("./research-sources");
@@ -338,8 +338,8 @@ async function generateReply(history, familyState, routerResult, failureNote, pa
     systemPrompt +=
       `\n\nINTERNAL ROUTER ANALYSIS FOR THIS MESSAGE (already determined — do not ignore it, do not repeat it back to the parent, and never mention that a "router" or analysis step exists):\n${JSON.stringify(forGenerator, null, 2)}\n\n` +
       `Use this analysis to write the reply: cover must_include_in_answer, honor must_not_assume, and follow relevant_protocol using the framework above. Use only whichever parts of the framework are relevant to this specific situation. Write in natural wording an ordinary parent can actually use — do not sound clinical, do not add assumptions the analysis doesn't support, and give concrete next steps.\n\n` +
-      `If parent_reports_failed_attempt is true, do not repeat anything in already_tried: acknowledge kindly that it didn't work, and offer a genuinely different approach or one specific adjustment with the reason. If needs_clarifying_question is true, ask clarifying_question (you may first give one short tip that's safe either way).\n\n` +
-      `COMPLETE ANSWER (required unless you are only asking the clarifying question, or safety_flags is non-empty): (a) the main step with the exact words to say and how to say them; (b) ONE short backup option in a single sentence (\"Another option is...\" or \"You could also...\"; don't start it with the same words as the closing line); (c) when the child did something hurtful or upsetting, how to gently talk it through LATER, once calm (\"Later, when she's calm: 'What happened?'\"), in a few words; (d) end with one short line inviting the parent back (\"If it doesn't help, tell me what happened and we'll try something else.\"), written in the parent's language. Keep each of these to one short sentence so the whole reply fits the length limit.\n\n` +
+      `If parent_reports_failed_attempt is true, do not repeat anything in already_tried: acknowledge kindly that it didn't work, and offer a genuinely different approach or one specific adjustment with the reason, and add in a few words that if it still isn't getting better, it is time to talk with the child's doctor. If needs_clarifying_question is true, ask clarifying_question (you may first give one short tip that's safe either way).\n\n` +
+      `COMPLETE ANSWER (required unless you are only asking the clarifying question, or safety_flags is non-empty): (a) the main step with the exact words to say and how to say them; (b) ONE short backup option in a single sentence (\"Another option is...\" or \"You could also...\"; don't start it with the same words as the closing line); (c) when the child did something hurtful or upsetting, how to gently talk it through LATER, once calm (\"Later, when she's calm: 'What happened?'\"), in a few words; (d) end with one short line inviting the parent back (\"If it doesn't help, tell me what happened, or talk with your child's doctor.\"), written in the parent's language. Keep each of these to one short sentence so the whole reply fits the length limit.\n\n` +
       (routerResult.asks_why
         ? `THE PARENT IS ASKING WHY (this answer is about understanding the child, so it replaces the COMPLETE ANSWER order above): (a) one warm line, then the 2 or 3 likeliest feelings or needs behind it, taken from this child's age and situation, most likely first, each with a few words on what in the situation points to it; (b) always as a guess, never a fact: "he may feel...", "it's possible that...", and say once, plainly, that these are guesses, not facts, that nobody can know for sure, and that the parent knows this child best; no percentages; if something worries the parent or it goes on, add in a few words to call the child's doctor; (c) if the age isn't known, say how the guess changes for a younger and an older child; (d) one gentle way to find out: what to watch for, or a short question to ask the child when calm; (e) one small thing to do that fits the likeliest reason, with the exact words; (f) end with one short line asking which of these sounds like their child.\n\n`
         : "") +
@@ -367,6 +367,8 @@ Compare the parent's original message, the router analysis, and the proposed ans
 
 PWL7 MASTER FRAMEWORK:
 """
+${FIRST_RULES}
+
 ${getActiveBaseRules()}
 
 ${MEDICAL_SCOPE_RULES}
@@ -401,8 +403,9 @@ Then check substance — but weigh these against the length limit above: a good 
 - If safety_flags is non-empty: did the answer appropriately encourage contacting a professional or crisis resource rather than trying to resolve it alone? FAIL if it gives home care, a remedy, waiting advice, reassurance that it is probably fine, or a medical opinion, or if a possible emergency does not start with calling 911 or going to the emergency room now.
 - Did it invent any detail about the child or family that the parent didn't give (age, gender, diagnosis, history, what was tried)? FAIL if so.
 - Did it present a guess about the child's feelings, motives or a condition as fact rather than as a possibility? FAIL if so.
-- If parent_reports_failed_attempt is true: did it avoid simply repeating what's in already_tried, and offer a different approach or a specific, explained adjustment? FAIL if it repeats a failed suggestion unchanged.
+- If parent_reports_failed_attempt is true: did it avoid simply repeating what's in already_tried, and offer a different approach or a specific, explained adjustment? And does it say to talk with the child's doctor if it still isn't getting better? FAIL if it repeats a failed suggestion unchanged or leaves the doctor out.
 - If needs_clarifying_question is true: did it either ask the clarifying question or clearly cover the cases? 
+- LOVE: FAIL if it makes love, affection, hugs or kindness depend on behavior, suggests withdrawing them or the silent treatment, shames the child, makes the parent feel guilty about time away, or tells a parent they don't need a doctor. Don't FAIL it only because it doesn't use the word "love".
 - Did it promise results ("this will work", "guaranteed")? FAIL if so.
 - Did it include any citation, study name, author, year, statistic, journal or web link, or say "a study found"? FAIL if so (verified references are attached by the app, never written in the reply).
 

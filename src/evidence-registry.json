@@ -3203,7 +3203,8 @@
       "verified_on": "2026-12-26",
       "passages": [
         "A child with low self-esteem may avoid challenges without trying, quit at the first frustration, or cheat or lie when afraid of losing.",
-        "Other signs include acting babyish, becoming bossy or inflexible, making excuses, falling grades and withdrawing from friends."
+        "Other signs include acting babyish, becoming bossy or inflexible, making excuses, falling grades and withdrawing from friends.",
+        "Tell your child you love them with no conditions. Children need to hear the words \"I love you,\" not only see it in what you do."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -3235,6 +3236,108 @@
         "Sports can improve concentration, reduce anxiety and boost confidence, but can also bring stress.",
         "Help a child build self-esteem that includes, but isn't based only on, their performance as an athlete."
       ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "loveways": {
+      "title": "14 Ways to Show Your Child Love: Valentine's Day & Every Day",
+      "short": "American Academy of Pediatrics: ways to show your child love (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "published": "Updated February 11, 2026",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/family-life/family-dynamics/Pages/14-Ways-to-Show-Your-Child-Love.aspx",
+      "summary": "Everyday ways to show love: cuddles, one-on-one time without devices, calm and loving discipline, saying sorry, and saying \"I love you\" often.",
+      "passages": [
+        "Hugs and cuddles help children feel safe and loved.",
+        "When a child acts out, stay calm and offer affection first. Talk about what happened later.",
+        "Discipline can be loving: clear, steady rules, praise for good behavior and calm consequences, never violence.",
+        "Set aside regular one-on-one time with each child, with phones and other devices put away.",
+        "If you react harshly, say sorry. Forgive yourself too, and show your child how to forgive.",
+        "Say \"I love you\" often, at any age, and make time to talk every day."
+      ],
+      "verified_on": "2026-12-26",
+      "passages_checked_on": "2026-12-26"
+    },
+    "lovewarmth": {
+      "title": "Perceived Parental Warmth, and Children's Psychological Adjustment, and Personality Dispositions: A Meta-analysis",
+      "short": "Parental warmth and children's well-being: 30 studies in 16 countries (Khaleque, 2013)",
+      "organization": "Journal of Child and Family Studies",
+      "authors": "Khaleque A.",
+      "published": "2013",
+      "publication": "Journal of Child and Family Studies, 22(2), 297-306",
+      "type": "research",
+      "url": "https://doi.org/10.1007/s10826-012-9579-z",
+      "summary": "Puts together 30 studies of 12,087 children in 16 countries: children who feel their parents' warmth tend to be better adjusted. It shows a link, not proof of cause.",
+      "passages": [
+        "Across many countries and cultures, children who feel warmth from their parents tend to have better self-esteem, steadier feelings and more independence.",
+        "Children who feel more warmth from their parents also tend to be less hostile and aggressive."
+      ],
+      "verified_on": "2026-12-26",
+      "passages_checked_on": "2026-12-26"
+    },
+    "lovelasting": {
+      "title": "Parental Warmth and Flourishing in Mid-life",
+      "short": "Parents' warmth in childhood and well-being in adult life (Chen, Kubzansky & VanderWeele, 2019)",
+      "organization": "Harvard University researchers",
+      "authors": "Chen Y, Kubzansky LD, VanderWeele TJ.",
+      "published": "2019",
+      "publication": "Social Science & Medicine, 220, 65-72",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6309475/",
+      "summary": "In 3,929 US adults, those who remembered warmer parents reported better well-being years later. It relies on memory and shows a link, not proof of cause.",
+      "passages": [
+        "Adults who remember their parents as warm and loving tend to report better well-being in mid-life. This is a link, not a promise about any one child."
+      ],
+      "verified_on": "2026-12-26",
+      "passages_checked_on": "2026-12-26"
+    },
+    "loveconditions": {
+      "title": "The Emotional Costs of Parents' Conditional Regard: A Self-Determination Theory Analysis",
+      "short": "When love seems to depend on behavior (Assor, Roth & Deci, 2004)",
+      "organization": "Journal of Personality",
+      "authors": "Assor A, Roth G, Deci EL.",
+      "published": "2004",
+      "publication": "Journal of Personality, 72(1), 47-88",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14686884/",
+      "summary": "College students who felt their parents' affection depended on what they did were more likely to have shaky self-esteem and resent their parents. It shows a link, not proof of cause.",
+      "passages": [
+        "When affection seems to depend on doing well or behaving, a child may do what is asked, but at an emotional cost.",
+        "Young people who felt their parents' love had conditions were more likely to have self-esteem that goes up and down and to resent their parents."
+      ],
+      "verified_on": "2026-12-26",
+      "passages_checked_on": "2026-12-26"
+    },
+    "lovesecurity": {
+      "title": "Contributions of Attachment Theory and Research: A Framework for Future Research, Translation, and Policy",
+      "short": "Feeling safe with a parent: a review of attachment research (Cassidy, Jones & Shaver, 2013)",
+      "organization": "Development and Psychopathology",
+      "authors": "Cassidy J, Jones JD, Shaver PR.",
+      "published": "2013",
+      "publication": "Development and Psychopathology, 25, 1415-1434",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4085672/",
+      "summary": "A review of how a child uses a parent as a safe place to explore from and come back to. Parents' care is one influence among several.",
+      "passages": [
+        "A child uses a trusted parent as a safe place: to explore from, and to come back to when upset.",
+        "Knowing that a parent will respond kindly when needed gives a child the confidence to explore.",
+        "How a parent responds when the child is upset seems to matter most for feeling secure."
+      ],
+      "verified_on": "2026-12-26",
+      "passages_checked_on": "2026-12-26"
+    },
+    "parenttime": {
+      "title": "Time with Parents is Key for Adolescents, Study Suggests",
+      "short": "National Institutes of Health: time with parents (2015)",
+      "organization": "National Institute of Child Health and Human Development (NIH)",
+      "published": "April 27, 2015",
+      "type": "research",
+      "url": "https://www.nichd.nih.gov/newsroom/releases/042715-time-with-parents",
+      "summary": "A US study: for ages 3 to 11 the number of hours with the mother was not linked to how children did; for teens, time doing things together was. It did not measure the quality of time.",
+      "passages": [
+        "For children aged 3 to 11, the total number of hours with their mother was not clearly linked to their behavior, feelings or schoolwork. The study did not measure the quality of the time.",
+        "For teens, more time doing things together with their parents was linked to fewer behavior problems and less substance use."
+      ],
+      "verified_on": "2026-12-26",
       "passages_checked_on": "2026-12-26"
     }
   }

@@ -794,3 +794,20 @@ test("children's sleep goes to the doctor; fights, tablets, food and growing up 
   const out = await engine.getReply({ history: [user("She is up until midnight and I'm worn out")], familyState: EMPTY });
   assert.equal(out.reply, REPLIES.English.sleep);
 });
+
+test("first rules: safety, then unconditional love, then suggestions, then the doctor (Shahrokh, 26 Dec 2026)", async () => {
+  const p = prompt.buildSystemPrompt({ children: [], topics: [], notes: [] });
+  const at = ["SAFETY FIRST", "UNCONDITIONAL LOVE", "THE CHILD FEELS SAFE WITH THE PARENT", "SUGGESTIONS, NOT PROMISES", "IF IT DOESN'T HELP, THE DOCTOR"].map((x) => p.indexOf(x));
+  assert.ok(at[0] >= 0 && at[0] < 200);
+  assert.deepEqual(at, [...at].sort((a, b) => a - b));
+  const pick = (t) => evidence.selectForQuestion([], t);
+  assert.equal(pick("How do I show my son I love him?")[0], "loveways");
+  assert.equal(pick("My daughter says I don't love her")[0], "loveways");
+  assert.equal(pick("Is it ok to use the silent treatment when he misbehaves?")[0], "loveconditions");
+  assert.equal(pick("How can I help my child feel safe with me?")[0], "lovesecurity");
+  assert.equal(pick("I work long hours and barely see my kids")[0], "parenttime");
+  const love = ["loveways", "lovewarmth", "lovelasting", "loveconditions", "lovesecurity", "parenttime"];
+  for (const t of ["My son loves pizza and won't eat vegetables", "My kids fight over toys", "She would love to have a phone", "He loves his tablet and screams when I take it", "How do I potty train my son?"]) assert.ok(!pick(t).some((id) => love.includes(id)), t);
+  const { healthLevel } = require("../src/health-guard");
+  for (const t of ["How do I show my son I love him?", "How can I help my child feel safe with me?", "چطور به بچه‌م نشون بدم دوستش دارم؟"]) assert.equal(healthLevel(t), null, t);
+});
