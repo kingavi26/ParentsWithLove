@@ -78,7 +78,7 @@
         return new Promise(function (resolve) {
           var url = URL.createObjectURL(blob);
           var a = new Audio(url);
-          try { a.preservesPitch = true; a.playbackRate = 1; } catch (e) {}
+          try { a.preservesPitch = true; a.playbackRate = 0.95; } catch (e) {}
           audio = a;
           var done = function () { URL.revokeObjectURL(url); if (audio === a) stopAudio(); resolve(); };
           a.addEventListener("ended", done);
@@ -254,7 +254,7 @@
         var url = URL.createObjectURL(blob);
         var a = new Audio(url);
         // A little slower, so it sounds calm, not rushed (Shahrokh, 26 Dec).
-        try { a.preservesPitch = true; a.playbackRate = 1; } catch (e) {}
+        try { a.preservesPitch = true; a.playbackRate = 0.95; } catch (e) {}
         audio = a;
         var done = function () { URL.revokeObjectURL(url); if (audio === a) { audio = null; if (!mode && bar) bar.hidden = true; } };
         a.addEventListener("ended", done);
