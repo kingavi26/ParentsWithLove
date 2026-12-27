@@ -155,14 +155,14 @@ const NOT_HEALTH = [
 
 function normalize(text) {
   return String(text || "")
-    .replace(/^\(Please reply in [^)]+\.\)\s*/, "")
+    .replace(/^\(Please reply in [^().]+(?:\([^()]*\))?\.\)\s*/, "")
     .replace(/[’‘]/g, "'").replace(/\u200c/g, " ").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\s+/g, " ");
 }
 
 /** "crisis" | "emergency" | "health" | "special" | "sleep" | null */
 function healthLevel(text) {
   // Arabic words are listed with Arabic letters, so test both spellings.
-  const raw = String(text || "").replace(/^\(Please reply in [^)]+\.\)\s*/, "").replace(/[’‘]/g, "'");
+  const raw = String(text || "").replace(/^\(Please reply in [^().]+(?:\([^()]*\))?\.\)\s*/, "").replace(/[’‘]/g, "'");
   let t = normalize(text);
   for (const r of NOT_HEALTH) t = t.replace(r, " ");
   const has = (r) => r.test(t) || (/[يك]/.test(raw) && r.test(raw));
@@ -255,7 +255,7 @@ const REPLIES = {
 function replyLanguage(text) {
   const m = String(text || "").match(/^\(Please reply in ([^)]+(?:\([^)]*\))?)\.\)/);
   if (m && REPLIES[m[1]]) return m[1];
-  const t = String(text || "").replace(/^\(Please reply in [^)]+\.\)\s*/, "");
+  const t = String(text || "").replace(/^\(Please reply in [^().]+(?:\([^()]*\))?\.\)\s*/, "");
   if (/[پچژگ\u06cc\u06a9]/.test(t)) return "Persian (Farsi)";
   if (/[\u0600-\u06ff]/.test(t)) return /ة|ال|أ|إ|ى/.test(t) ? "Arabic" : "Persian (Farsi)";
   if (/[\u4e00-\u9fff]/.test(t)) return "Simplified Chinese";

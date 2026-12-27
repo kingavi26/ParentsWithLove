@@ -1,6 +1,6 @@
 const { buildSystemPrompt, getActiveBaseRules, MEDICAL_SCOPE_RULES, ANSWER_QUALITY_RULES, FIRST_RULES } = require("./prompt");
 const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-guard");
-const { healthReply, referralReply, SPECIAL_NEEDS_ON_HOLD } = require("./health-guard");
+const { healthReply, healthLevel, referralReply, SPECIAL_NEEDS_ON_HOLD } = require("./health-guard");
 const { sourcesForHints, studiesForHints, safetyStudiesFor } = require("./research-sources");
 const evidence = require("./evidence");
 
@@ -197,6 +197,7 @@ const ROUTER_SCHEMA = {
       must_include_in_answer: { type: "array", items: { type: "string" } },
       must_not_assume: { type: "array", items: { type: "string" } },
       asks_why: { type: "boolean" },
+      question_in_english: { type: "string" },
       referral: { type: "string", enum: ["none", "sleep", "special", "health", "emergency", "crisis"] },
       safety_flags: { type: "array", items: { type: "string" } },
       parent_reports_failed_attempt: { type: "boolean" },
@@ -239,6 +240,7 @@ const ROUTER_SCHEMA = {
       "must_include_in_answer",
       "must_not_assume",
       "asks_why",
+      "question_in_english",
       "referral",
       "safety_flags",
       "parent_reports_failed_attempt",
@@ -291,6 +293,7 @@ Return:
 - must_include_in_answer: AT MOST the 2 most important things the final answer must cover right now, ranked by priority — not a complete list of everything that could be said. The reply this feeds has a hard length limit, so a long checklist here directly causes an overlong, essay-like reply. Anything else worth addressing is a follow-up message's job, not this one's.
 - must_not_assume: assumptions the final answer must NOT make (e.g. "equal blame", "older child guilty", a diagnosis, a motive)
 - asks_why: true if the parent wants to understand the reason: "why does she...", "what is he feeling / thinking", "what is going on with him", "help me understand my child", or a short "why?" about the last answer. When true, make possible_explanations 2 to 4 likely feelings or needs, most likely first, each fitted to this child's age and to what the parent described.
+- question_in_english: the parent's latest message in plain, faithful English, whatever language it is in: every detail kept (ages, who, what happened, symptoms), nothing added or softened. If it is already in English, copy it. For a short follow-up ("it didn't work"), add in a few words what it refers to. Leave out names.
 - referral: does this message need a doctor or emergency help instead of parenting advice? This app answers parenting questions only, so judge by what the parent describes, in any language, even if they don't use a medical word:
   "crisis": thoughts of suicide, not wanting to exist, a goodbye note, or self-harm, in the child or the parent.
   "emergency": it could be dangerous right now: trouble breathing, choking, a child who can't be woken or is limp or stiff and shaking, a seizure, a head injury with sleepiness, vomiting or confusion, something poisonous or a battery, magnet or medicine swallowed, heavy bleeding, a bad burn, a severe allergic reaction.
@@ -441,6 +444,18 @@ function trimToLastSentence(text) {
   return m && m[0].length > t.length * 0.5 ? m[0].trim() : t;
 }
 
+// Was the question already in English? Then its own words are used, not the
+// router's copy. Judged by shared words, since "Mes enfants se disputent" has
+// no special letters.
+function sameWords(original, english) {
+  const w = (t) => new Set(String(t).toLowerCase().match(/[\p{L}\p{M}]{2,}/gu) || []);
+  const a = w(original), b = w(english);
+  if (!a.size || !b.size) return !b.size;
+  let n = 0;
+  for (const x of a) if (b.has(x)) n++;
+  return n / a.size >= 0.5;
+}
+
 async function realReply(history, familyState) {
   let routerResult = null;
   try {
@@ -462,7 +477,11 @@ async function realReply(history, familyState) {
   // health problem, so the router also judges the meaning. Either way the
   // parent gets the same fixed doctor / 911 / 988 reply; the answer-writing
   // AI is never asked, and nothing is stored about the family.
-  const referral = referralReply(routerResult.referral, history[history.length - 1].content);
+  // The word list is strongest in English, so it also reads the translation.
+  const english = String(routerResult.question_in_english || "").trim();
+  const inEnglish = sameWords(evidence.stripLangPrefix(String(history[history.length - 1].content || "")), english);
+  const named = routerResult.referral && routerResult.referral !== "none" ? routerResult.referral : !inEnglish && english ? healthLevel(english) : null;
+  const referral = referralReply(named, history[history.length - 1].content);
   if (referral) {
     return { reply: referral, extracted: { children: [], topics: [], notes: [] }, sources: [], studies: [], kind: "health" };
   }
@@ -470,12 +489,15 @@ async function realReply(history, familyState) {
   const routerHints = [routerResult.primary_situation, ...(routerResult.secondary_situations || []), routerResult.relevant_protocol];
   const safetyFlagged = Array.isArray(routerResult.safety_flags) && routerResult.safety_flags.length > 0;
   const lastUserText = evidence.stripLangPrefix(String(history[history.length - 1].content || ""));
+  // The sources are in English, so they are looked up with the question in
+  // English; the answer is still written in the parent's own language.
+  const lookupText = !inEnglish && english ? english : lastUserText;
   // Evidence for this question: sources chosen by the checked topic rules
   // from the question and the router's topic labels, then their key points.
   let passages = [];
   if (EVIDENCE_GROUNDING && !safetyFlagged) {
-    const ids = evidence.selectForQuestion(routerHints, lastUserText, routerResult.child_age_or_stage);
-    passages = evidence.passagesFor(ids, lastUserText);
+    const ids = evidence.selectForQuestion(routerHints, lookupText, routerResult.child_age_or_stage);
+    passages = evidence.passagesFor(ids, lookupText);
   }
 
   let reply = await generateReply(history, familyState, routerResult, null, passages);
@@ -582,7 +604,7 @@ async function realReply(history, familyState) {
   let studies;
   // Safety answers: only official safety pages that match the question
   // (e.g. AAP safe sleep for a newborn on her tummy), never strategy pages.
-  if (hasSafetyFlags) studies = safetyStudiesFor(routerHints, lastUserText);
+  if (hasSafetyFlags) studies = safetyStudiesFor(routerHints, lookupText);
   else if (support && support.supported.length) {
     // Grounded: only sources the answer agrees with, each with the key point.
     const seen = new Set();
@@ -600,7 +622,7 @@ async function realReply(history, familyState) {
     // general guidance, shown honestly with no sources.
     studies = [];
   } else {
-    studies = studiesForHints(routerHints, reply);
+    studies = studiesForHints(inEnglish || !english ? routerHints : [...routerHints, english], reply);
   }
 
   // A checked source fits: name its organisation only, not the general list

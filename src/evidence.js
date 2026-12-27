@@ -539,11 +539,11 @@ const SHORT_SOURCE_WORD = /(\b(sources?|references?|citations?|evidence|research
 const SOURCE_REQUEST_PATTERNS = BACK_REFERENCE_PATTERNS;
 
 function stripLangPrefix(text) {
-  return String(text || "").replace(/^\(Please reply in [^)]+\.\)\s*/, "");
+  return String(text || "").replace(/^\(Please reply in [^().]+(?:\([^()]*\))?\.\)\s*/, "");
 }
 
 function languageOf(text) {
-  const m = String(text || "").match(/^\(Please reply in ([^)]+)\.\)/);
+  const m = String(text || "").match(/^\(Please reply in ([^().]+(?:\([^()]*\))?)\.\)/);
   return m ? m[1] : "English";
 }
 
