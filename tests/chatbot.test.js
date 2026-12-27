@@ -992,3 +992,11 @@ test("playing with a child has its own sources (Shahrokh, 27 Dec 2026)", () => {
     assert.equal(pick(q)[0], id, q + " -> " + pick(q));
   for (const q of ["My son plays with his food", "My daughter won't play with her brother", "My kids fight over toys", "My son plays with matches"]) assert.ok(!pick(q).includes("playtrial"), q + " -> " + pick(q));
 });
+
+test("losing at chess offers key points an answer can really use (Shahrokh's screenshot, 27 Dec 2026)", () => {
+  const q = "My 6-year-old wants to learn chess but gets upset when he loses. How do I keep him interested?";
+  const ids = evidence.selectForQuestion([], q);
+  assert.equal(ids.join(), "chessjoy,gottman,hobbypassion");
+  const points = evidence.passagesFor(ids, q).map((p) => p.text).join(" ");
+  for (const re of [/Keep chess fun/, /name|feeling/i, /Give the child a say/]) assert.match(points, re);
+});
