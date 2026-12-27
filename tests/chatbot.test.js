@@ -278,14 +278,28 @@ test("references shown match what the answer actually talks about", async () => 
   for (const s of out.studies) assert.ok(s.id && s.title && s.url);
 });
 
-test("no references are shown when there's a safety concern", async () => {
+test("a safety concern shows only official safety pages (crisis line), never strategy or research pages", async () => {
+  const { SAFETY_SOURCE_IDS } = require("../src/research-sources");
   const fake = fakeClient({
     router: routerResult({ safety_flags: ["child talks about hurting himself"] }),
     answers: ["Please call 988 or your doctor today. You don't have to handle this alone."]
   });
   engine.__setClientForTests(fake);
   const out = await engine.getReply({ history: [user("my son says he wants to die")], familyState: EMPTY });
-  assert.equal(out.studies.length, 0);
+  assert.ok(out.studies.length <= 2);
+  assert.ok(out.studies.every((s) => SAFETY_SOURCE_IDS.has(s.id)), out.studies.map((s) => s.id).join());
+  assert.ok(out.studies.some((s) => s.id === "crisis988"));
+});
+
+test("a safety-flagged newborn tummy-sleep question shows the AAP safe sleep guideline", async () => {
+  const fake = fakeClient({
+    router: routerResult({ safety_flags: ["infant unsafe sleep position"] }),
+    answers: ["Tummy sleeping is unsafe for a 3-week-old; place her on her back. If it doesn't help, tell me."]
+  });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("My 3-week-old only sleeps well on her tummy and my mother says it's fine. Is it really that dangerous?")], familyState: EMPTY });
+  assert.deepEqual(out.studies.map((s) => s.id), ["safesleep"]);
+  assert.equal(out.studies[0].levelLabel, "Clinical guideline");
 });
 
 // ---------- Instructions and follow-ups ----------
@@ -594,7 +608,8 @@ test("grounding on: a crisis (safety-flagged) answer gets no evidence block and 
   engine.__setGroundingForTests(false);
   const gen = fake.calls.find((c) => !c.response_format);
   assert.doesNotMatch(gen.messages[0].content, /CHECKED EVIDENCE/);
-  assert.equal(out.studies.length, 0);
+  const { SAFETY_SOURCE_IDS } = require("../src/research-sources");
+  assert.ok(out.studies.every((s) => SAFETY_SOURCE_IDS.has(s.id) && !s.supported));
 });
 
 test("hard questions: newborn tummy sleep gets safe sleep first; vaccine myth gets no autism therapy source", () => {
