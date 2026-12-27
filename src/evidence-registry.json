@@ -14,7 +14,7 @@
       "verified_on": "2026-12-24",
       "passages": [
         "Recommended sleep per 24 hours, naps included: infants 4-12 months 12-16 hours, toddlers 1-2 years 11-14, preschoolers 3-5 years 10-13, school-age children 6-12 years 9-12, teens 13-18 years 8-10.",
-        "Regularly getting the recommended amount of sleep is linked to better attention, behavior, learning, memory, emotional regulation and physical and mental health.",
+        "Children who regularly get enough sleep tend to pay attention, behave, learn and remember better, handle their feelings better, and have better physical and mental health.",
         "Regularly sleeping too little is linked to attention, behavior and learning problems and higher risks of accidents, obesity and depression; in teens it is also linked to self-harm and suicidal thoughts.",
         "Parents worried that a child sleeps too little or too much should ask a healthcare provider to check for a sleep disorder."
       ],
@@ -32,8 +32,8 @@
       "summary": "A review of 52 studies; behavioral approaches to bedtime problems and night waking were effective in almost all of them (94%), with lasting improvements.",
       "verified_on": "2026-12-24",
       "passages": [
-        "A review of 52 studies found behavioral treatments for bedtime problems and night waking in young children work in most studies, with over 80% of children improving for 3 to 6 months.",
-        "The strongest evidence supports extinction approaches and preventive parent education, with support also for graduated extinction, positive bedtime routines and bedtime fading."
+        "A review of 52 studies found that changing bedtime habits helps with bedtime problems and night waking in young children. Over 80% of children improved, and it lasted 3 to 6 months.",
+        "The strongest evidence is for teaching parents about sleep early, and for letting a child settle without going back in after bedtime. There is also support for waiting a little longer before each check, a calm bedtime routine, and starting with a later bedtime that slowly moves earlier."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -83,7 +83,7 @@
       "verified_on": "2026-12-24",
       "passages": [
         "John Gottman's research suggests it is not enough to be warm and loving; parents also need to emotion-coach their children.",
-        "The first step of emotion coaching is to label and validate the feeling the child is having."
+        "The first step of emotion coaching is to name the feeling your child is having and show that you understand it."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -97,7 +97,7 @@
       "summary": "Stay calm yourself first, then help a young child name the feeling, offer simple choices, and praise them for using words.",
       "verified_on": "2026-12-24",
       "passages": [
-        "Big feelings and tantrums are normal in toddlerhood because young children are still building language and impulse control.",
+        "Big feelings and tantrums are normal in toddlers because they are still learning to talk and to stop themselves.",
         "Staying calm yourself is one of the most useful things a parent can do, and a short break to settle down before re-engaging is fine.",
         "Help the child name the feeling, offer simple choices, and praise using words instead of tantrums or aggression; a calming routine such as a calm-down corner can help.",
         "Expect setbacks: learning to manage emotions takes consistency and time."
@@ -116,8 +116,8 @@
       "summary": "A brain-imaging study in adults: putting a feeling into words reduced activity in the brain's alarm system (the amygdala); using this to support naming feelings with children is a reasonable extrapolation, not a direct finding in children.",
       "verified_on": "2026-12-24",
       "passages": [
-        "In a brain-imaging study, putting feelings into words (affect labeling) reduced the brain's alarm response (amygdala activity) to upsetting images.",
-        "Naming a feeling increased activity in a brain area involved in regulating emotion, which was linked to the calmer alarm response."
+        "In a brain-scan study, putting feelings into words calmed the part of the brain that sounds the alarm when people see upsetting pictures.",
+        "Naming a feeling also made a part of the brain that helps control emotions more active, and this went along with the calmer alarm response."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -212,8 +212,8 @@
       "summary": "Describes play-based, child-led approaches for autistic children that combine behavioral and developmental science.",
       "verified_on": "2026-12-24",
       "passages": [
-        "Naturalistic Developmental Behavioral Interventions for autistic children combine behavioral science with developmental science, take place in everyday settings, share control between child and adult, and use natural rewards.",
-        "They build age-appropriate skills and the foundational abilities those skills depend on, through play and the child's interests."
+        "Some programs for autistic children teach through everyday life and play. The child and the adult share the lead, and the reward is part of the activity itself. They are called Naturalistic Developmental Behavioral Interventions.",
+        "Through play and the child's own interests, these programs build skills that fit the child's age, and the basic abilities behind them."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -244,8 +244,8 @@
       "summary": "Back-and-forth exchanges where adults respond to a young child's cues help build the child's developing brain.",
       "verified_on": "2026-12-24",
       "passages": [
-        "Simple back-and-forth serve-and-return interactions between adults and young children help build strong connections in the developing brain.",
-        "These interactions can start before babies can talk, and sensitive, responsive caregiving is linked to brain function and structure."
+        "Simple back-and-forth moments help build strong connections in a young child's brain: the child makes a sound, look or gesture, and the adult answers.",
+        "This can start before babies can talk. Warm care that answers a child's signals is linked to how the brain grows and works."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -310,7 +310,7 @@
       "summary": "The AAP's 2026 recommendations for families, schools, industry and policymakers on children's digital media, including child-centred design and safety settings on by default.",
       "verified_on": "2026-12-24",
       "passages": [
-        "Families can make a family media plan, model healthy device habits and use the AAP's 5 Cs of Media Use.",
+        "Families can make a family media plan, show healthy device habits themselves, and use the AAP's '5 Cs' guide to media.",
         "Set screen-free times and places, such as in the car, at dinner or on weekends.",
         "Parents concerned about a child's media use can talk with their pediatrician."
       ],
@@ -327,7 +327,7 @@
       "verified_on": "2026-12-24",
       "passages": [
         "Children with anxiety may seem irritable or angry, have trouble sleeping, or complain of headaches or stomach aches.",
-        "Parents can unintentionally keep anxiety going by accommodating a child's fears, such as sleeping with a child who has separation anxiety, which stops the child learning to cope.",
+        "Parents can keep a child's anxiety going without meaning to, by changing things to avoid the fear, such as sleeping next to a child who is afraid to be apart. The child then doesn't learn to cope.",
         "In a study of 124 children aged 7 to 14, a parent-focused program called SPACE reduced anxiety about as much as standard therapy (CBT), and parents' stress dropped too."
       ],
       "passages_checked_on": "2026-12-26"
@@ -344,8 +344,8 @@
       "summary": "In experiments, children praised for intelligence, compared with those praised for effort, persisted less, enjoyed tasks less and did worse after a setback; later reviews found that growth-mindset programs have modest effects in the real world.",
       "verified_on": "2026-12-24",
       "passages": [
-        "In studies with fifth graders, children praised for intelligence ('you must be smart') later showed less persistence, less enjoyment and worse performance after failure than children praised for effort.",
-        "Children praised for intelligence tended to see intelligence as fixed, while those praised for hard work saw it as something that can improve."
+        "In studies with fifth graders, children praised for being smart ('you must be smart') later gave up sooner, enjoyed the work less and did worse after failing than children praised for effort.",
+        "Children praised for being smart tended to think you can't change how smart you are. Children praised for hard work saw it as something that can grow."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -377,7 +377,7 @@
       "verified_on": "2026-12-24",
       "passages": [
         "A developmental disability is suspected when a child lags far behind, fails to reach developmental milestones, or loses a skill they had.",
-        "Support is available through early intervention, IEPs and 504 plans."
+        "Support is available through early intervention (birth to age 3), special education plans (IEPs) and school support plans (504 plans)."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -682,7 +682,7 @@
       "verified_on": "2026-12-24",
       "passages": [
         "Before the baby arrives, talk with the older child about the baby and read books about newborns and siblings together.",
-        "After the birth, set aside one-on-one time for the older child, give them a small role, and expect some regression.",
+        "After the birth, set aside one-on-one time for the older child and give them a small job. Expect them to act younger for a while.",
         "If possible, finish big changes like toilet training or moving from crib to bed before the baby comes.",
         "Accept help from your partner, relatives and friends and make time to look after yourself."
       ],
@@ -717,8 +717,8 @@
       "passages": [
         "Parents can request a school evaluation at any time, and teachers or other school staff can also recommend one.",
         "The school must respond within a time frame set by the state and explain in writing why it accepted or denied the request.",
-        "In most cases the school needs the parent's written, informed consent before evaluating, and consent can be withdrawn.",
-        "Parents are part of the IEP team, get a free copy of the evaluation report, and can request an independent educational evaluation, at the school's expense, if they disagree with the results."
+        "In most cases the school needs your written permission before it tests your child, and you can take that permission back.",
+        "Parents are part of the team that writes the school plan (IEP) and get a free copy of the evaluation report. If you disagree with the results, you can ask for an outside evaluation at the school's expense."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -733,7 +733,7 @@
       "verified_on": "2026-12-26",
       "passages": [
         "Early Start is California's statewide program for infants and toddlers who have developmental delays or are at risk of a developmental disability.",
-        "Regional centers assess eligibility and arrange services, and Family Resource Centers help families navigate the system; parents have procedural safeguards.",
+        "Regional centers decide whether a child qualifies and arrange services. Family Resource Centers help families find their way through the system, and parents have legal protections.",
         "Families can call the Early Start BabyLine at 800-515-2229 or email earlystart@dds.ca.gov."
       ],
       "passages_checked_on": "2026-12-26"
@@ -1010,8 +1010,8 @@
       "type": "guidance",
       "verified_on": "2026-12-26",
       "passages": [
-        "Communication, cooperation, shared activities and healthy conflict resolution help siblings build positive relationships.",
-        "If siblings can't reach a resolution on their own, or you are worried about a child's physical or emotional well-being, step in as a calm, neutral party and listen fairly before deciding.",
+        "Talking, working together, doing things together and solving fights in a healthy way help brothers and sisters get along.",
+        "If they can't solve it themselves, or you are worried that a child is being hurt in body or feelings, step in calmly, don't take sides, and listen fairly before you decide.",
         "A daily family meal, ideally screen-free, encourages conversation and connection."
       ],
       "passages_checked_on": "2026-12-26"
@@ -1026,7 +1026,7 @@
       "type": "guidance",
       "verified_on": "2026-12-26",
       "passages": [
-        "Young children find it hard to see things from another's point of view; some, such as those with ADHD or autism, need extra help coordinating play with someone else.",
+        "Young children find it hard to see how someone else feels or thinks. Some, such as children with ADHD or autism, need extra help playing together with another child.",
         "Prompt siblings to play as partners or a team, and talk ahead of time about how they want to be separated, and where each can rest, when play gets heated."
       ],
       "passages_checked_on": "2026-12-26"
@@ -1232,7 +1232,7 @@
       "type": "guidance",
       "verified_on": "2026-12-26",
       "passages": [
-        "Children learn by watching the people around them, especially parents; using manners and good coping strategies teaches them to do the same.",
+        "Children learn by watching the people around them, especially parents. When you use good manners and handle stress well, they learn to do the same.",
         "Model naming your own feelings, for example 'Mommy is really frustrated right now. Please help me calm down by taking 10 deep breaths with me.'"
       ],
       "passages_checked_on": "2026-12-26"
@@ -1247,8 +1247,8 @@
       "type": "guidance",
       "verified_on": "2026-12-26",
       "passages": [
-        "Much of a child's behavior reflects inborn temperament; the child probably isn't trying to be difficult, so don't take it personally or blame them or yourself.",
-        "Keep a calm, neutral emotional climate instead of reacting emotionally, and prioritize which issues really matter."
+        "Much of how a child behaves comes from the nature they were born with. Your child probably isn't trying to be difficult, so don't take it personally or blame them or yourself.",
+        "Keep things calm at home instead of reacting with strong emotion, and choose which issues really matter."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -1508,7 +1508,7 @@
       "type": "guidance",
       "verified_on": "2026-12-26",
       "passages": [
-        "Connection is the foundation of resilience; even as teens spend more time away, they rely on family, so use car rides, meals and shared activities to connect.",
+        "Feeling close to family helps teens get through hard times. Even as they spend more time away, they rely on you, so use car rides, meals and shared activities to connect.",
         "Notice changes in your teen's mood, routines, energy or social life, and gently name what you notice without judgment."
       ],
       "passages_checked_on": "2026-12-26"
@@ -1584,8 +1584,8 @@
       "verified_on": "2026-12-26",
       "passages": [
         "Children develop at different rates; if a child reads below the level expected for their age, check with their doctor, because children who struggle benefit from early intervention.",
-        "Phonics instruction linking letters and sounds can significantly improve reading for children with dyslexia.",
-        "Good readers build five skills: phonemic awareness, phonics, vocabulary, fluency and comprehension."
+        "Lessons that link letters to their sounds (phonics) can greatly improve reading for children with dyslexia.",
+        "Good readers build five skills: hearing the separate sounds in words, linking letters to sounds, knowing many words, reading smoothly, and understanding what they read."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -2339,8 +2339,8 @@
       "type": "guidance",
       "verified_on": "2026-12-26",
       "passages": [
-        "Comfort objects such as a blanket or 'lovey' help children make the emotional move from dependence to independence.",
-        "Transitional objects are not a sign of weakness or insecurity, and there's no reason to stop a child using one; they can be part of the bedtime routine."
+        "Comfort objects such as a blanket or stuffed animal ('lovey') help children feel safe as they become more independent.",
+        "Needing a comfort object is not a sign of weakness, and there's no reason to stop a child using one. It can be part of the bedtime routine."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -2414,7 +2414,7 @@
       "type": "guideline",
       "verified_on": "2026-12-26",
       "passages": [
-        "Signs of high quality include small groups and low child-to-caregiver ratios within national standards, so each child gets more attention.",
+        "Signs of good child care include small groups and few children for each caregiver, within national standards, so each child gets more attention.",
         "High-quality programs keep children with the same caregiver as long as possible and invest in staff training."
       ],
       "passages_checked_on": "2026-12-26"
@@ -2475,7 +2475,7 @@
       "passages": [
         "There is no cure for cerebral palsy, but early identification and treatment can improve the lives of people who have it.",
         "If you're concerned about your child's development, talk to the child's healthcare provider and call your state's early intervention program for a free or reduced-cost evaluation.",
-        "IDEA helps children and families get early intervention services and services for school-aged children."
+        "A U.S. law called IDEA helps children and families get early intervention services, and services for school-aged children."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -2519,8 +2519,8 @@
       "type": "guidance",
       "verified_on": "2026-12-26",
       "passages": [
-        "A school district must evaluate a student before providing services under Section 504, and initial evaluations require informed parental permission.",
-        "The Office for Civil Rights takes complaints from parents and enforces Section 504 rights, including for students who also qualify under IDEA."
+        "Before a school district gives services under Section 504 (a disability rights law), it must evaluate the student, and for the first evaluation parents must be informed and give permission.",
+        "The Office for Civil Rights takes complaints from parents and protects students' rights under Section 504, including students who also qualify for special education under IDEA."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -2535,7 +2535,7 @@
       "verified_on": "2026-12-26",
       "passages": [
         "Section 504 protects any student with a disability, including qualifying students with ADHD, from discrimination in public schools, including charter schools.",
-        "A student with ADHD who has a disability under Section 504 may be entitled to special education or related aids and services, often written in a Section 504 plan."
+        "A student with ADHD who has a disability under Section 504 may have a right to special education or extra help and services, often written in a 504 plan."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -2595,7 +2595,7 @@
       "verified_on": "2026-12-26",
       "passages": [
         "With support from parents and community services, most children with chronic illness or disability lead happy lives and grow into productive adults.",
-        "Families can accidentally foster dependence; teach the child to take on self-care tasks step by step, with self-management formally encouraged from about age 14."
+        "Families can make a child depend on them too much without meaning to. Teach the child to care for themselves step by step, with managing their own care formally encouraged from about age 14."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -2701,7 +2701,7 @@
       "verified_on": "2026-12-26",
       "passages": [
         "There's no specific safe age for a first phone; think about your child's understanding of the digital world and readiness.",
-        "Talk with your child about online safety and good digital citizenship, and agree on benchmarks that show they're using the phone safely and kindly."
+        "Talk with your child about being safe and kind online, and agree on signs that show they're using the phone safely and kindly."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -2763,7 +2763,7 @@
       "verified_on": "2026-12-26",
       "passages": [
         "Teach teens that whenever they feel weird or uncomfortable online, they should leave the platform, game or chat and get help from a parent or trusted adult.",
-        "Use parental controls and privacy settings, and if your child is targeted, reassure them, support reporting it to the CyberTipline, and watch for signs they are struggling."
+        "Use parental controls and privacy settings. If someone targets your child online, reassure them, support reporting it to the CyberTipline (the national line for reporting online crimes against children), and watch for signs they are struggling."
       ],
       "passages_checked_on": "2026-12-26"
     },
@@ -2792,7 +2792,7 @@
       "type": "guidance",
       "verified_on": "2026-12-26",
       "passages": [
-        "When you feel maxed out, give yourself permission to reduce stress in whatever ways work for you; resilience-building doesn't need to cost money.",
+        "When you feel you can't take any more, let yourself lower your stress in whatever way works for you. Getting stronger doesn't need to cost money.",
         "Break big problems into smaller parts and tackle them one at a time."
       ],
       "passages_checked_on": "2026-12-26"
@@ -3187,7 +3187,7 @@
       "verified_on": "2026-12-26",
       "passages": [
         "Safe, stable, nurturing relationships help children trust others, make friends and manage their feelings.",
-        "Try 'sportscasting': a neutral or positive play-by-play of what your child is doing, which tells them 'I see you, I hear you and I delight in you.'",
+        "Try 'sportscasting': say out loud what your child is doing, in a neutral or positive way. It tells them 'I see you, I hear you and I delight in you.'",
         "Predictable routines for homework and age-appropriate chores ease stress and build skills."
       ],
       "passages_checked_on": "2026-12-26"
@@ -3217,7 +3217,7 @@
       "type": "guidance",
       "verified_on": "2026-12-26",
       "passages": [
-        "Some children are naturally 'easy' and others have more challenging temperament traits that make managing emotions harder.",
+        "Some children are easygoing by nature. Others are born with traits that make it harder to manage their feelings.",
         "For a cautious, slow-to-warm-up child, introduce new things gradually, talk about changes beforehand and let them go at their own pace."
       ],
       "passages_checked_on": "2026-12-26"
