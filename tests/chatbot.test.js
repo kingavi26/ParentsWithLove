@@ -419,6 +419,20 @@ test("an answer cut off mid-sentence is rewritten, and trimmed if it's still cut
   assert.equal(out.reply, "First sentence is complete and long enough here.");
 });
 
+test("read-aloud uses the warm female voice with speaking instructions, and falls back if needed", async () => {
+  const voice = require("../src/voice");
+  const calls = [];
+  voice.__setClientForTests({ audio: { speech: { create: async (r) => { calls.push(r); if (calls.length === 1) throw new Error("model_not_found"); return { arrayBuffer: async () => new ArrayBuffer(3) }; } } } });
+  const buf = await voice.synthesizeSpeech("I love you.");
+  assert.equal(buf.length, 3);
+  assert.equal(calls[0].model, "gpt-4o-mini-tts");
+  assert.equal(calls[0].voice, "coral");
+  assert.match(calls[0].instructions, /warm, calm, loving/);
+  assert.equal(calls[1].model, "tts-1");
+  assert.equal(calls[1].voice, "nova");
+  assert.equal(calls[1].instructions, undefined);
+});
+
 // ---------- Unchanged safety layers ----------
 
 test("the sexual-topics guard still runs first and still sends parents to help", async () => {

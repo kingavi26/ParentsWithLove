@@ -16,8 +16,17 @@ if (hasRealKey) {
 }
 
 const TRANSCRIBE_MODEL = process.env.TRANSCRIBE_MODEL || "whisper-1";
-const TTS_MODEL = process.env.TTS_MODEL || "tts-1";
-const TTS_VOICE = process.env.TTS_VOICE || "alloy";
+// Read-aloud voice (26 Dec 2026, Shahrokh: "a woman's voice, much smoother,
+// warmer"). gpt-4o-mini-tts can be told HOW to speak; "coral" is a warm
+// female voice. If that model is ever unavailable, we fall back to the
+// older tts-1 with the female "nova" voice so read-aloud keeps working.
+const TTS_MODEL = process.env.TTS_MODEL || "gpt-4o-mini-tts";
+const TTS_VOICE = process.env.TTS_VOICE || "coral";
+const TTS_FALLBACK_MODEL = "tts-1";
+const TTS_FALLBACK_VOICE = "nova";
+const TTS_INSTRUCTIONS =
+  process.env.TTS_INSTRUCTIONS ||
+  "Speak as a warm, calm, loving parenting coach talking to a tired parent. Gentle, reassuring and natural, at an unhurried conversational pace, with soft pauses between sentences. Never robotic or overly cheerful. Speak the text in its own language with natural, native pronunciation. When reading words a parent could say to their child, say them softly and kindly.";
 
 function extFromMimeType(mimeType) {
   if (!mimeType) return "webm";
@@ -61,14 +70,20 @@ async function synthesizeSpeech(text) {
     err.code = "NO_KEY";
     throw err;
   }
-  const response = await client.audio.speech.create({
-    model: TTS_MODEL,
-    voice: TTS_VOICE,
-    input: text,
-    response_format: "mp3"
-  });
+  let response;
+  try {
+    const req = { model: TTS_MODEL, voice: TTS_VOICE, input: text, response_format: "mp3" };
+    // Only the newer models accept speaking instructions.
+    if (!/^tts-1/.test(TTS_MODEL)) req.instructions = TTS_INSTRUCTIONS;
+    response = await client.audio.speech.create(req);
+  } catch (err) {
+    console.warn("[pwl7] TTS with", TTS_MODEL, "failed, falling back to", TTS_FALLBACK_MODEL + ":", err && err.message);
+    response = await client.audio.speech.create({ model: TTS_FALLBACK_MODEL, voice: TTS_FALLBACK_VOICE, input: text, response_format: "mp3" });
+  }
   const arrayBuffer = await response.arrayBuffer();
   return Buffer.from(arrayBuffer);
 }
 
-module.exports = { transcribeAudio, synthesizeSpeech, isVoiceAvailable: hasRealKey };
+function __setClientForTests(fake) { client = fake; }
+
+module.exports = { transcribeAudio, synthesizeSpeech, isVoiceAvailable: hasRealKey, __setClientForTests };
