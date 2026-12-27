@@ -984,3 +984,11 @@ test("learning and chess questions get their own studies, with no promise that c
   for (const q of ["My 18-month-old does not talk yet", "My son fell and hit his head at soccer practice"]) assert.ok(!pick(q).includes("hobbypassion") && !pick(q).includes("motivationmeta"), q + " -> " + pick(q));
   assert.match(require("fs").readFileSync(require("path").join(__dirname, "../src/prompt.js"), "utf8"), /Never promise that chess makes a child smarter/);
 });
+
+test("playing with a child has its own sources (Shahrokh, 27 Dec 2026)", () => {
+  const pick = (q) => evidence.selectForQuestion([], q);
+  for (const [q, id] of [["Does playing with my child help him learn?", "playtrial"], ["How do I play with my 2-year-old?", "playtrial"], ["I hate playing with my kids. Is that bad?", "playtrial"], ["My husband never plays with the kids", "fatherplay"],
+    ["What games can I play with my 5-year-old?", "boardgames"], ["What toys are best for my baby?", "simpletoys"], ["My son wants me to play all day", "playtrial"]])
+    assert.equal(pick(q)[0], id, q + " -> " + pick(q));
+  for (const q of ["My son plays with his food", "My daughter won't play with her brother", "My kids fight over toys", "My son plays with matches"]) assert.ok(!pick(q).includes("playtrial"), q + " -> " + pick(q));
+});

@@ -4729,6 +4729,106 @@
         "So start easy, let the child succeed, give choices, and do it together."
       ],
       "passages_checked_on": "2026-12-27"
+    },
+    "playtrial": {
+      "title": "Reading Aloud, Play, and Social-Emotional Development",
+      "short": "Playing and reading together: a trial that followed children to school age (Mendelsohn et al., 2018)",
+      "organization": "New York University",
+      "authors": "Mendelsohn AL, Cates CB, Weisleder A, et al.",
+      "published": "2018",
+      "publication": "Pediatrics, 141(5), e20173393",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29632254/",
+      "summary": "A trial with low-income families: parents who were helped to play and read with their child from birth to age 3 had children with less restless and difficult behavior, still seen at school entry.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "When parents were helped to play and read with their young child, the children had less restless and difficult behavior, still seen at school entry.",
+        "In this study parents got coaching and saw videos of themselves playing, so everyday play at home may have a smaller effect."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "playfeelings": {
+      "title": "Parent-Child Play and the Emergence of Externalizing and Internalizing Behavior Problems in Childhood: A Systematic Review",
+      "short": "Happy play and children's behavior: 39 studies (Schneider et al., 2022)",
+      "organization": "Frontiers in Psychology",
+      "authors": "Schneider M, Falkenberg I, Berger P.",
+      "published": "2022",
+      "publication": "Frontiers in Psychology, 13, 822394",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9110017/",
+      "summary": "39 studies of children up to age 4: when parents are warm and cheerful while playing, children tend to have fewer behavior problems. It shows a link, not proof of cause.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "When parents are warm and cheerful during play, and not too controlling, children up to age 4 tend to have fewer behavior problems. How the play feels matters, not only how much of it there is."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "fatherplay": {
+      "title": "Father-child play: A systematic review of its frequency, characteristics and potential impact on children's development",
+      "short": "Playing with dad in the first three years (University of Cambridge, 2020)",
+      "organization": "University of Cambridge",
+      "authors": "Amodia-Bidakowska A, Laverty C, Ramchandani PG.",
+      "published": "2020",
+      "publication": "Developmental Review, 57, 100924",
+      "type": "research",
+      "url": "https://www.cam.ac.uk/research/news/playtime-with-dad-may-improve-childrens-self-control",
+      "summary": "A review of 40 years of research: young children who play well with their fathers often find it easier to manage feelings and behavior later. The researchers say not to overstate it.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Young children who have good playtime with their father often find it easier to manage their feelings and behavior later.",
+        "Active, physical play gives children practice in controlling their strength and stopping in time. Mothers and other caregivers can play this way too."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "powerofplay": {
+      "title": "The Power of Play: A Pediatric Role in Enhancing Development in Young Children",
+      "short": "American Academy of Pediatrics: the power of play (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics",
+      "authors": "Yogman M, Garner A, Hutchinson J, Hirsh-Pasek K, Golinkoff RM.",
+      "published": "2018",
+      "publication": "Pediatrics, 142(3), e20182058",
+      "type": "guideline",
+      "url": "https://www.healthychildren.org/English/news/Pages/healthier-children-play-according-to-the-aap.aspx",
+      "summary": "Pediatricians' report on play: playing with parents and other children helps language, math, social skills and planning, lowers stress, and brings parent and child closer.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Playing with parents and other children helps children learn language, math and social skills, and lowers stress.",
+        "Sharing happy moments in play brings parent and child closer."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "boardgames": {
+      "title": "The effects of board games on math skills in children attending prekindergarten and kindergarten: A systematic review",
+      "short": "Family board games and math: 19 studies (Balladares et al., 2023)",
+      "organization": "Pontifical Catholic University of Chile",
+      "authors": "Balladares J, et al.",
+      "published": "2023",
+      "publication": "Early Years",
+      "type": "research",
+      "url": "https://doi.org/10.1080/09575146.2023.2218598",
+      "summary": "19 studies of children aged 3 to 9: board games with numbers helped counting, adding and comparing numbers in about half of the skills tested.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "Board games with numbers can help children aged 3 to 9 with counting, adding and comparing numbers. It did not work every time."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "simpletoys": {
+      "title": "Association of the Type of Toy Used During Play With the Quantity and Quality of Parent-Infant Communication",
+      "short": "Simple toys, more talking: 26 babies (Sosa, 2016)",
+      "organization": "Northern Arizona University",
+      "authors": "Sosa AV.",
+      "published": "2016",
+      "publication": "JAMA Pediatrics, 170(2), 132-137",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26720437/",
+      "summary": "A small study of 26 parents with babies aged 10 to 16 months: with electronic talking toys, parents and babies talked less than with blocks, puzzles and books.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "With blocks, puzzles and books, parents and babies talked to each other more than with electronic talking toys. A small study of 26 families.",
+        "Expensive toys aren't needed. The parent's voice and attention matter most."
+      ],
+      "passages_checked_on": "2026-12-27"
     }
   }
 }
