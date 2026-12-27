@@ -188,3 +188,12 @@ Shahrokh asked for 50 varied questions to be put to the chatbot, its weaknesses 
   4. Milestone questions ("not crawling", "when will he start talking") now get the CDC milestones source, and sticker or reward questions get the parenting-programs source.
   5. **Memory:** the chatbot saw only the last 3 exchanges, so after a few "that didn't work" turns it could forget the first idea it suggested. It now sees the last 5.
 - **Not done here:** asking the real AI. `npm run eval:live` (with `OPENAI_API_KEY` set) asks the real chatbot all 50 in a few minutes, on a throwaway database, outside the site's hourly limit. It checks each answer automatically (crisis lines, no references on crisis answers, citations and promises, backup option, invitation back, exact words, disclaimer-first openings, repeated follow-ups) and writes `docs/eval/live-eval-<date>.md` for a person to read.
+
+## 12. No more cut-off answers (26 Dec 2026)
+
+Shahrokh's live test (a 12-year-old saying she's fat and skipping lunch) produced a strong answer that stopped mid-sentence, at "…or self-harm talk", with no ending. No code shortens answers. The cause was the length instruction ("count as you write, and cut before you exceed it"), which made the AI stop exactly at the word limit. The fix has three layers:
+- **The writer:** it now plans the answer to fit, always finishes every sentence and always ends with the invitation line. Serious topics may now run to 150 words (was 130).
+- **The validator:** it now fails an answer that stops mid-sentence.
+- **Code:** if an answer still doesn't end like a finished sentence (in any of the 10 languages), it's rewritten once. If it's still cut off, it ends at the last complete sentence.
+
+Tests: 27 pass.
