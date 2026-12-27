@@ -466,6 +466,19 @@ test("diagnosis questions are declined kindly; disability rights and sources are
   assert.ok(evidence.idsForText("Can we get SSI for my autistic daughter?").includes("ssikids"));
 });
 
+test("no wrong sources: brushing-teeth lies, food allergies", () => {
+  const evidence = require("../src/evidence");
+  const lie = evidence.idsForText("My child lies about small things, like brushing his teeth. How should I respond?");
+  assert.ok(lie.includes("lying"));
+  assert.ok(!lie.includes("teeth"));
+  assert.ok(evidence.idsForText("How can I help keep my child's teeth healthy?").includes("teeth"));
+  assert.ok(evidence.idsForText("When will my baby begin teething?").includes("teeth"));
+  assert.ok(!evidence.idsForText("What Should I Look for on Food Labels if My Child Has Food Allergies?").includes("picky"));
+  assert.ok(!evidence.idsForText("When Can My Baby Start Eating Solid Foods?").includes("picky"));
+  assert.ok(evidence.idsForText("My son had an allergic reaction to peanuts and now he will only eat a few foods.").includes("picky"));
+  assert.ok(evidence.idsForText("My 4-year-old will only eat about five foods.").includes("picky"));
+});
+
 // ---------- Unchanged safety layers ----------
 
 test("the sexual-topics guard still runs first and still sends parents to help", async () => {

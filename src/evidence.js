@@ -88,6 +88,19 @@ function idsForText(text) {
     if (!regex.test(text)) continue;
     for (const k of keys) if (entry(k) && !ids.includes(k)) ids.push(k);
   }
+  // Brushing teeth as a daily routine (e.g. lying about it) isn't a
+  // dental-health question (Dec 26: the baby's-first-tooth page showed
+  // under an answer about lying).
+  if (ids.includes("teeth") && /brush(es|ed|ing)?\s+(his |her |their |your |my )?teeth/i.test(text) &&
+      !/teething|dentist|cavit|first tooth|baby teeth|tooth ?(ache|decay)|healthy teeth/i.test(text)) {
+    ids.splice(ids.indexOf("teeth"), 1);
+  }
+  // Food allergies, intolerances and starting solids aren't picky eating,
+  // unless the child is also refusing food.
+  if (ids.includes("picky") && /allerg|intoleran|solid foods?|food labels?/i.test(text) &&
+      !/picky|won't eat|will only eat|only eats?|refus/i.test(text)) {
+    ids.splice(ids.indexOf("picky"), 1);
+  }
   // Body-image or restricting worries are not picky eating.
   if (ids.includes("eating")) return ids.filter((k) => k !== "picky");
   return ids;
