@@ -1343,6 +1343,21 @@
       ],
       "passages_checked_on": "2026-12-26"
     },
+    "sleepseparation": {
+      "title": "Separation Anxiety & Sleeping Trouble in Young Children",
+      "short": "American Academy of Pediatrics: separation anxiety and sleep (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "published": "Parent guide",
+      "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/separation-anxiety-and-sleeping.aspx",
+      "summary": "From about 6 months, a young child may wake at night and cry for a parent; it is normal, usually fades around age 2, and calls for loving, steady reassurance.",
+      "type": "guidance",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "From about 6 months, being afraid to be apart from you can make a young child wake several times a night and cry for you. This is a normal stage and usually fades around age 2.",
+        "Until it passes, your child may need you to comfort them several times a night. A loving, steady response helps."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
     "nightmares": {
       "title": "Nightmares, Night Terrors & Sleepwalking in Children",
       "short": "American Academy of Pediatrics: nightmares and night terrors (HealthyChildren.org)",
@@ -1354,7 +1369,9 @@
       "verified_on": "2026-12-26",
       "passages": [
         "Nightmares are scary dreams, usually in the second half of the night; they can start as young as 6 months and peak between ages 3 and 12.",
-        "Nightmares, night terrors, sleepwalking and sleep talking are common sleep problems in children."
+        "Nightmares, night terrors, sleepwalking and sleep talking are common sleep problems in children.",
+        "After a nightmare, a child may wake up crying or afraid. Go to them quickly, comfort them, tell them you are there and that dreams aren't real, and leave a light on if it helps.",
+        "In a night terror a child may scream or stare but isn't really awake, and won't remember it. Stay calm, keep them from getting hurt, and ask the pediatrician if it keeps happening."
       ],
       "passages_checked_on": "2026-12-26"
     },

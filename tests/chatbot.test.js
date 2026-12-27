@@ -749,3 +749,17 @@ test("no sleep training anywhere: sources, ready answers, prompt and validator (
     for (const id of evidence.idsForText(t)) assert.ok(reg[id], id);
   }
 });
+
+test("crying at night: comforting sources, likely reasons in the prompt, and a baby who doesn't cry goes to the doctor", () => {
+  const pick = (t) => evidence.selectForQuestion([], t);
+  assert.equal(pick("My 1-year-old wakes up and cries for me every night")[0], "sleepseparation");
+  assert.equal(pick("My 5-year-old is scared to sleep alone and cries every night. What should I do?")[0], "nightmares");
+  assert.ok(!pick("My 5-year-old is scared to sleep alone and cries every night.").includes("space"));
+  assert.ok(!pick("My 2-year-old cries when I leave her at daycare").includes("sleepseparation"));
+  assert.ok(!pick("My baby cries at night in her crib").includes("lovey"));
+  assert.ok(!pick("My daughter is afraid of sleepovers").includes("nightmares"));
+  assert.match(prompt.buildSystemPrompt({ children: [], topics: [], notes: [] }), /WHY A CHILD CRIES AT BEDTIME/);
+  const { healthLevel } = require("../src/health-guard");
+  for (const t of ["My baby never cries, is that normal?", "My newborn hardly ever cries", "Why doesn't my baby cry?", "My 3-week-old rarely cries"]) assert.equal(healthLevel(t), "health", t);
+  for (const t of ["Why does my baby cry at night?", "My 3-year-old cries at bedtime. Why?", "How do I put my son to bed so he doesn't cry?", "My 7-year-old never cries when he is sad"]) assert.equal(healthLevel(t), null, t);
+});

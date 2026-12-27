@@ -66,6 +66,8 @@ const HEALTH = re(
   w([
     // pain
     "pains?", "painful", "aches?", "aching", "(?:head|stomach|tummy|belly|ear|tooth|back|leg|muscle) ?aches?", `${BODY} (?:really |always |still )?hurts?`, "hurts? when (?:s?he|they) (?:pees?|poops?|eats?|walks?|swallows?)", "sore", "got hurt", `(?:hurt|cut|broke|twisted|burned|burnt) (?:himself|herself|themselves|${POSS} (?:own )?${BODY})`, "fell (?:off|down|from)", "feels? (?:very |really |so )?hot", "thermometer", "unwell",
+    // a baby who doesn't cry
+    "(?:baby|newborn|infant|(?:week|month)s?[- ]old)(?: \\p{L}+){0,3} (?:never|rarely|hardly(?: ever)?|barely|doesn't|does not|isn't|won't|stopped) (?:cry|cries|crying)", "why (?:doesn't|does|isn't) my (?:baby|newborn|infant)(?: not| never)? cry(?:ing)?(?= at all|[?.!]|$)",
     // illness
     "sick", "ill", "illness(?:es)?", "disease", "fevers?", "feverish", "temperature", "(?:has|have|had|got|caught|with|gets) (?:an? |the |another )?(?:bad |terrible )?cold(?! (?:feet|shoulder|hands|drink|water|food))", "colds", "cough\\p{L}*", "flu", "influenza", "covid", "rsv", "strep", "virus",
     "infect\\p{L}*", "rash(?:es)?", "hives", "vomit\\p{L}*", "throw(?:s|ing|n)? up", "threw up", "nause\\p{L}*", "diarrh\\p{L}*", "constipat\\p{L}*", "wheez\\p{L}*", "asthma", "allerg\\p{L}*", "eczema", "dizz(?:y|iness)", "faint(?:s|ed|ing)", "symptoms?",

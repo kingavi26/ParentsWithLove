@@ -56,6 +56,9 @@ const STUDY_RULES = [
   [HEAD_INJURY, ["concussion"]],
   [PARENT_LOW, ["postpartum"]],
   [/button batter|swallow(ed|s)?[^.?!]{0,30}(batter|magnet|coin|pill|medicine|bleach|detergent)/i, ["poison", "choking"]],
+  // Crying or fear at night: the pages about going to the child come first.
+  [/\b(baby|infant|toddler|\d+[- ]?months?[- ]?old|(one|two|[12])[- ]?years?[- ]?old)\b[^.?!]{0,60}\b(cry|cries|crying|scream\w*|wakes?|waking)\b|\b(cry|cries|crying|scream\w*)\b[^.?!]{0,40}\b(when i (leave|put)|for me at night)/i, ["sleepseparation"], /\b(night|bed ?time|bed|crib|sleep(?!over)\w*|nap)\b/i],
+  [/\b(cry|cries|crying|scream\w*|scared|afraid|fears?|bad dreams?|nightmares?)\b[^.?!]{0,60}\b(night|bed ?time|bed|dark|sleep(?!over)\w*)\b|\b(night|bed ?time|bed|sleep(?!over)\w*)\b[^.?!]{0,60}\b(cry|cries|crying|scream\w*|scared|afraid|bad dreams?)\b/i, ["nightmares", "lovey", "anxiety"]],
   [/better off without (me|him|her|them)/i, ["crisis988", "suicideprev"]],
   [/(feels?|is|burning|thermometer)[^.?!]{0,30}\b(hot|10[0-5](\.\d)?)\b(?! (dog|chocolate|water|food|weather|outside))/i, ["fever"]],
   // Specific topics first, so they come before broad ones (max 3 shown).
@@ -231,8 +234,8 @@ const STUDY_RULES = [
 function idsForText(text) {
   const ids = [];
   if (!text) return ids;
-  for (const [regex, keys] of STUDY_RULES) {
-    if (!regex.test(text)) continue;
+  for (const [regex, keys, also] of STUDY_RULES) {
+    if (!regex.test(text) || (also && !also.test(text))) continue;
     for (const k of keys) if (entry(k) && !ids.includes(k)) ids.push(k);
   }
   // A head injury or a parent's own low mood isn't a sleep, discipline or
@@ -259,6 +262,11 @@ function idsForText(text) {
   if (ids.includes("picky") && /allerg|intoleran|solid foods?|food labels?/i.test(text) &&
       !/picky|won't eat|will only eat|only eats?|refus/i.test(text)) {
     ids.splice(ids.indexOf("picky"), 1);
+  }
+  // No soft objects in a baby's crib, and teens don't need the lovey page.
+  if (ids.includes("lovey") && !/lovey|blanket|stuffed animal|comfort object/i.test(text) &&
+      /\b(baby|infant|newborn|teen\w*)\b|\b\d+[- ]?(week|month)s?[- ]?old|\b1[0-9][- ]?years?[- ]?old/i.test(text)) {
+    ids.splice(ids.indexOf("lovey"), 1);
   }
   // Newborns and young babies: safe sleep comes first; pages about older
   // children's sleep don't apply.
