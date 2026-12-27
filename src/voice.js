@@ -20,8 +20,9 @@ const TRANSCRIBE_MODEL = process.env.TRANSCRIBE_MODEL || "whisper-1";
 // warmer"). gpt-4o-mini-tts can be told HOW to speak; "coral" is a warm
 // female voice. If that model is ever unavailable, we fall back to the
 // older tts-1 with the female "nova" voice so read-aloud keeps working.
+// 26 Dec (later): coral sounded a bit authoritative; shimmer is softer.
 const TTS_MODEL = process.env.TTS_MODEL || "gpt-4o-mini-tts";
-const TTS_VOICE = process.env.TTS_VOICE || "coral";
+const TTS_VOICE = process.env.TTS_VOICE || "shimmer";
 const TTS_FALLBACK_MODEL = "tts-1";
 const TTS_FALLBACK_VOICE = "nova";
 // How the voice should sound (Shahrokh, 26 Dec: "like a real, caring person,
@@ -30,11 +31,11 @@ const TTS_FALLBACK_VOICE = "nova";
 const TTS_INSTRUCTIONS =
   process.env.TTS_INSTRUCTIONS ||
   [
-    "Voice: a warm, gentle woman in her thirties or forties who has raised children and works with parents. She is a real person, not an AI or a narrator.",
-    "Tone: caring, calm and reassuring, like a close friend who understands. The parent listening may be tired or worried; they should feel calmer and less alone after hearing her.",
-    "Delivery: natural and conversational, the way people really talk, never read-aloud, robotic, flat, salesy or overly cheerful. Unhurried pace, a little slower than normal speech, with soft natural pauses between sentences and a smile in the voice where it fits.",
+    "Voice: a soft, warm, gentle woman, a kind friend who has raised children herself. A real person, not an AI, a narrator, a teacher or an expert.",
+    "Tone: tender, encouraging and comforting, never authoritative, instructive, firm or lecturing. She is on the parent's side, not above them. Every suggestion sounds like a gentle, loving idea offered by a friend (\"you could try...\"), never like an instruction or a rule. The parent listening may be tired, worried or feeling guilty; after hearing her they should feel calmer, understood and less alone.",
+    "Delivery: relaxed and conversational, the way a caring friend talks over a cup of tea. Soft volume, a gentle smile in the voice, slightly slower than normal speech, with soft natural pauses between sentences. Warm, light endings to sentences, never clipped or falling hard. Never robotic, flat, newsreader-like, salesy or overly cheerful.",
     "Pronunciation: speak as a native speaker of the text's language, with a natural, standard accent and every word pronounced correctly and clearly. Never use an English accent for another language.",
-    "Words a parent could say to their child (often in quotes) are said softly and lovingly, as if to the child."
+    "Words a parent could say to their child (often in quotes) are said very softly and lovingly, as if to the child."
   ].join(" ");
 
 // A line about the language itself, so non-English text gets a native voice.
