@@ -58,6 +58,7 @@ router.post("/other-issue", otherIssueLimiter, async (req, res) => {
   let reply = null;
   let sources = [];
   let studies = [];
+  let kind;
   try {
     // Optional earlier turns from this visit (the homepage keeps the last
     // few, so an out-loud conversation can go back and forth). Only the
@@ -78,6 +79,7 @@ router.post("/other-issue", otherIssueLimiter, async (req, res) => {
       refs
     });
     reply = result.reply;
+    kind = result.kind;
     sources = (result.sources || []).map((s) => ({ org: s.org, title: s.title, url: s.url }));
     studies = (result.studies || []).map((s) => ({ id: s.id, title: s.title, url: s.url, level: s.level, levelLabel: s.levelLabel, point: s.point }));
     db.prepare("UPDATE other_issue_submissions SET reply = ? WHERE id = ?").run(reply, inserted.lastInsertRowid);
@@ -87,7 +89,7 @@ router.post("/other-issue", otherIssueLimiter, async (req, res) => {
     reply = null;
   }
 
-  res.json({ ok: true, reply, sources, studies });
+  res.json({ ok: true, reply, sources, studies, kind });
 });
 
 // Admin-only. ?format=csv returns a downloadable file, same shape as
