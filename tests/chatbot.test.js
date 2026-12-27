@@ -498,7 +498,7 @@ test("new checked sources attach to the right questions", () => {
   not("My son gets angry easily. Will a gluten-free diet help?", "foodallergy");
   not("There is violence between the adults in our home.", "discipline");
   for (const id of ["selfharm","crisis988","postpartum","vaccines","colic","solids","foodallergy","choking","poison","teendriving","substance"]) {
-    assert.ok(evidence.REGISTRY.entries[id].url.startsWith("https://"), id);
+    assert.ok(require("../src/evidence-registry.json").entries[id].url.startsWith("https://"), id);
   }
 });
 

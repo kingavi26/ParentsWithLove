@@ -39,7 +39,7 @@ const STUDY_RULES = [
   [/bed-?wet|wet(s|ting)? the bed|wetting (the bed|again|at night)|enuresis|night-?time accidents/i, ["bedwetting"]],
   [/self-?harm|self-?injur|cutting (herself|himself|themselves)|cuts? (herself|himself|themselves)|hurt(s|ing)? (herself|himself|themselves) on purpose/i, ["selfharm", "crisis988"]],
   [/suicid|kill (himself|herself|myself|themselves)|wants? to die|wanting to die|end (his|her|their) life/i, ["crisis988", "depression"]],
-  [/postpartum|post-partum|baby blues|had (my|the|a) baby[^.?!]{0,40}(cry|sad|depress|nothing)|feel nothing for (her|him|the baby)/i, ["postpartum"]],
+  [/postpartum|post-partum|baby blues|had (my|the|a) baby[^?!]{0,60}(cry|sad|depress|nothing)|feel nothing for (her|him|the baby)/i, ["postpartum"]],
   [/vaccin|immuni[sz]/i, ["vaccines"]],
   [/colic|cries for hours|crying for no (obvious )?reason|how much crying|inconsolab/i, ["colic"]],
   [/food allerg|allergic reaction|allergic to|peanut|intoleran|avoid milk and wheat/i, ["foodallergy"]],
