@@ -462,6 +462,8 @@ test("diagnosis questions are declined kindly; disability rights and sources are
   const evidence = require("../src/evidence");
   assert.ok(evidence.idsForText("How do I get an IEP for my son?").includes("evalrights"));
   assert.ok(evidence.idsForText("Should I call the regional center? My 2 year old isn't talking yet").includes("earlystart"));
+  assert.match(ANSWER_QUALITY_RULES, /DOWN SYNDROME AND OTHER CONDITIONS FROM BIRTH/);
+  assert.ok(evidence.idsForText("My baby was just diagnosed with Down syndrome").includes("downsyndrome"));
   assert.ok(evidence.idsForText("Can we get SSI for my autistic daughter?").includes("ssikids"));
 });
 

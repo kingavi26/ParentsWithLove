@@ -470,6 +470,26 @@
       "url": "https://www.ssa.gov/faqs/en/questions/KA-10055.html",
       "summary": "Children under 18 who are blind or have a qualifying disability may receive SSI if they have limited income and resources; the income and resources of family members in the household are counted.",
       "verified_on": "2026-12-26"
+    },
+    "downsyndrome": {
+      "title": "AAP Updates Recommendations for Care of Children with Down Syndrome",
+      "short": "American Academy of Pediatrics (2022): care of children with Down syndrome",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "published": "2022 clinical report, explained for parents",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/news/Pages/aap-updates-recommendations-for-care-of-children-with-down-syndrome.aspx",
+      "summary": "The AAP's updated guidance for families and pediatricians, breaking down the care and health checks of children with Down syndrome by age.",
+      "verified_on": "2026-12-26"
+    },
+    "cdcdown": {
+      "title": "Down Syndrome",
+      "short": "CDC: about Down syndrome",
+      "organization": "Centers for Disease Control and Prevention",
+      "published": "Fact page",
+      "type": "guidance",
+      "url": "https://www.cdc.gov/birth-defects/about/down-syndrome.html",
+      "summary": "Explains Down syndrome, notes that many people with Down syndrome live happy, healthy lives, and lists family support organizations.",
+      "verified_on": "2026-12-26"
     }
   }
 }

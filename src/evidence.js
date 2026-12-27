@@ -57,6 +57,7 @@ const STUDY_RULES = [
   [/bed ?time|\bsleep(?!over)|\bnap\b|night ?time|wakes? up|waking/i, ["mindell", "aasm"]],
   [/melatonin/i, ["melatonin"]],
   [/screen ?time|\bscreens\b|\bscreen\b(?!ing| test)|ipad|tablet|\btv\b|video ?games?|online gam|\bgaming\b|\bphone|social media|\bmedia\b|device/i, ["media"]],
+  [/down('s)? syndrome|trisomy 21/i, ["downsyndrome", "cdcdown", "earlystart"]],
   [/\biep\b|\b504\b|special (ed|education)|evaluat(e|ion) (him|her|them|my (son|daughter|child|kid))|school (evaluation|testing)|learning disabilit|accommodations? at school|child find/i, ["evalrights"]],
   [/early intervention|early start|regional center|(not|isn't) (talking|walking) yet|developmental delay/i, ["earlystart"]],
   [/\bssi\b|disability (benefits|payments|money)|social security/i, ["ssikids"]],

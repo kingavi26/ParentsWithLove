@@ -527,6 +527,8 @@
 
   // Research and expert guidance behind each topic, as in the artifact.
   var REFS = {
+    downsyndrome: ["American Academy of Pediatrics (2022): care of children with Down syndrome", "https://www.healthychildren.org/English/news/Pages/aap-updates-recommendations-for-care-of-children-with-down-syndrome.aspx"],
+    cdcdown: ["CDC: about Down syndrome", "https://www.cdc.gov/birth-defects/about/down-syndrome.html"],
     evalrights: ["Understood.org: your child's evaluation rights (IDEA)", "https://www.understood.org/en/articles/evaluation-rights-what-you-need-to-know"],
     earlystart: ["California DDS: Early Start early intervention (birth to 3)", "https://www.dds.ca.gov/services/early-start/"],
     ssikids: ["Social Security: SSI for children with disabilities", "https://www.ssa.gov/faqs/en/questions/KA-10055.html"],
