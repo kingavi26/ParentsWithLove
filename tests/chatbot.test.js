@@ -776,6 +776,7 @@ test("when a parent asks why, the writer offers likely feelings as guesses, by a
   assert.match(why.gen, /under 150 words/);
   assert.match(why.gen, /nobody can know for sure/);
   assert.match(why.all, /WHY QUESTIONS/);
+  assert.match(why.all, /serious_topic or asks_why is true, up to 150/);
   assert.match(why.out.reply, /may feel left out/);
   const plain = await ask({ asks_why: false });
   assert.doesNotMatch(plain.gen, /THE PARENT IS ASKING WHY/);
