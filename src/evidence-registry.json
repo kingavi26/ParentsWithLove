@@ -490,6 +490,116 @@
       "url": "https://www.cdc.gov/birth-defects/about/down-syndrome.html",
       "summary": "Explains Down syndrome, notes that many people with Down syndrome live happy, healthy lives, and lists family support organizations.",
       "verified_on": "2026-12-26"
+    },
+    "selfharm": {
+      "title": "Self-Injury In Adolescents",
+      "short": "American Academy of Child and Adolescent Psychiatry: self-injury in teens",
+      "organization": "American Academy of Child and Adolescent Psychiatry",
+      "published": "Facts for Families",
+      "type": "guidance",
+      "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Self-Injury-In-Adolescents-073.aspx",
+      "summary": "Explains self-injury in adolescents and how parents can talk with their children about respecting and valuing their bodies.",
+      "verified_on": "2026-12-26"
+    },
+    "crisis988": {
+      "title": "988 Suicide & Crisis Lifeline",
+      "short": "988 Suicide & Crisis Lifeline: call or text 988",
+      "organization": "988 Suicide & Crisis Lifeline",
+      "published": "Crisis line",
+      "type": "guidance",
+      "url": "https://988lifeline.org/",
+      "summary": "Free, confidential support 24/7 by calling or texting 988 or chatting online, including Spanish-language text and chat.",
+      "verified_on": "2026-12-26"
+    },
+    "postpartum": {
+      "title": "Depression During & After Pregnancy: You Are Not Alone",
+      "short": "American Academy of Pediatrics: depression during and after pregnancy (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "published": "Parent guide",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/ages-stages/prenatal/delivery-beyond/Pages/Understanding-Motherhood-and-Mood-Baby-Blues-and-Beyond.aspx",
+      "summary": "Mood swings after birth are common and usually fade within days or weeks; postpartum depression lasts longer and is more severe, and treatment is available starting with a pediatrician, ob-gyn or primary care doctor.",
+      "verified_on": "2026-12-26"
+    },
+    "vaccines": {
+      "title": "Vaccine Safety: Examine the Evidence",
+      "short": "American Academy of Pediatrics: vaccine safety, examine the evidence (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "published": "Parent guide",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/safety-prevention/immunizations/Pages/Vaccine-Studies-Examine-the-Evidence.aspx",
+      "summary": "Reviews the research on vaccine safety and states that decades of large-scale studies show vaccines do not cause autism.",
+      "verified_on": "2026-12-26"
+    },
+    "colic": {
+      "title": "Colic Relief Tips for Parents",
+      "short": "American Academy of Pediatrics: colic relief tips (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "published": "Parent guide",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Colic.aspx",
+      "summary": "Crying that won't stop and lasts through the day or night may be colic, which affects about one in five babies and usually starts between weeks two and four.",
+      "verified_on": "2026-12-26"
+    },
+    "solids": {
+      "title": "When Can Babies Start Solid Foods? Readiness & Feeding Tips",
+      "short": "American Academy of Pediatrics: starting solid foods (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "published": "Parent guide",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx",
+      "summary": "Breast milk only for about 6 months, then solid foods alongside breastfeeding, watching for readiness signs such as good head control and interest in food.",
+      "verified_on": "2026-12-26"
+    },
+    "foodallergy": {
+      "title": "Food Allergies in Children",
+      "short": "American Academy of Pediatrics: food allergies in children (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "published": "Parent guide",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Food-Allergies-in-Children.aspx",
+      "summary": "A food allergy is the body reacting against harmless food proteins; reactions range from mild to severe and life-threatening.",
+      "verified_on": "2026-12-26"
+    },
+    "choking": {
+      "title": "Choking Prevention for Babies & Children",
+      "short": "American Academy of Pediatrics: choking prevention (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics (HealthyChildren.org)",
+      "published": "Parent guide",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx",
+      "summary": "Keep high-risk foods away from young children until about age 4, and cut food into very small pieces.",
+      "verified_on": "2026-12-26"
+    },
+    "poison": {
+      "title": "Poison Control",
+      "short": "Poison Control (National Capital Poison Center): 1-800-222-1222",
+      "organization": "National Capital Poison Center",
+      "published": "Poison help line",
+      "type": "guidance",
+      "url": "https://www.poison.org/",
+      "summary": "Nonprofit poison help resource; Poison Control can be reached at 1-800-222-1222.",
+      "verified_on": "2026-12-26"
+    },
+    "teendriving": {
+      "title": "Teen Drivers",
+      "short": "CDC: teen drivers",
+      "organization": "Centers for Disease Control and Prevention",
+      "published": "Fact page",
+      "type": "guidance",
+      "url": "https://www.cdc.gov/teen-drivers/about/index.html",
+      "summary": "Car crashes are a leading cause of teen deaths in the U.S., and proven steps such as a parent-teen driving agreement make teen drivers safer.",
+      "verified_on": "2026-12-26"
+    },
+    "substance": {
+      "title": "Teens: Alcohol And Other Drugs",
+      "short": "American Academy of Child and Adolescent Psychiatry: teens, alcohol and other drugs",
+      "organization": "American Academy of Child and Adolescent Psychiatry",
+      "published": "Facts for Families",
+      "type": "guidance",
+      "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Teens-Alcohol-and-Other-Drugs-003.aspx",
+      "summary": "Lists warning signs of teen alcohol and drug use across physical, emotional, family, school and social changes.",
+      "verified_on": "2026-12-26"
     }
   }
 }
