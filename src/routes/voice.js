@@ -43,7 +43,7 @@ const publicTranscribeLimiter = rateLimit({
 });
 const rawAudioPublic = express.raw({ type: () => true, limit: "4mb" });
 
-router.get("/voice/public-status", (req, res) => res.json({ available: Boolean(isVoiceAvailable) }));
+router.get("/voice/public-status", (req, res) => res.json({ available: Boolean(isVoiceAvailable), tts: require("../voice").ttsInfo }));
 
 const PUBLIC_LANGS = ["en", "fa", "es", "ar", "fr", "pt", "zh", "hi", "ru", "tr"];
 
