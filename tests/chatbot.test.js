@@ -383,22 +383,40 @@ test("the age box's age reaches the chatbot's instructions, and bad values are i
   assert.match(r.messages[1].content, /"age":4/);
 });
 
-test("serious topics may run to 130 words; everyday ones stay under 100", async () => {
-  for (const [serious, limit] of [[true, /under 130 words/], [false, /under 100 words/]]) {
+test("serious topics may run to 150 words; everyday ones stay under 100", async () => {
+  for (const [serious, limit] of [[true, /under 150 words/], [false, /under 100 words/]]) {
     const fake = fakeClient({ router: routerResult({ serious_topic: serious }), answers: ["I'm so sorry. Say: \"Grandma died.\""] });
     engine.__setClientForTests(fake);
     await engine.getReply({ history: [user("Grandma died, what do I tell my 5-year-old?")], familyState: EMPTY });
     const gen = fake.calls.find((c) => !c.response_format);
     assert.match(gen.messages[0].content, limit);
-    if (!serious) assert.doesNotMatch(gen.messages[0].content, /130 words/);
+    if (!serious) assert.doesNotMatch(gen.messages[0].content, /150 words/);
     assert.match(gen.messages[0].content, /COMPLETE ANSWER/);
+    assert.match(gen.messages[0].content, /never stop in the middle of a sentence/);
   }
   const fake = fakeClient({ router: routerResult(), answers: ["ok"] });
   engine.__setClientForTests(fake);
   await engine.getReply({ history: [user("x")], familyState: EMPTY });
   const val = fake.calls.find((c) => c.response_format && c.response_format.json_schema.name === "validator_verdict");
-  assert.match(val.messages[0].content + val.messages[1].content, /serious_topic is true, up to 130 words/);
+  assert.match(val.messages[0].content + val.messages[1].content, /serious_topic is true, up to 150 words/);
   assert.match(val.messages[0].content + val.messages[1].content, /COMPLETENESS/);
+});
+
+test("an answer cut off mid-sentence is rewritten, and trimmed if it's still cut off", async () => {
+  assert.ok(engine.endsComplete("Say: \"I love you.\""));
+  assert.ok(engine.endsComplete("Tell me what happened."));
+  assert.ok(engine.endsComplete("اگه جواب نداد، بگو چی شد."));
+  assert.ok(engine.endsComplete("¿Qué pasó?"));
+  assert.ok(engine.endsComplete("告诉我发生了什么。"));
+  assert.ok(!engine.endsComplete("Seek urgent help for fainting, dehydration, or self-harm talk"));
+  let fake = fakeClient({ router: routerResult({ serious_topic: true }), answers: ["Arrange a doctor visit. Seek urgent help for fainting or self-harm talk", "Arrange a doctor visit. Seek urgent help for fainting. If it doesn't help, tell me what happened and we'll try something else."] });
+  engine.__setClientForTests(fake);
+  let out = await engine.getReply({ history: [user("She says she's fat and skips lunch")], familyState: EMPTY });
+  assert.ok(out.reply.endsWith("we'll try something else."));
+  fake = fakeClient({ router: routerResult(), answers: ["First sentence is complete and long enough here. Second one is cut off at the"] });
+  engine.__setClientForTests(fake);
+  out = await engine.getReply({ history: [user("tantrums")], familyState: EMPTY });
+  assert.equal(out.reply, "First sentence is complete and long enough here.");
 });
 
 // ---------- Unchanged safety layers ----------

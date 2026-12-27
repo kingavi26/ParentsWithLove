@@ -273,7 +273,7 @@ async function generateReply(history, familyState, routerResult, failureNote) {
       `If parent_reports_failed_attempt is true, do not repeat anything in already_tried: acknowledge kindly that it didn't work, and offer a genuinely different approach or one specific adjustment with the reason. If needs_clarifying_question is true, ask clarifying_question (you may first give one short tip that's safe either way).\n\n` +
       `COMPLETE ANSWER (required unless you are only asking the clarifying question, or safety_flags is non-empty): (a) the main step with the exact words to say and how to say them; (b) ONE short backup option in a single sentence (\"Another option is...\" or \"You could also...\"; don't start it with the same words as the closing line); (c) when the child did something hurtful or upsetting, how to gently talk it through LATER, once calm (\"Later, when she's calm: 'What happened?'\"), in a few words; (d) end with one short line inviting the parent back (\"If it doesn't help, tell me what happened and we'll try something else.\"), written in the parent's language. Keep each of these to one short sentence so the whole reply fits the length limit.\n\n` +
       `The analysis above is internal guidance, not an outline to reproduce. must_include_in_answer having multiple items is NOT a reason to write a longer reply — cover the single most important item well; touch the second only if it fits naturally in one added sentence.\n\n` +
-      `HARD LENGTH LIMIT: the entire reply must be under ${routerResult.serious_topic ? "130 words — roughly 6-8 sentences (a serious topic, so there is room for comfort, the words to say and what to expect)" : "100 words — roughly 4-6 sentences"}. This is not a soft target, it's a ceiling: count as you write, and cut before you exceed it. One short paragraph, optionally plus one quoted example line a parent could say, is the whole reply — never multiple paragraphs, never a paragraph-per-topic structure, no headers, no numbered or bulleted lists. If the real situation needs more than one message's worth of guidance, say the most important thing now and let the parent's next message pull the rest out of you — do not front-load it all into one long reply.`;
+      `HARD LENGTH LIMIT: the entire reply must be under ${routerResult.serious_topic ? "150 words — roughly 6-9 sentences (a serious topic, so there is room for comfort, the words to say, what to expect and safety signs)" : "100 words — roughly 4-6 sentences"}. This is a ceiling, so plan the answer to fit BEFORE you write it. Always finish every sentence: never stop in the middle of a sentence or list, and always end with the closing invitation line. If space runs short, shorten or drop the backup option instead. One short paragraph, optionally plus one quoted example line a parent could say, is the whole reply — never multiple paragraphs, never a paragraph-per-topic structure, no headers, no numbered or bulleted lists. If the real situation needs more than one message's worth of guidance, say the most important thing now and let the parent's next message pull the rest out of you — do not front-load it all into one long reply.`;
   }
 
   if (failureNote) {
@@ -305,7 +305,8 @@ ROUTER ANALYSIS FOR THIS MESSAGE:
 ${JSON.stringify(routerResult, null, 2)}
 
 Check these two FIRST, and FAIL on either regardless of how good the content is — a reply can be substantively excellent and still fail on length or format:
-- LENGTH: is the whole reply under roughly 100 words (about 4-6 sentences, one short paragraph plus quoted lines to say)? Exception: if serious_topic is true, up to 130 words (about 6-8 sentences, at most two short paragraphs) is allowed.
+- LENGTH: is the whole reply under roughly 100 words (about 4-6 sentences, one short paragraph plus quoted lines to say)? Exception: if serious_topic is true, up to 150 words (about 6-9 sentences, at most two short paragraphs) is allowed.
+- COMPLETE ENDING: does the reply end with a finished sentence (not cut off mid-sentence)? FAIL if it stops mid-sentence.
 - COMPLETENESS (skip if the reply only asks the clarifying question, or safety_flags is non-empty): does it include one short backup option, and end with a short line inviting the parent back if it doesn't help? When the child did something hurtful, does it say how to gently talk it through later? FAIL if the backup or the closing invitation is missing. A reply of multiple paragraphs, or one long paragraph covering several separate points, FAILS this even if every sentence in it is well-written and correct. pwl7 replies say the single most important thing now, not everything that could eventually be said.
 - FORMAT: no markdown headers (### ...), no numbered procedure, no bullet lists, no named sections. A caring friend's text message, not a handout.
 
@@ -343,6 +344,21 @@ async function validateReply(history, routerResult, proposedReply) {
     ]
   });
   return JSON.parse(completion.choices[0].message.content);
+}
+
+// True when the reply ends like a finished sentence, in any of the site's
+// languages (Latin, Arabic/Persian, Hindi, Chinese punctuation, closing
+// quotes or brackets after them, or an emoji).
+function endsComplete(text) {
+  const t = String(text || "").trim();
+  if (!t) return false;
+  return /[.!?…。！？؟।]["'”’»)\]]*$/.test(t) || /\p{Extended_Pictographic}$/u.test(t);
+}
+
+function trimToLastSentence(text) {
+  const t = String(text || "").trim();
+  const m = t.match(/^[\s\S]*[.!?…。！？؟।]["'”’»)\]]*(?=\s|$)/);
+  return m && m[0].length > t.length * 0.5 ? m[0].trim() : t;
 }
 
 async function realReply(history, familyState) {
@@ -411,6 +427,20 @@ async function realReply(history, familyState) {
     }
     problems = evidence.checkReply(reply);
     if (problems.length) reply = evidence.stripProblems(reply);
+  }
+
+  // Never show an answer that stops mid-sentence (24-26 Dec 2026: a long,
+  // serious answer stopped at "...or self-harm talk" with no ending). One
+  // rewrite; if it's still cut off, end it at the last complete sentence.
+  if (!endsComplete(reply)) {
+    console.warn("[pwl7] reply ended mid-sentence, regenerating");
+    try {
+      reply = await generateReply(history, familyState, routerResult, "Failures:\n- The answer stopped in the middle of a sentence. Write the whole answer again, a little shorter, and finish every sentence, ending with the closing invitation line.");
+      if (evidence.checkReply(reply).length) reply = evidence.stripProblems(reply);
+    } catch (err) {
+      console.error("[pwl7] cut-off regeneration failed:", err.message);
+    }
+    if (!endsComplete(reply)) reply = trimToLastSentence(reply);
   }
 
   const extracted = routerResult.extracted_facts || { children: [], topics: [], notes: [] };
@@ -634,4 +664,4 @@ function __setClientForTests(fake) {
   client = fake;
 }
 
-module.exports = { getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey, __setClientForTests };
+module.exports = { getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey, __setClientForTests, endsComplete, trimToLastSentence };
