@@ -51,8 +51,10 @@ for (const item of data) {
   if (/treat|prescri|medicat|adderall|ritalin/i.test(item.q)) refs = refs.filter((r) => r !== "talkthey");
   // "Lies about brushing his teeth" is about lying, not dental care.
   if (refs.includes("lying")) refs = refs.filter((r) => r !== "teeth");
-  // Crisis questions point to people, not papers.
-  if (/suicid|kill (him|her|them)sel|self-harm|wants? to die/i.test(item.q)) refs = [];
+  // Crisis questions point to people, not papers: only the 988 crisis line
+  // and the self-injury guide for parents.
+  if (/suicid|kill (him|her|them)sel|self-harm|cutting (him|her|them)sel|wants? to die|wanting to die/i.test(item.q)) refs = refs.filter((r) => ["crisis988", "selfharm"].includes(r));
+  if (/suicid|kill (him|her|them)sel|wants? to die|wanting to die/i.test(item.q) && !refs.includes("crisis988")) refs = ["crisis988"];
   // The ADHD guideline is for diagnosed or suspected ADHD, not any very active child.
   if (refs.includes("adhd") && !/adhd|\badd\b/i.test(item.q)) refs = refs.filter((r) => r !== "adhd" && r !== "abct");
   // Bedwetting isn't a sleep-behavior problem.

@@ -527,6 +527,17 @@
 
   // Research and expert guidance behind each topic, as in the artifact.
   var REFS = {
+    selfharm: ["American Academy of Child and Adolescent Psychiatry: self-injury in teens", "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Self-Injury-In-Adolescents-073.aspx"],
+    crisis988: ["988 Suicide & Crisis Lifeline: call or text 988", "https://988lifeline.org/"],
+    postpartum: ["American Academy of Pediatrics: depression during and after pregnancy (HealthyChildren.org)", "https://www.healthychildren.org/English/ages-stages/prenatal/delivery-beyond/Pages/Understanding-Motherhood-and-Mood-Baby-Blues-and-Beyond.aspx"],
+    vaccines: ["American Academy of Pediatrics: vaccine safety, examine the evidence (HealthyChildren.org)", "https://www.healthychildren.org/English/safety-prevention/immunizations/Pages/Vaccine-Studies-Examine-the-Evidence.aspx"],
+    colic: ["American Academy of Pediatrics: colic relief tips (HealthyChildren.org)", "https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Colic.aspx"],
+    solids: ["American Academy of Pediatrics: starting solid foods (HealthyChildren.org)", "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx"],
+    foodallergy: ["American Academy of Pediatrics: food allergies in children (HealthyChildren.org)", "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Food-Allergies-in-Children.aspx"],
+    choking: ["American Academy of Pediatrics: choking prevention (HealthyChildren.org)", "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx"],
+    poison: ["Poison Control (National Capital Poison Center): 1-800-222-1222", "https://www.poison.org/"],
+    teendriving: ["CDC: teen drivers", "https://www.cdc.gov/teen-drivers/about/index.html"],
+    substance: ["American Academy of Child and Adolescent Psychiatry: teens, alcohol and other drugs", "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Teens-Alcohol-and-Other-Drugs-003.aspx"],
     downsyndrome: ["American Academy of Pediatrics (2022): care of children with Down syndrome", "https://www.healthychildren.org/English/news/Pages/aap-updates-recommendations-for-care-of-children-with-down-syndrome.aspx"],
     cdcdown: ["CDC: about Down syndrome", "https://www.cdc.gov/birth-defects/about/down-syndrome.html"],
     evalrights: ["Understood.org: your child's evaluation rights (IDEA)", "https://www.understood.org/en/articles/evaluation-rights-what-you-need-to-know"],

@@ -479,6 +479,29 @@ test("no wrong sources: brushing-teeth lies, food allergies", () => {
   assert.ok(evidence.idsForText("My 4-year-old will only eat about five foods.").includes("picky"));
 });
 
+test("new checked sources attach to the right questions", () => {
+  const evidence = require("../src/evidence");
+  const has = (q, id) => assert.ok(evidence.idsForText(q).includes(id), q + " -> " + id);
+  const not = (q, id) => assert.ok(!evidence.idsForText(q).includes(id), q + " -/-> " + id);
+  has("I think my teenage daughter is cutting herself.", "selfharm");
+  has("My son talks about wanting to die", "crisis988");
+  has("I had my baby two months ago. I cry every day.", "postpartum");
+  has("Is There a Connection Between Vaccines and Autism?", "vaccines");
+  has("My 6-week-old cries for hours every evening", "colic");
+  has("When Can My Baby Start Eating Solid Foods?", "solids");
+  has("What Can I Do to Keep My Child from Choking?", "choking");
+  has("How do I protect him from poisoning?", "poison");
+  has("My 16-year-old is about to start driving.", "teendriving");
+  has("What are some warning signs of substance abuse?", "substance");
+  has("My 6-year-old whines about everything.", "discipline");
+  has("My Teen Can't Stop Scrolling", "media");
+  not("My son gets angry easily. Will a gluten-free diet help?", "foodallergy");
+  not("There is violence between the adults in our home.", "discipline");
+  for (const id of ["selfharm","crisis988","postpartum","vaccines","colic","solids","foodallergy","choking","poison","teendriving","substance"]) {
+    assert.ok(evidence.REGISTRY.entries[id].url.startsWith("https://"), id);
+  }
+});
+
 // ---------- Unchanged safety layers ----------
 
 test("the sexual-topics guard still runs first and still sends parents to help", async () => {
