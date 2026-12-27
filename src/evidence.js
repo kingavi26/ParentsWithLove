@@ -34,7 +34,17 @@ function allIds() {
 // topic words of the reply itself as a relevance check: a reference is
 // only shown if its topic is really what the answer talked about.
 const MAX_STUDIES = 3;
+const HEAD_INJURY = /concussion|head injur(y|ies)|(hit|hits|bumped|banged|hurt) (his|her|their) head|(fell|landed) on (his|her|their) head/i;
+const PARENT_LOW = /feel(ing)? nothing (for|when i (hold|look at)|toward)|postpartum|post-partum/i;
+const PARENTS_FIGHT = /(husband|wife|partner|spouse|we|his (dad|father)|her (dad|father))[^.?!]{0,50}\b(scream(ed|ing)?|yell(ed|ing)?|fight(s|ing)?|fought|argu(e|ed|ing))\b[^.?!]{0,30}(each other|in front of|with me)/i;
 const STUDY_RULES = [
+  // Health and danger first (27 Dec 2026): these must never be hidden by a
+  // parenting page. See ONLY_THESE in idsForText.
+  [HEAD_INJURY, ["concussion"]],
+  [PARENT_LOW, ["postpartum"]],
+  [/button batter|swallow(ed|s)?[^.?!]{0,30}(batter|magnet|coin|pill|medicine|bleach|detergent)/i, ["poison", "choking"]],
+  [/better off without (me|him|her|them)/i, ["crisis988", "suicideprev"]],
+  [/(feels?|is|burning|thermometer)[^.?!]{0,30}\b(hot|10[0-5](\.\d)?)\b(?! (dog|chocolate|water|food|weather|outside))/i, ["fever"]],
   // Specific topics first, so they come before broad ones (max 3 shown).
   [/bed-?wet|wet(s|ting)? the bed|wetting (the bed|again|at night)|enuresis|night-?time accidents/i, ["bedwetting"]],
   [/self-?harm|self-?injur|cutting (herself|himself|themselves)|cuts? (herself|himself|themselves)|hurt(s|ing)? (herself|himself|themselves) on purpose/i, ["selfharm", "crisis988"]],
@@ -107,7 +117,6 @@ const STUDY_RULES = [
   [/\brsv\b/i, ["rsv"]],
   [/stay home from (school|daycare|child ?care)|too sick (for|to go to) (school|daycare)|keep (him|her|them|my child) home|sick day/i, ["schoolsick", "childcaresick"]],
   [/medicine safety|medication safety|lock up (the )?medicine|overdose/i, ["medsafety", "poison"]],
-  [/concussion|head injur(y|ies)|hit (his|her) head/i, ["concussion"]],
   [/weight ?(lift|train)|strength train|resistance train|lifting weights/i, ["strength"]],
   [/burn ?out|overtrain|too many sports|quit (the )?team|play(s|ing)? (too much|every day)/i, ["burnout", "sportsmental"]],
   [/physical activity|exercise|hates sports|not active|couch|how active/i, ["activity", "activityenc"]],
@@ -180,6 +189,24 @@ const STUDY_RULES = [
   [/sibling.{0,40}(disab|special|sick|ill)|(disab|special needs|sick|ill).{0,40}sibling/i, ["siblingsdisability"]],
   [/(choos|find|pick|quality|good|best|select)[a-z]*.{0,25}(child ?care|daycare|day care|preschool|nanny|babysitter)|(child ?care|daycare) (center|director|provider).{0,30}(ask|questions)/i, ["childcarecenter", "childcarequality"]],
   [/(choose|find|new) (a )?(pediatrician|doctor)/i, ["choosepediatrician", "medicalhome"]],
+  // ---- Everyday parenting gaps (27 Dec 2026, found with 50 new questions) ----
+  [/\btwins\b|(kids|children|boys|girls|sons?|daughters?)( are| keep| always| constantly)* fight(s|ing)?\b(?! (with )?(me|us)\b)|fight(s|ing)? with each other/i, ["siblings", "siblingplay"]],
+  [PARENTS_FIGHT, ["stresstimes", "overwhelmed"]],
+  [/(tak|grab|snatch)(e|es|ing|s)? (toys|other (kids|children))/i, ["preschoolsocial", "friendsupport"]],
+  [/(climb|get|com|sneak)(s|es|ing|ting)? out of (his |her |their )?bed\b|stay in (his |her |their )?(own )?bed/i, ["mindell"]],
+  [/(pee|potty|toilet(ing)?) accidents?/i, ["accidents", "daytimewetting"]],
+  [/\b(loses?|losing|lost)( at)? (a |the |at )?(\w+ )?(games?|match|chess)\b/i, ["cheating", "selfesteem"]],
+  [/\bmonsters?\b|(scared|afraid) of the dark/i, ["anxiety", "anxietyhome"]],
+  [/\bclings?\b|\bclinging\b/i, ["separation", "childcaredrop"]],
+  [/\bi'?m (so |too )?(stupid|dumb|ugly|bad at)/i, ["selfesteem", "dweck"]],
+  [/\binterrupt(s|ing)?\b/i, ["positivediscipline", "shapebehavior"]],
+  [/(hates?|refuses|won't|doesn't like) (reading|to read)|read(ing)? aloud/i, ["readingdisorders", "lovereading"]],
+  [/(nobody|no one) (played|wants to play|talks to|sits with)|\bbossy\b/i, ["friendsupport", "hsfriends"]],
+  [/\bquits? (every|everything|all)|gives up (easily|on everything)/i, ["selfesteem", "dweck"]],
+  [/procrastinat|until the last (night|minute|day)/i, ["buildingblocks"]],
+  [/\bcurfew\b|read (her|his) (diary|journal|texts|messages)/i, ["teenpositive"]],
+  [/stranger[^.?!]{0,30}(online|\bgame)|(online|\bgame)[^.?!]{0,40}stranger/i, ["onlinepredators", "techtips"]],
+  [/(want|going|go) to (go to )?college/i, ["adulthood"]],
   [/appointment|well-?child visit|check-?up/i, ["apptips", "vitd"]],
   [/behavior (therapy|training)|parent training|adhd (treatment|medicine|medication)|treat(ing)? (his|her|my (son|daughter)'?s) adhd/i, ["adhdbt", "adhdtx"]],
   [/developmental[- ]behavioral pediatrician|developmental pediatrician/i, ["dbped"]],
@@ -194,6 +221,18 @@ function idsForText(text) {
   for (const [regex, keys] of STUDY_RULES) {
     if (!regex.test(text)) continue;
     for (const k of keys) if (entry(k) && !ids.includes(k)) ids.push(k);
+  }
+  // A head injury or a parent's own low mood isn't a sleep, discipline or
+  // tantrum question: show only the page that is about it.
+  if (HEAD_INJURY.test(text)) return ["concussion"].filter(entry);
+  if (PARENT_LOW.test(text)) return ["postpartum"].filter(entry);
+  // Adults shouting at each other isn't a child's tantrum.
+  if (PARENTS_FIGHT.test(text)) {
+    for (const k of ["gottman", "naming", "tantrum"]) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
+  }
+  // "...while I'm on the phone" is about interrupting, not screen time.
+  if (/\bi'?m on the phone\b|\bphone calls?\b/i.test(text) && ids.includes("media") && !/screen|tablet|ipad|\btv\b|(his|her|their) phone/i.test(text)) {
+    ids.splice(ids.indexOf("media"), 1);
   }
   // Brushing teeth as a daily routine (e.g. lying about it) isn't a
   // dental-health question (Dec 26: the baby's-first-tooth page showed

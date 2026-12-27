@@ -41,6 +41,7 @@ Open http://localhost:3000. With no API keys, the app runs in **demo mode**: cha
 
 ## Rules to follow
 1. **Sexual topics are out of scope, on purpose.** The app gives no guidance on a child's sexual development or education, sexual behaviour, or sexual abuse or grooming. Both layers have to stay in place: the keyword guard (`sexual-content-guard.js`) and the matching paragraph in `prompt.js`. Both send parents to a pediatrician or therapist, the Childhelp hotline (1-800-422-4453) or 911. Breastfeeding, potty training and body-safety ("stranger danger") questions stay in scope.
+   **Health and safety are out of scope too (Shahrokh, 27 Dec 2026): parenting only.** Any pain, illness, medicine, injury or safety question gets a fixed "call the doctor" (or 911/988) reply, never an AI answer. Both layers have to stay: the word list (`health-guard.js`) and `MEDICAL_SCOPE_RULES` in `prompt.js`.
 2. **Protect user data.** Database changes must be additive and safe to re-run, because `initDb()` runs on every boot against the live database. Never drop or rewrite tables that hold user data.
 3. **SQLite foreign keys are ON.** If you add a table that references `users`, also delete its rows in the account-deletion transaction (`src/routes/account.js`).
 4. **Keep demo mode working.** Every external service (OpenAI, Resend, Twilio, Google, Facebook, Instagram) is optional, enabled by its env var, and has to fail gracefully when that var isn't set.

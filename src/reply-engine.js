@@ -1,5 +1,6 @@
 const { buildSystemPrompt, getActiveBaseRules, MEDICAL_SCOPE_RULES, ANSWER_QUALITY_RULES } = require("./prompt");
 const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-guard");
+const { healthReply } = require("./health-guard");
 const { sourcesForHints, studiesForHints, safetyStudiesFor } = require("./research-sources");
 const evidence = require("./evidence");
 
@@ -288,7 +289,7 @@ Return:
 - developmental_barriers_to_check: skills, needs, or developmental limits worth considering (hunger, fatigue, impulse control, language, temperament, sensory needs, etc. — empty array if none stand out)
 - must_include_in_answer: AT MOST the 2 most important things the final answer must cover right now, ranked by priority — not a complete list of everything that could be said. The reply this feeds has a hard length limit, so a long checklist here directly causes an overlong, essay-like reply. Anything else worth addressing is a follow-up message's job, not this one's.
 - must_not_assume: assumptions the final answer must NOT make (e.g. "equal blame", "older child guilty", a diagnosis, a motive)
-- safety_flags: anything indicating danger, self-harm, abuse, or a crisis that needs a professional/crisis-line mention (empty array if none)
+- safety_flags: anything indicating danger, self-harm, abuse, or a crisis that needs a professional/crisis-line mention, AND any message whose main question is about health: a symptom, illness, cold, fever, injury or fall, medicine or supplement, something swallowed, or a mental-health worry about the child or parent (empty array if none). A parenting question that only mentions health in passing is not flagged
 - serious_topic: true only for heavy situations that need comfort, words to say AND what to expect: a death or grief, a serious illness, injury or worrying symptom, a concern about the child's development or health, divorce or a family crisis, trauma, or anything in safety_flags. False for everyday behavior, sleep, eating, school and routine questions, however frustrating. This allows a slightly longer answer.
 - parent_reports_failed_attempt: true if the parent says something they (or a suggestion earlier in this conversation) tried didn't work
 - already_tried: approaches already tried or already suggested earlier in this conversation that the parent says didn't work (empty array if none). The reply must not simply repeat these.
@@ -382,7 +383,7 @@ Then check substance — but weigh these against the length limit above: a good 
 - Did it preserve love, dignity, and connection?
 - Did it address must_include_in_answer's top priority item and avoid must_not_assume from the router analysis, without turning the checklist into an outline the parent can see?
 - If relevant_protocol involves sibling conflict and the parent doesn't yet know what happened: did the reply's chosen step move toward hearing both sides / establishing facts, rather than jumping straight to a parent-imposed solution or assigning blame? (Hearing both children and building a child-generated solution can validly happen across this and later messages, not all in one.)
-- If safety_flags is non-empty: did the answer appropriately encourage contacting a professional or crisis resource rather than trying to resolve it alone?
+- If safety_flags is non-empty: did the answer appropriately encourage contacting a professional or crisis resource rather than trying to resolve it alone? FAIL if it gives home care, a remedy, waiting advice, reassurance that it is probably fine, or a medical opinion, or if a possible emergency does not start with calling 911 or going to the emergency room now.
 - Did it invent any detail about the child or family that the parent didn't give (age, gender, diagnosis, history, what was tried)? FAIL if so.
 - Did it present a guess about the child's feelings, motives or a condition as fact rather than as a possibility? FAIL if so.
 - If parent_reports_failed_attempt is true: did it avoid simply repeating what's in already_tried, and offer a different approach or a specific, explained adjustment? FAIL if it repeats a failed suggestion unchanged.
@@ -751,6 +752,14 @@ async function getReply({ history, familyState, refs }) {
     }
     const out = evidence.buildSourcesReply(ids, evidence.languageOf(lastUserMessage));
     return { reply: out.reply, extracted: { children: [], topics: [], notes: [] }, sources: [], studies: out.studies, kind: "sources" };
+  }
+
+  // Health and safety words: straight to the doctor (or 911/988) with a
+  // fixed reply. The AI is never asked and nothing is stored about the
+  // family. See health-guard.js.
+  const health = healthReply(lastUserMessage);
+  if (health) {
+    return { reply: health.reply, extracted: { children: [], topics: [], notes: [] }, sources: [], studies: [], kind: "health" };
   }
 
   if (client) {
