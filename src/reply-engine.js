@@ -1,6 +1,6 @@
 const { buildSystemPrompt, getActiveBaseRules, MEDICAL_SCOPE_RULES, ANSWER_QUALITY_RULES } = require("./prompt");
 const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-guard");
-const { healthReply } = require("./health-guard");
+const { healthReply, referralReply } = require("./health-guard");
 const { sourcesForHints, studiesForHints, safetyStudiesFor } = require("./research-sources");
 const evidence = require("./evidence");
 
@@ -61,10 +61,13 @@ const SUPPORT_SCHEMA = {
 };
 
 function evidenceBlock(passages) {
-  if (!passages || !passages.length) return "";
+  if (!passages || !passages.length) {
+    // Library on, but nothing in it fits: stay simple and say so.
+    return EVIDENCE_GROUNDING ? `\n\nNO CHECKED SOURCE FITS THIS QUESTION: keep to simple, widely accepted parenting guidance, state no facts, numbers or causes you aren't sure of, and say in a few words that this is general guidance.` : "";
+  }
   return `\n\nCHECKED EVIDENCE FOR THIS QUESTION (key points from trusted sources, checked by a person; use only the ones that are relevant):\n` +
     passages.map((p) => `[${p.pid}] (${evidence.LEVEL_LABEL[p.level]}) ${p.text}`).join("\n") +
-    `\nBase the WHY and any factual statement (ages, amounts, safety rules, warning signs, when to call the doctor) on these points when they apply, and never contradict them. If none apply, answer from general, widely accepted guidance as usual, without suggesting research backs it. Practical steps and the exact words to say still come from the answer rules above. Never mention these notes, their codes, sources or studies in the answer: the app shows the sources.`;
+    `\nBase the WHY and any factual statement (ages, amounts, safety rules, warning signs, when to call the doctor) on these points when they apply, and never contradict them. Take the advice itself from these points too, and don't add facts, causes or claims they don't support. If none of them fit this question, keep to one simple, widely accepted step, say in a few words that it is general guidance, and never suggest research backs it. Practical steps and the exact words to say still come from the answer rules above. Never mention these notes, their codes, sources or studies in the answer: the app shows the sources.`;
 }
 
 async function checkSupport(reply, passages) {
@@ -199,6 +202,7 @@ const ROUTER_SCHEMA = {
       developmental_barriers_to_check: { type: "array", items: { type: "string" } },
       must_include_in_answer: { type: "array", items: { type: "string" } },
       must_not_assume: { type: "array", items: { type: "string" } },
+      referral: { type: "string", enum: ["none", "health", "emergency", "crisis"] },
       safety_flags: { type: "array", items: { type: "string" } },
       parent_reports_failed_attempt: { type: "boolean" },
       serious_topic: { type: "boolean" },
@@ -239,6 +243,7 @@ const ROUTER_SCHEMA = {
       "developmental_barriers_to_check",
       "must_include_in_answer",
       "must_not_assume",
+      "referral",
       "safety_flags",
       "parent_reports_failed_attempt",
       "serious_topic",
@@ -289,6 +294,12 @@ Return:
 - developmental_barriers_to_check: skills, needs, or developmental limits worth considering (hunger, fatigue, impulse control, language, temperament, sensory needs, etc. — empty array if none stand out)
 - must_include_in_answer: AT MOST the 2 most important things the final answer must cover right now, ranked by priority — not a complete list of everything that could be said. The reply this feeds has a hard length limit, so a long checklist here directly causes an overlong, essay-like reply. Anything else worth addressing is a follow-up message's job, not this one's.
 - must_not_assume: assumptions the final answer must NOT make (e.g. "equal blame", "older child guilty", a diagnosis, a motive)
+- referral: does this message need a doctor or emergency help instead of parenting advice? This app answers parenting questions only, so judge by what the parent describes, in any language, even if they don't use a medical word:
+  "crisis": thoughts of suicide, not wanting to exist, a goodbye note, or self-harm, in the child or the parent.
+  "emergency": it could be dangerous right now: trouble breathing, choking, a child who can't be woken or is limp or stiff and shaking, a seizure, a head injury with sleepiness, vomiting or confusion, something poisonous or a battery, magnet or medicine swallowed, heavy bleeding, a bad burn, a severe allergic reaction.
+  "health": any other question about the body, health or physical safety: any pain, symptom, illness, injury, bite, skin, eye, ear or tooth problem, medicine, supplement or remedy, vaccine, feeding or caring for a baby's body, weight or diet, a possible diagnosis, therapy or treatment, a mental illness, or whether something is physically safe.
+  "none": everyday parenting, however hard: behavior, tantrums, hitting or biting other children, siblings fighting, rules, bedtime battles, ordinary fears and worries, shyness, friends, bullying, school, homework, screens and online safety, picky eating, potty training and bedwetting habits, chores, lying, divorce, grief, a new baby in the family, a parent's stress or guilt, and everyday parenting of a child who already has a diagnosis such as ADHD or autism (but not their symptoms, medicine or treatment).
+  If the message holds both, choose the health, emergency or crisis value. If you are truly unsure whether it is about the body or health, choose "health".
 - safety_flags: anything indicating danger, self-harm, abuse, or a crisis that needs a professional/crisis-line mention, AND any message whose main question is about health: a symptom, illness, cold, fever, injury or fall, medicine or supplement, something swallowed, or a mental-health worry about the child or parent (empty array if none). A parenting question that only mentions health in passing is not flagged
 - serious_topic: true only for heavy situations that need comfort, words to say AND what to expect: a death or grief, a serious illness, injury or worrying symptom, a concern about the child's development or health, divorce or a family crisis, trauma, or anything in safety_flags. False for everyday behavior, sleep, eating, school and routine questions, however frustrating. This allows a slightly longer answer.
 - parent_reports_failed_attempt: true if the parent says something they (or a suggestion earlier in this conversation) tried didn't work
@@ -438,6 +449,15 @@ async function realReply(history, familyState) {
     // No router analysis means no topic classification to hang a source
     // recommendation on — better to show nothing than guess.
     return { reply, extracted: { children: [], topics: [], notes: [] }, sources: [] };
+  }
+
+  // The word list (health-guard.js) can't know every way to describe a
+  // health problem, so the router also judges the meaning. Either way the
+  // parent gets the same fixed doctor / 911 / 988 reply; the answer-writing
+  // AI is never asked, and nothing is stored about the family.
+  const referral = referralReply(routerResult.referral, history[history.length - 1].content);
+  if (referral) {
+    return { reply: referral, extracted: { children: [], topics: [], notes: [] }, sources: [], studies: [], kind: "health" };
   }
 
   const routerHints = [routerResult.primary_situation, ...(routerResult.secondary_situations || []), routerResult.relevant_protocol];

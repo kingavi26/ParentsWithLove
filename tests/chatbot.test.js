@@ -719,3 +719,21 @@ test("lines for young children are kept very short, in the prompt and the valida
   assert.match(prompt.buildSystemPrompt({ children: [], topics: [], notes: [] }), /fit it to the youngest/);
   assert.match(fs.readFileSync(path.join(__dirname, "../src/reply-engine.js"), "utf8"), /child under 6[^\n]*longer than about 7 words/);
 });
+
+test("a health question without a listed word is caught by the router and gets the fixed reply", async () => {
+  const text = "My daughter keeps tilting one side of her face away and won't let me near it";
+  assert.equal(require("../src/health-guard").healthLevel(text), null);
+  for (const [referral, re] of [["health", /call your child's doctor/], ["emergency", /^Call 911/], ["crisis", /988/]]) {
+    const fake = fakeClient({ router: routerResult({ referral }), answers: ["SHOULD NOT BE USED"] });
+    engine.__setClientForTests(fake);
+    const out = await engine.getReply({ history: [user(text)], familyState: EMPTY });
+    assert.match(out.reply, re);
+    assert.equal(out.kind, "health");
+    assert.equal(fake.calls.length, 1, "only the router is asked");
+  }
+  const fake = fakeClient({ router: routerResult({ referral: "none" }), answers: ["Say, \"I won't let you hit.\" If it doesn't help, tell me."] });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user("My 6-year-old fights with my 7-year-old")], familyState: EMPTY });
+  assert.match(out.reply, /won't let you hit/);
+  engine.__setClientForTests(null);
+});
