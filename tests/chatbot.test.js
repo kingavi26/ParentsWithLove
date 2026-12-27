@@ -1075,3 +1075,23 @@ test("an adult hurt at home gets 911 and the domestic violence hotline, never pa
   assert.equal(out.studies.length, 0);
   engine.__setClientForTests(null);
 });
+
+test("the words around an answer are in the answer's language, right-to-left where needed (Shahrokh, 27 Dec 2026)", () => {
+  const A = require("../public/answer-i18n");
+  const { REPLIES } = require("../src/health-guard");
+  const { LEVEL_LABEL } = require("../src/evidence");
+  const code = { English: "en", "Persian (Farsi)": "fa", Spanish: "es", French: "fr", Portuguese: "pt", Arabic: "ar", "Simplified Chinese": "zh", Hindi: "hi", Russian: "ru", Turkish: "tr" };
+  for (const [name, r] of Object.entries(REPLIES)) for (const [k, text] of Object.entries(r)) assert.equal(A.lang(text), code[name], name + " " + k);
+  for (const q of require("../public/question-library.json")) assert.equal(A.lang(q.a), "en", q.id);
+  assert.equal(Object.keys(A.ROWS).length, 9);
+  for (const [l, row] of Object.entries(A.ROWS)) { assert.equal(row.length, A.KEYS.length, l); assert.ok(row.every(Boolean), l); }
+  for (const label of Object.values(LEVEL_LABEL)) assert.ok(A.KEYS.includes(label), label);
+  assert.equal(A.t("en", "help", "Did this help?"), "Did this help?");
+  assert.ok(A.rtl("fa") && A.rtl("ar") && !A.rtl("es"));
+  assert.equal(A.phones("\u0628\u0647 1-800-799-7233"), "\u0628\u0647 \u20661-800-799-7233\u2069");
+  const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "../public");
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".html"))) {
+    const h = fs.readFileSync(path.join(dir, f), "utf8");
+    for (const s of ['src="/landing-library.js', 'src="/app.js']) if (h.includes(s)) assert.ok(h.includes('src="/answer-i18n.js') && h.indexOf('src="/answer-i18n.js') < h.indexOf(s), f);
+  }
+});

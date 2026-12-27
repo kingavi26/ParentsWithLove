@@ -990,7 +990,11 @@
   function addMessage(text, who, sources, studies) {
     var el = document.createElement("div");
     el.className = "msg " + who;
-    el.textContent = text;
+    // answer-i18n.js: the words around an answer in its own language, and
+    // Persian and Arabic from the right.
+    var A = window.PWL_ANSWER, lang = A.lang(text);
+    el.dir = A.rtl(lang) ? "rtl" : "ltr";
+    el.textContent = A.rtl(lang) ? A.phones(text) : text;
 
     if (!sources || !sources.length) {
       chatLog.appendChild(el);
@@ -1006,6 +1010,7 @@
     // (same pattern as the memory sidebar's "See N more" toggle above).
     var group = document.createElement("div");
     group.className = "msg-group-bot";
+    group.dir = A.rtl(lang) ? "rtl" : "ltr";
     group.appendChild(el);
 
     var detail = document.createElement("div");
@@ -1016,7 +1021,7 @@
 
     var label = document.createElement("span");
     label.className = "msg-sources-label";
-    label.textContent = "\uD83D\uDCDA This answer is based on guidance from: ";
+    label.textContent = "\uD83D\uDCDA " + A.t(lang, "based", "This answer is based on guidance from: ");
     detail.appendChild(label);
 
     sources.forEach(function (s, i) {
@@ -1044,7 +1049,7 @@
     allLink.href = "/sources.html";
     allLink.target = "_blank";
     allLink.rel = "noopener";
-    allLink.textContent = "See all sources";
+    allLink.textContent = A.t(lang, "all", "See all sources");
     detail.appendChild(allLink);
 
     group.appendChild(detail);
@@ -1058,7 +1063,7 @@
       res.className = "msg-sources msg-studies";
       var rl = document.createElement("span");
       rl.className = "msg-sources-label";
-      rl.textContent = "Research behind this kind of advice: ";
+      rl.textContent = A.t(lang, "research", "Research behind this kind of advice:") + " ";
       res.appendChild(rl);
       validStudies.forEach(function (st, i) {
         if (i > 0) {
@@ -1074,13 +1079,13 @@
         if (st.levelLabel) {
           var lv = document.createElement("span");
           lv.className = "msg-study-level";
-          lv.textContent = " (" + st.levelLabel + ")";
+          lv.textContent = " (" + A.t(lang, st.levelLabel, st.levelLabel) + ")";
           res.appendChild(lv);
         }
       });
       var ain = document.createElement("div");
       ain.className = "msg-study-ai-note";
-      ain.textContent = "The practical steps and words to say were written by our AI, guided by sources like these.";
+      ain.textContent = A.t(lang, "ai", "The practical steps and words to say were written by our AI, guided by sources like these.");
       res.appendChild(ain);
       group.appendChild(res);
     }

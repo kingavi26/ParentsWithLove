@@ -14,6 +14,8 @@
 (function () {
   "use strict";
 
+  var A = window.PWL_ANSWER; // answer-i18n.js: the words around an answer, in its language
+
   function escapeHtml(text) {
     return String(text)
       .replace(/&/g, "&amp;")
@@ -35,34 +37,35 @@
   }
   // "Share this answer" (17 Dec 2026): the phone's share sheet where the
   // browser has one, otherwise copies a short version plus the link.
-  function shareButton(title, text, url) {
+  function shareButton(title, text, url, lang) {
+    var label = "\u2934\uFE0F " + A.t(lang, "share", "Share this answer");
     var b = document.createElement("button");
     b.type = "button";
     b.className = "share-btn";
-    b.textContent = "\u2934\uFE0F Share this answer";
+    b.textContent = label;
     b.addEventListener("click", function () {
       var short = String(text || "").replace(/[*_#>`]/g, "").replace(/\s+/g, " ").trim();
       if (short.length > 280) short = short.slice(0, 277).replace(/\s+\S*$/, "") + "…";
-      var msg = title + "\n\n" + short + "\n\nRead more and ask your own question (free):";
+      var msg = title + "\n\n" + short + "\n\n" + A.t(lang, "shareMore", "Read more and ask your own question (free):");
       if (navigator.share) {
         navigator.share({ title: "Parents with Love", text: msg, url: url }).catch(function () {});
         return;
       }
       var all = msg + " " + url;
-      var done = function () { b.textContent = "\u2705 Copied! Paste it to share"; setTimeout(function () { b.textContent = "\u2934\uFE0F Share this answer"; }, 2500); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(all).then(done, function () { window.prompt("Copy this to share:", all); });
-      else window.prompt("Copy this to share:", all);
+      var done = function () { b.textContent = "\u2705 " + A.t(lang, "copied", "Copied! Paste it to share"); setTimeout(function () { b.textContent = label; }, 2500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(all).then(done, function () { window.prompt(A.t(lang, "copyPrompt", "Copy this to share:"), all); });
+      else window.prompt(A.t(lang, "copyPrompt", "Copy this to share:"), all);
     });
     return b;
   }
 
-  function feedbackRow(kind, ref) {
+  function feedbackRow(kind, ref, lang) {
     var row = document.createElement("div");
     row.className = "answer-fb";
     var q = document.createElement("span");
-    q.textContent = editableText("fb-question", "Did this help?");
+    q.textContent = A.t(lang, "help", editableText("fb-question", "Did this help?"));
     row.appendChild(q);
-    [[true, "\uD83D\uDC4D", "Yes, this helped"], [false, "\uD83D\uDC4E", "No, this didn't help"]].forEach(function (o) {
+    [[true, "\uD83D\uDC4D", A.t(lang, "yes", "Yes, this helped")], [false, "\uD83D\uDC4E", A.t(lang, "no", "No, this didn't help")]].forEach(function (o) {
       var b = document.createElement("button");
       b.type = "button";
       b.textContent = o[1];
@@ -77,7 +80,7 @@
         }).catch(function () {});
         var t = document.createElement("span");
         t.className = "answer-fb-thanks";
-        t.textContent = editableText("fb-thanks", "Thank you! This helps us improve the answers.");
+        t.textContent = A.t(lang, "thanks", editableText("fb-thanks", "Thank you! This helps us improve the answers."));
         row.appendChild(t);
       });
       row.appendChild(b);
@@ -279,7 +282,11 @@
     // and share rows. Used for new answers and for answers restored when
     // the visitor comes back to the chatbot page in the same visit.
     function fillAnswer(bot, text, data) {
-      bot.innerHTML = renderMarkdown(data.reply);
+      var lang = A.lang(data.reply);
+      bot.lang = lang;
+      bot.dir = A.rtl(lang) ? "rtl" : "ltr";
+      bot.innerHTML = renderMarkdown(A.phones(data.reply))
+        .replace(/\u2066([^\u2069]*)\u2069/g, '<bdi dir="ltr" class="phone-num">$1</bdi>'); // never split or reversed
       // "Listen" (speaker) button: switched off for now at Shahrokh's request
       // (18 Dec 2026, it confused parents). Set SHOW_LISTEN to true to bring it back.
       var SHOW_LISTEN = false;
@@ -306,19 +313,19 @@
         seen[s.org] = true; return true;
       });
       p.appendChild(document.createTextNode(uniq.length
-        ? "\uD83D\uDCDA This answer is based on guidance from: "
-        : "\uD83D\uDCDA This answer is based on general child-development research. "));
+        ? "\uD83D\uDCDA " + A.t(lang, "based", "This answer is based on guidance from: ")
+        : "\uD83D\uDCDA " + A.t(lang, "general", "This answer is based on general child-development research. ")));
       uniq.forEach(function (s, i) {
         if (i) p.appendChild(document.createTextNode(", "));
         var a = document.createElement("a");
         a.href = s.url; a.target = "_blank"; a.rel = "noopener";
-        a.textContent = s.org;
+        a.textContent = s.org; a.dir = "ltr"; a.lang = "en";
         p.appendChild(a);
       });
       if (uniq.length) p.appendChild(document.createTextNode(". "));
       var all = document.createElement("a");
       all.href = "/sources.html"; all.target = "_blank"; all.rel = "noopener";
-      all.textContent = "See all our sources";
+      all.textContent = A.t(lang, "all", "See all our sources");
       p.appendChild(all);
       // A "call the doctor" reply isn't based on research, so it shows no source line.
       if (data.kind !== "health") bot.appendChild(p);
@@ -327,26 +334,26 @@
         var sp = document.createElement("div");
         sp.className = "try-sources try-studies";
         var lab = document.createElement("strong");
-        lab.textContent = "\uD83D\uDD2C Research behind this kind of advice:";
+        lab.textContent = "\uD83D\uDD2C " + A.t(lang, "research", "Research behind this kind of advice:");
         sp.appendChild(lab);
         var ul = document.createElement("ul");
         studies.forEach(function (st) {
           var li = document.createElement("li");
           var a = document.createElement("a");
           a.href = st.url; a.target = "_blank"; a.rel = "noopener";
-          a.textContent = st.title;
+          a.textContent = st.title; a.dir = "ltr"; a.lang = "en";
           li.appendChild(a);
           // What kind of evidence it is, and the checked key point (Dec 2026).
           if (st.levelLabel) {
             var lv = document.createElement("span");
             lv.className = "study-level";
-            lv.textContent = " \u00B7 " + st.levelLabel;
+            lv.textContent = " \u00B7 " + A.t(lang, st.levelLabel, st.levelLabel);
             li.appendChild(lv);
           }
           if (st.point) {
             var pt = document.createElement("div");
             pt.className = "study-point";
-            pt.textContent = st.point;
+            pt.textContent = st.point; pt.dir = "ltr"; pt.lang = "en";
             li.appendChild(pt);
           }
           ul.appendChild(li);
@@ -354,12 +361,12 @@
         sp.appendChild(ul);
         var ai = document.createElement("div");
         ai.className = "study-ai-note";
-        ai.textContent = "The practical steps and words to say were written by our AI, guided by sources like these.";
+        ai.textContent = A.t(lang, "ai", "The practical steps and words to say were written by our AI, guided by sources like these.");
         sp.appendChild(ai);
         bot.appendChild(sp);
       }
-      bot.appendChild(feedbackRow("chat", null));
-      bot.appendChild(shareButton("A parenting question: " + text, data.reply, location.origin + "/"));
+      bot.appendChild(feedbackRow("chat", null, lang));
+      bot.appendChild(shareButton(A.t(lang, "shareTitle", "A parenting question: ") + text, data.reply, location.origin + "/", lang));
     }
 
     // Keep this visit's conversation when moving between pages
@@ -391,6 +398,7 @@
       (c.turns || []).forEach(function (t) {
         var me = document.createElement("div");
         me.className = "try-msg from-parent";
+      me.dir = "auto";
         me.textContent = t.q;
         tryLog.appendChild(me);
         var bot = document.createElement("div");
@@ -443,12 +451,14 @@
 
       var me = document.createElement("div");
       me.className = "try-msg from-parent";
+      me.dir = "auto";
       me.textContent = text;
       tryLog.appendChild(me);
 
       var bot = document.createElement("div");
       bot.className = "try-msg from-app is-thinking";
-      bot.textContent = "Thinking…";
+      bot.textContent = A.t(A.lang(text), "thinking", "Thinking…");
+      bot.dir = "auto";
       tryLog.appendChild(bot);
       var follow = scrollToAnswer;
       scrollToAnswer = false;
@@ -482,7 +492,7 @@
             document.dispatchEvent(new CustomEvent("pwl:answer-failed"));
             if (tryFeedback) {
               tryFeedback.textContent = (result.data && result.data.error) ||
-                "Sorry, we couldn't answer that right now. Please try again in a little while.";
+                A.t(A.lang(text), "sorry", "Sorry, we couldn't answer that right now. Please try again in a little while.");
               tryFeedback.className = "try-feedback is-error";
             }
             return;
@@ -502,7 +512,7 @@
           me.remove();
           tryText.value = text;
           if (tryFeedback) {
-            tryFeedback.textContent = "Something went wrong. Please try again.";
+            tryFeedback.textContent = A.t(A.lang(text), "wrong", "Something went wrong. Please try again.");
             tryFeedback.className = "try-feedback is-error";
           }
         });
