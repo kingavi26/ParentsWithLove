@@ -4104,6 +4104,187 @@
       "type": "research",
       "verified_on": "2026-12-26",
       "passages_checked_on": "2026-12-26"
+    },
+    "teamparents": {
+      "title": "The Association between Coparenting Behavior and Internalizing/Externalizing Problems of Children and Adolescents: A Meta-Analysis",
+      "short": "Parents working as a team: 93 studies (2022)",
+      "organization": "International Journal of Environmental Research and Public Health",
+      "authors": "Zhao F, Wu H, Li Y, Zhang H, Hou J.",
+      "published": "2022",
+      "publication": "International Journal of Environmental Research and Public Health, 19(16), 10346",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407961/",
+      "summary": "93 studies with 41,207 people: when parents support each other in raising the child, children tend to have slightly fewer problems.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "When parents support each other in raising a child, children tend to have slightly fewer emotional and behavior problems.",
+        "Putting the child in the middle of parents' disagreements is linked to more problems. Talk about differences in private and agree on a few main rules."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "inflatedpraise": {
+      "title": "When Parents' Praise Inflates, Children's Self-Esteem Deflates",
+      "short": "Honest praise beats huge praise: 120 families (Brummelman et al., 2017)",
+      "organization": "University of Amsterdam",
+      "authors": "Brummelman E, Nelemans SA, Thomaes S, Orobio de Castro B.",
+      "published": "2017",
+      "publication": "Child Development, 88(6), 1799-1809",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28857141/",
+      "summary": "120 parents and children aged 7 to 11: over-the-top praise went with lower self-esteem later. Ordinary praise did not.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "For children aged 7 to 11, over-the-top praise (\"incredibly amazing!\") was linked to lower self-esteem later. Simple, honest praise was not."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "gratitudestudy": {
+      "title": "Raising Grateful Children One Day at a Time",
+      "short": "Growing gratitude: 101 families (Hussong et al., 2019)",
+      "organization": "University of North Carolina at Chapel Hill",
+      "authors": "Hussong AM, Langley HA, Rothenberg WA, et al.",
+      "published": "2019",
+      "publication": "Applied Developmental Science",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6980353/",
+      "summary": "101 parents of children aged 6 to 9 kept a one-week diary: on days when parents talked about and showed gratitude more, they saw more of it in their child.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Parents who showed and talked about gratitude more often saw more gratitude in their children aged 6 to 9."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "burnoutstudy": {
+      "title": "Parental Burnout Around the Globe: a 42-Country Study",
+      "short": "When parents are worn out: 17,409 parents in 42 countries (Roskam et al., 2021)",
+      "organization": "UCLouvain, Belgium",
+      "authors": "Roskam I, Aguiar J, Akgun E, et al.",
+      "published": "2021",
+      "publication": "Affective Science, 2(1), 58-79",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7970748/",
+      "summary": "17,409 parents in 42 countries: some parents become completely worn out by parenting. It is more common in countries where people raise children more on their own.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Being completely worn out by parenting happens in every part of the world. It is not a sign of being a bad parent.",
+        "It is more common where parents carry it alone, so asking family, friends or a doctor for help matters."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "selfcontrol": {
+      "title": "A gradient of childhood self-control predicts health, wealth, and public safety",
+      "short": "Learning self-control: 1,000 children followed for 30 years (Moffitt et al., 2011)",
+      "organization": "Duke University and King's College London",
+      "authors": "Moffitt TE, Arseneault L, Belsky D, et al.",
+      "published": "2011",
+      "publication": "PNAS, 108(7), 2693-2698",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3041102/",
+      "summary": "1,000 children in New Zealand followed from birth to age 32: self-control in childhood was linked to adult life, and children whose self-control improved did better than expected.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Self-control is a skill that grows. Children who got better at it as they grew up did better as adults than expected.",
+        "A child who finds waiting or stopping hard needs practice and patience. One study can't tell how any one child will turn out."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "honestfeelings": {
+      "title": "Not in front of the kids: Effects of parental suppression on socialization behaviors during cooperative parent-child interactions",
+      "short": "Showing feelings in a healthy way: 109 parents (Karnilowicz, Waters & Mendes, 2019)",
+      "organization": "Washington State University",
+      "authors": "Karnilowicz HR, Waters SF, Mendes WB.",
+      "published": "2019",
+      "publication": "Emotion, 19(7), 1183-1191",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6764913/",
+      "summary": "An experiment with 109 parents of children aged 7 to 11: parents told to hide their stress were less warm and helpful, and the children were less warm too.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "When parents tried to hide their stress completely, they were less warm with their child, and the child was less warm too.",
+        "It is fine to say calmly, \"I'm a bit upset right now. It's not your fault, and I'm taking a breath.\""
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "naturetime": {
+      "title": "Nature and Children's Health: A Systematic Review",
+      "short": "Time in nature: a review of nearly 300 studies (Pediatrics, 2021)",
+      "organization": "Pediatrics",
+      "authors": "Fyfe-Johnson AL, Hazlehurst MF, Perrins SP, et al.",
+      "published": "2021",
+      "publication": "Pediatrics, 148(4), e2020049155",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34588297/",
+      "summary": "A review of nearly 300 studies: time in nature is linked to children being more active and feeling better. It shows a link, not proof of cause.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Time in nature is linked to children being more active and feeling better."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "schoolinterest": {
+      "title": "Parental involvement on student academic achievement: A meta-analysis",
+      "short": "Taking an interest in school: 37 studies (Castro et al., 2015)",
+      "organization": "Educational Research Review",
+      "authors": "Castro M, Expósito-Casas E, López-Martín E, Lizasoain L, Navarro-Asencio E, Gaviria JL.",
+      "published": "2015",
+      "publication": "Educational Research Review, 14, 33-46",
+      "type": "research",
+      "url": "https://doi.org/10.1016/j.edurev.2015.01.002",
+      "summary": "37 studies: believing in the child, talking about school and building reading habits were linked most strongly to doing well at school.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Believing in your child, talking about school with interest, and building reading habits are linked to doing better at school."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "overparenting": {
+      "title": "Associations Between Overparenting and Offspring's Mental Health: A Meta-Analysis of Multiple Moderators",
+      "short": "Doing too much for a child: 44 studies (Hu et al., 2025)",
+      "organization": "Behavioral Sciences",
+      "authors": "Hu N, Chen K, Ye L, et al.",
+      "published": "2025",
+      "publication": "Behavioral Sciences, 15(9), 1235",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466707/",
+      "summary": "44 studies with 21,607 young people: too much control and protection was linked to more anxiety and sadness. It shows a link, not proof of cause.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Too much control and protection for a child's age is linked to more worry and sadness.",
+        "Let children try things that fit their age, make small mistakes and solve small problems, with you nearby."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "sensitivekids": {
+      "title": "Differences in sensitivity to parenting depending on child temperament: A meta-analysis",
+      "short": "Children who feel everything strongly: 84 studies (Slagt et al., 2016)",
+      "organization": "Utrecht University",
+      "authors": "Slagt M, Dubas JS, Deković M, van Aken MAG.",
+      "published": "2016",
+      "publication": "Psychological Bulletin, 142(10), 1068-1110",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27513919/",
+      "summary": "84 studies: children who are harder to raise suffered more from harsh parenting, but also gained more from warm parenting than easygoing children.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Children with a more difficult temperament are hurt more by harsh parenting, and they also gain more from warm, supportive parenting."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "mathtalk": {
+      "title": "The Home Math Environment and Math Achievement: A Meta-Analysis",
+      "short": "Numbers in everyday life at home (Daucourt et al., 2021)",
+      "organization": "Florida State University researchers",
+      "authors": "Daucourt MC, Napoli AR, Quinn JM, Wood SG, Hart SA.",
+      "published": "2021",
+      "publication": "Psychological Bulletin",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8634776/",
+      "summary": "Many studies together: counting, board games and talking about numbers at home are linked to slightly better math skills.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Playing with numbers at home, such as counting, cooking and board games, is linked to slightly better math skills."
+      ],
+      "passages_checked_on": "2026-12-26"
     }
   }
 }

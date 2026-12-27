@@ -897,3 +897,17 @@ test("unconditional love has its own sources (Shahrokh, 26 Dec 2026)", () => {
   assert.match(prompt.FIRST_RULES, /never save extra love or hugs for good behavior/);
   assert.ok(!pick("My daughter had a bad day").includes("lovebuffer"));
 });
+
+test("fourth set of studies is matched to its questions (Shahrokh, 26 Dec 2026)", () => {
+  const pick = (t) => evidence.selectForQuestion([], t);
+  for (const [q, id] of [
+    ["My husband is too soft and I am the strict one", "teamparents"], ["How do I raise a grateful child?", "gratitudestudy"], ["I am burned out as a mom", "burnoutstudy"],
+    ["My 5-year-old can't wait his turn", "selfcontrol"], ["Is it bad to cry in front of my kids?", "honestfeelings"], ["How do I get my kids to play outside?", "naturetime"],
+    ["How can I help my son do better in school?", "schoolinterest"], ["I do everything for my daughter", "overparenting"], ["I have a very sensitive child", "sensitivekids"],
+    ["How do I make math fun?", "mathtalk"], ["How should I praise my 8-year-old?", "inflatedpraise"]
+  ]) assert.ok(pick(q).includes(id), q + " -> " + pick(q));
+  for (const q of ["Counting to three doesn't work with my toddler", "My son won't do his math homework"]) assert.ok(!pick(q).includes("mathtalk"), q);
+  assert.ok(!pick("It's his nature to be shy").includes("naturetime"));
+  const { healthLevel } = require("../src/health-guard");
+  assert.equal(healthLevel("My husband is too soft and I am the strict one"), null);
+});
