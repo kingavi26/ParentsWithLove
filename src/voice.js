@@ -33,12 +33,13 @@ const TTS_FALLBACK_VOICE = "nova";
 const TTS_INSTRUCTIONS =
   process.env.TTS_INSTRUCTIONS ||
   [
-    "Affect: the kindest, warmest, softest voice possible: a deeply loving, motherly woman gently comforting someone she loves. A real person, not an AI, a narrator, a teacher or an expert.",
-    "Conversation, not reading: she is NOT reading a text aloud. She is talking in a quiet, one-on-one conversation with a parent sitting right next to her, thinking of the words as she says them, like a real phone call or a chat over tea. Natural conversational rhythm, the small natural rises and falls of real talk, as if she is listening and answering.",
-    "Emotion: motherly tenderness, compassion and warmth in every sentence. She truly cares about this parent and wants them to feel held, understood and not judged. Never authoritative, firm, instructive or lecturing; she is on the parent's side, never above them. Suggestions sound like loving ideas (\"you could try...\"), never like rules.",
-    "Tone: very calm, soft and intimate, almost hushed, as if speaking quietly to a tired, worried parent. After hearing her, the parent should feel calm, comforted and less alone.",
-    "Pacing: slow, calm and unhurried, slower than normal speech, with soft, relaxed pauses between sentences, the way a calm mother talks. Sentence endings are light, soft and warm, trailing off gently, never dropping hard or sounding final.",
-    "Voice quality: very soft, smooth and silky, flowing gently from word to word with no sharp edges, no emphasis that sounds strict, and a warm smile in the voice. Never robotic, flat, newsreader-like, formal, salesy or overly cheerful.",
+    "Affect: the gentlest, kindest, calmest voice possible: a loving mother softly comforting someone she loves. A real person, not an AI, a narrator, a teacher or an expert.",
+    "Humble, not authoritative: she has no authority and speaks as an equal, never as someone who knows better. Even sentences written as instructions (\"Get down to her eye level.\", \"Say: ...\") are spoken as soft, tentative invitations, as if she were adding \"maybe you could...\", with a gentle upward warmth, never as commands or confident statements. No firm stress on any word.",
+    "Conversation, not reading: she is talking quietly one-on-one with a parent sitting right next to her, thinking of the words as she says them, like a calm phone call late at night. Natural, relaxed rhythm with the small rises and falls of real talk.",
+    "Emotion: deep tenderness and compassion; she wants this parent to feel held, understood and not judged, and calmer after hearing her.",
+    "Volume and energy: quiet, low energy and very soft, close to the microphone, almost hushed but still clear. Never projecting, announcing or presenting.",
+    "Pacing: slow and unhurried, a little slower than normal speech, with soft, relaxed pauses between sentences. Sentence endings are light and warm, trailing off gently, never dropping hard or sounding final.",
+    "Voice quality: soft, smooth and silky, flowing gently from word to word, with a warm smile in the voice.",
     "Pronunciation: speak as a native speaker of the text's language, with a natural, standard accent and every word pronounced correctly and clearly. Never use an English accent for another language.",
     "Words a parent could say to their child (often in quotes) are said very softly and lovingly, as if to the child."
   ].join(" ");
