@@ -3560,6 +3560,255 @@
         "Spanking was not linked to children listening better, now or later."
       ],
       "passages_checked_on": "2026-12-26"
+    },
+    "rewardstudies": {
+      "title": "A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation",
+      "short": "Prizes and children's own interest: 128 studies (Deci, Koestner & Ryan, 1999)",
+      "organization": "Psychological Bulletin",
+      "authors": "Deci EL, Koestner R, Ryan RM.",
+      "published": "1999",
+      "publication": "Psychological Bulletin, 125(6), 627-668",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10589297/",
+      "summary": "Puts together 128 experiments: expected prizes made people less keen to do an activity on their own afterwards, children more than college students.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Promising a prize for something a child already enjoys can make them less keen to do it on their own later.",
+        "Kind words about what someone did well do less harm to their own interest than prizes, and can help it."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "bookshare": {
+      "title": "Shared Picture Book Reading Interventions for Child Language Development: A Systematic Review and Meta-Analysis",
+      "short": "Sharing picture books: 19 trials (Dowdall et al., 2020)",
+      "organization": "University of Oxford researchers",
+      "authors": "Dowdall N, Melendez-Torres GJ, Murray L, Gardner F, Hartford L, Cooper PJ.",
+      "published": "2020",
+      "publication": "Child Development, 91(2), e383-e399",
+      "type": "research",
+      "url": "https://www.spi.ox.ac.uk/node/672261",
+      "summary": "19 trials with 2,594 children aged 1 to 6: helping parents share picture books improved children's language. Very short programs did little.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Helping parents share picture books with children aged 1 to 6 improved how the children spoke and understood words.",
+        "Doing it regularly matters: very little practice made little difference."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "emotioncoachtrial": {
+      "title": "\"Tuning in to Kids\": Reducing Young Children's Behavior Problems Using an Emotion Coaching Parenting Program",
+      "short": "University of Melbourne: emotion coaching, a trial with 54 families (Havighurst et al., 2013)",
+      "organization": "University of Melbourne",
+      "authors": "Havighurst SS, Wilson KR, Harley AE, Kehoe C, Efron D, Prior MR.",
+      "published": "2013",
+      "publication": "Child Psychiatry & Human Development",
+      "type": "research",
+      "url": "https://core.ac.uk/download/186359614.pdf",
+      "summary": "A small randomized trial: when parents learned emotion coaching, young children understood feelings better and teachers saw fewer behavior problems.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "When parents learned to notice, name and accept feelings, their young children understood emotions better.",
+        "In this small trial, teachers also saw fewer behavior problems in those children."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "whatworks": {
+      "title": "Meta-Analyses: Key Parenting Program Components for Disruptive Child Behavior",
+      "short": "What helps most with difficult behavior: 154 trials (Leijten et al., 2019)",
+      "organization": "Universities of Amsterdam and Oxford researchers",
+      "authors": "Leijten P, Gardner F, Melendez-Torres GJ, et al.",
+      "published": "2019",
+      "publication": "Journal of the American Academy of Child & Adolescent Psychiatry, 58(2), 180-190",
+      "type": "research",
+      "url": "https://dare.uva.nl/id/7509e71d-de13-4bad-b0ca-b2e529a9b619",
+      "summary": "Looks at 154 trials of parenting programs: praise and natural or logical consequences were the parts linked to the strongest results.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Among the skills taught to parents, praise for good behavior and natural or logical consequences were linked to the best results for difficult behavior."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "homeworkhelp": {
+      "title": "Parental Homework Involvement and Students' Achievement: A Three-Level Meta-Analysis",
+      "short": "How to help with homework (Xu et al., 2024)",
+      "organization": "Psicothema",
+      "authors": "Xu J, Guo S, Feng Y, Ma Y, Zhang Y, Núñez JC, Fan H.",
+      "published": "2024",
+      "publication": "Psicothema, 36(1), 1-14",
+      "type": "research",
+      "url": "https://doi.org/10.7334/psicothema2023.92",
+      "summary": "Puts many studies together: only homework help that supports the child's independence was linked to better school results.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Homework help that supports a child's independence is linked to better school results.",
+        "Controlling homework, or giving the child the answers, is not linked to better results."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "bullyparenting": {
+      "title": "Parenting behavior and the risk of becoming a victim and a bully/victim: A meta-analysis study",
+      "short": "University of Warwick: parenting and bullying, 70 studies (Lereya, Samara & Wolke, 2013)",
+      "organization": "University of Warwick",
+      "authors": "Lereya ST, Samara M, Wolke D.",
+      "published": "2013",
+      "publication": "Child Abuse & Neglect, 37(12), 1091-1108",
+      "type": "research",
+      "url": "https://wrap.warwick.ac.uk/54524/",
+      "summary": "70 studies of more than 200,000 children: warm, supportive parenting was linked to a slightly lower risk of being bullied; harsh or overprotective parenting to a higher one.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Warmth, good communication and support at home are linked to a slightly lower risk of being bullied.",
+        "Both harsh and overprotective parenting are linked to a higher risk. Children also need chances to work out small disagreements with friends themselves."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "divorceconflict": {
+      "title": "A meta-analysis on interparental conflict, parenting, and child adjustment in divorced families",
+      "short": "Utrecht University: parents' conflict and children after divorce (van Dijk et al., 2020)",
+      "organization": "Utrecht University",
+      "authors": "van Dijk R, van der Valk IE, Deković M, Branje S.",
+      "published": "2020",
+      "publication": "Clinical Psychology Review, 79, 101861",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32512420/",
+      "summary": "Many studies together: after divorce, conflict between parents is linked to children's difficulties, partly because it spills over into parenting.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "After a divorce, fighting between the parents is linked to more difficulties for children, partly because it makes parents less warm and more harsh.",
+        "Don't put a child in an adult's role, such as carrying messages or comforting a parent. This is linked to more difficulties."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "choresstudy": {
+      "title": "Executive functions and household chores: Does engagement in chores predict children's cognition?",
+      "short": "La Trobe University: chores and children's thinking skills (Tepper et al., 2022)",
+      "organization": "La Trobe University",
+      "authors": "Tepper DL, Howell TJ, Bennett PC.",
+      "published": "2022",
+      "publication": "Australian Occupational Therapy Journal",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9796572/",
+      "summary": "About 200 parents of children aged 5 to 13: children who did more chores had better working memory and self-control. It can't show which came first.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Children aged 5 to 13 who help with chores that fit their age tend to remember instructions and hold back impulses better. The study can't show which causes which."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "mealsstudy": {
+      "title": "Systematic review of the effects of family meal frequency on psychosocial outcomes in youth",
+      "short": "Family meals and children's well-being (Harrison et al., 2015)",
+      "organization": "Canadian Family Physician",
+      "authors": "Harrison ME, Norris ML, Obeid N, Fu M, Weinstangel H, Sampson M.",
+      "published": "2015",
+      "publication": "Canadian Family Physician, 61(2), e96-e106",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4325878/",
+      "summary": "A review of studies on family meals: frequent meals together go with better well-being in children and teens. It shows a link, not proof of cause.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Eating together often is linked to better emotional well-being in children and teens."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "honestystudy": {
+      "title": "Can Classic Moral Stories Promote Honesty in Children?",
+      "short": "Universities of Toronto and McGill: stories and honesty (Lee, Talwar et al., 2014)",
+      "organization": "Universities of Toronto and McGill researchers",
+      "authors": "Lee K, Talwar V, McCarthy A, Ross I, Evans A, Arruda C.",
+      "published": "2014",
+      "publication": "Psychological Science",
+      "type": "research",
+      "url": "https://journals.sagepub.com/doi/full/10.1177/0956797614536401",
+      "summary": "268 children aged 3 to 7: a story that praised telling the truth led to more honesty; stories about punishment for lying did not.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "For children aged 3 to 7, a story that praised telling the truth led to more honesty. Stories about being punished for lying did not."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "guidedplay": {
+      "title": "Can guidance during play enhance children's learning and development in educational contexts? A systematic review and meta-analysis",
+      "short": "University of Cambridge: guided play, 39 studies (Skene et al., 2022)",
+      "organization": "University of Cambridge",
+      "authors": "Skene K, O'Farrelly CM, Byrne EM, Kirby N, Stevens EC, Ramchandani PG.",
+      "published": "2022",
+      "publication": "Child Development, 93(4), 1162-1180",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9545698/",
+      "summary": "39 studies of children aged 1 to 8: play that the child leads and an adult gently guides worked as well as direct teaching, and better for some early math skills.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "For children up to age 8, play that the child leads and an adult gently guides can teach as well as direct lessons, and better for some early math skills."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "teendisclosure": {
+      "title": "Do Parenting Practices and Child Disclosure Predict Parental Knowledge? A Meta-Analysis",
+      "short": "How parents know what's going on with their teen: 32 studies (Liu, Chen & Brown, 2020)",
+      "organization": "Journal of Youth and Adolescence",
+      "authors": "Liu D, Chen D, Brown BB.",
+      "published": "2020",
+      "publication": "Journal of Youth and Adolescence",
+      "type": "research",
+      "url": "https://doi.org/10.1007/s10964-019-01154-4",
+      "summary": "32 studies of ages 10 to 18: parents know most when their child chooses to tell them, more than from asking or controlling.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Parents of children aged 10 to 18 know most about their lives when the child chooses to tell them, more than from rules or questioning. So being easy to talk to matters."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "yellteens": {
+      "title": "Longitudinal Links between Fathers' and Mothers' Harsh Verbal Discipline and Adolescents' Conduct Problems and Depressive Symptoms",
+      "short": "University of Pittsburgh: yelling at teens, 976 families (Wang & Kenny, 2014)",
+      "organization": "Universities of Pittsburgh and Michigan researchers",
+      "authors": "Wang MT, Kenny S.",
+      "published": "2014",
+      "publication": "Child Development",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3875601/",
+      "summary": "976 families followed over time: shouting and insults at age 13 were linked to more behavior problems and sadness later, even in warm families.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Shouting at and insulting young teens was linked to more behavior problems and sadness later, not fewer.",
+        "Being a warm parent at other times did not cancel this out. Saying sorry and trying another way next time still matters."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "bilingualscience": {
+      "title": "Bilingualism in the Early Years: What the Science Says",
+      "short": "Two languages at home: what the science says (Byers-Heinlein & Lew-Williams, 2013)",
+      "organization": "Concordia University and Northwestern University researchers",
+      "authors": "Byers-Heinlein K, Lew-Williams C.",
+      "published": "2013",
+      "publication": "LEARNing Landscapes, 7(1), 95-112",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6168212/",
+      "summary": "Two researchers answer parents' common questions: mixing languages is normal, and growing up with two languages doesn't confuse children.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Growing up with two languages does not confuse children. Mixing words from both is normal.",
+        "What helps most is hearing and using each language often, with people who speak it comfortably."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "screencircle": {
+      "title": "Electronic screen use and children's socioemotional problems: A systematic review and meta-analysis of longitudinal studies",
+      "short": "Screens and children's feelings: 117 studies (American Psychological Association, 2025)",
+      "organization": "American Psychological Association",
+      "authors": "Vasconcellos RP, Sanders T, Noetel M, et al.",
+      "published": "2025",
+      "publication": "Psychological Bulletin, 151(5), 513-543",
+      "type": "research",
+      "url": "https://www.apa.org/news/press/releases/2025/06/screen-time-problems-children",
+      "summary": "117 studies of more than 292,000 children: more screen time went with slightly more emotional problems later, and children with problems turned to screens more. Gaming had stronger links.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "It can be a circle: more screen time is linked to slightly more emotional and behavior problems, and children who are struggling turn to screens more.",
+        "The links were stronger for video games than for other uses. A child who is always on a screen may need comfort and attention, not only a limit."
+      ],
+      "passages_checked_on": "2026-12-26"
     }
   }
 }

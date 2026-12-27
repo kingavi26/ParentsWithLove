@@ -63,6 +63,18 @@ const STUDY_RULES = [
   [/(feels?|is|burning|thermometer)[^.?!]{0,30}\b(hot|10[0-5](\.\d)?)\b(?! (dog|chocolate|water|food|weather|outside))/i, ["fever"]],
   // Specific topics first, so they come before broad ones (max 3 shown).
   // Strong studies (universities, meta-analyses; Shahrokh, 26 Dec 2026).
+  [/love (is |was )?(conditional|earned)|conditional love|(earn|deserve)s? (my|our|your|his|her|their|the) (parents'? )?love|(won't|will not|don't|stop|stopped) lov(e|ing) (you|him|her|them)\b[^.?!]{0,30}\b(if|when|unless|until)|silent treatment|(withdraw|withhold|take away)\w* (my |our )?(love|affection|hugs)|unconditional/i, ["loveconditions", "loveways"]],
+  [/(yell|shout|scream)\w* at (my|our) (teen\w*|1[0-9][- ]?year)|\b1[1-7][- ]?year[- ]?old[^.?!]{0,60}\b(i|we) (keep |always )?(yell|shout|scream)/i, ["yellteens", "overwhelmed"]],
+  [/(teen\w*|1[1-7][- ]?year[- ]?old)[^.?!]{0,60}\b(won'?t|doesn'?t|never|stopped|refuses to) (talk|tell|open up|share|speak)/i, ["teendisclosure", "teenpositive"]],
+  [/\b(prize|bribe|reward|pay(ing)?|money) [^.?!]{0,30}\b(for|to) (good |reading|grades?|homework|chores|behav)|sticker chart|reward chart|\brewards?\b|\bbrib(e|es|ing)\b/i, ["abct", "rewardstudies"]],
+  [/(doesn'?t|won'?t|never|refuses? to|not) (listen|follow|obey|cooperate)|misbehav|defian|disobe|difficult behaviou?r|\bconsequences?\b/i, ["disobedient", "whatworks", "positivediscipline"]],
+  [/(big|strong|his|her|their) (feelings?|emotions?)|name (the|his|her) feeling|emotional(ly)? (regulat|outburst)/i, ["gottman", "emotioncoachtrial"]],
+  [/\bhomework\b/i, ["homeworkhelp", "buildingblocks"]],
+  [/\bchores?\b|help(s|ing)? (around|in) the house|clean(s|ing)? (up )?(his|her|their) room/i, ["buildingblocks", "choresstudy"]],
+  [/family (meal|dinner)s?|eat(ing)? (dinner |meals )?together|at the dinner table/i, ["mealsstudy", "picky"]],
+  [/bilingual|two languages|second language|multiple languages|more than one language|mix(es|ing)? (the |both |two )?languages/i, ["bilingualscience", "serve"]],
+  [/(always|all day|glued|addict\w*|obsess\w*|too much|hours)[^.?!]{0,40}\b(screens?|tablet|ipad|video ?games?|gaming|youtube)\b|\b(screens?|tablet|ipad|video ?games?|gaming)\b[^.?!]{0,40}\b(all day|addict\w*|obsess\w*|too much|hours)/i, ["media", "screencircle", "techtips"]],
+  [/learn(ing|s)? (through|by) play|play[- ]based|how (do|should|can) i play with|teach\w* [^.?!]{0,30}\b(numbers|count|math|letters|shapes)/i, ["guidedplay", "serve"]],
   [/spank|smack|slap|physical(ly)? punish|\b(i|we|should i|can i) (hit|beat) (my|our|him|her|them)\b|hitting (my|our) (child|kids?|son|daughter)/i, ["spankmeta", "positivediscipline"]],
   [/(tak(e|es|ing)|turn(s|ing)?|get(ting)?|giv(e|es|ing)|put(ting)?|stop(s|ping)?|end(s|ing)?|shut(ting)?)\b[^.?!]{0,30}\b(tablet|ipad|screens?|screen ?time|tv|phone|cartoons?|video ?games?)\b/i, ["screenend", "screentantrum"]],
   [/\b(i|i'm|i am|we|we're|we are|my (husband|wife|partner)|(his|her) (dad|father|mom|mother)|parents?)\b[^.?!]{0,25}\b(on|check\w*|look\w* at|using?|use|scroll\w* on|stare\w* at) (my|our|their|his|her) (own )?phones?/i, ["parentphones"]],
@@ -75,7 +87,6 @@ const STUDY_RULES = [
   [/too strict|too soft|\bstrict(er)?\b|\bharsh|yell(ing)? at (my|our|him|her|them)|parenting style|too (lenient|permissive)|guilt[- ]?trip|\bsham(e|ing)\b/i, ["parentingstyles", "positivediscipline"]],
   [/picky|(won'?t|doesn'?t|refuse[sd]?( to)?|not) (want to )?eat\b|only eats?|vegetables?|broccoli|new foods?|(clean|finish) (his|her|their|the) (plate|food|dinner)|force\w* [^.?!]{0,15}\beat\b/i, ["picky", "finishsoup", "repeatedtaste"]],
   // Love and feeling safe with a parent (Shahrokh, 26 Dec 2026).
-  [/love (is |was )?(conditional|earned)|conditional love|(earn|deserve)s? (my|our|your|his|her|their|the) (parents'? )?love|(won't|will not|don't|stop|stopped) lov(e|ing) (you|him|her|them)\b[^.?!]{0,30}\b(if|when|unless|until)|silent treatment|(withdraw|withhold|take away)\w* (my |our )?(love|affection|hugs)|unconditional/i, ["loveconditions", "loveways"]],
   [/why (is|does|do) [^.?!]{0,30}\blove\b[^.?!]{0,20}(important|matter|need)|\blove matters?\b|how (does|will|can) (a parent's |parents'? |my |our )?love (affect|help|shape)/i, ["lovewarmth", "lovelasting", "loveways"]],
   [/(don'?t|doesn'?t|do not|didn'?t|not|never|nobody|no one) (really |even )?loves? (me|him|her|them|us)\b|(tell|telling|told|remind)\w* [^.?!]{0,25}\b(i|we) love (him|her|them)\b|(show|express)(ing)? love|parent(s'|'s|al) (love|warmth)|(feels?|feeling|felt) (un)?loved|\bunloved\b|(show|express|prove|give)\w* [^.?!]{0,25}\b(love|affection)\b|know(s)? (that )?(i|we) love|how much (i|we) love|say(ing)? ["“']?i love you|\baffection(ate)?\b|\b(hugs?|cuddl\w*)\b(?! too)/i, ["loveways", "lovewarmth"]],
   [/feels? (more )?(safe|secure)\b(?! at school)|sense of (safety|security)|emotional(ly)? (safe\w*|secur\w*)|\battachment\b|\b(bond|bonding|closer) with (my|our|him|her|them)\b|trusts? me\b/i, ["lovesecurity", "loveways"]],
@@ -96,7 +107,8 @@ const STUDY_RULES = [
   [/divorc|separated parents|co-?parent|custody|\bmy ex\b|two homes/i, ["divorce"]],
   [/\bgrie(f|ving)|(?<!infant )death|\bdied\b|dying|funeral|passed away|bereave/i, ["grief"]],
   [/\b(hit|hits|hitting|kick\w*|push\w*|bit(e|es|ing)) (his|her|their) (\w+ )?(brother|sister|sibling)/i, ["siblings", "siblingmediation"]],
-  [/\b(lies|lied|liar)\b|\blying\b(?! (down|in bed|awake|on|there))|tell(s|ing)? (the )?truth|dishonest/i, ["lying"]],
+  [/divorc|separated parents|co-?parent|custody|\bmy ex\b|two homes/i, ["divorceconflict"]],
+  [/\b(lies|lied|liar)\b|\blying\b(?! (down|in bed|awake|on|there))|tell(s|ing)? (the )?truth|dishonest/i, ["lying", "honestystudy"]],
   [/(?<!I'm |I am |I've been |I feel )depress|hopeless|hates? (himself|herself|myself)|sad all the time/i, ["depression"]],
   [/stutter|stammer/i, ["stuttering"]],
   [/\bvap(e|es|ing)\b|e-?cig|nicotine|juul|\bsmok(e|es|ing)\b|cigarette/i, ["vaping"]],
@@ -129,7 +141,7 @@ const STUDY_RULES = [
   // baby's screen time isn't about safe sleep (found in the 50-question check).
   [/safe sleep|(infant|newborn|\bbaby|\b\d+[- ]?(week|month)s?[- ]?old)[^.?!]{0,40}\b(sleep|sleeps|crib|bassinet|nap)|(sleep|crib|bassinet|nap)[^.?!]{0,40}(infant|newborn|\bbaby|\d+[- ]?(week|month)s?[- ]?old)|(tummy|stomach|belly) (to sleep|sleep)|sleep on (her|his|their) (tummy|stomach)/i, ["safesleep"]],
   [/sticker chart|reward chart|\bstickers?\b|\brewards?\b|\bbribe/i, ["abct"]],
-  [/bully|bullied/i, ["bully"]],
+  [/bully|bullied/i, ["bully", "bullyparenting"]],
   [/develop|milestone|talk(ing)? late|speech|language delay|crawl|not walking|isn't walking|first words|not talking|(begin|start)s? (to )?talk(ing)?|selective mutism/i, ["actearly", "serve"]],
   [/praise|motivat|homework|effort/i, ["dweck"]],
   [/fever|temperature/i, ["fever"]],
@@ -167,7 +179,7 @@ const STUDY_RULES = [
   [/swear|curs(e|es|ing)\b|bad words|\bcussing\b/i, ["swearing", "pottytalk"]],
   [/potty (talk|words|humou?r)|bathroom (talk|words)/i, ["pottytalk"]],
   [/\bwhin(e|es|ing|y)\b|nag(s|ging)?\b/i, ["positivediscipline", "shapebehavior"]],
-  [/talks? back|back-?talk|disrespect|\brude\b|rolls? (her|his) eyes|won't (follow|listen)|doesn't listen|disobe/i, ["disobedient", "positivediscipline"]],
+  [/talks? back|back-?talk|disrespect|\brude\b|rolls? (her|his) eyes|won't (follow|listen)|doesn't listen|disobe/i, ["disobedient", "whatworks", "positivediscipline"]],
   [/\b(hit|hits|hitting|bite|bites|biting)\b|kick(s|ing)? (me|us|her|him|other|kids|children|his|her)|aggressi|violen(ce|t) (towards|toward|to|with) (me|us|her|him|his|their|siblings?)/i, ["aggression", "positivediscipline"]],
   [/sibling|brother|sister/i, ["siblings", "siblingplay"]],
   [/stepparent|step-?parent|stepfamily|blended family|remarr|stepson|stepdaughter|stepsibling|step-?brother|step-?sister/i, ["stepfamily", "stepsiblings"]],
@@ -208,7 +220,7 @@ const STUDY_RULES = [
   [/challenge(s)? (online|on tiktok|on social)|tiktok challenge|internet challenge/i, ["challenges"]],
   [/tantrum.{0,40}(screen|tablet|ipad|tv)|(screen|tablet|ipad|tv).{0,40}(tantrum|meltdown)/i, ["screentantrum"]],
   [/\bscreen|tablet|ipad|video games?|gaming|\btv\b/i, ["techtips", "digitalthrive"]],
-  [/read(ing)? to (my|our|the) (baby|toddler|child|son|daughter)|books? (with|to) (my|the) baby|love (of )?reading|reading aloud/i, ["babybooks", "lovereading"]],
+  [/read(ing)? to (my|our|the) (baby|toddler|child|son|daughter)|books? (with|to) (my|the) baby|love (of )?reading|reading aloud/i, ["bookshare", "babybooks", "lovereading"]],
   [/learn(ing)? to read|ready to read|reading (level|problem|struggl)|dyslexi|can't read|trouble reading/i, ["readingdisorders", "readyread"]],
   [/learning (disabilit|difference|problem)|struggling (in|at) school|falling behind|not retaining|neuropsych/i, ["learningdis", "evalrights"]],
   [/kindergarten (readiness|ready)|ready for (kindergarten|school)|school readiness/i, ["smarterbaby", "readyread"]],
@@ -263,7 +275,7 @@ function idsForText(text) {
   if (PARENT_LOW.test(text)) return ["postpartum"].filter(entry);
   // Adults shouting at each other isn't a child's tantrum.
   if (PARENTS_FIGHT.test(text)) {
-    for (const k of ["gottman", "naming", "tantrum"]) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
+    for (const k of ["gottman", "emotioncoachtrial", "naming", "tantrum"]) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
   }
   // "...while I'm on the phone" is about interrupting, not screen time.
   if (/\bi'?m on the phone\b|\bphone calls?\b/i.test(text) && ids.includes("media") && !/screen|tablet|ipad|\btv\b|(his|her|their) phone/i.test(text)) {
