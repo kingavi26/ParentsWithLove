@@ -51,6 +51,7 @@ const SCREEN_IDS = new Set(["media", "techtips", "digitalthrive", "firstphone", 
 const SCREEN_IS_TOPIC = /screen ?time|until \d|(on|glued to) (his|her|their|the) (phone|tablet|ipad|screen)|addict|too much|how (much|long|many hours)|all day|hours (a|on)|(limit|take|taking|turn|turning) (away |off )?(the |his |her |their )?(screen|tv|tablet|ipad|phone|video|game)|(wants?|get|first|own) (a |an |his |her )?(phone|instagram|tiktok|account)|social media|online/i;
 
 const STUDY_RULES = [
+  [/\blov(e|es|ed) [^.?!]{0,30}(brother|sister|sibling|baby|twin) (so much |a lot |way )?(more|better|most)\b|\blov(e|es|ed) (him|her|them) more than me|favou?rite (child|kid|son|daughter|one)\b|play(ing)? favou?rites/i, ["fairnessstudy", "siblingsbook", "loveways"]],
   [/\b(steal(s|ing)?|stole|stolen|shoplift\w*|took (money|something|candy|a toy) from|tak(es|ing) (money|things) from)\b(?![^.?!]{0,20}(show|spotlight|attention))/i, ["stealing", "positivediscipline"]],
   [/(solve|sort out|work out|settle)[^.?!]{0,25}(fights?|arguments?|problems?|conflicts?)[^.?!]{0,25}(themselves|on their own|together|without me)|(solve|settle) their own (fights?|arguments?|problems?)|always the (referee|judge)/i, ["siblingthesis", "siblingmediation", "siblings"]],
   // Health and danger first (27 Dec 2026): these must never be hidden by a
