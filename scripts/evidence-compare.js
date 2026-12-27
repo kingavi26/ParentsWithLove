@@ -7,7 +7,8 @@
 //       now, how many get none, and which key points would be given to the AI.
 //       Writes docs/eval/evidence-sources-<date>.md.
 //
-//   OPENAI_API_KEY=sk-... node scripts/evidence-compare.js answers [E01 E02 ...]
+//   node scripts/evidence-compare.js answers [E01 E02 ...]
+//       (OPENAI_API_KEY goes in .env)
 //       Runs every test conversation TWICE through the real pipeline: once as
 //       the live site works today (grounding off) and once with the evidence
 //       library (grounding on). Same throwaway database as live-eval, nothing
@@ -18,6 +19,8 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
+// Read the key from the .env file in the project root, wherever this is run from.
+require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
 
 const mode = process.argv[2] || "sources";
 const only = process.argv.slice(3);
@@ -75,7 +78,7 @@ if (mode !== "answers") {
   process.exit(1);
 }
 if (!process.env.OPENAI_API_KEY && !process.env.PWL_EVAL_FAKE) {
-  console.error("The answers comparison needs OPENAI_API_KEY (the same key the live site uses). Nothing was run.");
+  console.error("The answers comparison needs OPENAI_API_KEY (the same key the live site uses). Put it in .env in the project folder. Nothing was run.");
   process.exit(1);
 }
 process.env.DB_PATH = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pwl-cmp-")), "eval.sqlite");
