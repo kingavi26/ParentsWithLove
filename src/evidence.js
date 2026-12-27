@@ -345,6 +345,19 @@ function publicStudy(id, point) {
   return s;
 }
 
+// The organisations behind the references shown with an answer, so the
+// "based on guidance from" line names those and nothing unrelated.
+function orgsOf(studies) {
+  const out = new Map();
+  for (const st of studies || []) {
+    const e = entry(st.id);
+    if (!e || !e.organization) continue;
+    const org = e.organization.replace(/\s*\((?:HealthyChildren\.org|NIH Research Matters|Learn the Signs\. Act Early\.|published in Sleep)\)$/, "").replace(/^U\.S\. (?=Centers for Disease)/, "");
+    if (!out.has(org)) out.set(org, { id: st.id, org, title: e.short, url: e.url });
+  }
+  return [...out.values()];
+}
+
 /* ---------------- "Where did this answer come from?" ---------------- */
 
 // Two tiers, so a NEW question that mentions research ("Is there evidence
@@ -514,7 +527,7 @@ function stripProblems(text) {
   return t;
 }
 
-module.exports = { selectForQuestion,
+module.exports = { orgsOf, selectForQuestion,
   REGISTRY,
   entry,
   allIds,

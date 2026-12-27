@@ -375,6 +375,7 @@ Then check substance — but weigh these against the length limit above: a good 
 - Did it separate facts from possibilities, where relevant to what it actually said?
 - Did it avoid inventing motives, feelings, diagnoses, family rules, or requirements?
 - Did the child's age/stage actually affect the advice?
+- Are the lines for the parent to say right for the child's age? FAIL if a quoted line meant for a child under 6 (or for several children when the youngest is under 6) has any sentence longer than about 7 words, or joins ideas with a semicolon.
 - Did it preserve appropriate autonomy?
 - Did it maintain genuinely necessary responsibilities/boundaries?
 - Was the step it chose to take actually the right first/next step for this situation and protocol (not necessarily the whole protocol)?
@@ -575,7 +576,10 @@ async function realReply(history, familyState) {
     studies = studiesForHints(routerHints, reply);
   }
 
-  return { reply, extracted, sources, studies };
+  // A checked source fits: name its organisation only, not the general list
+  // for the topic (a sibling fight over the TV named Common Sense Media).
+  const shown = studies.length && !hasSafetyFlags ? evidence.orgsOf(studies) : sources;
+  return { reply, extracted, sources: shown.length ? shown : sources, studies };
 }
 
 /* ------------------------------------------------------------------ *

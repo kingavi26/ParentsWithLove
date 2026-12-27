@@ -702,3 +702,20 @@ test("the question's main topic picks the sources first, not where it happens", 
   assert.ok(!pick("How do I get my kids to do chores without a fight?").includes("siblings"));
   assert.ok(pick("بچه‌هام سر تلویزیون دعوا می‌کنند").length > 0, "the router's label stands in for other languages");
 });
+
+test("the organisations named are the ones behind the sources shown", async () => {
+  const q = "My 4-year-old and 9-year-old fight every day over toys and the TV. How do I stop it without always taking sides?";
+  engine.__setGroundingForTests(true);
+  const fake = ragClient({ router: routerResult({ primary_situation: "sibling_conflict over screen time" }), answers: ["Say, \"No hitting. The TV is off for now.\" If it doesn't help, tell me."], support: [{ supported: ["siblings#0"], contradicted: [] }] });
+  engine.__setClientForTests(fake);
+  const out = await engine.getReply({ history: [user(q)], familyState: EMPTY });
+  engine.__setGroundingForTests(false);
+  engine.__setClientForTests(null);
+  assert.deepEqual(out.studies.map((s) => s.id), ["siblings"]);
+  assert.deepEqual(out.sources.map((s) => s.org), ["American Academy of Pediatrics"]);
+});
+
+test("lines for young children are kept very short, in the prompt and the validator", () => {
+  assert.match(prompt.buildSystemPrompt({ children: [], topics: [], notes: [] }), /fit it to the youngest/);
+  assert.match(fs.readFileSync(path.join(__dirname, "../src/reply-engine.js"), "utf8"), /child under 6[^\n]*longer than about 7 words/);
+});
