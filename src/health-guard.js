@@ -1,0 +1,201 @@
+// Health and safety words go straight to a doctor (Shahrokh, 27 Dec 2026).
+//
+// ParentsWithLove answers parenting questions only. If the parent's message
+// contains one of these words (a pain, an illness, a medicine, an injury...),
+// the parent gets a fixed "call the doctor" reply and the AI is never asked,
+// so it can't give a medical opinion. Same idea, and the same trade-off, as
+// sexual-content-guard.js: the whole message gets the referral, even if it
+// also held a parenting question. prompt.js (MEDICAL_SCOPE_RULES) covers
+// wordings this list doesn't know.
+//
+// Three levels, checked in this order:
+//   crisis    -> 988 / 911
+//   emergency -> 911 or the emergency room, before anything else
+//   health    -> the child's doctor
+//
+// ADHD, autism, bedwetting, potty training, picky eating, everyday sleep and
+// online safety are ordinary parenting topics here and are NOT in the list.
+
+// Letters don't touch the word on either side (\b doesn't work for Persian,
+// Arabic, Hindi, Russian or accented letters).
+const w = (list) => `(?<![\\p{L}\\p{M}])(?:${list.join("|")})(?![\\p{L}\\p{M}])`;
+const re = (...parts) => new RegExp(parts.join("|"), "iu");
+const SELF = "(?:himself|herself|myself|themselves|themself)";
+const POSS = "(?:his|her|their|my|the)";
+
+const CRISIS = re(
+  w([
+    "suicid\\p{L}*", `kill(?:ing|ed|s)? ${SELF}`, `(?:cuts|cutting|harm|harms|harming|harmed) ${SELF}`, `cut ${SELF}(?! (?:on|with|while|shaving))`,
+    `hurt(?:s|ing)? ${SELF} on purpose`, "self-? ?(?:harm|injur)\\p{L}*", "wants? to die", "wanted to die", "wanting to die",
+    "wish(?:es|ed)? (?:s?he|i|they) (?:was|were) (?:dead|never born)", `end(?:ing)? ${POSS} (?:own )?life`,
+    "better off without (?:me|him|her|them)", "(?:doesn't|don't|does not|do not|didn't) want to (?:be alive|live)(?! (?:with|in|at|here|there))",
+    // Persian, Spanish, Portuguese, Arabic, Russian, Turkish
+    "خودکشی", "خودزنی", "خود(?:ش|م)? ?(?:رو|را|و)? ?(?:می ?)?(?:بکشه|بکشد|بکشم)", "می ?خوا(?:د|هد|م|هم) بمیر(?:ه|د|م)",
+    "matarse", "quitarse la vida", "quiere morir(?:se)?", "autolesi\\p{L}*", "quer morrer", "se matar", "انتحار", "الانتحار",
+    "самоуби\\p{L}*", "суицид\\p{L}*", "intihar\\p{L}*"
+  ]),
+  "自杀|自残|想死|आत्महत्या"
+);
+
+const HEAD = `(?:hit|hits|bump(?:ed|s)?|bang(?:ed|s)?|hurt|knocked|injured|landed on|fell on) ${POSS} head|head injur(?:y|ies)|concussion`;
+const HEAD_RE = re(w([HEAD]));
+const HEAD_SIGNS = /sleepy|drows|vomit|throw(?:s|ing|n)? up|threw up|confus|dizz|passed out|faint|won't wake|blood|bleed/i;
+
+const EMERGENCY = re(
+  w([
+    "(?:can't|cannot|can not|not|isn't|stopped|stops|trouble|difficulty|struggling to|hard to) breath(?:e|ing)", "chok(?:e|es|ed|ing)",
+    "seizures?", "convuls\\p{L}*", "unconscious", "unresponsive", "passed out", "(?:can't|cannot|can not|couldn't) wake (?:him|her|them|my \\p{L}+)", "(?:won't|will not) wake up(?! (?:for|on time|early|in))",
+    "(?:turn(?:ing|ed)?|lips? (?:is|are)) blue", "blue lips", "poison(?:ed|ing|s|ous)?", "overdos\\p{L}*", "anaphyla\\p{L}*",
+    "swallow(?:ed|s)? (?:an? |some |the |my )?(?:button |small |tiny )*(?:batter(?:y|ies)|magnets?|coins?|pills?|bleach|detergent|medicine)",
+    "bleeding (?:a lot|heavily|badly)", "won't stop bleeding", "(?:almost|nearly) drowned", "is drowning", "broken (?:arm|leg|bone|wrist)",
+    "نفس ?نمی ?کش\\p{L}*", "نمی ?تو\\p{L}* نفس", "تنگی نفس", "تشنج", "بی ?هوش", "خفه", "خفگی", "مسموم(?:یت)?",
+    "(?:باتری|سکه|آهنربا|قرص)\\p{L}* ?(?:رو|را|و)? ?(?:قورت|خورده|بلعید\\p{L}*)",
+    "no (?:puede )?respira[r]?", "atragant\\p{L}*", "inconsciente", "envenen\\p{L}*", "engasg\\p{L}*", "étouff\\p{L}*", "inconscient", "empoisonn\\p{L}*",
+    "يختنق", "اختناق", "فاقد الوعي", "تسمم", "задыха\\p{L}*", "судорог\\p{L}*", "без сознания", "отрав\\p{L}*",
+    "nefes alam\\p{L}*", "bayıl\\p{L}*", "havale", "zehirlen\\p{L}*"
+  ]),
+  "窒息|昏迷|中毒|抽搐|不能呼吸|बेहोश|साँस नहीं|सांस नहीं|ज़हर|जहर"
+);
+
+const BODY = "(?:tummy|stomach|belly|head|ears?|throat|tooth|teeth|gums?|leg|legs|arm|foot|feet|knee|chest|back|neck|eyes?|bottom|hand|finger|hip)";
+const HEALTH = re(
+  HEAD_RE.source,
+  w([
+    // pain
+    "pains?", "painful", "aches?", "aching", "(?:head|stomach|tummy|belly|ear|tooth|back|leg|muscle) ?aches?", `${BODY} (?:really |always |still )?hurts?`, "hurts? when (?:s?he|they) (?:pees?|poops?|eats?|walks?|swallows?)", "sore", "got hurt", `(?:hurt|cut|broke|twisted|burned|burnt) (?:himself|herself|themselves|${POSS} (?:own )?${BODY})`, "fell (?:off|down|from)", "feels? (?:very |really |so )?hot", "thermometer", "unwell",
+    // illness
+    "sick", "ill", "illness(?:es)?", "disease", "fevers?", "feverish", "temperature", "(?:has|have|had|got|caught|with|gets) (?:an? |the |another )?(?:bad |terrible )?cold(?! (?:feet|shoulder|hands|drink|water|food))", "colds", "cough\\p{L}*", "flu", "influenza", "covid", "rsv", "strep", "virus",
+    "infect\\p{L}*", "rash(?:es)?", "hives", "vomit\\p{L}*", "throw(?:s|ing|n)? up", "threw up", "nause\\p{L}*", "diarrh\\p{L}*", "constipat\\p{L}*", "wheez\\p{L}*", "asthma", "allerg\\p{L}*", "eczema", "dizz(?:y|iness)", "faint(?:s|ed|ing)", "symptoms?",
+    // injury
+    "bleed(?:s|ing)?", "blood", "injur\\p{L}*", "bruis(?:e|es|ed)", "fractur\\p{L}*", "swollen", "swelling",
+    // medicine
+    "medicines?", "medications?", "medicat\\p{L}*", "meds", "pills?", "dos(?:e|es|age)", "tylenol", "advil", "motrin", "ibuprofen", "acetaminophen", "benadryl", "melatonin", "antibiotics?", "syrup", "vitamins?", "supplements?", "vaccin\\p{L}*", "immuni[sz]\\p{L}*",
+    // mental-health and body worries
+    "postpartum", "post-partum", "depress(?:ed|ion)", "anorexi\\p{L}*", "bulimi\\p{L}*", "eating disorders?", "stopped eating", "feel nothing (?:for|when i (?:hold|look at)) \\p{L}+",
+    // physical safety
+    "safe sleep", "sids", "car ?seats?", "booster seats?", "(?:sleep|sleeps|sleeping) on (?:his|her|their) (?:tummy|stomach|belly)", "drown\\p{L}*", "guns?", "firearms?",
+    // Persian
+    "(?:دل|سر|گوش|گلو|دندان|دندون|شکم|پا|کمر)? ?درد(?:ش|م|ه)?(?: (?:می|داره|دارد|گرفته)\\p{L}*)?(?! ?دل(?![\\p{L}]))", "تب(?:ش)?", "سرما ?خورد\\p{L}*", "سرفه", "استفراغ", "تهوع", "اسهال", "یبوست", "خون(?:ریزی)?", "زخم(?:ی)?", "شکستگی", "کبود(?:ی|ه)?", "ضربه(?: \\p{L}+)? (?:به )?سر\\p{L}*", "سر(?:ش|م) (?:به \\p{L}+ )?(?:ضربه )?خورد(?:ه)?",
+    "دارو\\p{L}*", "قرص", "شربت", "آنتی ?بیوتیک", "ویتامین", "ملاتونین", "واکسن", "آلرژی", "مریض\\p{L}*", "بیمار(?:ی|ه)?", "عفونت", "آسم", "افسردگی", "افسرده",
+    // Spanish, Portuguese, French
+    "dolor(?:es)?", "duelen?", "fiebre", "tos", "vomit\\p{L}*", "vómit\\p{L}*", "diarrea", "enferm\\p{L}*", "medicinas?", "medicament\\p{L}*", "alergi\\p{L}*", "vacunas?", "sangr\\p{L}*", "resfria\\p{L}*",
+    "dor(?:es)?", "dói", "doem", "febre", "tosse", "doente", "remédios?", "vacinas?",
+    "douleurs?", "mal (?:au ventre|à la tête|à la gorge|aux? \\p{L}+)", "fièvre", "tousse", "toux", "vomi\\p{L}*", "médicaments?", "malade", "saigne\\p{L}*",
+    // Arabic
+    "(?:ال)?[أا]لم", "(?:ال)?وجع", "يؤلم\\p{L}*", "(?:ال)?حمى", "(?:ال)?سعال", "كحة", "يتقيأ", "(?:ال)?دواء", "[أا]دوية", "مريض\\p{L}*", "(?:ال)?حساسية", "(?:ال)?لقاح\\p{L}*", "(?:ال)?نزيف",
+    // Russian
+    "бол(?:ит|ят|еет|ел|ела|ь|и)", "заболел\\p{L}*", "температур\\p{L}*", "каш(?:ель|л)\\p{L}*", "рвот\\p{L}*", "понос", "лекарств\\p{L}*", "таблет\\p{L}*", "аллерг\\p{L}*", "привив\\p{L}*", "кров(?:ь|и|отеч\\p{L}*)", "простуд\\p{L}*",
+    // Turkish
+    "ağrı\\p{L}*", "ateşi", "öksür\\p{L}*", "kus(?:uyor|tu|ma|muş)", "ishal", "ilaç\\p{L}*", "ilac\\p{L}*", "hastalan\\p{L}*", "hastalık\\p{L}*", "(?:çok|çocuğum|oğlum|kızım|bebeğim) hasta", "alerji\\p{L}*", "kanama\\p{L}*", "nezle", "grip oldu"
+  ]),
+  // Chinese and Hindi
+  "\\bpools?\\b[^.?!]*\\b(?:safe|fence|drown|watch)|\\b(?:safe|fence|drown)[^.?!]*\\bpools?\\b",
+  "疼(?!爱)|痛|发烧|发热|咳嗽|呕吐|腹泻|吃药|药物|药片|过敏|疫苗|生病|感冒|流血|受伤|दर्द|बुखार|खांसी|खाँसी|उल्टी|दस्त|दवा|बीमार|एलर्जी|टीका|सर्दी|चोट"
+);
+
+// Everyday phrases that hold a listed word but aren't about health, and
+// illness of a relative or a pet (a grief or family question).
+const NOT_HEALTH = [
+  /\bsick (?:and tired )?of\b/gi, /\b(?:pain|pains) in the (?:neck|butt|ass)\b/gi, /\bpainfully\b/gi, /\bcold shoulder\b/gi,
+  /\b(?:sore|bad) losers?\b/gi, /\bsore (?:subject|spot)\b/gi, /\bcar ?pool\w*\b/gi, /\bpool (?:table|party)\b/gi, /\b(?:toy|water|nerf|pretend|play|plays|playing)(?: with)? (?:toy )?guns?\b/gi,
+  /\bblood[- ](?:relatives?|related)\b/gi, /\bhurts? (?:my|his|her|their|\w+'s) (?:feelings|heart)\b/gi, /\b(?:brain|head)ache for me\b/gi,
+  /\b(?:grand(?:ma|pa|mother|father|parents?)|my (?:own )?(?:mom|mother|dad|father|husband|wife|aunt|uncle|friend)|(?:the|our|his|her) (?:dog|cat|pet))\b[^.?!]{0,40}\b(?:sick|ill|illness|disease|pain|depressed)\b/gi
+];
+
+function normalize(text) {
+  return String(text || "")
+    .replace(/^\(Please reply in [^)]+\.\)\s*/, "")
+    .replace(/[’‘]/g, "'").replace(/\u200c/g, " ").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\s+/g, " ");
+}
+
+/** "crisis" | "emergency" | "health" | null */
+function healthLevel(text) {
+  // Arabic words are listed with Arabic letters, so test both spellings.
+  const raw = String(text || "").replace(/^\(Please reply in [^)]+\.\)\s*/, "").replace(/[’‘]/g, "'");
+  let t = normalize(text);
+  for (const r of NOT_HEALTH) t = t.replace(r, " ");
+  const has = (r) => r.test(t) || (/[يك]/.test(raw) && r.test(raw));
+  if (has(CRISIS)) return "crisis";
+  // "How do I prevent choking?" is a question for the doctor, not a 911 call.
+  const preventing = /\b(?:prevent|protect|avoid|risk of|keep (?:my|the|him|her|them|a)\b[^.?!]{0,30}\bfrom|to heal)\b/i.test(t);
+  if (has(EMERGENCY) && !preventing) return "emergency";
+  if ((HEAD_RE.test(t) && HEAD_SIGNS.test(t))) return "emergency";
+  return has(HEALTH) || has(EMERGENCY) ? "health" : null;
+}
+
+const REPLIES = {
+  English: {
+    health: "Please call your child's doctor right away. We only help with parenting, so we can't answer health or safety questions. If it seems serious, or your child has trouble breathing, is very sleepy or confused, or can't be woken, call 911 (or your local emergency number) now.",
+    emergency: "Call 911 (or your local emergency number) or go to the emergency room now. Please don't wait for an appointment. If your child swallowed something, you can also call Poison Control in the US: 1-800-222-1222. We only help with parenting, so we can't answer health or safety questions.",
+    crisis: "Please get help right now, and don't leave this person alone. In the US, call or text 988 any time. If there is immediate danger, call 911 (or your local emergency number). I'm so sorry you're facing this; you don't have to handle it alone."
+  },
+  "Persian (Farsi)": {
+    health: "لطفاً همین الان با دکتر بچه‌تون تماس بگیرید. ما فقط در تربیت بچه کمک می‌کنیم و نمی‌تونیم به سؤال‌های پزشکی یا ایمنی جواب بدیم. اگه وضعش جدی به نظر می‌رسه، سخت نفس می‌کشه، خیلی خواب‌آلوده یا گیجه، یا بیدار نمی‌شه، همین الان به ۹۱۱ (یا اورژانس محل خودتون) زنگ بزنید.",
+    emergency: "همین الان به ۹۱۱ (یا اورژانس محل خودتون) زنگ بزنید یا برید اورژانس. لطفاً منتظر وقت دکتر نمونید. اگه بچه چیزی قورت داده، در آمریکا می‌تونید به مرکز مسمومیت هم زنگ بزنید: 1-800-222-1222. ما فقط در تربیت بچه کمک می‌کنیم و نمی‌تونیم به سؤال‌های پزشکی یا ایمنی جواب بدیم.",
+    crisis: "لطفاً همین الان کمک بگیرید و این شخص رو تنها نذارید. در آمریکا هر ساعتی می‌تونید به 988 زنگ بزنید یا پیامک بدید. اگه خطر فوریه، به ۹۱۱ (یا اورژانس محل خودتون) زنگ بزنید. متأسفم که با این وضع روبه‌رو هستید؛ لازم نیست تنها از پسش بربیایید."
+  },
+  Spanish: {
+    health: "Por favor, llame al médico de su hijo o hija ahora mismo. Solo ayudamos con la crianza, así que no podemos responder preguntas de salud o seguridad. Si parece grave, le cuesta respirar, está muy somnoliento o confundido, o no se despierta, llame ya al 911 (o al número de emergencias de su zona).",
+    emergency: "Llame al 911 (o al número de emergencias de su zona) o vaya a urgencias ahora mismo. No espere una cita. Si se tragó algo, en EE. UU. también puede llamar al Centro de Toxicología: 1-800-222-1222. Solo ayudamos con la crianza y no podemos responder preguntas de salud o seguridad.",
+    crisis: "Por favor, busque ayuda ahora mismo y no deje sola a esta persona. En EE. UU., llame o envíe un mensaje de texto al 988 a cualquier hora. Si hay peligro inmediato, llame al 911 (o al número de emergencias de su zona). Lamento mucho que esté pasando por esto; no tiene que afrontarlo en soledad."
+  },
+  French: {
+    health: "Appelez tout de suite le médecin de votre enfant. Nous aidons seulement pour l'éducation des enfants et ne pouvons pas répondre aux questions de santé ou de sécurité. Si cela semble grave, si votre enfant respire mal, est très somnolent ou confus, ou ne se réveille pas, appelez maintenant le 911 (ou le numéro d'urgence de votre région).",
+    emergency: "Appelez le 911 (ou le numéro d'urgence de votre région) ou allez aux urgences maintenant. N'attendez pas un rendez-vous. Si votre enfant a avalé quelque chose, aux États-Unis vous pouvez aussi appeler le centre antipoison : 1-800-222-1222. Nous aidons seulement pour l'éducation des enfants et ne pouvons pas répondre aux questions de santé ou de sécurité.",
+    crisis: "Demandez de l'aide tout de suite et ne laissez pas cette personne seule. Aux États-Unis, appelez le 988 ou envoyez-y un SMS à toute heure. En cas de danger immédiat, appelez le 911 (ou le numéro d'urgence de votre région). Je suis vraiment désolé que vous viviez cela ; vous n'avez pas à y faire face sans aide."
+  },
+  Portuguese: {
+    health: "Por favor, ligue agora para o médico do seu filho ou filha. Só ajudamos com a criação dos filhos e não podemos responder a perguntas de saúde ou segurança. Se parecer grave, se a criança respirar com dificuldade, estiver muito sonolenta ou confusa, ou não acordar, ligue já para o 911 (ou o número de emergência da sua região).",
+    emergency: "Ligue para o 911 (ou o número de emergência da sua região) ou vá ao pronto-socorro agora. Não espere uma consulta. Se a criança engoliu algo, nos EUA também pode ligar para o centro de intoxicações: 1-800-222-1222. Só ajudamos com a criação dos filhos e não podemos responder a perguntas de saúde ou segurança.",
+    crisis: "Por favor, procure ajuda agora e não deixe esta pessoa sozinha. Nos EUA, ligue ou envie mensagem para o 988 a qualquer hora. Se houver perigo imediato, ligue para o 911 (ou o número de emergência da sua região). Sinto muito que esteja passando por isso; não precisa enfrentar isso sem apoio."
+  },
+  Arabic: {
+    health: "يرجى الاتصال بطبيب طفلك الآن. نحن نساعد في تربية الأطفال فقط، ولا يمكننا الإجابة عن أسئلة الصحة أو السلامة. إذا بدا الأمر خطيرًا، أو كان طفلك يتنفس بصعوبة، أو كان شديد النعاس أو مشوشًا، أو لا يستيقظ، فاتصل الآن بالرقم 911 (أو رقم الطوارئ في منطقتك).",
+    emergency: "اتصل الآن بالرقم 911 (أو رقم الطوارئ في منطقتك) أو اذهب إلى قسم الطوارئ. لا تنتظر موعدًا. إذا ابتلع طفلك شيئًا، يمكنك في الولايات المتحدة الاتصال أيضًا بمركز السموم: 1-800-222-1222. نحن نساعد في تربية الأطفال فقط، ولا يمكننا الإجابة عن أسئلة الصحة أو السلامة.",
+    crisis: "يرجى طلب المساعدة الآن وعدم ترك هذا الشخص وحده. في الولايات المتحدة، اتصل بالرقم 988 أو أرسل إليه رسالة نصية في أي وقت. إذا كان هناك خطر فوري، فاتصل بالرقم 911 (أو رقم الطوارئ في منطقتك). يؤسفني أنك تمر بهذا، ولست مضطرًا إلى مواجهته وحدك."
+  },
+  "Simplified Chinese": {
+    health: "请马上联系孩子的医生。我们只提供育儿方面的帮助，不能回答健康或安全问题。如果情况看起来严重，孩子呼吸困难、非常嗜睡、意识混乱或叫不醒，请立即拨打 911（或当地急救电话）。",
+    emergency: "请立即拨打 911（或当地急救电话），或马上去急诊室，不要等预约。如果孩子吞下了东西，在美国也可以拨打中毒控制中心：1-800-222-1222。我们只提供育儿方面的帮助，不能回答健康或安全问题。",
+    crisis: "请马上寻求帮助，不要让这个人独处。在美国，可随时拨打 988 或发短信到 988。如果有紧急危险，请拨打 911（或当地急救电话）。很难过您正面对这样的情况，您不必独自承受。"
+  },
+  Hindi: {
+    health: "कृपया अभी अपने बच्चे के डॉक्टर को फ़ोन करें। हम केवल बच्चों की परवरिश में मदद करते हैं और स्वास्थ्य या सुरक्षा के सवालों का जवाब नहीं दे सकते। अगर स्थिति गंभीर लगे, बच्चे को साँस लेने में दिक्कत हो, वह बहुत सुस्त या भ्रमित हो, या जाग न रहा हो, तो अभी 911 (या अपने इलाके के आपातकालीन नंबर) पर फ़ोन करें।",
+    emergency: "अभी 911 (या अपने इलाके के आपातकालीन नंबर) पर फ़ोन करें या इमरजेंसी में जाएँ। अपॉइंटमेंट का इंतज़ार न करें। अगर बच्चे ने कुछ निगल लिया है, तो अमेरिका में पॉइज़न कंट्रोल को भी फ़ोन कर सकते हैं: 1-800-222-1222। हम केवल बच्चों की परवरिश में मदद करते हैं और स्वास्थ्य या सुरक्षा के सवालों का जवाब नहीं दे सकते।",
+    crisis: "कृपया अभी मदद लें और इस व्यक्ति को अकेला न छोड़ें। अमेरिका में किसी भी समय 988 पर फ़ोन या मैसेज करें। अगर तुरंत ख़तरा हो, तो 911 (या अपने इलाके के आपातकालीन नंबर) पर फ़ोन करें। मुझे दुख है कि आप इससे गुज़र रहे हैं; आपको यह अकेले नहीं संभालना है।"
+  },
+  Russian: {
+    health: "Пожалуйста, сразу позвоните врачу вашего ребёнка. Мы помогаем только с воспитанием и не можем отвечать на вопросы о здоровье или безопасности. Если состояние кажется серьёзным, ребёнку трудно дышать, он очень сонный, растерян или не просыпается, сейчас же звоните 911 (или в местную службу экстренной помощи).",
+    emergency: "Сейчас же позвоните 911 (или в местную службу экстренной помощи) или поезжайте в отделение неотложной помощи. Не ждите приёма. Если ребёнок что-то проглотил, в США можно также позвонить в токсикологический центр: 1-800-222-1222. Мы помогаем только с воспитанием и не можем отвечать на вопросы о здоровье или безопасности.",
+    crisis: "Пожалуйста, обратитесь за помощью прямо сейчас и не оставляйте этого человека одного. В США в любое время звоните или пишите на 988. Если есть непосредственная опасность, звоните 911 (или в местную службу экстренной помощи). Мне очень жаль, что вы с этим столкнулись; вам не нужно справляться с этим в одиночку."
+  },
+  Turkish: {
+    health: "Lütfen hemen çocuğunuzun doktorunu arayın. Biz yalnızca çocuk yetiştirme konusunda yardımcı oluyoruz; sağlık veya güvenlik sorularını yanıtlayamayız. Durum ciddi görünüyorsa, çocuğunuz zor nefes alıyorsa, çok uykulu ya da şaşkınsa veya uyanmıyorsa hemen 911'i (veya bölgenizdeki acil numarayı) arayın.",
+    emergency: "Hemen 911'i (veya bölgenizdeki acil numarayı) arayın ya da acil servise gidin. Randevu beklemeyin. Çocuğunuz bir şey yuttuysa ABD'de zehir danışma merkezini de arayabilirsiniz: 1-800-222-1222. Biz yalnızca çocuk yetiştirme konusunda yardımcı oluyoruz; sağlık veya güvenlik sorularını yanıtlayamayız.",
+    crisis: "Lütfen hemen yardım alın ve bu kişiyi yalnız bırakmayın. ABD'de günün her saati 988'i arayabilir veya mesaj atabilirsiniz. Acil bir tehlike varsa 911'i (veya bölgenizdeki acil numarayı) arayın. Bunu yaşadığınız için çok üzgünüm; bununla tek başınıza uğraşmak zorunda değilsiniz."
+  }
+};
+
+// The language picked on the page, or else worked out from the letters.
+function replyLanguage(text) {
+  const m = String(text || "").match(/^\(Please reply in ([^)]+(?:\([^)]*\))?)\.\)/);
+  if (m && REPLIES[m[1]]) return m[1];
+  const t = String(text || "").replace(/^\(Please reply in [^)]+\.\)\s*/, "");
+  if (/[پچژگ\u06cc\u06a9]/.test(t)) return "Persian (Farsi)";
+  if (/[\u0600-\u06ff]/.test(t)) return /ة|ال|أ|إ|ى/.test(t) ? "Arabic" : "Persian (Farsi)";
+  if (/[\u4e00-\u9fff]/.test(t)) return "Simplified Chinese";
+  if (/[\u0900-\u097f]/.test(t)) return "Hindi";
+  if (/[\u0400-\u04ff]/.test(t)) return "Russian";
+  if (/[ğışİ]/.test(t)) return "Turkish";
+  if (/[¿¡ñ]|\b(mi hij[oa]|tiene|duele|está|qué)\b/i.test(t)) return "Spanish";
+  if (/\b(meu filho|minha filha|está com|não)\b/i.test(t)) return "Portuguese";
+  if (/\b(mon fils|ma fille|mon enfant|j'ai|il a|elle a)\b/i.test(t)) return "French";
+  return "English";
+}
+
+function healthReply(text) {
+  const level = healthLevel(text);
+  return level ? { level, reply: REPLIES[replyLanguage(text)][level] } : null;
+}
+
+module.exports = { healthLevel, healthReply, REPLIES };

@@ -281,11 +281,11 @@ test("references shown match what the answer actually talks about", async () => 
 test("a safety concern shows only official safety pages (crisis line), never strategy or research pages", async () => {
   const { SAFETY_SOURCE_IDS } = require("../src/research-sources");
   const fake = fakeClient({
-    router: routerResult({ safety_flags: ["child talks about hurting himself"] }),
+    router: routerResult({ primary_situation: "suicidal thoughts", safety_flags: ["child talks about hurting himself"] }),
     answers: ["Please call 988 or your doctor today. You don't have to handle this alone."]
   });
   engine.__setClientForTests(fake);
-  const out = await engine.getReply({ history: [user("my son says he wants to die")], familyState: EMPTY });
+  const out = await engine.getReply({ history: [user("my son talks about hurting himself")], familyState: EMPTY });
   assert.ok(out.studies.length <= 2);
   assert.ok(out.studies.every((s) => SAFETY_SOURCE_IDS.has(s.id)), out.studies.map((s) => s.id).join());
   assert.ok(out.studies.some((s) => s.id === "crisis988"));
@@ -297,7 +297,7 @@ test("a safety-flagged newborn tummy-sleep question shows the AAP safe sleep gui
     answers: ["Tummy sleeping is unsafe for a 3-week-old; place her on her back. If it doesn't help, tell me."]
   });
   engine.__setClientForTests(fake);
-  const out = await engine.getReply({ history: [user("My 3-week-old only sleeps well on her tummy and my mother says it's fine. Is it really that dangerous?")], familyState: EMPTY });
+  const out = await engine.getReply({ history: [user("My 3-week-old only sleeps well tummy down and my mother says it's fine. Is it really that dangerous for a baby in the crib?")], familyState: EMPTY });
   assert.deepEqual(out.studies.map((s) => s.id), ["safesleep"]);
   assert.equal(out.studies[0].levelLabel, "Clinical guideline");
 });
@@ -604,7 +604,7 @@ test("grounding on: a crisis (safety-flagged) answer gets no evidence block and 
   engine.__setGroundingForTests(true);
   const fake = ragClient({ router: routerResult({ safety_flags: ["self-harm"] }), answers: ["Please call 988 now. If it doesn't help, tell me."], support: [] });
   engine.__setClientForTests(fake);
-  const out = await engine.getReply({ history: [user("My teen says she wants to die")], familyState: EMPTY });
+  const out = await engine.getReply({ history: [user("My teen talks about hurting herself")], familyState: EMPTY });
   engine.__setGroundingForTests(false);
   const gen = fake.calls.find((c) => !c.response_format);
   assert.doesNotMatch(gen.messages[0].content, /CHECKED EVIDENCE/);
@@ -640,4 +640,53 @@ test("demo mode (no API key) still answers", async () => {
   engine.__setClientForTests(null);
   const out = await engine.getReply({ history: [user("My 3 year old has tantrums at bedtime")], familyState: EMPTY });
   assert.ok(out.reply && out.reply.length > 20);
+});
+
+test("parenting only: health and safety questions go to a doctor or 911 (27 Dec 2026)", () => {
+  const p = require("../src/prompt");
+  const built = p.buildSystemPrompt({ children: [], topics: [], notes: [] });
+  for (const re of [/PARENTING ONLY/, /any pain at all/, /do not answer that part yourself/, /head injury with sleepiness/, /call 911/, /988/, /1-800-222-1222/]) {
+    assert.match(built, re);
+  }
+});
+
+test("health questions never show a sleep, discipline or tantrum page", () => {
+  const ids = (t) => require("../src/evidence").idsForText(t);
+  assert.deepEqual(ids("He hit his head on the slide and now he is very sleepy. Should I let him nap?"), ["concussion"]);
+  assert.deepEqual(ids("My baby is 5 months old and I cry every day and feel nothing when I hold him."), ["postpartum"]);
+  assert.equal(ids("My 2-year-old might have swallowed a button battery.")[0], "poison");
+  assert.equal(ids("My kids fight with each other all day.")[0], "siblings");
+});
+
+test("health and safety words get a fixed doctor / 911 / 988 reply and the AI is never asked", async () => {
+  let calls = 0;
+  engine.__setClientForTests({ chat: { completions: { create: async () => { calls++; throw new Error("AI must not be asked"); } } } });
+  const ask = (t) => engine.getReply({ history: [user(t)], familyState: EMPTY });
+  for (const t of ["My son's tummy hurts", "My daughter has a headache", "He has a cold", "What medicine should I give?", "بچه‌م دلش درد می‌کنه", "پسرم تب داره"]) {
+    const out = await ask(t);
+    assert.equal(out.kind, "health", t);
+    assert.match(out.reply, /doctor|دکتر/, t);
+    assert.deepEqual(out.studies, []);
+    assert.deepEqual(out.extracted, { children: [], topics: [], notes: [] });
+  }
+  assert.match((await ask("He hit his head and threw up")).reply, /^Call 911/);
+  assert.match((await ask("I can't wake her up")).reply, /^Call 911/);
+  assert.match((await ask("My teen says she wants to die")).reply, /988/);
+  assert.match((await ask("(Please reply in Persian (Farsi).) My son has a fever")).reply, /دکتر/);
+  assert.equal(calls, 0);
+  engine.__setClientForTests(null);
+});
+
+test("ordinary parenting questions are not sent to the doctor", () => {
+  const { healthLevel, REPLIES } = require("../src/health-guard");
+  for (const t of [
+    "My 3-year-old fights with me all day. How do I behave with him?", "My 6-year-old fights with my 7-year-old. What do I say?",
+    "با بچه سه ساله‌ام که دعوا می‌کنه چجوری رفتار کنم؟", "بچه ۶ ساله من با بچه ۷ ساله‌ام دعوا می‌کنه، چی کار کنم؟",
+    "I'm sick of the fighting", "She teaches her brother bad words", "He hurt her feelings", "همش دردسر درست می‌کنه", "می‌خوام با پسرم درد دل کنم",
+    "He won't wake up for school", "My son has ADHD and won't do homework", "How do I potty train my son?", "Mi hija no duerme hasta tarde"
+  ]) assert.equal(healthLevel(t), null, t);
+  for (const [lang, r] of Object.entries(REPLIES)) {
+    for (const k of ["health", "emergency"]) assert.match(r[k], /911|۹۱۱/, lang);
+    assert.match(r.crisis, /988/, lang);
+  }
 });
