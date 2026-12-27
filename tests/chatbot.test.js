@@ -739,7 +739,7 @@ test("a health question without a listed word is caught by the router and gets t
 });
 
 test("no sleep training anywhere: sources, ready answers, prompt and validator (Shahrokh, 26 Dec 2026)", () => {
-  const re = /cry[- ]it[- ]out|extinction|\bferber|sleep[- ]train|without going back/i;
+  const re = /cry[- ]it[- ]out|extinction|\bferber|sleep[- ]train|without going back|longer intervals|spacing checks/i;
   const reg = require("../src/evidence-registry.json").entries;
   assert.equal(reg.mindell, undefined);
   for (const [id, e] of Object.entries(reg)) for (const p of e.passages || []) assert.doesNotMatch(p, re, id);
