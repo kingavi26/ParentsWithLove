@@ -2021,6 +2021,8 @@ body.rp-open { overflow: hidden; }
 .story-note { text-align: center; margin: 0.8rem 0 0; font-size: 0.85rem; color: var(--muted); }
 @media (max-width: 480px) { .story-form .story-go { width: 100%; min-width: 0; } .story-out { padding: 1rem; } }
 /* Persian and Arabic answers read from the right (27 Dec 2026). */
+/* The hint in an empty question box, in Persian and Arabic. */
+textarea.ph-rtl:placeholder-shown { direction: rtl; unicode-bidi: isolate; text-align: right; }
 .phone-num { white-space: nowrap; }
 .try-msg[dir="rtl"] { text-align: right; }
 .try-msg.from-app[dir="rtl"] ol, .try-msg.from-app[dir="rtl"] ul { padding-left: 0; padding-right: 1.3rem; }

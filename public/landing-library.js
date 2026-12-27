@@ -353,7 +353,9 @@
           if (st.point) {
             var pt = document.createElement("div");
             pt.className = "study-point";
-            pt.textContent = st.point; pt.dir = "ltr"; pt.lang = "en";
+            // In Persian for a Persian answer when there is a translation.
+            var fa = lang === "fa" && st.pointFa;
+            pt.textContent = fa || st.point; pt.dir = fa ? "rtl" : "ltr"; pt.lang = fa ? "fa" : "en";
             li.appendChild(pt);
           }
           ul.appendChild(li);

@@ -474,11 +474,26 @@ function passagesFor(ids, text, { perSource = 5, max = 12 } = {}) {
   return out.slice(0, max);
 }
 
+// The key point in Persian (Shahrokh, 27 Dec 2026), or null. Each translation
+// carries a hash of the English it was made from, so if the English is edited
+// later, the old translation is no longer shown and the English is used.
+const POINTS_FA = require("./evidence-points-fa.json");
+function pointInPersian(id, point) {
+  const e = entry(id);
+  const n = e && Array.isArray(e.passages) ? e.passages.indexOf(point) : -1;
+  const row = n === -1 ? null : POINTS_FA[`${id}#${n}`];
+  return row && row.en === require("crypto").createHash("sha256").update(point).digest("hex").slice(0, 12) ? row.fa : null;
+}
+
 function publicStudy(id, point) {
   const e = entry(id);
   if (!e) return null;
   const s = { id, title: e.short, url: e.url, level: levelOf(e), levelLabel: LEVEL_LABEL[levelOf(e)] };
-  if (point) s.point = point;
+  if (point) {
+    s.point = point;
+    const fa = pointInPersian(id, point);
+    if (fa) s.pointFa = fa;
+  }
   return s;
 }
 

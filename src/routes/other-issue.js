@@ -81,7 +81,7 @@ router.post("/other-issue", otherIssueLimiter, async (req, res) => {
     reply = result.reply;
     kind = result.kind;
     sources = (result.sources || []).map((s) => ({ org: s.org, title: s.title, url: s.url }));
-    studies = (result.studies || []).map((s) => ({ id: s.id, title: s.title, url: s.url, level: s.level, levelLabel: s.levelLabel, point: s.point }));
+    studies = (result.studies || []).map((s) => ({ id: s.id, title: s.title, url: s.url, level: s.level, levelLabel: s.levelLabel, point: s.point, pointFa: s.pointFa }));
     db.prepare("UPDATE other_issue_submissions SET reply = ? WHERE id = ?").run(reply, inserted.lastInsertRowid);
   } catch (err) {
     // The submission is already saved either way — a visitor who hits this
