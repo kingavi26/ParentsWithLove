@@ -274,7 +274,7 @@ test("references shown match what the answer actually talks about", async () => 
   const out = await engine.getReply({ history: [user("She won't go to sleep")], familyState: EMPTY });
   const ids = out.studies.map((s) => s.id);
   assert.ok(ids.length > 0);
-  assert.ok(ids.every((id) => ["aasm", "mindell", "safesleep", "melatonin", "space"].includes(id)), ids.join());
+  assert.ok(ids.every((id) => ["aasm", "lovey", "safesleep", "melatonin", "space"].includes(id)), ids.join());
   for (const s of out.studies) assert.ok(s.id && s.title && s.url);
 });
 
@@ -736,4 +736,16 @@ test("a health question without a listed word is caught by the router and gets t
   const out = await engine.getReply({ history: [user("My 6-year-old fights with my 7-year-old")], familyState: EMPTY });
   assert.match(out.reply, /won't let you hit/);
   engine.__setClientForTests(null);
+});
+
+test("no sleep training anywhere: sources, ready answers, prompt and validator (Shahrokh, 26 Dec 2026)", () => {
+  const re = /cry[- ]it[- ]out|extinction|\bferber|sleep[- ]train|without going back/i;
+  const reg = require("../src/evidence-registry.json").entries;
+  assert.equal(reg.mindell, undefined);
+  for (const [id, e] of Object.entries(reg)) for (const p of e.passages || []) assert.doesNotMatch(p, re, id);
+  for (const x of require("../public/question-library.json")) { assert.doesNotMatch(x.a, re, x.id); assert.ok(!(x.refs || []).includes("mindell")); }
+  assert.match(prompt.buildSystemPrompt({ children: [], topics: [], notes: [] }), /NO SLEEP TRAINING/);
+  for (const t of ["My 5-year-old is scared to sleep alone and cries every night.", "My baby wakes up at night", "My son keeps getting out of bed"]) {
+    for (const id of evidence.idsForText(t)) assert.ok(reg[id], id);
+  }
 });

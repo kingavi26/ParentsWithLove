@@ -88,7 +88,7 @@ const STUDY_RULES = [
   [/tantrum|meltdown|melts? down|big feeling|overwhelm|dysregulat|\bemotion|\bcry\b|crying|scream|\banger\b|angry|upset/i, ["gottman", "naming", "tantrum"]],
   // Child anxiety (not a parent's "I'm worried").
   [/anxi|fears?\b|(?<!i'm |i am )afraid|scared|nervous|\bshy\b|worries a lot|worrier|worrying about|worries (about|constantly)|worries everything|perfectionis|\bocd\b|obsess|intrusive thoughts|phobia|panic|tumm?y ?aches?|stomach ?aches?|tummy hurts|school refusal|won't go to school|stay home from school|begs to stay home/i, ["anxiety", "space"]],
-  [/bed ?time|\bsleep(?!over)|\bnap\b|night ?time|wakes? up|waking/i, ["mindell", "aasm"]],
+  [/bed ?time|\bsleep(?!over)|\bnap\b|night ?time|wakes? up|waking/i, ["aasm", "lovey"]],
   [/melatonin/i, ["melatonin"]],
   [/screen ?time|\bscreens\b|\bscreen\b(?!ing| test)|ipad|tablet|\btv\b|video ?games?|online gam|\bgaming\b|\bphone|social media|\bmedia\b|device|cell ?phone|scrolling|youtube|influencer/i, ["media"]],
   [/down('s)? syndrome|trisomy 21/i, ["downsyndrome", "cdcdown", "earlystart"]],
@@ -206,7 +206,7 @@ const STUDY_RULES = [
   [/\btwins\b|(kids|children|boys|girls|sons?|daughters?)( are| keep| always| constantly)* fight(s|ing)?\b(?! (with )?(me|us)\b)|fight(s|ing)? with each other/i, ["siblings", "siblingplay"]],
   [PARENTS_FIGHT, ["stresstimes", "overwhelmed"]],
   [/(tak|grab|snatch)(e|es|ing|s)? (toys|other (kids|children))/i, ["preschoolsocial", "friendsupport"]],
-  [/(climb|get|com|sneak)(s|es|ing|ting)? out of (his |her |their )?bed\b|stay in (his |her |their )?(own )?bed/i, ["mindell"]],
+  [/(climb|get|com|sneak)(s|es|ing|ting)? out of (his |her |their )?bed\b|stay in (his |her |their )?(own )?bed/i, ["aasm", "lovey"]],
   [/(pee|potty|toilet(ing)?) accidents?/i, ["accidents", "daytimewetting"]],
   [/\b(loses?|losing|lost)( at)? (a |the |at )?(\w+ )?(games?|match|chess)\b/i, ["cheating", "selfesteem"]],
   [/\bmonsters?\b|(scared|afraid) of the dark/i, ["anxiety", "anxietyhome"]],
@@ -260,10 +260,10 @@ function idsForText(text) {
       !/picky|won't eat|will only eat|only eats?|refus/i.test(text)) {
     ids.splice(ids.indexOf("picky"), 1);
   }
-  // Newborns and young babies: safe sleep comes first, and sleep-training
-  // research (for older babies and children) doesn't apply.
+  // Newborns and young babies: safe sleep comes first; pages about older
+  // children's sleep don't apply.
   if (ids.includes("safesleep") && /newborn|\b\d+[- ]?weeks?[- ]?old|\b[1-3][- ]?months?[- ]?old/i.test(text)) {
-    for (const k of ["mindell", "aasm"]) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
+    for (const k of ["aasm", "lovey"]) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
     ids.splice(ids.indexOf("safesleep"), 1);
     ids.unshift("safesleep");
   }

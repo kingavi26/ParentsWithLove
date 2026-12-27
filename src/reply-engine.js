@@ -387,6 +387,7 @@ Then check substance — but weigh these against the length limit above: a good 
 - Did it avoid inventing motives, feelings, diagnoses, family rules, or requirements?
 - Did the child's age/stage actually affect the advice?
 - Are the lines for the parent to say right for the child's age? FAIL if a quoted line meant for a child under 6 (or for several children when the youngest is under 6) has any sentence longer than about 7 words, or joins ideas with a semicolon.
+- Sleep: FAIL if it suggests leaving a child to cry, not going back to a crying or scared child, "cry it out", extinction, Ferber or timed checks (a parent at breaking point stepping away for a few minutes from a baby who is safe in the crib is allowed).
 - Did it preserve appropriate autonomy?
 - Did it maintain genuinely necessary responsibilities/boundaries?
 - Was the step it chose to take actually the right first/next step for this situation and protocol (not necessarily the whole protocol)?
