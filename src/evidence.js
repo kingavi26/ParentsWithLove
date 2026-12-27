@@ -151,7 +151,7 @@ const STUDY_RULES = [
   [/\bgrie(f|ving)|(?<!infant )death|\bdied\b|dying|funeral|passed away|bereave/i, ["grief"]],
   [/\b(hit|hits|hitting|kick\w*|push\w*|bit(e|es|ing)) (his|her|their) (\w+ )?(brother|sister|sibling)/i, ["siblings", "siblingmediation", "siblingthesis"]],
   [/divorc|separated parents|co-?parent|custody|\bmy ex\b|two homes/i, ["divorceconflict"]],
-  [/\b(lies|lied|liar)\b|\blying\b(?! (down|in bed|awake|on|there))|tell(s|ing)? (the )?truth|dishonest/i, ["lying", "honestystudy"]],
+  [/\b(lies|lied|liar)\b|\b(to|always|keeps?) (lie|lying)\b(?! (down|in bed|awake|on|there))|\blying\b(?! (down|in bed|awake|on|there))|tell(s|ing)? (the )?truth|dishonest/i, ["lying", "honestystudy"]],
   [/(?<!I'm |I am |I've been |I feel )depress|hopeless|hates? (himself|herself|myself)|sad all the time/i, ["depression"]],
   [/stutter|stammer/i, ["stuttering"]],
   [/\bvap(e|es|ing)\b|e-?cig|nicotine|juul|\bsmok(e|es|ing)\b|cigarette/i, ["vaping"]],
@@ -383,8 +383,33 @@ function idsForText(text) {
 // main topic leads, and the router's labels only fill what is left (or stand
 // in for it when the question isn't in English or matches no rule).
 const BROAD_STUDIES = new Set(["autonomymeta", "parentingstyles", "lovewarmth", "lovelasting", "loveconditions", "loverogers", "loverights", "lovebuffer", "loveconditionsmeta", "loveandchoice", "lovesecurity", "parenttime", "responsivecare", "heckman", "fathers"]);
-function selectForQuestion(hints, question) {
-  const own = idsForText(question);
+// "Is this normal at his age?" (Shahrokh, 27 Dec 2026): the CDC page for the
+// child's own age. A specific source (lying, biting, an imaginary friend)
+// still comes first; the general page about delays doesn't.
+const NORMAL_QUESTION = /\b(normal|typical|just a (phase|stage)|a phase|at (this|that|his|her|their) age|what should (a|my) [^.?!]{0,25}(be able to|know|do)|what to expect|says? no to everything|wants to be alone|(stays?|hides?) in (his|her|their) room|terrible twos)\b/i;
+const DELAY = /\b(not|n't|isn't|doesn't|hasn't|can't)\b[^.?!]{0,20}\b(talk\w*|speak\w*|walk\w*|crawl\w*|respond\w*|words?)\b|\b(late|behind|delay\w*|regress\w*|lost (words|skills))\b/i;
+function agePage(text) {
+  const t = String(text || "");
+  const m = t.match(/\b(\d{1,2})(?:\.5)?[- ]?(?:years?|yrs?|yo)\b/i) || t.match(/\bage[sd]? (\d{1,2})\b/i);
+  const mo = t.match(/\b(\d{1,2})[- ]?months?\b/i);
+  let y = m ? Number(m[1]) : mo ? Number(mo[1]) / 12 : null;
+  if (y === null && /\b(teen\w*)\b/i.test(t)) y = 14;
+  if (y === null && /\btoddler\b/i.test(t)) y = 2;
+  if (y === null && /\bpreschooler\b/i.test(t)) y = 4;
+  if (y === null || y < 1 || y > 17) return null;
+  return y < 2 ? "ages1to2" : y < 3 ? "ages2to3" : y < 6 ? "cdctips" : y < 9 ? "ages6to8" : y < 12 ? "ages9to11" : y < 15 ? "ages12to14" : "ages15to17";
+}
+function withAgePage(ids, question, hints) {
+  if (!NORMAL_QUESTION.test(question)) return ids;
+  if (DELAY.test(question)) return [...new Set(["actearly", ...(/talk|speak|word/i.test(question) ? ["languagedelay"] : []), ...ids])];
+  const page = agePage(question) || agePage((hints || []).join(" "));
+  if (!page) return ids;
+  const rest = ids.filter((id) => !["actearly", "responsivecare", page].includes(id));
+  return [...rest.slice(0, 1), page, ...rest.slice(1)];
+}
+
+function selectForQuestion(hints, question, childAge) {
+  const own = withAgePage(idsForText(question), String(question || ""), [childAge ? `${/^\d+$/.test(String(childAge).trim()) ? `${childAge}-year-old` : childAge}` : ""]);
   // Broad studies fit almost any answer, so a router label alone never adds
   // one to a question that already has its own sources (26 Dec 2026: "giving
   // children a say" showed under an ADHD dinner question).

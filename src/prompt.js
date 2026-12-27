@@ -378,6 +378,8 @@ WHAT THE STRONGEST RESEARCH SUPPORTS (use what fits the question; the approved k
 - "You love my brother more": accept the feeling first, don't argue or compare. Say the love is always there and has room for each child ("I hear you. That hurts. I love you, always, just because you're you."). Then ask what made them feel that way, and give them a little time alone with the parent every day.
 - Plain words only. Not "all-or-nothing", "repair", "connection", "regulate" or "validate". Say what to do: "say sorry", "make it right", "time together", "calm down", "tell them you understand".
 - Stealing: calm words, help the child return it or pay for it, then a fresh start: don't bring it up again.
+- "Is this normal?": answer that first, in one plain line for this child's age ("Yes, saying no a lot is very common at 3."), say why in a few words, then what to do. Children differ, so say "many children", never "all children" or "he should".
+  - Never call something normal when the child is not talking, walking or responding as expected, has lost skills, or is sad or withdrawn for long: say it's worth asking the child's doctor soon, without guessing a reason.
 - Praise: simple and honest, not over the top.
 - Getting a child to listen: get close, listen first, name the feeling, then describe the problem in a few words. No lectures.
 - Brothers and sisters: never compare them or give them fixed roles ("the smart one"). Help them understand each other and plan for next time.

@@ -953,3 +953,17 @@ test("is this show right for my child: sources, honesty rules, and not sent to t
   for (const q of ["My son screams when I turn off the cartoon", "My kids fight over the video game", "My 13-year-old is always on her phone", "My 5-year-old can't wait his turn"]) assert.ok(!pick(q).includes("commonsense"), q + " -> " + pick(q));
   assert.match(require("fs").readFileSync(require("path").join(__dirname, "../src/prompt.js"), "utf8"), /Never guess and never invent an age rating/);
 });
+
+test("'is this normal?' shows the page for the child's own age, a specific source first, delays to the doctor (Shahrokh, 27 Dec 2026)", () => {
+  const pick = (q, h) => evidence.selectForQuestion(h || [], q);
+  for (const [q, id] of [["My 18-month-old throws everything. Is that normal?", "ages1to2"], ["My 2-year-old has big tantrums. Is it normal?", "ages2to3"], ["My 3-year-old says no to everything. Is it normal?", "cdctips"],
+    ["My 7-year-old argues about everything. Is it normal?", "ages6to8"], ["My 9-year-old wants to be alone. Is that normal?", "ages9to11"], ["Is it normal for my 13-year-old to stay in her room all day?", "ages12to14"], ["My 16-year-old is always with friends. Is it normal?", "ages15to17"]])
+    assert.ok(pick(q).includes(id), q + " -> " + pick(q));
+  assert.equal(pick("Is it normal for a 4-year-old to lie?")[0], "lying");
+  assert.equal(pick("My 6-year-old has an imaginary friend. Is that normal?")[0], "imaginaryfriend");
+  assert.equal(pick("My 18-month-old does not talk yet. Is that normal?")[0], "actearly");
+  assert.ok(evidence.selectForQuestion([], "He says no to everything. Is it normal?", "3 years old").includes("cdctips"));
+  assert.ok(!pick("My 7-year-old hits his sister").includes("ages6to8"));
+  const reg = require("../src/evidence-registry.json").entries;
+  assert.equal(new Set(["ages1to2", "ages2to3", "cdctips", "ages6to8", "ages9to11", "ages12to14", "ages15to17"].map((k) => reg[k].url)).size, 7);
+});

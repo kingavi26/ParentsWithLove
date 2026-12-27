@@ -242,6 +242,7 @@
       "summary": "Typical milestones for ages 3 to 5, with tips on positive discipline, safety, eating, sleep and screen time.",
       "verified_on": "2026-12-24",
       "passages": [
+        "At ages 3 to 5, children learn to play with others and do more by themselves. Offer simple choices, and help them find a way to solve the problem when they are upset.",
         "For preschoolers, be clear and consistent with discipline and show the child the behavior you expect.",
         "Children aged 3 to 5 need 10 to 13 hours of sleep per 24 hours, including naps.",
         "Limit screen time for preschoolers to no more than 1 hour a day of quality programming, and keep TVs out of the bedroom.",
@@ -4519,6 +4520,98 @@
       "passages_checked_on": "2026-12-27",
       "authors": "Lillard AS, Peterson J.",
       "publication": "Pediatrics, 128(4), 644-649"
+    },
+    "ages1to2": {
+      "title": "Positive Parenting Tips: Toddlers (1-2 years old)",
+      "short": "CDC: what is typical at ages 1 to 2",
+      "organization": "Centers for Disease Control and Prevention",
+      "published": "2024",
+      "type": "guidance",
+      "url": "https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-1-2-years.html",
+      "summary": "Toddlers explore, copy others and want to do more on their own, so some defiance is typical. Notice good behavior more than unwanted behavior.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "At ages 1 to 2, children want to do more by themselves, explore everything and copy others. Some defiant behavior comes with that.",
+        "Give more attention to good behavior than to unwanted behavior, and show what to do instead."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "ages2to3": {
+      "title": "Positive Parenting Tips: Toddlers (2-3 years old)",
+      "short": "CDC: what is typical at ages 2 to 3",
+      "organization": "Centers for Disease Control and Prevention",
+      "published": "2024",
+      "type": "guidance",
+      "url": "https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-2-3-years.html",
+      "summary": "Children this age push for independence. Tantrums, saying no and defiant behavior are common, along with big feelings.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "At ages 2 to 3, wanting independence, big feelings, tantrums and defiant behavior are common.",
+        "Praise the child for following instructions, give less attention to defiance, and show okay ways to be upset."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "ages6to8": {
+      "title": "Positive Parenting Tips for Healthy Child Development: Middle Childhood (6-8 years of age)",
+      "short": "CDC: what is typical at ages 6 to 8",
+      "organization": "Centers for Disease Control and Prevention",
+      "published": "2015",
+      "type": "guidance",
+      "url": "https://stacks.cdc.gov/view/cdc/155268",
+      "summary": "Children become more independent, care more about friends and being liked, and get better at talking about feelings.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "At ages 6 to 8, children want more independence, and friends and being liked matter more.",
+        "They get better at talking about what they think and feel, and think more about other people.",
+        "Let them try to solve small problems with other children themselves."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "ages9to11": {
+      "title": "Positive Parenting Tips for Healthy Child Development: Middle Childhood (9-11 years of age)",
+      "short": "CDC: what is typical at ages 9 to 11",
+      "organization": "Centers for Disease Control and Prevention",
+      "published": "2015",
+      "type": "guidance",
+      "url": "https://stacks.cdc.gov/view/cdc/155269",
+      "summary": "Friendships get stronger, peer pressure grows, and children become more independent from the family.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "At ages 9 to 11, children grow more independent from the family. Friendships get stronger and more complicated, and peer pressure grows.",
+        "Spend time talking about their friends, what they did well and what is coming up."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "ages12to14": {
+      "title": "Positive Parenting Tips for Healthy Child Development: Young Teens (12-14 years of age)",
+      "short": "CDC: what is typical at ages 12 to 14",
+      "organization": "Centers for Disease Control and Prevention",
+      "published": "2015",
+      "type": "guidance",
+      "url": "https://stacks.cdc.gov/view/cdc/155274",
+      "summary": "More moodiness, more interest in friends and looks, and less affection toward parents are typical. Lasting sadness is not, and needs a professional.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "At ages 12 to 14, more moodiness, caring more about friends and looks, and showing parents less affection, sometimes rudely, are typical.",
+        "Listen, respect their opinion, and let them help decide how to meet clear family rules.",
+        "Sadness that lasts, or eating problems, are not just a phase. Talk with the child's doctor."
+      ],
+      "passages_checked_on": "2026-12-27"
+    },
+    "ages15to17": {
+      "title": "Positive Parenting Tips for Healthy Child Development: Teenagers (15-17 years of age)",
+      "short": "CDC: what is typical at ages 15 to 17",
+      "organization": "Centers for Disease Control and Prevention",
+      "published": "2015",
+      "type": "guidance",
+      "url": "https://stacks.cdc.gov/view/cdc/155271",
+      "summary": "Older teens become more independent and spend more time with friends, and usually have less conflict with parents than before.",
+      "verified_on": "2026-12-27",
+      "passages": [
+        "At ages 15 to 17, teens become more independent and spend more time with friends and less with parents. Conflict with parents often eases.",
+        "Show affection, spend time on things you both enjoy, and respect their opinion."
+      ],
+      "passages_checked_on": "2026-12-27"
     }
   }
 }
