@@ -141,7 +141,7 @@ const ALLOWED_EDITABLE = {
   // Home screen
   "home-section-label": { label: "\"Ask about…\" label", maxLen: 60, group: "Home screen" },
   "quick-action-sibling-label": { label: "Quick action: sibling conflict", maxLen: 60, group: "Home screen" },
-  "quick-action-bedtime-label": { label: "Quick action: bedtime battles", maxLen: 60, group: "Home screen" },
+  "quick-action-bedtime-label": { label: "Quick action: mealtime battles", maxLen: 60, group: "Home screen" },
   "quick-action-tantrums-label": { label: "Quick action: tantrums", maxLen: 60, group: "Home screen" },
   "quick-action-screen-time-label": { label: "Quick action: screen time", maxLen: 60, group: "Home screen" },
   "quick-action-picky-eating-label": { label: "Quick action: picky eating", maxLen: 60, group: "Home screen" },
@@ -250,7 +250,7 @@ const ALLOWED_REORDER_GROUPS = {
     label: "Home screen quick-action cards",
     items: [
       { id: "sibling", label: "Sibling conflict" },
-      { id: "bedtime", label: "Bedtime battles" },
+      { id: "bedtime", label: "Mealtime battles" },
       { id: "tantrums", label: "Tantrums" },
       { id: "screen-time", label: "Screen time" },
       { id: "picky-eating", label: "Picky eating" },

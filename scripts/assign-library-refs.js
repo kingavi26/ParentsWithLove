@@ -14,7 +14,7 @@ const data = JSON.parse(fs.readFileSync(file, "utf8"));
 // eslint-disable-next-line no-unused-vars
 const TOPIC_REFS = {
   disability: ["dd", "iep", "ndss", "hearing", "actearly"],
-  sleep: ["aasm", "mindell", "safesleep", "melatonin"],
+  sleep: ["aasm", "safesleep", "melatonin"],
   behavior: ["gottman", "abct", "discipline", "tantrum"],
   emotions: ["gottman", "naming", "bigemo", "space"],
   adhd: ["adhd", "abct", "dweck"],
@@ -58,17 +58,16 @@ for (const item of data) {
   // The ADHD guideline is for diagnosed or suspected ADHD, not any very active child.
   if (refs.includes("adhd") && !/adhd|\badd\b/i.test(item.q)) refs = refs.filter((r) => r !== "adhd" && r !== "abct");
   // Bedwetting isn't a sleep-behavior problem.
-  if (/wet(s|ting)? the bed|bed-?wetting/i.test(item.q)) refs = refs.filter((r) => !["mindell", "aasm"].includes(r));
+  if (/wet(s|ting)? the bed|bed-?wetting/i.test(item.q)) refs = refs.filter((r) => !["aasm"].includes(r));
   // Night terrors and nightmares: only the general sleep guidance.
-  if (/terror|nightmare/i.test(item.q) && refs.includes("mindell")) refs = refs.filter((r) => r !== "mindell");
   // Babies and toddlers: special-education plans (IEPs) start at school age.
   if (["baby", "toddler"].includes(item.age)) refs = refs.filter((r) => r !== "iep");
   // Babies: sleep-amount guidance starts at 4 months; behavioral sleep research is about night waking.
-  if (item.age === "baby" && refs.includes("safesleep")) refs = refs.filter((r) => r !== "aasm" && (r !== "mindell" || /wake|night/i.test(item.q)));
+  if (item.age === "baby" && refs.includes("safesleep")) refs = refs.filter((r) => r !== "aasm");
   // Library-only wording the chat rules don't cover ("won't go to bed").
-  if (!refs.length && !/wet(s|ting)? the bed|bed-?wetting/i.test(item.q) && /\bbed\b|bedroom at night|stay in (his|her|their) (own )?room/i.test(item.q)) refs = ["mindell", "aasm"];
+  if (!refs.length && !/wet(s|ting)? the bed|bed-?wetting/i.test(item.q) && /\bbed\b|bedroom at night|stay in (his|her|their) (own )?room/i.test(item.q)) refs = ["aasm"];
   // Newborns: only the infant safe-sleep guideline applies; the others cover older babies and children.
-  if (/newborn/i.test(item.q) && refs.some((r) => ["aasm", "mindell"].includes(r))) refs = ["safesleep"];
+  if (/newborn/i.test(item.q) && refs.some((r) => ["aasm"].includes(r))) refs = ["safesleep"];
   // Babies: tantrum, discipline and praise research is about older children.
   if (item.age === "baby") refs = refs.filter((r) => !["tantrum", "discipline", "abct", "dweck", "naming", "gottman"].includes(r));
   // No reference beats an unrelated one: nothing is filled in from the

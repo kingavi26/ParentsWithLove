@@ -12,7 +12,6 @@
 // buckets (src/research-sources.js) — a pick here is immediately useful
 // context for both, not a new taxonomy those systems have to learn.
 const INTAKE_CONCERNS = [
-  "Bedtime & sleep",
   "Tantrums & big emotions",
   "Sibling conflict",
   "Screen time & tech",

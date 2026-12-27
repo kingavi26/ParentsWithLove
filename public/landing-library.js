@@ -546,7 +546,6 @@
   // Research and expert guidance behind each topic, as in the artifact.
   var REFS = {
     aasm: ["American Academy of Sleep Medicine: sleep hours by age (Paruthi et al., 2016)", "https://jcsm.aasm.org/doi/10.5664/jcsm.5866", "Clinical guideline"],
-    mindell: ["Mindell et al. (2006): behavioral treatment of bedtime problems and night waking", "https://pubmed.ncbi.nlm.nih.gov/17068979/", "Research study"],
     safesleep: ["AAP (2022): safe sleep recommendations", "https://pubmed.ncbi.nlm.nih.gov/35726558/", "Clinical guideline"],
     melatonin: ["American Academy of Sleep Medicine: melatonin in children", "https://aasm.org/advocacy/position-statements/melatonin-use-in-children-and-adolescents-health-advisory/", "Clinical guideline"],
     gottman: ["Emotion coaching, based on John Gottman's research (Greater Good Science Center)", "https://greatergood.berkeley.edu/article/item/emotion_coaching_one_of_the_most_important_parenting_practices_in_the_histo", "Expert guidance for parents"],
@@ -755,7 +754,7 @@
   };;;
   var TOPIC_REFS = {
     disability: ["dd", "iep", "ndss", "hearing", "actearly"],
-    sleep: ["aasm", "mindell", "safesleep", "melatonin"],
+    sleep: ["aasm", "safesleep", "melatonin"],
     behavior: ["gottman", "abct", "discipline", "tantrum"],
     emotions: ["gottman", "naming", "bigemo", "space"],
     adhd: ["adhd", "abct", "dweck"],

@@ -66,6 +66,8 @@ const HEALTH = re(
   w([
     // pain
     "pains?", "painful", "aches?", "aching", "(?:head|stomach|tummy|belly|ear|tooth|back|leg|muscle) ?aches?", `${BODY} (?:really |always |still )?hurts?`, "hurts? when (?:s?he|they) (?:pees?|poops?|eats?|walks?|swallows?)", "sore", "got hurt", `(?:hurt|cut|broke|twisted|burned|burnt) (?:himself|herself|themselves|${POSS} (?:own )?${BODY})`, "fell (?:off|down|from)", "feels? (?:very |really |so )?hot", "thermometer", "unwell",
+    // a baby who doesn't cry
+    "(?:baby|newborn|infant|(?:week|month)s?[- ]old)(?: \\p{L}+){0,3} (?:never|rarely|hardly(?: ever)?|barely|doesn't|does not|isn't|won't|stopped) (?:cry|cries|crying)", "why (?:doesn't|does|isn't) my (?:baby|newborn|infant)(?: not| never)? cry(?:ing)?(?= at all|[?.!]|$)",
     // illness
     "sick", "ill", "illness(?:es)?", "disease", "fevers?", "feverish", "temperature", "(?:has|have|had|got|caught|with|gets) (?:an? |the |another )?(?:bad |terrible )?cold(?! (?:feet|shoulder|hands|drink|water|food))", "colds", "cough\\p{L}*", "flu", "influenza", "covid", "rsv", "strep", "virus",
     "infect\\p{L}*", "rash(?:es)?", "hives", "vomit\\p{L}*", "throw(?:s|ing|n)? up", "threw up", "nause\\p{L}*", "diarrh\\p{L}*", "constipat\\p{L}*", "wheez\\p{L}*", "asthma", "allerg\\p{L}*", "eczema", "dizz(?:y|iness)", "faint(?:s|ed|ing)", "symptoms?",
@@ -101,6 +103,28 @@ const HEALTH = re(
   "疼(?!爱)|痛|发烧|发热|咳嗽|呕吐|腹泻|吃药|药物|药片|过敏|疫苗|生病|感冒|流血|受伤|दर्द|बुखार|खांसी|खाँसी|उल्टी|दस्त|दवा|बीमार|एलर्जी|टीका|सर्दी|चोट"
 );
 
+// Children's sleep is the doctor's subject, not ours (Shahrokh, 26 Dec 2026):
+// can't sleep, won't go to bed, wakes at night, naps, nightmares, fear of
+// sleeping alone. It gets its own, calmer reply.
+const SLEEP = re(
+  w([
+    "sleep", "sleeps", "sleeping", "asleep", "slept", "sleepless", "sleep-?walk\\p{L}*", "naps?", "napping", "bed ?times?", "insomnia", "nightmares?", "night ?terrors?", "bad dreams?",
+    "(?:go|goes|going|went) (?:back )?to bed", "(?:gets?|getting|climbs?|climbing|comes?|coming|sneaks?|sneaking) out of (?:his |her |their |the )?(?:bed|crib)", "(?:into|in) (?:our|my) bed", "stay(?:s|ing)? in (?:his |her |their )?(?:own )?bed", "stay(?:s|ing)? in (?:his |her |their )?(?:own )?room at night", "(?:his|her|their) own bed",
+    "(?:wakes?|waking|woke) (?:me |us )?(?:up )?(?:\\p{L}+ ){0,3}(?:at night|in the night|every night|all night|at \\d+ ?(?:a\\.?m\\.?)?)", "(?:cry|cries|crying|cried|scream|screams|screaming) (?:\\p{L}+ ){0,3}(?:at|every|all) night",
+    "(?:می ?)?خواب(?:ش|م|شون|یدن|ه|ید|وندن|ی)?", "بخواب\\p{L}*", "نمی ?خواب\\p{L}*", "کابوس", "بی ?خوابی",
+    "dormir(?:se)?", "duermen?", "dorm(?:ido|ida|e|em|ir|indo)", "sueño", "siesta", "pesadillas?", "insomnio", "dort", "dorment", "sommeil", "sieste", "cauchemars?", "coucher", "soneca", "pesadelos?", "sono", "insônia",
+    "(?:ال)?نوم", "ينام", "تنام", "النوم", "كوابيس", "كابوس", "сон", "сна", "спит", "спать", "засып\\p{L}*", "кошмар\\p{L}*", "бессонниц\\p{L}*", "uyku\\p{L}*", "uyu\\p{L}*", "kabus\\p{L}*"
+  ]),
+  "睡|噩梦|做梦|सोत|सोना नहीं|नींद|सुला|बुरे सपने"
+);
+// Sleep mentioned in passing, not what the question is about.
+const NOT_SLEEP = [
+  /\b(?:while|when|as) (?:i am|i'm|we're|i) put(?:ting)? (?:the |my |his |her )?(?:baby|brother|sister|sibling|twins?) (?:to sleep|to bed|down for (?:a |her |his )?nap)\b/gi,
+  /\bsleep ?-?overs?\b/gi, /\bbed ?time stor(?:y|ies)\b/gi, /\b(?:while|when|as) (?:the |my |his |her )?(?:baby|brother|sister|sibling|twin|husband|wife|dad|mom|everyone|we|i)(?: is| are| am|'s)? (?:sleep(?:s|ing)?|asleep|napping)\b/gi,
+  /\b(?:wake|wakes|waking|woke) (?:up )?(?:the|his|her|my) (?:baby|brother|sister|sibling)(?: up)?\b/gi, /\bsleeping (?:baby|dog|cat|brother|sister)\b/gi, /\b(?:i|we) (?:can't|can not|cannot|haven't|don't) (?:even )?(?:sleep|slept)\b/gi,
+  /\b(?:put|putting) (?:it|them|toys?) to sleep\b/gi, /\bput (?:our|the|my) (?:dog|cat|pet) to sleep\b/gi
+];
+
 // Everyday phrases that hold a listed word but aren't about health, and
 // illness of a relative or a pet (a grief or family question).
 const NOT_HEALTH = [
@@ -120,7 +144,7 @@ function normalize(text) {
     .replace(/[’‘]/g, "'").replace(/\u200c/g, " ").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\s+/g, " ");
 }
 
-/** "crisis" | "emergency" | "health" | null */
+/** "crisis" | "emergency" | "health" | "sleep" | null */
 function healthLevel(text) {
   // Arabic words are listed with Arabic letters, so test both spellings.
   const raw = String(text || "").replace(/^\(Please reply in [^)]+\.\)\s*/, "").replace(/[’‘]/g, "'");
@@ -132,56 +156,69 @@ function healthLevel(text) {
   const preventing = /\b(?:prevent|protect|avoid|risk of|keep (?:my|the|him|her|them|a)\b[^.?!]{0,30}\bfrom|to heal)\b/i.test(t);
   if (has(EMERGENCY) && !preventing) return "emergency";
   if ((HEAD_RE.test(t) && HEAD_SIGNS.test(t))) return "emergency";
-  return has(HEALTH) || has(EMERGENCY) ? "health" : null;
+  if (has(HEALTH) || has(EMERGENCY)) return "health";
+  let u = t;
+  for (const r of NOT_SLEEP) u = u.replace(r, " ");
+  return SLEEP.test(u) || (/[يك]/.test(raw) && SLEEP.test(raw)) ? "sleep" : null;
 }
 
 const REPLIES = {
   English: {
+    sleep: "Children's sleep can be complicated, so we don't answer questions about it. Please talk with your child's doctor. If your child is in pain, seems ill or is hard to wake, call the doctor right now, or 911 (or your local emergency number) in an emergency.",
     health: "Please call your child's doctor right away. We only help with parenting, so we can't answer health or safety questions. If it seems serious, or your child has trouble breathing, is very sleepy or confused, or can't be woken, call 911 (or your local emergency number) now.",
     emergency: "Call 911 (or your local emergency number) or go to the emergency room now. Please don't wait for an appointment. If your child swallowed something, you can also call Poison Control in the US: 1-800-222-1222. We only help with parenting, so we can't answer health or safety questions.",
     crisis: "Please get help right now, and don't leave this person alone. In the US, call or text 988 any time. If there is immediate danger, call 911 (or your local emergency number). I'm so sorry you're facing this; you don't have to handle it alone."
   },
   "Persian (Farsi)": {
+    sleep: "خواب بچه‌ها گاهی پیچیده‌ست، برای همین ما به سؤال‌های خواب جواب نمی‌دیم. لطفاً با دکتر بچه‌تون صحبت کنید. اگه بچه درد داره، مریض به نظر می‌رسه یا سخت بیدار می‌شه، همین الان با دکتر تماس بگیرید، و اگه اورژانسیه به ۹۱۱ (یا اورژانس محل خودتون) زنگ بزنید.",
     health: "لطفاً همین الان با دکتر بچه‌تون تماس بگیرید. ما فقط در تربیت بچه کمک می‌کنیم و نمی‌تونیم به سؤال‌های پزشکی یا ایمنی جواب بدیم. اگه وضعش جدی به نظر می‌رسه، سخت نفس می‌کشه، خیلی خواب‌آلوده یا گیجه، یا بیدار نمی‌شه، همین الان به ۹۱۱ (یا اورژانس محل خودتون) زنگ بزنید.",
     emergency: "همین الان به ۹۱۱ (یا اورژانس محل خودتون) زنگ بزنید یا برید اورژانس. لطفاً منتظر وقت دکتر نمونید. اگه بچه چیزی قورت داده، در آمریکا می‌تونید به مرکز مسمومیت هم زنگ بزنید: 1-800-222-1222. ما فقط در تربیت بچه کمک می‌کنیم و نمی‌تونیم به سؤال‌های پزشکی یا ایمنی جواب بدیم.",
     crisis: "لطفاً همین الان کمک بگیرید و این شخص رو تنها نذارید. در آمریکا هر ساعتی می‌تونید به 988 زنگ بزنید یا پیامک بدید. اگه خطر فوریه، به ۹۱۱ (یا اورژانس محل خودتون) زنگ بزنید. متأسفم که با این وضع روبه‌رو هستید؛ لازم نیست تنها از پسش بربیایید."
   },
   Spanish: {
+    sleep: "El sueño de los niños puede ser complicado, por eso no respondemos preguntas sobre él. Hable con el médico de su hijo o hija. Si tiene dolor, parece enfermo o cuesta despertarlo, llame al médico ahora mismo, o al 911 (o al número de emergencias de su zona) si es una emergencia.",
     health: "Por favor, llame al médico de su hijo o hija ahora mismo. Solo ayudamos con la crianza, así que no podemos responder preguntas de salud o seguridad. Si parece grave, le cuesta respirar, está muy somnoliento o confundido, o no se despierta, llame ya al 911 (o al número de emergencias de su zona).",
     emergency: "Llame al 911 (o al número de emergencias de su zona) o vaya a urgencias ahora mismo. No espere una cita. Si se tragó algo, en EE. UU. también puede llamar al Centro de Toxicología: 1-800-222-1222. Solo ayudamos con la crianza y no podemos responder preguntas de salud o seguridad.",
     crisis: "Por favor, busque ayuda ahora mismo y no deje sola a esta persona. En EE. UU., llame o envíe un mensaje de texto al 988 a cualquier hora. Si hay peligro inmediato, llame al 911 (o al número de emergencias de su zona). Lamento mucho que esté pasando por esto; no tiene que afrontarlo en soledad."
   },
   French: {
+    sleep: "Le sommeil des enfants peut être compliqué, c'est pourquoi nous ne répondons pas aux questions à ce sujet. Parlez-en au médecin de votre enfant. S'il a mal, semble malade ou est difficile à réveiller, appelez le médecin tout de suite, ou le 911 (ou le numéro d'urgence de votre région) en cas d'urgence.",
     health: "Appelez tout de suite le médecin de votre enfant. Nous aidons seulement pour l'éducation des enfants et ne pouvons pas répondre aux questions de santé ou de sécurité. Si cela semble grave, si votre enfant respire mal, est très somnolent ou confus, ou ne se réveille pas, appelez maintenant le 911 (ou le numéro d'urgence de votre région).",
     emergency: "Appelez le 911 (ou le numéro d'urgence de votre région) ou allez aux urgences maintenant. N'attendez pas un rendez-vous. Si votre enfant a avalé quelque chose, aux États-Unis vous pouvez aussi appeler le centre antipoison : 1-800-222-1222. Nous aidons seulement pour l'éducation des enfants et ne pouvons pas répondre aux questions de santé ou de sécurité.",
     crisis: "Demandez de l'aide tout de suite et ne laissez pas cette personne seule. Aux États-Unis, appelez le 988 ou envoyez-y un SMS à toute heure. En cas de danger immédiat, appelez le 911 (ou le numéro d'urgence de votre région). Je suis vraiment désolé que vous viviez cela ; vous n'avez pas à y faire face sans aide."
   },
   Portuguese: {
+    sleep: "O sono das crianças pode ser complicado, por isso não respondemos a perguntas sobre ele. Fale com o médico do seu filho ou filha. Se a criança tiver dor, parecer doente ou for difícil de acordar, ligue já para o médico, ou para o 911 (ou o número de emergência da sua região) em caso de emergência.",
     health: "Por favor, ligue agora para o médico do seu filho ou filha. Só ajudamos com a criação dos filhos e não podemos responder a perguntas de saúde ou segurança. Se parecer grave, se a criança respirar com dificuldade, estiver muito sonolenta ou confusa, ou não acordar, ligue já para o 911 (ou o número de emergência da sua região).",
     emergency: "Ligue para o 911 (ou o número de emergência da sua região) ou vá ao pronto-socorro agora. Não espere uma consulta. Se a criança engoliu algo, nos EUA também pode ligar para o centro de intoxicações: 1-800-222-1222. Só ajudamos com a criação dos filhos e não podemos responder a perguntas de saúde ou segurança.",
     crisis: "Por favor, procure ajuda agora e não deixe esta pessoa sozinha. Nos EUA, ligue ou envie mensagem para o 988 a qualquer hora. Se houver perigo imediato, ligue para o 911 (ou o número de emergência da sua região). Sinto muito que esteja passando por isso; não precisa enfrentar isso sem apoio."
   },
   Arabic: {
+    sleep: "قد يكون نوم الأطفال موضوعًا معقدًا، لذلك لا نجيب عن الأسئلة المتعلقة به. يرجى التحدث مع طبيب طفلك. إذا كان طفلك يتألم أو يبدو مريضًا أو يصعب إيقاظه، فاتصل بالطبيب الآن، أو بالرقم 911 (أو رقم الطوارئ في منطقتك) في الحالات الطارئة.",
     health: "يرجى الاتصال بطبيب طفلك الآن. نحن نساعد في تربية الأطفال فقط، ولا يمكننا الإجابة عن أسئلة الصحة أو السلامة. إذا بدا الأمر خطيرًا، أو كان طفلك يتنفس بصعوبة، أو كان شديد النعاس أو مشوشًا، أو لا يستيقظ، فاتصل الآن بالرقم 911 (أو رقم الطوارئ في منطقتك).",
     emergency: "اتصل الآن بالرقم 911 (أو رقم الطوارئ في منطقتك) أو اذهب إلى قسم الطوارئ. لا تنتظر موعدًا. إذا ابتلع طفلك شيئًا، يمكنك في الولايات المتحدة الاتصال أيضًا بمركز السموم: 1-800-222-1222. نحن نساعد في تربية الأطفال فقط، ولا يمكننا الإجابة عن أسئلة الصحة أو السلامة.",
     crisis: "يرجى طلب المساعدة الآن وعدم ترك هذا الشخص وحده. في الولايات المتحدة، اتصل بالرقم 988 أو أرسل إليه رسالة نصية في أي وقت. إذا كان هناك خطر فوري، فاتصل بالرقم 911 (أو رقم الطوارئ في منطقتك). يؤسفني أنك تمر بهذا، ولست مضطرًا إلى مواجهته وحدك."
   },
   "Simplified Chinese": {
+    sleep: "孩子的睡眠问题可能比较复杂，所以我们不回答这方面的问题。请咨询孩子的医生。如果孩子疼痛、看起来生病或很难叫醒，请马上联系医生；紧急情况请拨打 911（或当地急救电话）。",
     health: "请马上联系孩子的医生。我们只提供育儿方面的帮助，不能回答健康或安全问题。如果情况看起来严重，孩子呼吸困难、非常嗜睡、意识混乱或叫不醒，请立即拨打 911（或当地急救电话）。",
     emergency: "请立即拨打 911（或当地急救电话），或马上去急诊室，不要等预约。如果孩子吞下了东西，在美国也可以拨打中毒控制中心：1-800-222-1222。我们只提供育儿方面的帮助，不能回答健康或安全问题。",
     crisis: "请马上寻求帮助，不要让这个人独处。在美国，可随时拨打 988 或发短信到 988。如果有紧急危险，请拨打 911（或当地急救电话）。很难过您正面对这样的情况，您不必独自承受。"
   },
   Hindi: {
+    sleep: "बच्चों की नींद का मामला जटिल हो सकता है, इसलिए हम इससे जुड़े सवालों का जवाब नहीं देते। कृपया अपने बच्चे के डॉक्टर से बात करें। अगर बच्चे को दर्द हो, वह बीमार लगे या उसे जगाना मुश्किल हो, तो अभी डॉक्टर को फ़ोन करें, और आपात स्थिति में 911 (या अपने इलाके के आपातकालीन नंबर) पर फ़ोन करें।",
     health: "कृपया अभी अपने बच्चे के डॉक्टर को फ़ोन करें। हम केवल बच्चों की परवरिश में मदद करते हैं और स्वास्थ्य या सुरक्षा के सवालों का जवाब नहीं दे सकते। अगर स्थिति गंभीर लगे, बच्चे को साँस लेने में दिक्कत हो, वह बहुत सुस्त या भ्रमित हो, या जाग न रहा हो, तो अभी 911 (या अपने इलाके के आपातकालीन नंबर) पर फ़ोन करें।",
     emergency: "अभी 911 (या अपने इलाके के आपातकालीन नंबर) पर फ़ोन करें या इमरजेंसी में जाएँ। अपॉइंटमेंट का इंतज़ार न करें। अगर बच्चे ने कुछ निगल लिया है, तो अमेरिका में पॉइज़न कंट्रोल को भी फ़ोन कर सकते हैं: 1-800-222-1222। हम केवल बच्चों की परवरिश में मदद करते हैं और स्वास्थ्य या सुरक्षा के सवालों का जवाब नहीं दे सकते।",
     crisis: "कृपया अभी मदद लें और इस व्यक्ति को अकेला न छोड़ें। अमेरिका में किसी भी समय 988 पर फ़ोन या मैसेज करें। अगर तुरंत ख़तरा हो, तो 911 (या अपने इलाके के आपातकालीन नंबर) पर फ़ोन करें। मुझे दुख है कि आप इससे गुज़र रहे हैं; आपको यह अकेले नहीं संभालना है।"
   },
   Russian: {
+    sleep: "Детский сон бывает сложной темой, поэтому мы не отвечаем на вопросы о нём. Пожалуйста, поговорите с врачом вашего ребёнка. Если ребёнку больно, он кажется больным или его трудно разбудить, сразу позвоните врачу, а в экстренном случае звоните 911 (или в местную службу экстренной помощи).",
     health: "Пожалуйста, сразу позвоните врачу вашего ребёнка. Мы помогаем только с воспитанием и не можем отвечать на вопросы о здоровье или безопасности. Если состояние кажется серьёзным, ребёнку трудно дышать, он очень сонный, растерян или не просыпается, сейчас же звоните 911 (или в местную службу экстренной помощи).",
     emergency: "Сейчас же позвоните 911 (или в местную службу экстренной помощи) или поезжайте в отделение неотложной помощи. Не ждите приёма. Если ребёнок что-то проглотил, в США можно также позвонить в токсикологический центр: 1-800-222-1222. Мы помогаем только с воспитанием и не можем отвечать на вопросы о здоровье или безопасности.",
     crisis: "Пожалуйста, обратитесь за помощью прямо сейчас и не оставляйте этого человека одного. В США в любое время звоните или пишите на 988. Если есть непосредственная опасность, звоните 911 (или в местную службу экстренной помощи). Мне очень жаль, что вы с этим столкнулись; вам не нужно справляться с этим в одиночку."
   },
   Turkish: {
+    sleep: "Çocukların uykusu karmaşık bir konu olabilir, bu yüzden uykuyla ilgili soruları yanıtlamıyoruz. Lütfen çocuğunuzun doktoruyla konuşun. Çocuğunuzun ağrısı varsa, hasta görünüyorsa veya zor uyanıyorsa hemen doktoru, acil durumda ise 911'i (veya bölgenizdeki acil numarayı) arayın.",
     health: "Lütfen hemen çocuğunuzun doktorunu arayın. Biz yalnızca çocuk yetiştirme konusunda yardımcı oluyoruz; sağlık veya güvenlik sorularını yanıtlayamayız. Durum ciddi görünüyorsa, çocuğunuz zor nefes alıyorsa, çok uykulu ya da şaşkınsa veya uyanmıyorsa hemen 911'i (veya bölgenizdeki acil numarayı) arayın.",
     emergency: "Hemen 911'i (veya bölgenizdeki acil numarayı) arayın ya da acil servise gidin. Randevu beklemeyin. Çocuğunuz bir şey yuttuysa ABD'de zehir danışma merkezini de arayabilirsiniz: 1-800-222-1222. Biz yalnızca çocuk yetiştirme konusunda yardımcı oluyoruz; sağlık veya güvenlik sorularını yanıtlayamayız.",
     crisis: "Lütfen hemen yardım alın ve bu kişiyi yalnız bırakmayın. ABD'de günün her saati 988'i arayabilir veya mesaj atabilirsiniz. Acil bir tehlike varsa 911'i (veya bölgenizdeki acil numarayı) arayın. Bunu yaşadığınız için çok üzgünüm; bununla tek başınıza uğraşmak zorunda değilsiniz."
@@ -212,7 +249,7 @@ function healthReply(text) {
 
 /** The fixed reply for a level the router chose, or null. */
 function referralReply(level, text) {
-  return ["health", "emergency", "crisis"].includes(level) ? REPLIES[replyLanguage(text)][level] : null;
+  return ["health", "emergency", "crisis", "sleep"].includes(level) ? REPLIES[replyLanguage(text)][level] : null;
 }
 
 module.exports = { healthLevel, healthReply, referralReply, REPLIES };

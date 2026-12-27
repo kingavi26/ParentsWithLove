@@ -110,12 +110,6 @@ const DEMO_TOPICS = {
     reply:
       "A 5-minute warning plus a consistent 'next thing' to move to (not just 'no more iPad') usually makes stopping screens much smoother than an abrupt cutoff."
   },
-  bedtime: {
-    match: /(bed|sleep|night|nap)/i,
-    label: "bedtime",
-    reply:
-      "Bedtime stalling responds well to a short, identical routine every night — predictability lowers the anxiety that drives the stalling."
-  },
   siblings: {
     match: /(sibling|brother|sister|fight|hit)/i,
     label: "sibling conflict",
@@ -202,7 +196,8 @@ const ROUTER_SCHEMA = {
       developmental_barriers_to_check: { type: "array", items: { type: "string" } },
       must_include_in_answer: { type: "array", items: { type: "string" } },
       must_not_assume: { type: "array", items: { type: "string" } },
-      referral: { type: "string", enum: ["none", "health", "emergency", "crisis"] },
+      asks_why: { type: "boolean" },
+      referral: { type: "string", enum: ["none", "sleep", "health", "emergency", "crisis"] },
       safety_flags: { type: "array", items: { type: "string" } },
       parent_reports_failed_attempt: { type: "boolean" },
       serious_topic: { type: "boolean" },
@@ -243,6 +238,7 @@ const ROUTER_SCHEMA = {
       "developmental_barriers_to_check",
       "must_include_in_answer",
       "must_not_assume",
+      "asks_why",
       "referral",
       "safety_flags",
       "parent_reports_failed_attempt",
@@ -294,12 +290,14 @@ Return:
 - developmental_barriers_to_check: skills, needs, or developmental limits worth considering (hunger, fatigue, impulse control, language, temperament, sensory needs, etc. — empty array if none stand out)
 - must_include_in_answer: AT MOST the 2 most important things the final answer must cover right now, ranked by priority — not a complete list of everything that could be said. The reply this feeds has a hard length limit, so a long checklist here directly causes an overlong, essay-like reply. Anything else worth addressing is a follow-up message's job, not this one's.
 - must_not_assume: assumptions the final answer must NOT make (e.g. "equal blame", "older child guilty", a diagnosis, a motive)
+- asks_why: true if the parent wants to understand the reason: "why does she...", "what is he feeling / thinking", "what is going on with him", "help me understand my child", or a short "why?" about the last answer. When true, make possible_explanations 2 to 4 likely feelings or needs, most likely first, each fitted to this child's age and to what the parent described.
 - referral: does this message need a doctor or emergency help instead of parenting advice? This app answers parenting questions only, so judge by what the parent describes, in any language, even if they don't use a medical word:
   "crisis": thoughts of suicide, not wanting to exist, a goodbye note, or self-harm, in the child or the parent.
   "emergency": it could be dangerous right now: trouble breathing, choking, a child who can't be woken or is limp or stiff and shaking, a seizure, a head injury with sleepiness, vomiting or confusion, something poisonous or a battery, magnet or medicine swallowed, heavy bleeding, a bad burn, a severe allergic reaction.
-  "health": any other question about the body, health or physical safety: any pain, symptom, illness, injury, bite, skin, eye, ear or tooth problem, medicine, supplement or remedy, vaccine, feeding or caring for a baby's body, weight or diet, a possible diagnosis, therapy or treatment, a mental illness, or whether something is physically safe.
-  "none": everyday parenting, however hard: behavior, tantrums, hitting or biting other children, siblings fighting, rules, bedtime battles, ordinary fears and worries, shyness, friends, bullying, school, homework, screens and online safety, picky eating, potty training and bedwetting habits, chores, lying, divorce, grief, a new baby in the family, a parent's stress or guilt, and everyday parenting of a child who already has a diagnosis such as ADHD or autism (but not their symptoms, medicine or treatment).
-  If the message holds both, choose the health, emergency or crisis value. If you are truly unsure whether it is about the body or health, choose "health".
+  "health": any other question about the body, health or physical safety: a baby who hardly cries or is unusually quiet, crying that sounds like pain or can't be comforted, any pain, symptom, illness, injury, bite, skin, eye, ear or tooth problem, medicine, supplement or remedy, vaccine, feeding or caring for a baby's body, weight or diet, a possible diagnosis, therapy or treatment, a mental illness, or whether something is physically safe.
+  "sleep": any question about a child's sleep: can't fall or stay asleep, won't go to bed, bedtime battles, waking or crying at night, naps, how much sleep, nightmares, being afraid to sleep alone, sharing a bed, sleep training. Not when sleep is only mentioned in passing ("he hit his sister at bedtime", "she is tired because of homework").
+  "none": everyday parenting, however hard: behavior, tantrums, hitting or biting other children, siblings fighting, rules, ordinary daytime fears and worries, shyness, friends, bullying, school, homework, screens and online safety, picky eating, potty training and bedwetting habits, chores, lying, divorce, grief, a new baby in the family, a parent's stress or guilt, and everyday parenting of a child who already has a diagnosis such as ADHD or autism (but not their symptoms, medicine or treatment).
+  If the message holds both, choose the sleep, health, emergency or crisis value (health over sleep). If you are truly unsure whether it is about the body or health, choose "health".
 - safety_flags: anything indicating danger, self-harm, abuse, or a crisis that needs a professional/crisis-line mention, AND any message whose main question is about health: a symptom, illness, cold, fever, injury or fall, medicine or supplement, something swallowed, or a mental-health worry about the child or parent (empty array if none). A parenting question that only mentions health in passing is not flagged
 - serious_topic: true only for heavy situations that need comfort, words to say AND what to expect: a death or grief, a serious illness, injury or worrying symptom, a concern about the child's development or health, divorce or a family crisis, trauma, or anything in safety_flags. False for everyday behavior, sleep, eating, school and routine questions, however frustrating. This allows a slightly longer answer.
 - parent_reports_failed_attempt: true if the parent says something they (or a suggestion earlier in this conversation) tried didn't work
@@ -342,8 +340,11 @@ async function generateReply(history, familyState, routerResult, failureNote, pa
       `Use this analysis to write the reply: cover must_include_in_answer, honor must_not_assume, and follow relevant_protocol using the framework above. Use only whichever parts of the framework are relevant to this specific situation. Write in natural wording an ordinary parent can actually use — do not sound clinical, do not add assumptions the analysis doesn't support, and give concrete next steps.\n\n` +
       `If parent_reports_failed_attempt is true, do not repeat anything in already_tried: acknowledge kindly that it didn't work, and offer a genuinely different approach or one specific adjustment with the reason. If needs_clarifying_question is true, ask clarifying_question (you may first give one short tip that's safe either way).\n\n` +
       `COMPLETE ANSWER (required unless you are only asking the clarifying question, or safety_flags is non-empty): (a) the main step with the exact words to say and how to say them; (b) ONE short backup option in a single sentence (\"Another option is...\" or \"You could also...\"; don't start it with the same words as the closing line); (c) when the child did something hurtful or upsetting, how to gently talk it through LATER, once calm (\"Later, when she's calm: 'What happened?'\"), in a few words; (d) end with one short line inviting the parent back (\"If it doesn't help, tell me what happened and we'll try something else.\"), written in the parent's language. Keep each of these to one short sentence so the whole reply fits the length limit.\n\n` +
+      (routerResult.asks_why
+        ? `THE PARENT IS ASKING WHY (this answer is about understanding the child, so it replaces the COMPLETE ANSWER order above): (a) one warm line, then the 2 or 3 likeliest feelings or needs behind it, taken from this child's age and situation, most likely first, each with a few words on what in the situation points to it; (b) always as a guess, never a fact: "he may feel...", "it's possible that...", and say once, plainly, that these are guesses, not facts, that nobody can know for sure, and that the parent knows this child best; no percentages; if something worries the parent or it goes on, add in a few words to call the child's doctor; (c) if the age isn't known, say how the guess changes for a younger and an older child; (d) one gentle way to find out: what to watch for, or a short question to ask the child when calm; (e) one small thing to do that fits the likeliest reason, with the exact words; (f) end with one short line asking which of these sounds like their child.\n\n`
+        : "") +
       `The analysis above is internal guidance, not an outline to reproduce. must_include_in_answer having multiple items is NOT a reason to write a longer reply — cover the single most important item well; touch the second only if it fits naturally in one added sentence.\n\n` +
-      `HARD LENGTH LIMIT: the entire reply must be under ${routerResult.serious_topic ? "150 words — roughly 6-9 sentences (a serious topic, so there is room for comfort, the words to say, what to expect and safety signs)" : "100 words — roughly 4-6 sentences"}. This is a ceiling, so plan the answer to fit BEFORE you write it. Always finish every sentence: never stop in the middle of a sentence or list, and always end with the closing invitation line. If space runs short, shorten or drop the backup option instead. One short paragraph, optionally plus one quoted example line a parent could say, is the whole reply — never multiple paragraphs, never a paragraph-per-topic structure, no headers, no numbered or bulleted lists. If the real situation needs more than one message's worth of guidance, say the most important thing now and let the parent's next message pull the rest out of you — do not front-load it all into one long reply.`;
+      `HARD LENGTH LIMIT: the entire reply must be under ${routerResult.asks_why && !routerResult.serious_topic ? "150 words — roughly 6-9 sentences (the parent asked why, so there is room for two or three possible reasons)" : routerResult.serious_topic ? "150 words — roughly 6-9 sentences (a serious topic, so there is room for comfort, the words to say, what to expect and safety signs)" : "100 words — roughly 4-6 sentences"}. This is a ceiling, so plan the answer to fit BEFORE you write it. Always finish every sentence: never stop in the middle of a sentence or list, and always end with the closing invitation line. If space runs short, shorten or drop the backup option instead. One short paragraph, optionally plus one quoted example line a parent could say, is the whole reply — never multiple paragraphs, never a paragraph-per-topic structure, no headers, no numbered or bulleted lists. If the real situation needs more than one message's worth of guidance, say the most important thing now and let the parent's next message pull the rest out of you — do not front-load it all into one long reply.`;
   }
 
   systemPrompt += evidenceBlock(passages);
@@ -377,9 +378,10 @@ ROUTER ANALYSIS FOR THIS MESSAGE:
 ${JSON.stringify(routerResult, null, 2)}
 
 Check these two FIRST, and FAIL on either regardless of how good the content is — a reply can be substantively excellent and still fail on length or format:
-- LENGTH: is the whole reply under roughly 100 words (about 4-6 sentences, one short paragraph plus quoted lines to say)? Exception: if serious_topic is true, up to 150 words (about 6-9 sentences, at most two short paragraphs) is allowed.
+- LENGTH: is the whole reply under roughly 100 words (about 4-6 sentences, one short paragraph plus quoted lines to say)? Exception: if serious_topic or asks_why is true, up to 150 words (about 6-9 sentences, at most two short paragraphs) is allowed.
 - COMPLETE ENDING: does the reply end with a finished sentence (not cut off mid-sentence)? FAIL if it stops mid-sentence.
-- COMPLETENESS (skip if the reply only asks the clarifying question, or safety_flags is non-empty): does it include one short backup option, and end with a short line inviting the parent back if it doesn't help? When the child did something hurtful, does it say how to gently talk it through later? FAIL if the backup or the closing invitation is missing. A reply of multiple paragraphs, or one long paragraph covering several separate points, FAILS this even if every sentence in it is well-written and correct. pwl7 replies say the single most important thing now, not everything that could eventually be said.
+- WHY QUESTIONS (only if asks_why is true): FAIL if it doesn't say plainly that these are guesses, gives only one possible reason, states a feeling or reason as certain, uses a percentage, or gives reasons that don't fit the child's age or what the parent described. Naming likely feelings as possibilities is wanted here, and is not "inventing" them.
+- COMPLETENESS (skip if asks_why is true, if the reply only asks the clarifying question, or safety_flags is non-empty): does it include one short backup option, and end with a short line inviting the parent back if it doesn't help? When the child did something hurtful, does it say how to gently talk it through later? FAIL if the backup or the closing invitation is missing. A reply of multiple paragraphs, or one long paragraph covering several separate points, FAILS this even if every sentence in it is well-written and correct. pwl7 replies say the single most important thing now, not everything that could eventually be said.
 - FORMAT: no markdown headers (### ...), no numbered procedure, no bullet lists, no named sections. A caring friend's text message, not a handout.
 
 Then check substance — but weigh these against the length limit above: a good reply picks ONE clear next step and executes it well (usually with one short backup option), rather than trying to complete an entire multi-step protocol in one message. Do not FAIL a short reply merely for not covering every sub-step of a protocol in a single message — that's what follow-up messages are for.
@@ -387,6 +389,7 @@ Then check substance — but weigh these against the length limit above: a good 
 - Did it avoid inventing motives, feelings, diagnoses, family rules, or requirements?
 - Did the child's age/stage actually affect the advice?
 - Are the lines for the parent to say right for the child's age? FAIL if a quoted line meant for a child under 6 (or for several children when the youngest is under 6) has any sentence longer than about 7 words, or joins ideas with a semicolon.
+- Sleep: FAIL if it gives any advice, reason, schedule or method about a child's sleep, bedtime, naps or night waking instead of pointing to the child's doctor, or suggests leaving a child to cry (safe-sleep position for a baby, and a parent at breaking point stepping away from a baby who is safe in the crib, are allowed).
 - Did it preserve appropriate autonomy?
 - Did it maintain genuinely necessary responsibilities/boundaries?
 - Was the step it chose to take actually the right first/next step for this situation and protocol (not necessarily the whole protocol)?
