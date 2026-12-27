@@ -61,10 +61,13 @@ const SUPPORT_SCHEMA = {
 };
 
 function evidenceBlock(passages) {
-  if (!passages || !passages.length) return "";
+  if (!passages || !passages.length) {
+    // Library on, but nothing in it fits: stay simple and say so.
+    return EVIDENCE_GROUNDING ? `\n\nNO CHECKED SOURCE FITS THIS QUESTION: keep to simple, widely accepted parenting guidance, state no facts, numbers or causes you aren't sure of, and say in a few words that this is general guidance.` : "";
+  }
   return `\n\nCHECKED EVIDENCE FOR THIS QUESTION (key points from trusted sources, checked by a person; use only the ones that are relevant):\n` +
     passages.map((p) => `[${p.pid}] (${evidence.LEVEL_LABEL[p.level]}) ${p.text}`).join("\n") +
-    `\nBase the WHY and any factual statement (ages, amounts, safety rules, warning signs, when to call the doctor) on these points when they apply, and never contradict them. If none apply, answer from general, widely accepted guidance as usual, without suggesting research backs it. Practical steps and the exact words to say still come from the answer rules above. Never mention these notes, their codes, sources or studies in the answer: the app shows the sources.`;
+    `\nBase the WHY and any factual statement (ages, amounts, safety rules, warning signs, when to call the doctor) on these points when they apply, and never contradict them. Take the advice itself from these points too, and don't add facts, causes or claims they don't support. If none of them fit this question, keep to one simple, widely accepted step, say in a few words that it is general guidance, and never suggest research backs it. Practical steps and the exact words to say still come from the answer rules above. Never mention these notes, their codes, sources or studies in the answer: the app shows the sources.`;
 }
 
 async function checkSupport(reply, passages) {
