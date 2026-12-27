@@ -941,3 +941,15 @@ test("'you love my brother more' shows the fairness study, not the fighting page
     assert.equal(evidence.selectForQuestion([], q).join(), "fairnessstudy,siblingsbook,loveways", q);
   assert.ok(!evidence.selectForQuestion([], "My son loves his brother and wants more food").includes("fairnessstudy"));
 });
+
+test("is this show right for my child: sources, honesty rules, and not sent to the doctor (Shahrokh, 27 Dec 2026)", () => {
+  const { healthLevel } = require("../src/health-guard");
+  const pick = (q, h) => evidence.selectForQuestion(h || [], q);
+  for (const q of ["My 8-year-old wants to watch Squid Game. Is it okay?", "Is this movie okay for my 6-year-old?", "My son wants to watch a scary movie", "Is Roblox safe for my 7-year-old?", "Should I let my daughter play Fortnite?"]) {
+    assert.ok(pick(q).includes("commonsense") && pick(q).includes("tvratings"), q + " -> " + pick(q));
+    assert.equal(healthLevel(q), null, q);
+  }
+  assert.ok(pick("Is Bluey ok for my 2-year-old?", ["show_suitability"]).includes("tvratings"));
+  for (const q of ["My son screams when I turn off the cartoon", "My kids fight over the video game", "My 13-year-old is always on her phone", "My 5-year-old can't wait his turn"]) assert.ok(!pick(q).includes("commonsense"), q + " -> " + pick(q));
+  assert.match(require("fs").readFileSync(require("path").join(__dirname, "../src/prompt.js"), "utf8"), /Never guess and never invent an age rating/);
+});
