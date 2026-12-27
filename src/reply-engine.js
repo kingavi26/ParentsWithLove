@@ -108,7 +108,7 @@ const DEMO_TOPICS = {
     match: /(screen|ipad|tablet|phone|tv|video game)/i,
     label: "screen time",
     reply:
-      "A 5-minute warning plus a consistent 'next thing' to move to (not just 'no more iPad') usually makes stopping screens much smoother than an abrupt cutoff."
+      "Stopping at a natural end, like when the episode finishes, and then going straight to the same next thing every day often makes turning screens off easier."
   },
   siblings: {
     match: /(sibling|brother|sister|fight|hit)/i,

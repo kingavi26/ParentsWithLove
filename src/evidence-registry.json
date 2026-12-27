@@ -3339,6 +3339,227 @@
       ],
       "verified_on": "2026-12-26",
       "passages_checked_on": "2026-12-26"
+    },
+    "heckman": {
+      "title": "Perry Preschool at 50: What Lessons Should Be Drawn and Which Criticisms Ignored?",
+      "short": "Nobel laureate James Heckman and colleagues: 50 years of the Perry Preschool study (2024)",
+      "organization": "University of Chicago researchers",
+      "authors": "Baulos AW, García JL, Heckman JJ.",
+      "published": "2024",
+      "publication": "NBER Working Paper 32972",
+      "type": "research",
+      "url": "https://www.nber.org/papers/w32972",
+      "summary": "A 50-year study of a preschool program for disadvantaged children. The authors conclude that what matters most is how adults and children interact.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "In a preschool study that followed children for about 50 years, the researchers concluded that how adults and children interact matters more than credentials or a set curriculum.",
+        "Parents taking an active part in a young child's learning was an important part of the program."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "parentingstyles": {
+      "title": "Associations of parenting dimensions and styles with externalizing problems of children and adolescents: An updated meta-analysis",
+      "short": "Warmth, limits and children's behavior: 1,435 studies (Pinquart, 2017)",
+      "organization": "Developmental Psychology",
+      "authors": "Pinquart M.",
+      "published": "2017",
+      "publication": "Developmental Psychology, 53(5), 873-932",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28459276/",
+      "summary": "Puts together 1,435 studies. Harsh or guilt-based control was linked to more behavior problems; warmth with clear limits to slightly fewer. Links go both ways.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Harsh control, and control through guilt or shame, had the strongest links with behavior problems.",
+        "Warmth, clear limits and room to make choices were linked to fewer behavior problems, though the effects were small.",
+        "It goes both ways: parents shape children's behavior, and children's behavior also shapes how parents act."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "siblingmediation": {
+      "title": "Training Parents to Mediate Sibling Disputes Affects Children's Negotiation and Conflict Understanding",
+      "short": "Helping brothers and sisters solve their own fights: a trial with 48 families (Smith & Ross, 2007)",
+      "organization": "Child Development",
+      "authors": "Smith J, Ross H.",
+      "published": "2007",
+      "publication": "Child Development, 78(3), 790-805",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17517005/",
+      "summary": "A randomized trial with 48 families of children aged 5 to 10: when parents learned to guide the talk instead of deciding, children solved fights more constructively.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "When parents guided the talk instead of deciding who was right, children aged 5 to 10 made more compromises and settled more fights themselves.",
+        "Children whose parents guided them this way understood better what their brother or sister wanted and felt."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "repeatedtaste": {
+      "title": "Repeated Exposure to Foods and Early Food Acceptance: A Systematic Review",
+      "short": "USDA review: tasting a food again and again (Spill et al., 2019)",
+      "organization": "U.S. Department of Agriculture",
+      "authors": "Spill M, Callahan E, Johns K, et al.",
+      "published": "2019",
+      "publication": "USDA Nutrition Evidence Systematic Review",
+      "type": "research",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK582170/",
+      "summary": "Reviews 21 studies of babies and toddlers: tasting a fruit or vegetable on 8 to 10 or more days usually makes them more willing to eat it.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "For babies and toddlers, tasting one fruit or vegetable a day for 8 to 10 days or more is likely to make them more willing to eat it.",
+        "Some children need fewer tries, and some may never like a certain food, however often they try it."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "finishsoup": {
+      "title": "'Finish your soup': Counterproductive effects of pressuring children to eat on intake and affect",
+      "short": "Pressuring children to eat can backfire (Galloway et al., 2006)",
+      "organization": "Appetite",
+      "authors": "Galloway AT, Fiorito LM, Francis LA, Birch LL.",
+      "published": "2006",
+      "publication": "Appetite, 46(3), 318-323",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2604806/",
+      "summary": "A small experiment with preschoolers: over 11 weeks they ate more of the soup when nobody pushed them to finish it.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "In a small study, preschoolers ate more of a soup over time when nobody told them to finish it than when an adult kept asking them to."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "parentphones": {
+      "title": "Parental Technology Use in a Child's Presence and Health and Development in the Early Years: A Systematic Review and Meta-Analysis",
+      "short": "Parents' phone use around young children: 21 studies (Toledo-Vargas et al., 2025)",
+      "organization": "University of Wollongong researchers",
+      "authors": "Toledo-Vargas M, et al.",
+      "published": "2025",
+      "publication": "JAMA Pediatrics",
+      "type": "research",
+      "url": "https://www.eurekalert.org/news-releases/1082514",
+      "summary": "Puts together 21 studies with about 14,900 participants. More parent phone use around children under 5 had small links with weaker social skills and more child screen time.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "When parents use phones or other devices a lot around children under 5, children tend to have slightly more behavior problems and more screen time of their own. The links are small."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "screenend": {
+      "title": "Screen Time Tantrums: How Families Manage Screen Media Experiences for Toddlers and Preschoolers",
+      "short": "University of Washington: ending screen time without a tantrum (Hiniker et al., 2016)",
+      "organization": "University of Washington",
+      "authors": "Hiniker A, Suh H, Cao S, Kientz JA.",
+      "published": "2016",
+      "publication": "CHI Conference on Human Factors in Computing Systems, 648-660",
+      "type": "research",
+      "url": "https://www.washington.edu/news/2016/05/05/two-minute-warnings-make-kids-screen-time-tantrums-worse/",
+      "summary": "A small study: interviews with 27 families and two-week diaries from 28 others with children aged 1 to 5. Routines and natural stopping points made it easier to stop.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "For children aged 1 to 5, stopping a screen went better when it was part of a daily routine, or at a natural stopping point such as the end of an episode.",
+        "In this small study, a two-minute warning on its own made stopping harder, not easier.",
+        "Most of the time, turning the screen off went fine. About one time in five the child was upset."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "screenlanguage": {
+      "title": "Associations Between Screen Use and Child Language Skills: A Systematic Review and Meta-analysis",
+      "short": "Screens and children's language: 42 studies (Madigan et al., 2020)",
+      "organization": "University of Calgary researchers",
+      "authors": "Madigan S, McArthur BA, Anhorn C, Eirich R, Christakis DA.",
+      "published": "2020",
+      "publication": "JAMA Pediatrics, 174(7), 665-675",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7091394/",
+      "summary": "Puts together 42 studies of children up to 12: more hours went with weaker language skills; educational programs and watching together went with stronger ones.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "More hours of screens were linked to weaker language skills in children up to age 12.",
+        "Educational programs, and watching together with a parent, were linked to stronger language skills."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "autonomymeta": {
+      "title": "Disentangling autonomy-supportive and psychologically controlling parenting: A meta-analysis of self-determination theory's dual process model across cultures",
+      "short": "Giving children a say: a meta-analysis across cultures (Bradshaw et al., 2025)",
+      "organization": "American Psychologist",
+      "authors": "Bradshaw EL, Duineveld JJ, et al.",
+      "published": "2025",
+      "publication": "American Psychologist, 80(6), 879-895",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39052356/",
+      "summary": "Studies with more than 126,000 participants: giving children a voice and choices went with better well-being, and controlling through guilt or shame with worse, across cultures and ages.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Listening to children's views and giving them choices is linked to better well-being, across cultures and ages.",
+        "Controlling children through guilt, shame or pulling away love is linked to worse well-being."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "responsivecare": {
+      "title": "Parenting interventions to promote early child development in the first three years of life: A global systematic review and meta-analysis",
+      "short": "Harvard researchers: learning responsive care in the first 3 years, 102 trials in 33 countries (Jeong et al., 2021)",
+      "organization": "Harvard T.H. Chan School of Public Health researchers",
+      "authors": "Jeong J, Franchett EE, Ramos de Oliveira CV, Rehmani K, Yousafzai AK.",
+      "published": "2021",
+      "publication": "PLOS Medicine, 18(5), e1003602",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8109838/",
+      "summary": "102 randomized trials in 33 countries: programs that help parents notice and answer a young child's signals improved thinking, language and behavior.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "In 102 trials in 33 countries, helping parents of children under 3 improved the children's thinking, language, movement and social skills.",
+        "Programs worked better when parents learned to notice their child's signals and answer them warmly."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "fathers": {
+      "title": "Fathers' involvement and children's developmental outcomes: a systematic review of longitudinal studies",
+      "short": "Fathers who take part: a review of 24 studies (Sarkadi et al., 2008)",
+      "organization": "Uppsala University researchers",
+      "authors": "Sarkadi A, et al.",
+      "published": "2008",
+      "publication": "Acta Paediatrica",
+      "type": "research",
+      "url": "https://www.sciencedaily.com/releases/2008/02/080212095450.htm",
+      "summary": "A review of 24 papers covering about 22,300 people. An active, regular father figure was linked to fewer behavior problems. It can't prove cause.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Regular, active time with a father or father figure is linked to fewer behavior problems in boys and better emotional health in young women.",
+        "The review could not say which kind of involvement works best: talking, playing and everyday care were all included."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "talkturns": {
+      "title": "Beyond the 30-Million-Word Gap: Children's Conversational Exposure Is Associated With Language-Related Brain Function",
+      "short": "Harvard and MIT: back-and-forth talk and language (Romeo et al., 2018)",
+      "organization": "Harvard and MIT researchers",
+      "authors": "Romeo RR, Leonard JA, Robinson ST, et al.",
+      "published": "2018",
+      "publication": "Psychological Science, 29(5), 700-710",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5945324/",
+      "summary": "A brain-scan study of 36 children aged 4 to 6: taking turns in conversation mattered more for language than how many words a child heard.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "For children aged 4 to 6, taking turns in conversation was linked to stronger language skills, more than the number of words they heard.",
+        "With a baby, a conversation can be taking turns with sounds and smiles. With a toddler, it can be repeating what they say and adding a little."
+      ],
+      "passages_checked_on": "2026-12-26"
+    },
+    "spankmeta": {
+      "title": "Spanking and Child Outcomes: Old Controversies and New Meta-Analyses",
+      "short": "Spanking and children: studies of 160,927 children (Gershoff & Grogan-Kaylor, 2016)",
+      "organization": "Universities of Texas and Michigan researchers",
+      "authors": "Gershoff ET, Grogan-Kaylor A.",
+      "published": "2016",
+      "publication": "Journal of Family Psychology, 30(4), 453-469",
+      "type": "research",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7992110/",
+      "summary": "Puts together studies of 160,927 children: spanking was linked to more problems and not to better behavior.",
+      "verified_on": "2026-12-26",
+      "passages": [
+        "Spanking was linked to more aggression, more behavior and emotional problems and a weaker bond with parents.",
+        "Spanking was not linked to children listening better, now or later."
+      ],
+      "passages_checked_on": "2026-12-26"
     }
   }
 }
