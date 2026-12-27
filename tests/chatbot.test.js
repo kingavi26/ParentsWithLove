@@ -427,10 +427,19 @@ test("read-aloud uses the warm female voice with speaking instructions, and fall
   assert.equal(buf.length, 3);
   assert.equal(calls[0].model, "gpt-4o-mini-tts");
   assert.equal(calls[0].voice, "coral");
-  assert.match(calls[0].instructions, /warm, calm, loving/);
+  assert.match(calls[0].instructions, /real person, not an AI/);
+  assert.match(calls[0].instructions, /native speaker/);
   assert.equal(calls[1].model, "tts-1");
   assert.equal(calls[1].voice, "nova");
   assert.equal(calls[1].instructions, undefined);
+});
+
+test("read-aloud gets a native-accent hint per language and skips emoji/links", () => {
+  const voice = require("../src/voice");
+  assert.match(voice.instructionsFor("بچه‌ی من شب‌ها گریه می‌کنه"), /Persian \(Farsi\).*Tehrani/);
+  assert.doesNotMatch(voice.instructionsFor("My son cries at night"), /Persian/);
+  assert.match(voice.instructionsFor("ابني يبكي"), /Arabic/);
+  assert.equal(voice.prepareForSpeech("Try this 💛 — say \"I'm here.\" See https://x.org/a"), "Try this, say \"I'm here.\" See");
 });
 
 // ---------- Unchanged safety layers ----------
