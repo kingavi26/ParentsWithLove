@@ -1,6 +1,6 @@
 const { buildSystemPrompt, getActiveBaseRules, MEDICAL_SCOPE_RULES, ANSWER_QUALITY_RULES } = require("./prompt");
 const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-guard");
-const { sourcesForHints, studiesForHints } = require("./research-sources");
+const { sourcesForHints, studiesForHints, safetyStudiesFor } = require("./research-sources");
 const evidence = require("./evidence");
 
 const hasRealKey = Boolean(process.env.OPENAI_API_KEY);
@@ -551,7 +551,9 @@ async function realReply(history, familyState) {
         routerResult.relevant_protocol
       ]);
   let studies;
-  if (hasSafetyFlags) studies = [];
+  // Safety answers: only official safety pages that match the question
+  // (e.g. AAP safe sleep for a newborn on her tummy), never strategy pages.
+  if (hasSafetyFlags) studies = safetyStudiesFor(routerHints, lastUserText);
   else if (support && support.supported.length) {
     // Grounded: only sources the answer agrees with, each with the key point.
     const seen = new Set();

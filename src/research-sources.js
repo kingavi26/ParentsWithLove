@@ -173,4 +173,25 @@ function studiesForHints(hints, replyText) {
     .filter(Boolean);
 }
 
-module.exports = { sourcesForHints, studiesForHints, allSources };
+// Official safety pages only (safe sleep, crisis lines, poison, injury
+// prevention). A safety-flagged answer sends the parent to a professional,
+// so it never shows parenting-strategy or research pages, only these.
+const SAFETY_SOURCE_IDS = new Set([
+  "safesleep", "carseat", "water", "choking", "poison", "medsafety",
+  "gunsafety", "gunplaydate", "concussion", "crisis988", "suicideprev",
+  "selfharm", "selfharmaap", "childabuse", "schoolcrisis"
+]);
+
+function safetyStudiesFor(hints, text) {
+  return evidence
+    .selectEvidence(hints, text)
+    .filter((id) => SAFETY_SOURCE_IDS.has(id))
+    .slice(0, 2)
+    .map((id) => {
+      const p = evidence.passagesFor([id], text || "", { perSource: 1, max: 1 })[0];
+      return evidence.publicStudy(id, p && p.text);
+    })
+    .filter(Boolean);
+}
+
+module.exports = { sourcesForHints, studiesForHints, safetyStudiesFor, SAFETY_SOURCE_IDS, allSources };
