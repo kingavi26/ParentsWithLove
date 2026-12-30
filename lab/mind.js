@@ -34,7 +34,26 @@
       .then(function (x) {
         wait.remove();
         if (!x.ok) { add("assistant", x.j.error || "Something went wrong.", "error"); history.pop(); return; }
-        add("assistant", x.j.reply, x.j.kind);
+        var box = add("assistant", x.j.reply, x.j.kind);
+        if (x.j.sources && x.j.sources.length) {
+          var src = document.createElement("div");
+          src.className = "mind-sources";
+          src.setAttribute("dir", "ltr");
+          x.j.sources.forEach(function (s) {
+            var row = document.createElement("div");
+            var a = document.createElement("a");
+            a.href = s.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = s.title;
+            row.appendChild(a);
+            row.appendChild(document.createTextNode(" · " + s.org + " · " + s.level));
+            var pt = document.createElement("div"); pt.className = "mind-point"; pt.textContent = s.point;
+            row.appendChild(pt);
+            src.appendChild(row);
+          });
+          var note = document.createElement("div"); note.className = "mind-point";
+          note.textContent = "The practical steps were written by our AI, guided by sources like these.";
+          if (x.j.kind !== "crisis") src.appendChild(note);
+          box.appendChild(src);
+        }
         history.push({ role: "assistant", content: x.j.reply });
       })
       .catch(function () { wait.remove(); history.pop(); add("assistant", "Couldn't reach the server. Please try again.", "error"); })

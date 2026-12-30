@@ -12,6 +12,17 @@
 // with a short scripted reply, so it works with no OPENAI_API_KEY.
 
 const { mentionsSexualTopic } = require("./sexual-content-guard");
+const MIND_SOURCES = require("./mind-sources.json").entries;
+
+// Checked sources for the adult chatbot (src/mind-sources.json), matched to
+// the person's message by topic, at most 2. Each comes with its checked key
+// points. The crisis line is shown with crisis replies.
+function sourcesFor(text, kind) {
+  const show = (e) => ({ id: e.id, title: e.title, org: e.org, url: e.url, level: e.level, point: e.points[0] });
+  if (kind === "crisis") return MIND_SOURCES.filter((e) => e.id === "lifeline988").map(show);
+  if (kind !== "answer" && kind !== "demo") return [];
+  return MIND_SOURCES.filter((e) => new RegExp(e.match, "i").test(text)).slice(0, 2).map(show);
+}
 
 const hasRealKey = Boolean(process.env.OPENAI_API_KEY);
 let client = null;
@@ -179,9 +190,9 @@ async function getMindReply(rawHistory) {
   if (!last || last.role !== "user" || !last.content.trim()) throw new Error("Empty message");
 
   const guarded = guardReply(last.content);
-  if (guarded) return guarded;
+  if (guarded) return { ...guarded, sources: sourcesFor(last.content, guarded.kind) };
 
-  if (!client) return { reply: demoReply(), kind: "demo" };
+  if (!client) return { reply: demoReply(), kind: "demo", sources: sourcesFor(last.content, "demo") };
 
   let reply = await generate(history);
   try {
@@ -191,9 +202,9 @@ async function getMindReply(rawHistory) {
     // A failed check must not block the answer; the rules still applied.
     console.error("mind-chat validator failed:", err.message);
   }
-  return { reply, kind: "answer" };
+  return { reply, kind: "answer", sources: sourcesFor(last.content, "answer") };
 }
 
 function __setClientForTests(fake) { client = fake; }
 
-module.exports = { getMindReply, guardReply, MIND_RULES, CRISIS_REPLY, __setClientForTests };
+module.exports = { getMindReply, guardReply, sourcesFor, MIND_RULES, CRISIS_REPLY, __setClientForTests };

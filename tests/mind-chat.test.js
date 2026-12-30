@@ -63,3 +63,12 @@ test("demo mode works with no key, and empty messages are refused", async () => 
   assert.equal(out.kind, "demo");
   await assert.rejects(() => mind.getMindReply(u("   ")));
 });
+
+test("sources: matched by topic (max 2), crisis shows 988, referrals show none", () => {
+  const a = mind.sourcesFor("I get so anxious before meetings", "answer");
+  assert.ok(a.length >= 1 && a.length <= 2);
+  assert.ok(a.every((s) => s.url.startsWith("https://") && s.point));
+  assert.deepEqual(mind.sourcesFor("I want to die", "crisis").map((s) => s.id), ["lifeline988"]);
+  assert.equal(mind.sourcesFor("my husband hits me", "danger").length, 0);
+  assert.equal(mind.sourcesFor("I'm drinking too much every night", "answer")[0].id, "samhsa");
+});
