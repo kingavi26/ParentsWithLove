@@ -88,3 +88,21 @@ test("library: 40 answers, every source exists, safety lines where needed", () =
   assert.match(by(/Am I depressed/).a, /988/);
   assert.match(by(/narcissist/).a, /can't diagnose/);
 });
+
+test("practice: AI plays the other person, crisis words step out of the role, feedback works", async () => {
+  const pr = require("../src/mind-practice");
+  const calls = [];
+  pr.__setClientForTests({ chat: { completions: { create: async (req) => { calls.push(req); return { choices: [{ message: { content: "I do plenty around here!" } }] }; } } } });
+  const r = await pr.practiceReply({ scenarioId: "chores", history: [{ role: "user", content: "We need to talk about the dishes." }] });
+  assert.equal(r.kind, "role");
+  assert.match(calls[0].messages[0].content, /Stay in character as your partner/);
+  assert.match(calls[0].messages[0].content, /never cruel, insulting, threatening or abusive/);
+  const c = await pr.practiceReply({ scenarioId: "chores", history: [{ role: "user", content: "Honestly I want to die" }] });
+  assert.equal(c.kind, "crisis"); assert.ok(c.outOfRole); assert.equal(calls.length, 1);
+  const f = await pr.practiceFeedback({ scenarioId: "chores", history: [{ role: "user", content: "I feel tired when I do all the dishes." }] });
+  assert.equal(f.kind, "feedback");
+  await assert.rejects(() => pr.practiceReply({ scenarioId: "nope", history: [{ role: "user", content: "hi" }] }));
+  assert.equal(pr.publicScenarios().length, 7);
+  assert.ok(pr.publicScenarios().every((s) => !("persona" in s)));
+  pr.__setClientForTests(null);
+});

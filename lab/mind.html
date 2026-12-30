@@ -16,8 +16,27 @@
     </header>
     <nav class="mind-tabs">
       <button type="button" class="mind-tab is-on" data-view="chat">Chat</button>
+      <button type="button" class="mind-tab" data-view="practice">Practice</button>
       <button type="button" class="mind-tab" data-view="library">Question library</button>
     </nav>
+    <section id="mind-practice" class="mind-practice" hidden>
+      <p class="mind-sub">Rehearse a hard conversation. Pick a situation, then talk to the other person, played by our AI. When you're done, ask for feedback.</p>
+      <div id="pr-list" class="mind-topics"></div>
+      <div id="pr-box" hidden>
+        <div class="mind-setup"><strong id="pr-title"></strong><div id="pr-setup"></div><div class="mind-point">Your goal: <span id="pr-goal"></span></div></div>
+        <div id="pr-log" class="mind-log" aria-live="polite"></div>
+        <form id="pr-form" class="mind-form">
+          <textarea id="pr-input" rows="2" dir="auto" placeholder="Say it the way you would…" required></textarea>
+          <div class="mind-row">
+            <button type="button" id="pr-restart" class="mind-ghost">Start over</button>
+            <span class="mind-row-right">
+              <button type="button" id="pr-feedback" class="mind-ghost">Get feedback</button>
+              <button type="submit" id="pr-send">Send</button>
+            </span>
+          </div>
+        </form>
+      </div>
+    </section>
     <section id="mind-library" class="mind-library" hidden>
       <p class="mind-sub">Answers written by our AI and checked against the sources under each one. Not reviewed by a psychologist yet.</p>
       <div id="mind-topics" class="mind-topics"></div>

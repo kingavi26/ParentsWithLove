@@ -7,6 +7,7 @@ const path = require("path");
 const { requireAdminAuth, hasValidAdminSession, isAdminAvailable } = require("../admin-auth");
 const { rateLimit } = require("../rate-limit");
 const { getMindReply } = require("../mind-chat");
+const practice = require("../mind-practice");
 
 const router = express.Router();
 const LAB_DIR = path.join(__dirname, "..", "..", "lab");
@@ -36,6 +37,24 @@ router.get(["/lab/mind", "/lab/mind/:file"], (req, res) => {
 router.get("/api/lab/mind-sources", requireAdminAuth, (req, res) => {
   res.set("Cache-Control", "no-store");
   res.json(require("../mind-sources.json"));
+});
+
+router.get("/api/lab/mind-practice/scenarios", requireAdminAuth, (req, res) => {
+  res.json({ scenarios: practice.publicScenarios() });
+});
+
+router.post("/api/lab/mind-practice", requireAdminAuth, mindLimiter, async (req, res) => {
+  const b = req.body || {};
+  try {
+    const out = b.mode === "feedback"
+      ? await practice.practiceFeedback({ scenarioId: b.scenarioId, history: b.history })
+      : await practice.practiceReply({ scenarioId: b.scenarioId, history: b.history });
+    res.json(out);
+  } catch (err) {
+    if (err.message === "Empty message" || err.message === "Unknown scenario") return res.status(400).json({ error: "Please pick a situation and type a message." });
+    console.error("mind-practice error:", err.message);
+    res.status(500).json({ error: "Something went wrong. Please try again." });
+  }
 });
 
 router.post("/api/lab/mind-chat", requireAdminAuth, mindLimiter, async (req, res) => {
