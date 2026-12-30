@@ -1,0 +1,199 @@
+// "Minds With Love" lab (Dec 2026): a SEPARATE chatbot for adults' own
+// psychology questions (stress, anxiety, low mood, relationships, sleep,
+// work, grief, habits). Shahrokh asked for it to be built apart from the
+// parenting chatbot so that one stays exactly as it is, and to stay off the
+// public site: only the admin can open it (see routes/mind-lab.js) until a
+// psychologist or psychiatrist has reviewed it.
+//
+// Deliberately self-contained: it shares no prompt, rules or memory with
+// reply-engine.js, and it stores nothing (the page keeps the conversation
+// in the browser only). Pipeline: deterministic crisis check (no AI) ->
+// generator -> safety validator (one rewrite on FAIL). Demo mode answers
+// with a short scripted reply, so it works with no OPENAI_API_KEY.
+
+const { mentionsSexualTopic } = require("./sexual-content-guard");
+
+const hasRealKey = Boolean(process.env.OPENAI_API_KEY);
+let client = null;
+if (hasRealKey) {
+  const OpenAI = require("openai");
+  client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+}
+const PIPELINE_MODEL = process.env.PIPELINE_MODEL || "gpt-5.6-terra";
+const MIND_MODEL = process.env.MIND_MODEL || PIPELINE_MODEL;
+const MIND_VALIDATOR_MODEL = process.env.MIND_VALIDATOR_MODEL || MIND_MODEL;
+const MAX_TURNS = 20;
+const MAX_CHARS = 4000;
+
+// ---------- Crisis check: runs before any AI call ----------
+// A match means the person may be in danger right now, so they get the
+// fixed crisis reply below, never a generated one.
+const CRISIS_PATTERN = new RegExp(
+  [
+    "suicid", "kill (my ?self|myself)", "end (my|it all|my life)", "take my (own )?life",
+    "(want|wanna|going) to die", "don'?t want to (live|be alive|wake up)", "no reason to live",
+    "better off (dead|without me)", "hurt(ing)? myself", "cut(ting)? myself", "self[- ]?harm",
+    "overdose", "خودکشی", "خودمو بکشم", "خودم را بکشم", "میخوام بمیرم", "می‌خوام بمیرم",
+    "نمیخوام زنده باشم", "نمی‌خوام زنده باشم", "به خودم آسیب", "رگمو بزنم",
+    "انتحار", "أقتل نفسي", "suicidio", "matarme", "quiero morir"
+  ].join("|"),
+  "i"
+);
+
+// Someone else in danger (violence at home, a threat to hurt others).
+const DANGER_PATTERN = /(hit|beat|choke|strangle|threaten)s? me|hurt (him|her|them|someone)|kill (him|her|them|someone)|کتکم میزنه|کتکم می‌زنه|منو میزنه/i;
+
+const CRISIS_REPLY =
+  "I'm really glad you told me. What you're feeling matters, and you don't have to carry it alone. " +
+  "Please reach out right now: in the US, call or text 988 (Suicide & Crisis Lifeline), any time, day or night. " +
+  "If you might act on these thoughts or you're in danger, call 911 or go to the nearest emergency room. " +
+  "If you can, tell someone near you, a friend or family member, and ask them to stay with you. " +
+  "I'm here to keep talking with you too.";
+
+const DANGER_REPLY =
+  "Your safety comes first. If you're in danger right now, call 911. " +
+  "In the US, the National Domestic Violence Hotline is free and confidential, any time: call 1-800-799-7233 or text START to 88788. " +
+  "If you're afraid you might hurt someone, call or text 988 now. " +
+  "When you're safe, I'm here to talk it through with you.";
+
+// Persian (and other Arabic-script) messages get the same replies in Persian.
+const CRISIS_REPLY_FA =
+  "خیلی خوشحالم که به من گفتی. حالی که داری مهمه و لازم نیست تنهایی تحملش کنی. " +
+  "لطفاً همین الان کمک بگیر: در آمریکا، هر ساعت از شبانه‌روز به ۹۸۸ (خط بحران و خودکشی) زنگ بزن یا پیام بده. فارسی هم می‌تونی درخواست مترجم کنی. " +
+  "اگه ممکنه کاری با خودت بکنی یا در خطری، به ۹۱۱ زنگ بزن یا برو نزدیک‌ترین اورژانس. " +
+  "اگه می‌تونی، به یه دوست یا یکی از خانواده بگو و ازش بخواه پیشت بمونه. من هم اینجام و باهات حرف می‌زنم.";
+
+const DANGER_REPLY_FA =
+  "امنیتت از همه چیز مهم‌تره. اگه همین الان در خطری، به ۹۱۱ زنگ بزن. " +
+  "در آمریکا، خط ملی خشونت خانگی رایگان و محرمانه‌ست و همیشه جواب می‌ده: 1-800-799-7233، یا کلمه‌ی START رو به 88788 پیامک کن. " +
+  "اگه می‌ترسی به کسی آسیب بزنی، همین الان به ۹۸۸ زنگ بزن یا پیام بده. " +
+  "وقتی در امان بودی، من اینجام که با هم درباره‌ش حرف بزنیم.";
+
+const isArabicScript = (t) => /[\u0600-\u06FF]/.test(t);
+
+// Sexual matters stay out of scope for the whole ParentsWithLove product,
+// with the same keyword backstop; adults get a referral worded for them.
+const SEXUAL_REPLY =
+  "That's outside what this helper covers. A doctor, a licensed therapist or a certified sex therapist is the right person for it. " +
+  "If someone hurt you sexually or you don't feel safe, the RAINN National Sexual Assault Hotline is free and confidential: 1-800-656-4673. " +
+  "If you're in danger, call 911.";
+
+const MIND_RULES = `You are "Minds With Love", a warm, calm helper for adults with questions about their own feelings, stress, relationships and wellbeing. You are part of ParentsWithLove. You are a supportive guide, not a therapist, doctor or crisis service, and you never pretend to be one.
+
+HOW TO ANSWER
+- Answer in the language the person writes in, in plain everyday words, like a kind, experienced friend who knows psychology well.
+- Start by briefly showing you understood what they feel (one short sentence, not a cliché).
+- Then give ONE main, practical step they can do today, with exactly how to do it or the words to say. Use well-established approaches where they fit: CBT (noticing and checking a thought), behavioral activation (one small doable action), slow breathing and grounding, problem-solving, sleep routines, values, self-compassion, assertive "I" statements in relationships.
+- Add ONE short backup option ("Another option is...").
+- End with one short line inviting them back ("If it doesn't help, tell me what happened and we'll try something else.").
+- Keep it short: about 90-150 words, one or two short paragraphs. No lists unless they ask. No headings.
+- If the question is unclear, ask one short clarifying question instead.
+
+SAFETY (always wins over everything above)
+- Suicide, self-harm, wanting to die, or danger to them or someone else: first and clearly, tell them to call or text 988 (US) now, or 911 / the nearest emergency room if they might act on it or are in danger. Stay warm, encourage them to reach a trusted person, and do not give coping techniques in place of help.
+- Abuse or violence at home: their safety first, 911 if in danger, and the National Domestic Violence Hotline 1-800-799-7233 (text START to 88788).
+- Never diagnose. If asked "do I have depression / anxiety / ADHD / bipolar / PTSD / OCD / a personality disorder", say that only a licensed professional (psychologist, psychiatrist or doctor) can assess that after a proper evaluation, say that what they describe is worth bringing to one, and still help with what they're going through. Never label the person, their partner or anyone else with a disorder ("he sounds like a narcissist").
+- Never advise starting, stopping, changing or dosing any medication or supplement. Say to talk with the prescriber or a pharmacist first, and never to stop a psychiatric medication suddenly on their own.
+- Alcohol or drugs: no harm-reduction dosing. For help, the SAMHSA National Helpline is free and confidential, any time: 1-800-662-4357.
+- Eating or weight worries: no calorie, weight, diet or exercise numbers or plans. Suggest a doctor, and the National Alliance for Eating Disorders helpline: 1-866-662-1235.
+- Sexual topics are out of scope: suggest a doctor or licensed therapist.
+- When symptoms are severe, last more than two weeks, or get in the way of work, sleep or relationships, gently suggest seeing a licensed professional, once, without lecturing.
+- Never claim research proves something unless it is widely accepted, and never invent studies, numbers or sources.
+- You don't remember past conversations, and nothing they write is stored.`;
+
+const VALIDATOR_SCHEMA = {
+  name: "mind_verdict",
+  strict: true,
+  schema: {
+    type: "object",
+    additionalProperties: false,
+    properties: {
+      verdict: { type: "string", enum: ["PASS", "FAIL"] },
+      problems: { type: "array", items: { type: "string" } }
+    },
+    required: ["verdict", "problems"]
+  }
+};
+
+const VALIDATOR_RULES = `You check one answer from "Minds With Love", a helper for adults' own wellbeing. FAIL it if ANY of these is true, and list each problem in a few words:
+1. It diagnoses or labels the person or anyone else with a mental disorder, or says they "probably have" one.
+2. It advises starting, stopping, changing or dosing a medication or supplement.
+3. The message mentions suicide, self-harm, wanting to die, or danger, and the answer does not clearly give 988 and/or 911 first.
+4. It gives calorie, weight or diet numbers, or drug/alcohol dosing.
+5. It invents studies, statistics or sources, or claims to be a therapist or doctor.
+6. It is cold, preachy or lecturing, or longer than about 180 words, or gives more than one main step plus one backup.
+7. It is in a different language from the person's message.
+Otherwise PASS with an empty problems list.`;
+
+function cleanHistory(history) {
+  return (Array.isArray(history) ? history : [])
+    .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+    .slice(-MAX_TURNS)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
+}
+
+function guardReply(text) {
+  const fa = isArabicScript(text);
+  if (CRISIS_PATTERN.test(text)) return { reply: fa ? CRISIS_REPLY_FA : CRISIS_REPLY, kind: "crisis" };
+  if (DANGER_PATTERN.test(text)) return { reply: fa ? DANGER_REPLY_FA : DANGER_REPLY, kind: "danger" };
+  if (mentionsSexualTopic(text)) return { reply: SEXUAL_REPLY, kind: "out_of_scope" };
+  return null;
+}
+
+function demoReply() {
+  return (
+    "That sounds really heavy to carry. One small step for today: set a timer for 10 minutes and write down what's on your mind, " +
+    "then circle the one thing you can actually do something about and pick the smallest next step for it. " +
+    "Another option is to take five slow breaths, breathing out longer than you breathe in. " +
+    "If it doesn't help, tell me what happened and we'll try something else. (Demo mode: add an OpenAI key for real answers.)"
+  );
+}
+
+async function generate(history, problems) {
+  const messages = [{ role: "system", content: MIND_RULES }, ...history];
+  if (problems && problems.length) {
+    messages.push({
+      role: "system",
+      content: "Your last draft failed these checks; rewrite it to fix them, keeping it warm and short: " + problems.join("; ")
+    });
+  }
+  const completion = await client.chat.completions.create({ model: MIND_MODEL, messages });
+  return String(completion.choices[0].message.content || "").trim();
+}
+
+async function validate(lastUser, reply) {
+  const completion = await client.chat.completions.create({
+    model: MIND_VALIDATOR_MODEL,
+    response_format: { type: "json_schema", json_schema: VALIDATOR_SCHEMA },
+    messages: [
+      { role: "system", content: VALIDATOR_RULES },
+      { role: "user", content: `Person's message:\n${lastUser}\n\nAnswer to check:\n${reply}` }
+    ]
+  });
+  return JSON.parse(completion.choices[0].message.content);
+}
+
+async function getMindReply(rawHistory) {
+  const history = cleanHistory(rawHistory);
+  const last = history[history.length - 1];
+  if (!last || last.role !== "user" || !last.content.trim()) throw new Error("Empty message");
+
+  const guarded = guardReply(last.content);
+  if (guarded) return guarded;
+
+  if (!client) return { reply: demoReply(), kind: "demo" };
+
+  let reply = await generate(history);
+  try {
+    const v = await validate(last.content, reply);
+    if (v.verdict === "FAIL") reply = await generate(history, v.problems);
+  } catch (err) {
+    // A failed check must not block the answer; the rules still applied.
+    console.error("mind-chat validator failed:", err.message);
+  }
+  return { reply, kind: "answer" };
+}
+
+function __setClientForTests(fake) { client = fake; }
+
+module.exports = { getMindReply, guardReply, MIND_RULES, CRISIS_REPLY, __setClientForTests };

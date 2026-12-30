@@ -22,6 +22,7 @@ const answerFeedbackRoutes = require("./src/routes/answer-feedback");
 const intakeRoutes = require("./src/routes/intake");
 const instagramRoutes = require("./src/routes/instagram");
 const toolsRoutes = require("./src/routes/tools");
+const mindLabRoutes = require("./src/routes/mind-lab");
 const { isDemoMode } = require("./src/reply-engine");
 const { isVoiceAvailable } = require("./src/voice");
 const { isGoogleAvailable, isFacebookAvailable } = require("./src/oauth");
@@ -114,6 +115,8 @@ app.get("/app", (req, res) => {
 for (const page of ["chat", "library", "understand", "practice", "stories", "research"]) {
   app.get("/" + page, (req, res) => res.sendFile(path.join(__dirname, "public", page + ".html")));
 }
+// Admin-only test page for the separate adult chatbot; before static on purpose.
+app.use(mindLabRoutes);
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/api", authRoutes);

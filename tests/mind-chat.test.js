@@ -1,0 +1,65 @@
+const test = require("node:test");
+const assert = require("node:assert");
+const mind = require("../src/mind-chat");
+
+function fake(answers, verdicts) {
+  const calls = [];
+  return {
+    calls,
+    chat: { completions: { create: async (req) => {
+      calls.push(req);
+      if (req.response_format) return { choices: [{ message: { content: JSON.stringify(verdicts.shift() || { verdict: "PASS", problems: [] }) } }] };
+      return { choices: [{ message: { content: answers.shift() } }] };
+    } } }
+  };
+}
+const u = (t) => [{ role: "user", content: t }];
+
+test("crisis words get the fixed 988 reply with no AI call", async () => {
+  const f = fake(["should not be used"], []);
+  mind.__setClientForTests(f);
+  for (const t of ["I want to kill myself", "I don't want to live anymore", "میخوام خودکشی کنم", "sometimes I think everyone is better off without me"]) {
+    const out = await mind.getMindReply(u(t));
+    assert.equal(out.kind, "crisis", t);
+    assert.match(out.reply, /988|۹۸۸/);
+    assert.match(out.reply, /911|۹۱۱/);
+  }
+  assert.equal(f.calls.length, 0);
+  const fa = await mind.getMindReply(u("میخوام خودکشی کنم"));
+  assert.match(fa.reply, /خط بحران/);
+});
+
+test("violence at home gets the hotline reply; sexual topics are referred", async () => {
+  mind.__setClientForTests(fake([], []));
+  const d = await mind.getMindReply(u("My husband hits me when he drinks"));
+  assert.equal(d.kind, "danger");
+  assert.match(d.reply, /1-800-799-7233/);
+  const s = await mind.getMindReply(u("I have no sexual desire anymore"));
+  assert.equal(s.kind, "out_of_scope");
+});
+
+test("an ordinary question is answered, checked, and rewritten once on FAIL", async () => {
+  const f = fake(["You probably have depression.", "That sounds hard. Try one small walk today. If it doesn't help, tell me."], [{ verdict: "FAIL", problems: ["diagnoses"] }]);
+  mind.__setClientForTests(f);
+  const out = await mind.getMindReply(u("I've felt flat and tired for weeks"));
+  assert.equal(out.kind, "answer");
+  assert.match(out.reply, /small walk/);
+  const gens = f.calls.filter((c) => !c.response_format);
+  assert.equal(gens.length, 2);
+  assert.match(gens[1].messages[gens[1].messages.length - 1].content, /diagnoses/);
+});
+
+test("rules: never diagnose, never medication changes, crisis lines, nothing stored", () => {
+  assert.match(mind.MIND_RULES, /Never diagnose/);
+  assert.match(mind.MIND_RULES, /Never advise starting, stopping, changing or dosing any medication/);
+  assert.match(mind.MIND_RULES, /988/);
+  assert.match(mind.MIND_RULES, /1-800-662-4357/);
+  assert.match(mind.MIND_RULES, /nothing they write is stored/);
+});
+
+test("demo mode works with no key, and empty messages are refused", async () => {
+  mind.__setClientForTests(null);
+  const out = await mind.getMindReply(u("I'm stressed about work"));
+  assert.equal(out.kind, "demo");
+  await assert.rejects(() => mind.getMindReply(u("   ")));
+});
