@@ -1,0 +1,110 @@
+{
+ "entries": [
+  {
+   "id": "nimhstress",
+   "title": "I'm So Stressed Out! Fact Sheet",
+   "org": "National Institute of Mental Health (NIMH)",
+   "url": "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet",
+   "level": "Expert guidance",
+   "match": "stress|overwhelm|burn ?out|pressure|anxious|anxiety|worr|استرس|فشار|نگران|اضطراب",
+   "points": [
+    "Stress is a reaction to an outside cause and usually fades when the situation is over; anxiety can linger even without a real threat.",
+    "Helpful ways to cope include journaling, relaxation or mindfulness, regular exercise and meals, a steady sleep routine, less caffeine, challenging negative thoughts and leaning on supportive people.",
+    "Get professional help if stress or anxiety interferes with daily life, makes you avoid things, or seems always present."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "nimhdep",
+   "title": "Depression",
+   "org": "National Institute of Mental Health (NIMH)",
+   "url": "https://www.nimh.nih.gov/health/topics/depression",
+   "level": "Expert guidance",
+   "match": "depress|sad|hopeless|empty|flat|no energy|unmotivat|افسرد|غمگین|ناامید|بی‌حوصله|بی حوصله",
+   "points": [
+    "Depression is an illness that goes beyond ordinary sadness and can affect mood, thinking, sleep, appetite and work.",
+    "Treatments include talk therapy (also by telehealth or online) and medications, prescribed and followed by a professional.",
+    "Anyone struggling or having thoughts of suicide can call or text 988; in a life-threatening situation, call 911."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "nimhanx",
+   "title": "Anxiety Disorders",
+   "org": "National Institute of Mental Health (NIMH)",
+   "url": "https://www.nimh.nih.gov/health/topics/anxiety-disorders",
+   "level": "Expert guidance",
+   "match": "anxi|panic|worr|nervous|fear|phobia|social anxiety|اضطراب|ترس|نگران|پنیک|استرس",
+   "points": [
+    "Everyone feels anxious sometimes; an anxiety disorder is when the fear or worry doesn't go away, shows up in many situations and can get worse over time.",
+    "Anxiety disorders are common and can interfere with work, school and relationships, so they are worth bringing to a professional."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "nhsbreath",
+   "title": "Breathing exercises for stress",
+   "org": "NHS",
+   "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/",
+   "level": "Expert guidance",
+   "match": "breath|calm down|panic|anxi|stress|tense|نفس|آروم|آرام|استرس|اضطراب",
+   "points": [
+    "Get comfortable and breathe gently into your belly, in through the nose and out through the mouth, counting slowly from 1 to 5 if it helps.",
+    "Keep going for at least 5 minutes, and practise it regularly as part of your day."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "nhscbt",
+   "title": "Self-help CBT techniques",
+   "org": "NHS Every Mind Matters",
+   "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/",
+   "level": "Expert guidance",
+   "match": "thought|overthink|worr|negative|ruminat|avoid|procrastinat|motivat|فکر|نگران|منفی|انگیزه|تنبلی",
+   "points": [
+    "Spot unhelpful thoughts and practise seeing them in a different, more balanced way.",
+    "Set aside a short 'worry time' instead of worrying all day, and face fears gradually instead of avoiding them.",
+    "Focus on the problems you can solve, accept the ones you can't, and build small routines to get tasks done."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "nhsstress",
+   "title": "10 stress busters",
+   "org": "NHS",
+   "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/tips-to-reduce-stress/",
+   "level": "Expert guidance",
+   "match": "stress|overwhelm|work|job|busy|pressure|استرس|کار|فشار",
+   "points": [
+    "Being active won't remove stress, but it can calm strong feelings and clear your head.",
+    "Take control of the parts of a problem you can influence, and connect with people who help you see it differently.",
+    "Alcohol, smoking and caffeine may give short-term relief but cause longer-term problems."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "samhsa",
+   "title": "SAMHSA's National Helpline",
+   "org": "SAMHSA",
+   "url": "https://www.samhsa.gov/find-help/helplines/national-helpline",
+   "level": "Expert guidance",
+   "match": "alcohol|drink(ing)?|drunk|drug|weed|cannabis|addict|opioid|pills|gambl|الکل|مشروب|مواد|اعتیاد",
+   "points": [
+    "SAMHSA's National Helpline, 1-800-662-4357, is free, confidential and open 24 hours a day, every day, in English and Spanish, for treatment referrals and information."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "lifeline988",
+   "title": "988 Suicide & Crisis Lifeline",
+   "org": "988 Lifeline",
+   "url": "https://988lifeline.org/",
+   "level": "Expert guidance",
+   "match": "$^",
+   "points": [
+    "Call or text 988, or chat at 988lifeline.org, any time: it is free and confidential, with text and chat also in Spanish."
+   ],
+   "checked_on": "2026-12-30"
+  }
+ ]
+}

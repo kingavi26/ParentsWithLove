@@ -70,6 +70,11 @@ Shahrokh tuned the spoken answers by ear and asked to keep exactly this until he
 - Don't set `TTS_MODEL` / `TTS_VOICE` / `TTS_INSTRUCTIONS` in Render, since they would override this.
 Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (too slow).
 
+## Minds With Love: separate adult chatbot (Shahrokh, 30 Dec 2026), locked
+- A separate chatbot for adults' own psychology questions, which Shahrokh uses to show psychologists and psychiatrists. It shares nothing with the parenting chatbot: `src/mind-chat.js` (rules, crisis check, validator), `src/mind-sources.json` (checked sources), `src/routes/mind-lab.js`, and `lab/` (page files, kept out of `public/`).
+- **Locked:** `/lab/mind` works only with the admin login, isn't linked anywhere, is noindex and stores nothing. Keep it that way until Shahrokh says to open it after a professional review.
+- Crisis words get a fixed 988/911 reply (English and Persian) before any AI call. Violence at home gets the DV hotline. Sexual topics are referred. It never diagnoses and never advises on medication.
+
 ## Environment variables (names only; values live in Render)
 `SESSION_SECRET`, `OPENAI_API_KEY`, `APP_BASE_URL`, `DB_PATH`, `NODE_ENV`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`. Optional: `INSTAGRAM_ACCESS_TOKEN`, model, voice and `TWILIO_*` settings. See `.env.example`.
 
