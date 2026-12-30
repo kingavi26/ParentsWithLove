@@ -21,7 +21,19 @@ function sourcesFor(text, kind) {
   const show = (e) => ({ id: e.id, title: e.title, org: e.org, url: e.url, level: e.level, point: e.points[0] });
   if (kind === "crisis") return MIND_SOURCES.filter((e) => e.id === "lifeline988").map(show);
   if (kind !== "answer" && kind !== "demo") return [];
-  return MIND_SOURCES.filter((e) => new RegExp(e.match, "i").test(text)).slice(0, 2).map(show);
+  // Rank by how many different topic words each source matches, so a
+  // couples question isn't given a depression page for "shutting down".
+  // Show the best practical page and the best research study, in that order.
+  const scored = MIND_SOURCES.map((e, i) => {
+    const hits = new Set((String(text).match(new RegExp(e.match, "gi")) || []).map((h) => h.toLowerCase()));
+    return { e, i, score: hits.size };
+  }).filter((x) => x.score > 0);
+  scored.sort((a, b) => b.score - a.score || a.i - b.i);
+  const guide = scored.find((x) => x.e.level !== "Research study");
+  const study = scored.find((x) => x.e.level === "Research study");
+  const picked = [guide, study].filter(Boolean);
+  if (picked.length < 2) picked.push(...scored.filter((x) => !picked.includes(x)).slice(0, 2 - picked.length));
+  return picked.slice(0, 2).map((x) => show(x.e));
 }
 
 const hasRealKey = Boolean(process.env.OPENAI_API_KEY);
