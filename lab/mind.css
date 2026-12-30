@@ -30,3 +30,10 @@ h1 { margin: 10px 0 4px; font-size: 28px; color: #1f6f6b; }
 .mind-q summary { font-weight: 600; cursor: pointer; line-height: 1.45; }
 .mind-q p { line-height: 1.55; margin: 10px 0 0; }
 [hidden] { display: none !important; }
+.mind-setup { background: #fff8ea; border: 1px solid #f0dfb8; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; line-height: 1.5; display: grid; gap: 4px; }
+.mind-role { background: #eef6f5; }
+.mind-feedback { background: #fff8ea; border-color: #f0dfb8; }
+.mind-row-right { display: flex; gap: 10px; }
+#pr-send { background: #1f8a84; color: #fff; }
+#pr-feedback:disabled, #pr-send:disabled { opacity: .6; }
+#mind-practice .mind-chip { text-align: left; }

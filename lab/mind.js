@@ -72,13 +72,15 @@
   var tabs = document.querySelectorAll(".mind-tab");
   var lib = document.getElementById("mind-library");
   var chat = document.getElementById("mind-chat-view");
+  var prac = document.getElementById("mind-practice");
   var loaded = false;
   tabs.forEach(function (t) {
     t.addEventListener("click", function () {
       tabs.forEach(function (x) { x.classList.toggle("is-on", x === t); });
-      var showLib = t.getAttribute("data-view") === "library";
-      lib.hidden = !showLib; chat.hidden = showLib;
-      if (showLib && !loaded) { loaded = true; load(); }
+      var v = t.getAttribute("data-view");
+      lib.hidden = v !== "library"; chat.hidden = v !== "chat"; prac.hidden = v !== "practice";
+      if (v === "library" && !loaded) { loaded = true; load(); }
+      if (v === "practice") window.mindPracticeLoad();
     });
   });
   function load() {
@@ -117,4 +119,63 @@
       show(topics[0]);
     }).catch(function () { document.getElementById("mind-items").textContent = "Couldn't load the library."; });
   }
+})();
+
+(function () {
+  var list = document.getElementById("pr-list"), box = document.getElementById("pr-box");
+  var log = document.getElementById("pr-log"), form = document.getElementById("pr-form");
+  var input = document.getElementById("pr-input"), send = document.getElementById("pr-send");
+  var fb = document.getElementById("pr-feedback");
+  var scenarios = null, current = null, history = [];
+  function msg(role, text, cls) {
+    var d = document.createElement("div");
+    d.className = "mind-msg mind-" + role + (cls ? " " + cls : "");
+    d.setAttribute("dir", "auto"); d.textContent = text; log.appendChild(d);
+    d.scrollIntoView({ block: "end", behavior: "smooth" }); return d;
+  }
+  function pick(s) {
+    current = s; history = []; log.textContent = "";
+    Array.prototype.forEach.call(list.children, function (b) { b.classList.toggle("is-on", b.dataset.id === s.id); });
+    document.getElementById("pr-title").textContent = s.title;
+    document.getElementById("pr-setup").textContent = s.setup;
+    document.getElementById("pr-goal").textContent = s.goal;
+    box.hidden = false; input.focus();
+  }
+  function post(body) {
+    return fetch("/api/lab/mind-practice", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
+  }
+  window.mindPracticeLoad = function () {
+    if (scenarios) return;
+    fetch("/api/lab/mind-practice/scenarios", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (j) {
+      scenarios = j.scenarios;
+      scenarios.forEach(function (s) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "mind-chip"; b.dataset.id = s.id;
+        b.textContent = s.title; b.addEventListener("click", function () { pick(s); }); list.appendChild(b);
+      });
+    }).catch(function () { list.textContent = "Couldn't load the situations."; });
+  };
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = input.value.trim(); if (!t || !current) return;
+    msg("user", t); history.push({ role: "user", content: t }); input.value = ""; send.disabled = true;
+    var w = msg("assistant", "…");
+    post({ scenarioId: current.id, history: history }).then(function (x) {
+      w.remove();
+      if (!x.ok) { history.pop(); msg("assistant", x.j.error || "Something went wrong.", "mind-kind-error"); return; }
+      msg("assistant", x.j.reply, x.j.outOfRole ? "mind-kind-crisis" : "mind-role");
+      history.push({ role: "assistant", content: x.j.reply });
+    }).catch(function () { w.remove(); history.pop(); msg("assistant", "Couldn't reach the server.", "mind-kind-error"); })
+      .then(function () { send.disabled = false; input.focus(); });
+  });
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  fb.addEventListener("click", function () {
+    if (!current || !history.length) return;
+    fb.disabled = true; var w = msg("assistant", "…");
+    post({ scenarioId: current.id, history: history, mode: "feedback" }).then(function (x) {
+      w.remove(); msg("assistant", x.ok ? x.j.feedback : (x.j.error || "Something went wrong."), "mind-feedback");
+    }).catch(function () { w.remove(); msg("assistant", "Couldn't reach the server.", "mind-kind-error"); })
+      .then(function () { fb.disabled = false; });
+  });
+  document.getElementById("pr-restart").addEventListener("click", function () { if (current) pick(current); });
 })();
