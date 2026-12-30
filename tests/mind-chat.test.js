@@ -76,10 +76,13 @@ test("sources: matched by topic (max 2), crisis shows 988, referrals show none",
 test("library: 40 answers, every source exists, safety lines where needed", () => {
   const lib = require("../lab/mind-library.json").items;
   const src = new Set(require("../src/mind-sources.json").entries.map((e) => e.id));
-  assert.equal(lib.length, 40);
+  assert.equal(lib.length, 100);
+  assert.equal(new Set(lib.map((i) => i.q.trim().toLowerCase())).size, 100, "duplicate question");
+  assert.equal(new Set(lib.map((i) => i.id)).size, 100, "duplicate id");
   for (const i of lib) {
     assert.ok(i.refs.length && i.refs.every((r) => src.has(r)), i.id);
     assert.ok(i.a.split(/\s+/).length <= 140, i.id + " too long");
+    assert.match(i.a, /try something else|988|1-800-799-7233/, i.id + " no closing line or safety line");
     assert.doesNotMatch(i.a, /you (probably |likely )?have (depression|anxiety disorder|ptsd|adhd)/i, i.id);
   }
   const by = (re) => lib.find((i) => re.test(i.q));
