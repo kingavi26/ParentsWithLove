@@ -20,7 +20,7 @@
    "org": "National Institute of Mental Health (NIMH)",
    "url": "https://www.nimh.nih.gov/health/topics/depression",
    "level": "Expert guidance",
-   "match": "depress|sad|hopeless|empty|flat|no energy|unmotivat|افسرد|غمگین|ناامید|بی‌حوصله|بی حوصله",
+   "match": "depress|\\bsad(ness)?\\b|hopeless|low mood|(feel|felt|feeling) (so |really )?(down|low|empty|flat)|unmotivat|no energy|no motivation|can'?t get out of bed|nothing (feels )?enjoyable|افسرد|غمگین|ناامید|بی‌حوصله|بی حوصله",
    "points": [
     "Depression is an illness that goes beyond ordinary sadness and can affect mood, thinking, sleep, appetite and work.",
     "Treatments include talk therapy (also by telehealth or online) and medications, prescribed and followed by a professional.",
@@ -111,7 +111,7 @@
    "title": "Get help with low mood, sadness or depression",
    "org": "NHS",
    "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/",
-   "match": "low mood|sad|down|depress|hopeless|empty|flat|unmotivat|no energy|غمگین|افسرد|ناامید|بی‌حوصله|بی حوصله",
+   "match": "depress|\\bsad(ness)?\\b|hopeless|low mood|(feel|felt|feeling) (so |really )?(down|low|empty|flat)|unmotivat|no energy|no motivation|can'?t get out of bed|nothing (feels )?enjoyable|افسرد|غمگین|ناامید|بی‌حوصله|بی حوصله",
    "points": [
     "Low mood often passes within days or weeks; if it lasts two weeks or more, it may be depression and is worth seeing a doctor about.",
     "Talking to someone you trust, regular exercise and meals, small achievable goals and avoiding alcohol and drugs can help."
@@ -273,6 +273,139 @@
    ],
    "checked_on": "2026-12-30",
    "level": "Expert guidance"
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "id": "cuijpers2023",
+   "title": "CBT for depression: meta-analysis of 409 trials with 52,702 patients",
+   "org": "World Psychiatry, 2023 (Cuijpers et al.)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36640411/",
+   "match": "depress|\\bsad(ness)?\\b|hopeless|low mood|(feel|felt|feeling) (so |really )?(down|low|empty|flat)|unmotivat|no energy|no motivation|can'?t get out of bed|nothing (feels )?enjoyable|افسرد|غمگین|ناامید|بی‌حوصله|بی حوصله|therapy|cbt|treatment",
+   "points": [
+    "Across 409 trials, cognitive behavior therapy had moderate to large effects on depression compared with usual care or waiting, and the benefits were still present 6 to 12 months later."
+   ]
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "id": "cuijpersmard",
+   "title": "Psychological treatment of depression: an overview of 118 meta-analyses",
+   "org": "Journal of Affective Disorders, 2023 (Cuijpers et al.)",
+   "url": "https://portal.fis.tum.de/en/publications/psychological-treatment-of-depression-a-systematic-overview-of-a--2/",
+   "match": "depress|\\bsad(ness)?\\b|hopeless|low mood|(feel|felt|feeling) (so |really )?(down|low|empty|flat)|unmotivat|no energy|no motivation|can'?t get out of bed|nothing (feels )?enjoyable|افسرد|غمگین|ناامید|بی‌حوصله|بی حوصله|medication|antidepress|therapy",
+   "points": [
+    "Psychotherapy can considerably reduce the burden of depression, and therapy combined with medication works better than either alone, in the short and longer term."
+   ]
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "id": "ekers2014",
+   "title": "Behavioural activation for depression: updated meta-analysis",
+   "org": "PLoS One, 2014 (Ekers et al.)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24936656/",
+   "match": "depress|\\bsad(ness)?\\b|hopeless|low mood|(feel|felt|feeling) (so |really )?(down|low|empty|flat)|unmotivat|no energy|no motivation|can'?t get out of bed|nothing (feels )?enjoyable|افسرد|غمگین|ناامید|بی‌حوصله|بی حوصله|motivat|small step|activit",
+   "points": [
+    "Behavioural activation, scheduling small rewarding activities to reconnect with daily life, reduced depression more than control conditions across 25 trials."
+   ]
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "id": "stein2021",
+   "title": "Behavioral activation: effects on depression, anxiety and activation",
+   "org": "Psychological Medicine, 2021 (Stein et al.)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32138802/",
+   "match": "depress|\\bsad(ness)?\\b|hopeless|low mood|(feel|felt|feeling) (so |really )?(down|low|empty|flat)|unmotivat|no energy|no motivation|can'?t get out of bed|nothing (feels )?enjoyable|افسرد|غمگین|ناامید|بی‌حوصله|بی حوصله|motivat|activit",
+   "points": [
+    "Across 28 trials, behavioral activation improved depression, and also reduced anxiety and helped people become more active."
+   ]
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "id": "noetel2024",
+   "title": "Exercise for depression: systematic review and network meta-analysis",
+   "org": "BMJ, 2024 (Noetel et al.)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870815/",
+   "match": "depress|\\bsad(ness)?\\b|hopeless|low mood|(feel|felt|feeling) (so |really )?(down|low|empty|flat)|unmotivat|no energy|no motivation|can'?t get out of bed|nothing (feels )?enjoyable|افسرد|غمگین|ناامید|بی‌حوصله|بی حوصله|exercis|walk|gym|running|ورزش|پیاده",
+   "points": [
+    "Across 218 studies with over 14,000 people with depression, exercise such as walking, jogging, yoga and strength training reduced depression and could be considered alongside therapy and medication.",
+    "Effects were stronger for group exercise and for programs with a clear plan."
+   ]
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "id": "carpenter2018",
+   "title": "CBT for anxiety and related disorders: meta-analysis of placebo-controlled trials",
+   "org": "Depression and Anxiety, 2018 (Carpenter et al.)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5992015/",
+   "match": "anxi|worr|nervous|panic|fear|phobia|avoid|overthink|اضطراب|نگران|ترس|استرس|therapy|cbt|treatment",
+   "points": [
+    "Compared with placebo, cognitive behavioral therapy had moderate effects on anxiety symptoms and also improved depression and quality of life."
+   ]
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "id": "rathgeber2019",
+   "title": "Emotionally focused and behavioral couples therapy: meta-analysis",
+   "org": "Journal of Marital and Family Therapy, 2019 (Rathgeber et al.)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29781200/",
+   "match": "partner|husband|wife|spouse|boyfriend|girlfriend|marri|couple|same fight|argu|cheat|affair|شوهر|همسر|دعوا|رابطه|زوج|خیانت|therap",
+   "points": [
+    "Across 33 randomized trials with 2,730 people, behavioral and emotionally focused couples therapy both improved relationship satisfaction, with medium effects after treatment."
+   ]
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "id": "roddy2020",
+   "title": "Meta-analysis of couple therapy across outcomes and timeframes",
+   "org": "Journal of Consulting and Clinical Psychology, 2020 (Roddy et al.)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32551734/",
+   "match": "partner|husband|wife|spouse|boyfriend|girlfriend|marri|couple|same fight|argu|cheat|affair|شوهر|همسر|دعوا|رابطه|زوج|خیانت|therap",
+   "points": [
+    "Across 58 studies with 2,092 couples, couple therapy had a large effect on relationship satisfaction from the start to the end of treatment."
+   ]
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "id": "doss2020",
+   "title": "Interventions for Couples",
+   "org": "Annual Review of Clinical Psychology, 2020 (Doss et al.)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32031866/",
+   "match": "partner|husband|wife|spouse|boyfriend|girlfriend|marri|couple|same fight|argu|cheat|affair|شوهر|همسر|دعوا|رابطه|زوج|خیانت|therap",
+   "points": [
+    "About 60 to 80 percent of distressed couples benefit from behavioral or emotion-focused couple therapy, though gains fade after treatment for about half of couples."
+   ]
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "id": "wiebe2016",
+   "title": "A review of the research in Emotionally Focused Therapy for couples",
+   "org": "Family Process, 2016 (Wiebe & Johnson)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27273169/",
+   "match": "partner|husband|wife|spouse|boyfriend|girlfriend|marri|couple|same fight|argu|cheat|affair|شوهر|همسر|دعوا|رابطه|زوج|خیانت|emotion|disconnect|close|distant",
+   "points": [
+    "Emotionally Focused Therapy for couples is a brief, attachment-based therapy that meets the guidelines for an evidence-based couple therapy."
+   ]
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "id": "bes2023",
+   "title": "Organizational interventions and occupational burnout: meta-analysis",
+   "org": "International Archives of Occupational and Environmental Health, 2023 (Bes et al.)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10560169/",
+   "match": "burn ?out|burned out|exhaust|\\bjob\\b|work|boss|manager|cowork|colleague|deadline|کار|رئیس|همکار|شغل|خسته",
+   "points": [
+    "Changes at work, such as workload, schedules and involving staff in solutions, reduced exhaustion, and combining them with personal coping support worked best."
+   ]
   }
  ]
 }

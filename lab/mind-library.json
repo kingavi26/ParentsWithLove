@@ -18,7 +18,8 @@
    "a": "That sounds frightening. Sudden waves like this can be a panic attack: very uncomfortable, but they usually pass within minutes. Because chest pain and trouble breathing can also have a physical cause, please see a doctor to be checked, and call 911 if the pain is severe or doesn't pass. In the moment, slow your breathing, breathing out longer than you breathe in, and remind yourself, \"This is a wave, and it will pass.\" Another option is to name five things you can see around you to bring yourself back to the room. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
     "nimhpanic",
-    "nhsbreath"
+    "nhsbreath",
+    "carpenter2018"
    ]
   },
   {
@@ -28,7 +29,8 @@
    "a": "Living with a mind that won't switch off is exhausting. One thing to try today is \"worry time\": pick 15 minutes in the late afternoon, and when a worry comes up earlier, jot it down and tell yourself, \"Not now, at 5 o'clock.\" At worry time, go through the list and circle only what you can actually do something about. Another option is a short walk whenever the worry spiral starts. If the worry has gone on most days for months, it's worth talking to a doctor or psychologist, because this is very treatable. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
     "nhscbt",
-    "nimhgad"
+    "nimhgad",
+    "carpenter2018"
    ]
   },
   {
@@ -38,7 +40,8 @@
    "a": "Avoiding what scares us makes sense in the moment, but over time it usually makes the fear grow. Pick the smallest version of what you avoid, like a two-minute phone call to a shop, and do it once today, even with the nerves. Afterwards, notice that you got through it. Next time, take one small step up. Another option is to go to a gathering for just 20 minutes with one person you trust. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
     "nhsanxiety",
-    "nhscbt"
+    "nhscbt",
+    "carpenter2018"
    ]
   },
   {
@@ -58,7 +61,8 @@
    "a": "I can't tell you that, and no chatbot can: only a licensed professional, like a psychologist, psychiatrist or doctor, can assess it after a proper evaluation. What I can say is that if worry or fear is getting in the way of your sleep, work or relationships, or has lasted for weeks, it's really worth bringing to one, and anxiety is very treatable. Meanwhile, one helpful step is to keep a short diary for a week of when the anxiety shows up and what you were doing, so you have something concrete to share. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
     "nimhanx",
-    "nhsanxiety"
+    "nhsanxiety",
+    "carpenter2018"
    ]
   },
   {
@@ -87,7 +91,8 @@
    "a": "I'm sorry you've been carrying that for weeks. Feeling down for more than two weeks is worth talking to a doctor about, because it may be depression, and that is very treatable. Today, choose one small thing that used to feel good, like a 10-minute walk outside or calling a friend, and do it even if you don't feel like it. Mood often follows action, not the other way round. Another option is to tell one person you trust how you've been feeling. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
     "nhslowmood",
-    "nimhcare"
+    "nimhcare",
+    "ekers2014"
    ]
   },
   {
@@ -97,7 +102,8 @@
    "a": "When even small things feel huge, it's not laziness: low energy and low mood often go together. Pick one tiny task, like washing three dishes or opening the curtains, and do just that, then count it as a win. Write tomorrow's tiny task on a note tonight. Another option is to do it alongside someone else, even on a call. If this has lasted more than two weeks, please also talk to a doctor. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
     "nhscbt",
-    "nhslowmood"
+    "nhslowmood",
+    "stein2021"
    ]
   },
   {
@@ -107,7 +113,8 @@
    "a": "I can't diagnose that. Only a licensed professional, like a doctor, psychologist or psychiatrist, can, after a proper conversation with you. But if you've felt low, lost interest in things or had trouble sleeping or concentrating for two weeks or more, that's a good reason to make an appointment, and depression is treatable. For now, one kind step is to write down how you've been feeling and for how long, so it's easier to explain. If you ever have thoughts of not wanting to live, call or text 988 right away. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
     "nimhdep",
-    "nimhcare"
+    "nimhcare",
+    "cuijpers2023"
    ]
   },
   {
@@ -117,7 +124,8 @@
    "a": "That sounds really hard, and it's more common than people say. Tonight, put your phone across the room and leave out clothes for the morning. When the alarm goes, sit up, put your feet on the floor and count to five, then stand. Get some daylight in the first half hour, even just by a window. Another option is to plan one small thing to look forward to, like a good coffee. If mornings have felt like this for more than two weeks, please talk to a doctor. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
     "nimhcare",
-    "nhslowmood"
+    "nhslowmood",
+    "ekers2014"
    ]
   },
   {
@@ -155,7 +163,8 @@
    "a": "Losing the joy in things you used to love is a really important signal, and it's worth taking seriously. If it has lasted two weeks or more, please book a doctor's appointment, because this is one of the signs of depression, which is treatable. Meanwhile, pick one activity you used to enjoy and do a small piece of it, even without enjoying it, like listening to one favorite song. Another option is to spend time outside in daylight each day. If you ever think about not wanting to live, call or text 988. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
     "nimhcare",
-    "nimhdep"
+    "nimhdep",
+    "ekers2014"
    ]
   },
   {
@@ -165,7 +174,8 @@
    "a": "Burnout is your body and mind telling you the load has been too much for too long. This week, write down your tasks and mark the three that truly matter; for the rest, ask your manager which can wait. Set one firm boundary, like no work email after 7 pm. Another option is to take a short real break each day, away from screens. If you're exhausted, sleeping badly or feeling hopeless, please also talk to a doctor. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
     "apawork",
-    "niosh"
+    "niosh",
+    "bes2023"
    ]
   },
   {
@@ -288,7 +298,8 @@
    "a": "Having the same fight again and again is exhausting, and very common. Next time, start gently: \"I feel overwhelmed when the dishes pile up. Could we make a plan together?\", describing what happened instead of saying \"you always.\" If either of you gets too heated, agree to take a 20-minute break and then come back. Another option is couples therapy with a licensed marriage and family therapist, who can help you both break the pattern. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
     "gottmansoft",
-    "gottman4"
+    "gottman4",
+    "rathgeber2019"
    ]
   },
   {
@@ -308,7 +319,8 @@
    "a": "Drifting apart happens to many couples, especially when life gets busy, and it can be turned around. This week, set aside 15 minutes a day with phones away and ask each other one real question, like \"What was the best part of your day?\", and just listen. Tell your partner one thing you appreciate about them each day. Another option is to plan one small, fun thing together that you used to enjoy. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
     "nhs5steps",
-    "gottmansoft"
+    "gottmansoft",
+    "wiebe2016"
    ]
   },
   {
@@ -328,7 +340,8 @@
    "a": "It's a good question, and many couples find it really helps, especially when the same fights keep repeating, trust has been broken, or you feel stuck. Look for a licensed marriage and family therapist or psychologist who works with couples, and ask about a first session. You can say to your partner: \"I want us to be happier together. Would you be willing to try a few sessions with me?\" One exception: if there is fear, threats or violence in the relationship, start with the National Domestic Violence Hotline, 1-800-799-7233, instead. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
     "gottman4",
-    "dvhotline"
+    "dvhotline",
+    "doss2020"
    ]
   },
   {
@@ -338,7 +351,8 @@
    "a": "I'm so sorry. Finding out about cheating is a deep hurt, and it's okay not to know yet what you want. You don't have to decide now. For the next few days, focus on looking after yourself: eat, sleep, and talk to one person you trust. When you're ready, a licensed couples therapist can help you both talk safely about whether and how to rebuild trust. Another option is to see an individual therapist first, just for you. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
     "nhsgrief",
-    "gottman4"
+    "gottman4",
+    "roddy2020"
    ]
   },
   {
