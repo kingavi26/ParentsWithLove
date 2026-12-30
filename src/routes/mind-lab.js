@@ -10,7 +10,7 @@ const { getMindReply } = require("../mind-chat");
 
 const router = express.Router();
 const LAB_DIR = path.join(__dirname, "..", "..", "lab");
-const FILES = { "": "mind.html", "mind.js": "mind.js", "mind.css": "mind.css" };
+const FILES = { "": "mind.html", "mind.js": "mind.js", "mind.css": "mind.css", "mind-library.json": "mind-library.json" };
 
 const mindLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -30,6 +30,12 @@ router.get(["/lab/mind", "/lab/mind/:file"], (req, res) => {
   res.set("X-Robots-Tag", "noindex, nofollow");
   res.set("Cache-Control", "no-store");
   res.sendFile(path.join(LAB_DIR, file));
+});
+
+// Checked sources for the library page (admin only too).
+router.get("/api/lab/mind-sources", requireAdminAuth, (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.json(require("../mind-sources.json"));
 });
 
 router.post("/api/lab/mind-chat", requireAdminAuth, mindLimiter, async (req, res) => {

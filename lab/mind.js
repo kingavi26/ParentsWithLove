@@ -67,3 +67,54 @@
     history = []; log.textContent = ""; input.focus();
   });
 })();
+
+(function () {
+  var tabs = document.querySelectorAll(".mind-tab");
+  var lib = document.getElementById("mind-library");
+  var chat = document.getElementById("mind-chat-view");
+  var loaded = false;
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      tabs.forEach(function (x) { x.classList.toggle("is-on", x === t); });
+      var showLib = t.getAttribute("data-view") === "library";
+      lib.hidden = !showLib; chat.hidden = showLib;
+      if (showLib && !loaded) { loaded = true; load(); }
+    });
+  });
+  function load() {
+    Promise.all([
+      fetch("/lab/mind/mind-library.json", { credentials: "same-origin" }).then(function (r) { return r.json(); }),
+      fetch("/api/lab/mind-sources", { credentials: "same-origin" }).then(function (r) { return r.json(); })
+    ]).then(function (res) {
+      var items = res[0].items, src = {};
+      res[1].entries.forEach(function (e) { src[e.id] = e; });
+      var topics = [];
+      items.forEach(function (i) { if (topics.indexOf(i.topic) < 0) topics.push(i.topic); });
+      var bar = document.getElementById("mind-topics");
+      function show(topic) {
+        Array.prototype.forEach.call(bar.children, function (b) { b.classList.toggle("is-on", b.textContent === topic); });
+        var box = document.getElementById("mind-items"); box.textContent = "";
+        items.filter(function (i) { return i.topic === topic; }).forEach(function (i) {
+          var d = document.createElement("details"); d.className = "mind-q";
+          var sm = document.createElement("summary"); sm.textContent = i.q; d.appendChild(sm);
+          var a = document.createElement("p"); a.textContent = i.a; d.appendChild(a);
+          var ss = document.createElement("div"); ss.className = "mind-sources";
+          i.refs.forEach(function (id) {
+            var e = src[id]; if (!e) return;
+            var row = document.createElement("div");
+            var l = document.createElement("a"); l.href = e.url; l.target = "_blank"; l.rel = "noopener"; l.textContent = e.title;
+            row.appendChild(l); row.appendChild(document.createTextNode(" · " + e.org + " · " + e.level));
+            var pt = document.createElement("div"); pt.className = "mind-point"; pt.textContent = e.points[0]; row.appendChild(pt);
+            ss.appendChild(row);
+          });
+          d.appendChild(ss); box.appendChild(d);
+        });
+      }
+      topics.forEach(function (tp) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "mind-chip"; b.textContent = tp;
+        b.addEventListener("click", function () { show(tp); }); bar.appendChild(b);
+      });
+      show(topics[0]);
+    }).catch(function () { document.getElementById("mind-items").textContent = "Couldn't load the library."; });
+  }
+})();
