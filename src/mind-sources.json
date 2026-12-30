@@ -105,6 +105,174 @@
     "Call or text 988, or chat at 988lifeline.org, any time: it is free and confidential, with text and chat also in Spanish."
    ],
    "checked_on": "2026-12-30"
+  },
+  {
+   "id": "nhslowmood",
+   "title": "Get help with low mood, sadness or depression",
+   "org": "NHS",
+   "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/",
+   "match": "low mood|sad|down|depress|hopeless|empty|flat|unmotivat|no energy|غمگین|افسرد|ناامید|بی‌حوصله|بی حوصله",
+   "points": [
+    "Low mood often passes within days or weeks; if it lasts two weeks or more, it may be depression and is worth seeing a doctor about.",
+    "Talking to someone you trust, regular exercise and meals, small achievable goals and avoiding alcohol and drugs can help."
+   ],
+   "checked_on": "2026-12-30",
+   "level": "Expert guidance"
+  },
+  {
+   "id": "niosh",
+   "title": "Stress and Work",
+   "org": "CDC / NIOSH",
+   "url": "https://www.cdc.gov/niosh/stress/about/index.html",
+   "match": "\\bjob\\b|work|boss|manager|cowork|colleague|office|career|deadline|کار|رئیس|همکار|شغل",
+   "points": [
+    "Job stress happens when a job's demands don't fit a worker's abilities, resources or needs, and it can harm health."
+   ],
+   "checked_on": "2026-12-30",
+   "level": "Expert guidance"
+  },
+  {
+   "id": "apawork",
+   "title": "Coping with stress at work",
+   "org": "American Psychological Association",
+   "url": "https://www.apa.org/topics/healthy-workplaces/work-stress",
+   "match": "\\bjob\\b|work|boss|manager|cowork|colleague|office|deadline|email|burn ?out|کار|رئیس|همکار|شغل",
+   "points": [
+    "Track for a week or two which situations stress you and how you react, to find patterns.",
+    "Set boundaries, such as not checking work email in the evening.",
+    "Talk with your supervisor about a plan, and ask whether there is an employee assistance program."
+   ],
+   "checked_on": "2026-12-30",
+   "level": "Expert guidance"
+  },
+  {
+   "id": "nhs5steps",
+   "title": "5 steps to mental wellbeing",
+   "org": "NHS",
+   "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/five-steps-to-mental-wellbeing/",
+   "match": "lonel|isolat|wellbeing|well-being|happier|meaning|purpose|bored|تنها|حال خوب|شاد",
+   "points": [
+    "Five steps support wellbeing: connect with people, be physically active, learn new skills, help others, and pay attention to the present moment."
+   ],
+   "checked_on": "2026-12-30",
+   "level": "Expert guidance"
+  },
+  {
+   "id": "nhsanxiety",
+   "title": "Anxiety",
+   "org": "NHS Every Mind Matters",
+   "url": "https://www.nhs.uk/every-mind-matters/mental-health-issues/anxiety/",
+   "match": "anxi|worr|nervous|panic|fear|اضطراب|نگران|ترس|استرس",
+   "points": [
+    "Breathing, mindfulness and CBT self-help can calm anxiety; a diary of what you do and feel can show triggers.",
+    "Facing feared situations gradually may ease anxiety over time; if anxiety affects daily life, see a doctor."
+   ],
+   "checked_on": "2026-12-30",
+   "level": "Expert guidance"
+  },
+  {
+   "id": "nhssleep",
+   "title": "Sleep problems",
+   "org": "NHS Every Mind Matters",
+   "url": "https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/",
+   "match": "sleep|insomnia|awake at night|can'?t sleep|tired|خواب|بی‌خوابی|بی خوابی|خسته",
+   "points": [
+    "Go to bed and get up at about the same time each day and give yourself time to wind down.",
+    "Avoid caffeine and alcohol for at least 6 hours before bed."
+   ],
+   "checked_on": "2026-12-30",
+   "level": "Expert guidance"
+  },
+  {
+   "id": "nimhcare",
+   "title": "Caring for Your Mental Health",
+   "org": "National Institute of Mental Health (NIMH)",
+   "url": "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health",
+   "match": "self[- ]care|wellbeing|exhaust|tired|burn ?out|low mood|sad|depress|خسته|حال خوب",
+   "points": [
+    "Short regular walks, balanced meals, a steady sleep schedule and staying in touch with supportive people help mental health.",
+    "Consider professional help if severe or distressing symptoms last two weeks or more."
+   ],
+   "checked_on": "2026-12-30",
+   "level": "Expert guidance"
+  },
+  {
+   "id": "nimhpanic",
+   "title": "Panic Disorder: What You Need to Know",
+   "org": "National Institute of Mental Health (NIMH)",
+   "url": "https://www.nimh.nih.gov/health/publications/panic-disorder-when-fear-overwhelms",
+   "match": "panic|heart (is )?racing|can'?t breathe|chest|attack|پنیک|حمله|قلبم",
+   "points": [
+    "A panic attack is a sudden surge of intense fear with physical signs like a racing heart, sweating or dizziness; it usually passes within minutes and is not life-threatening.",
+    "Panic is treatable; cognitive behavioral therapy is the most-studied talk therapy, and a primary care doctor can refer you."
+   ],
+   "checked_on": "2026-12-30",
+   "level": "Expert guidance"
+  },
+  {
+   "id": "nimhgad",
+   "title": "Generalized Anxiety Disorder: What You Need to Know",
+   "org": "National Institute of Mental Health (NIMH)",
+   "url": "https://www.nimh.nih.gov/health/publications/generalized-anxiety-disorder-gad",
+   "match": "worr(y|ying|ied) (all the time|constantly|about everything)|can'?t stop worrying|always worr|همیشه نگران",
+   "points": [
+    "Worrying too much about everyday things and struggling to stop, with restlessness, poor sleep or muscle tension, is worth bringing to a professional.",
+    "Therapy such as CBT is the most-studied treatment; exercise, good sleep and less caffeine support it but don't replace it."
+   ],
+   "checked_on": "2026-12-30",
+   "level": "Expert guidance"
+  },
+  {
+   "id": "nhsgrief",
+   "title": "Get help with grief after bereavement or loss",
+   "org": "NHS",
+   "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/grief-bereavement-loss/",
+   "match": "grief|griev|died|death|passed away|loss|lost my|break ?up|divorce|سوگ|فوت|مرد|از دست دادم|جدایی|طلاق",
+   "points": [
+    "There is no single right way to grieve; shock, numbness, sadness, anger and guilt are common and usually ease over time.",
+    "Talking to someone you trust, regular meals and small goals help; see a doctor if low mood lasts over two weeks or coping feels too hard."
+   ],
+   "checked_on": "2026-12-30",
+   "level": "Expert guidance"
+  },
+  {
+   "id": "dvhotline",
+   "title": "Understand Relationship Abuse",
+   "org": "National Domestic Violence Hotline",
+   "url": "https://www.thehotline.org/identify-abuse/understand-relationship-abuse/",
+   "match": "control(s|ling)? (me|my)|jealous|check(s)? my phone|won'?t let me|afraid of (him|her|my)|threaten|کنترل|حسادت|می‌ترسم ازش",
+   "points": [
+    "Abuse is a pattern of behavior one partner uses to gain power and control, including threats, emotional abuse, manipulation and financial control, not only violence.",
+    "Advocates are available 24/7 at 1-800-799-7233 or by texting START to 88788; in immediate danger, call 911."
+   ],
+   "checked_on": "2026-12-30",
+   "level": "Expert guidance"
+  },
+  {
+   "id": "gottman4",
+   "title": "The Four Horsemen",
+   "org": "The Gottman Institute",
+   "url": "https://www.gottman.com/blog/the-four-horsemen-recognizing-criticism-contempt-defensiveness-and-stonewalling/",
+   "match": "partner|husband|wife|spouse|boyfriend|girlfriend|marri|couple|fight|argu|relationship|شوهر|همسر|زن(م| من)|دعوا|رابطه|زوج",
+   "points": [
+    "Four patterns harm relationships: criticism (attacking character instead of naming an issue), contempt, defensiveness and stonewalling (shutting down).",
+    "Contempt, such as mockery, sarcasm or name-calling, is described as the strongest predictor of divorce."
+   ],
+   "checked_on": "2026-12-30",
+   "level": "Expert guidance"
+  },
+  {
+   "id": "gottmansoft",
+   "title": "How to Fight Smarter: Soften Your Start-Up",
+   "org": "The Gottman Institute",
+   "url": "https://www.gottman.com/blog/softening-startup/",
+   "match": "partner|husband|wife|spouse|boyfriend|girlfriend|marri|couple|fight|argu|bring (it|this) up|talk to (him|her)|شوهر|همسر|دعوا|رابطه|زوج",
+   "points": [
+    "Raise a problem without blame: name the issue and how you feel, describe what happened, and speak about your own needs.",
+    "Bring concerns up early rather than saving them up, and keep courtesy and appreciation in the conversation."
+   ],
+   "checked_on": "2026-12-30",
+   "level": "Expert guidance"
   }
  ]
 }

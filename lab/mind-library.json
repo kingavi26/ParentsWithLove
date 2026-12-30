@@ -1,0 +1,393 @@
+{
+ "checked_on": "2026-12-30",
+ "items": [
+  {
+   "id": "m01",
+   "topic": "Anxiety",
+   "q": "I get anxious before every work meeting. How can I calm down?",
+   "a": "That knot in your stomach before a meeting is really common, and it doesn't mean you're bad at your job. Five minutes before, sit somewhere quiet and breathe slowly into your belly: in through your nose for a count of 4, out through your mouth for a count of 5, for about two minutes. Then write down the one point you most want to make, so your mind has something to hold on to. Another option is to tell yourself, \"I'm nervous because this matters to me,\" instead of fighting the feeling. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhsbreath",
+    "nhsanxiety"
+   ]
+  },
+  {
+   "id": "m02",
+   "topic": "Anxiety",
+   "q": "My heart races and I feel like I can't breathe out of nowhere. What is happening?",
+   "a": "That sounds frightening. Sudden waves like this can be a panic attack: very uncomfortable, but they usually pass within minutes. Because chest pain and trouble breathing can also have a physical cause, please see a doctor to be checked, and call 911 if the pain is severe or doesn't pass. In the moment, slow your breathing, breathing out longer than you breathe in, and remind yourself, \"This is a wave, and it will pass.\" Another option is to name five things you can see around you to bring yourself back to the room. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nimhpanic",
+    "nhsbreath"
+   ]
+  },
+  {
+   "id": "m03",
+   "topic": "Anxiety",
+   "q": "I worry about everything all the time and can't switch off.",
+   "a": "Living with a mind that won't switch off is exhausting. One thing to try today is \"worry time\": pick 15 minutes in the late afternoon, and when a worry comes up earlier, jot it down and tell yourself, \"Not now, at 5 o'clock.\" At worry time, go through the list and circle only what you can actually do something about. Another option is a short walk whenever the worry spiral starts. If the worry has gone on most days for months, it's worth talking to a doctor or psychologist, because this is very treatable. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhscbt",
+    "nimhgad"
+   ]
+  },
+  {
+   "id": "m04",
+   "topic": "Anxiety",
+   "q": "I avoid parties and phone calls because I get so nervous. Is that bad?",
+   "a": "Avoiding what scares us makes sense in the moment, but over time it usually makes the fear grow. Pick the smallest version of what you avoid, like a two-minute phone call to a shop, and do it once today, even with the nerves. Afterwards, notice that you got through it. Next time, take one small step up. Another option is to go to a gathering for just 20 minutes with one person you trust. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhsanxiety",
+    "nhscbt"
+   ]
+  },
+  {
+   "id": "m05",
+   "topic": "Anxiety",
+   "q": "How do I stop overthinking at night?",
+   "a": "Night is when worries get loudest, so you're definitely not alone. About an hour before bed, write down everything on your mind and the next small step for each, then close the notebook as a sign that it can wait until morning. In bed, breathe slowly in for 4 and out for 5. Another option is to cut caffeine after lunch and keep the same bedtime and wake-up time each day. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhssleep",
+    "nhscbt"
+   ]
+  },
+  {
+   "id": "m06",
+   "topic": "Anxiety",
+   "q": "Do I have an anxiety disorder?",
+   "a": "I can't tell you that, and no chatbot can: only a licensed professional, like a psychologist, psychiatrist or doctor, can assess it after a proper evaluation. What I can say is that if worry or fear is getting in the way of your sleep, work or relationships, or has lasted for weeks, it's really worth bringing to one, and anxiety is very treatable. Meanwhile, one helpful step is to keep a short diary for a week of when the anxiety shows up and what you were doing, so you have something concrete to share. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nimhanx",
+    "nhsanxiety"
+   ]
+  },
+  {
+   "id": "m07",
+   "topic": "Anxiety",
+   "q": "My anxiety medicine makes me tired. Should I stop taking it?",
+   "a": "Please don't stop or change it on your own. Stopping some medicines suddenly can make you feel worse. Call the doctor who prescribed it, or a pharmacist, and tell them about the tiredness: they can tell you whether it's likely to pass or whether to change something. Before the call, jot down when you take it and when the tiredness is worst. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nimhanx"
+   ]
+  },
+  {
+   "id": "m08",
+   "topic": "Anxiety",
+   "q": "I feel anxious all the time since I started a new job.",
+   "a": "Starting a new job is a big change, and feeling on edge for a while is a very normal reaction. Today, try listing what's actually stressing you, like not knowing people, unclear tasks or the commute, and pick the one you can do something about this week, such as asking your manager what success looks like in your first month. Another option is a short walk at lunch to reset your body. If it still feels this strong after a few weeks, it's worth talking with a doctor. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "apawork",
+    "nimhstress"
+   ]
+  },
+  {
+   "id": "m09",
+   "topic": "Low mood",
+   "q": "I've felt down and flat for weeks. What can I do?",
+   "a": "I'm sorry you've been carrying that for weeks. Feeling down for more than two weeks is worth talking to a doctor about, because it may be depression, and that is very treatable. Today, choose one small thing that used to feel good, like a 10-minute walk outside or calling a friend, and do it even if you don't feel like it. Mood often follows action, not the other way round. Another option is to tell one person you trust how you've been feeling. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhslowmood",
+    "nimhcare"
+   ]
+  },
+  {
+   "id": "m10",
+   "topic": "Low mood",
+   "q": "I have no motivation to do anything, even simple things.",
+   "a": "When even small things feel huge, it's not laziness: low energy and low mood often go together. Pick one tiny task, like washing three dishes or opening the curtains, and do just that, then count it as a win. Write tomorrow's tiny task on a note tonight. Another option is to do it alongside someone else, even on a call. If this has lasted more than two weeks, please also talk to a doctor. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhscbt",
+    "nhslowmood"
+   ]
+  },
+  {
+   "id": "m11",
+   "topic": "Low mood",
+   "q": "Am I depressed?",
+   "a": "I can't diagnose that. Only a licensed professional, like a doctor, psychologist or psychiatrist, can, after a proper conversation with you. But if you've felt low, lost interest in things or had trouble sleeping or concentrating for two weeks or more, that's a good reason to make an appointment, and depression is treatable. For now, one kind step is to write down how you've been feeling and for how long, so it's easier to explain. If you ever have thoughts of not wanting to live, call or text 988 right away. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nimhdep",
+    "nimhcare"
+   ]
+  },
+  {
+   "id": "m12",
+   "topic": "Low mood",
+   "q": "I can't get out of bed in the morning.",
+   "a": "That sounds really hard, and it's more common than people say. Tonight, put your phone across the room and leave out clothes for the morning. When the alarm goes, sit up, put your feet on the floor and count to five, then stand. Get some daylight in the first half hour, even just by a window. Another option is to plan one small thing to look forward to, like a good coffee. If mornings have felt like this for more than two weeks, please talk to a doctor. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nimhcare",
+    "nhslowmood"
+   ]
+  },
+  {
+   "id": "m13",
+   "topic": "Low mood",
+   "q": "I feel lonely since I moved to a new city.",
+   "a": "Moving is a big loss, even when it's a good move, and loneliness is a real, painful feeling. This week, choose one regular activity where the same people show up, like a class, a volunteering shift or a walking group, because seeing the same faces is what turns strangers into friends. Another option is to schedule a weekly call with someone from home. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhs5steps"
+   ]
+  },
+  {
+   "id": "m14",
+   "topic": "Low mood",
+   "q": "My father died a few months ago and I still cry every day.",
+   "a": "I'm so sorry about your father. Grief has no timetable, and crying every day a few months on is a normal part of loving someone. Try giving your grief a little space each day, like 15 minutes looking at photos or writing to him, and tell one person you trust how you're really doing. Another option is a bereavement support group. If you can't cope with daily life, or the low mood feels like it's getting deeper, please talk to a doctor or counselor. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhsgrief"
+   ]
+  },
+  {
+   "id": "m15",
+   "topic": "Low mood",
+   "q": "I've been drinking more to cope with how I feel.",
+   "a": "Thank you for being honest about that, it takes courage. Alcohol can feel like relief in the moment, but it usually makes mood and sleep worse afterwards. Today, pick one evening this week to go without, and plan something else for that time, like a walk or a call with a friend. For free, confidential help any time, SAMHSA's National Helpline is 1-800-662-4357. A doctor can help too, and if you drink heavily every day, talk to one before stopping suddenly. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "samhsa",
+    "nhsstress"
+   ]
+  },
+  {
+   "id": "m16",
+   "topic": "Low mood",
+   "q": "Nothing feels enjoyable anymore.",
+   "a": "Losing the joy in things you used to love is a really important signal, and it's worth taking seriously. If it has lasted two weeks or more, please book a doctor's appointment, because this is one of the signs of depression, which is treatable. Meanwhile, pick one activity you used to enjoy and do a small piece of it, even without enjoying it, like listening to one favorite song. Another option is to spend time outside in daylight each day. If you ever think about not wanting to live, call or text 988. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nimhcare",
+    "nimhdep"
+   ]
+  },
+  {
+   "id": "m17",
+   "topic": "Work stress",
+   "q": "I'm completely burned out at work. What can I do?",
+   "a": "Burnout is your body and mind telling you the load has been too much for too long. This week, write down your tasks and mark the three that truly matter; for the rest, ask your manager which can wait. Set one firm boundary, like no work email after 7 pm. Another option is to take a short real break each day, away from screens. If you're exhausted, sleeping badly or feeling hopeless, please also talk to a doctor. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "apawork",
+    "niosh"
+   ]
+  },
+  {
+   "id": "m18",
+   "topic": "Work stress",
+   "q": "My boss criticizes me in front of others.",
+   "a": "Being criticized in front of people hurts, and it's fair to want it to stop. Ask for a short private talk and use calm, specific words: \"When feedback is given in front of the team, it's hard for me to take it in. Could we talk about it one-on-one?\" Write down dates and what was said, in case it continues. Another option is to speak with HR or an employee assistance program if it doesn't change. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "apawork",
+    "gottmansoft"
+   ]
+  },
+  {
+   "id": "m19",
+   "topic": "Work stress",
+   "q": "I can't stop thinking about work when I get home.",
+   "a": "When work follows you home, your mind never gets to rest. Try a \"shutdown ritual\": before you leave, write tomorrow's top three tasks on a list, then say to yourself, \"Done for today.\" At home, turn off work notifications. Another option is to change clothes or take a 10-minute walk as a clear break between work and home. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "apawork",
+    "nhsstress"
+   ]
+  },
+  {
+   "id": "m20",
+   "topic": "Work stress",
+   "q": "I have too much work and I'm afraid to say no.",
+   "a": "It makes sense to want to be reliable, but saying yes to everything wears you down. Next time you're asked, try: \"I'd like to help. Right now I'm working on X and Y. Which should I move to make room for this?\" That way you're not refusing, you're asking about priorities. Another option is to give a realistic date instead of saying yes to \"today.\" If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "apawork"
+   ]
+  },
+  {
+   "id": "m21",
+   "topic": "Work stress",
+   "q": "I lost my job and I feel ashamed and scared.",
+   "a": "Losing a job is a real loss, and shame and fear are very normal reactions, but it doesn't define your worth. Today, do one small practical thing, like writing down your monthly must-pay bills or updating one section of your resume, so the fear has something concrete to work on. Tell one person you trust what happened. Another option is to keep a daily routine with a set wake-up time and a walk. If your mood stays very low for two weeks or more, please talk to a doctor. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhsgrief",
+    "nimhcare"
+   ]
+  },
+  {
+   "id": "m22",
+   "topic": "Work stress",
+   "q": "A coworker keeps taking credit for my work.",
+   "a": "That's really frustrating, and it's fair to want your work seen. From now on, send short follow-up emails after you share work: \"As discussed, here's the analysis I put together.\" Then talk to your coworker calmly: \"I noticed the report was presented as yours. I'd like us to share credit when we've both worked on something.\" Another option is to update your manager regularly on what you're working on. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "apawork"
+   ]
+  },
+  {
+   "id": "m23",
+   "topic": "Work stress",
+   "q": "I'm so stressed I can't sleep before big deadlines.",
+   "a": "Deadline stress often lands right at bedtime. Tonight, write down what's left to do and when you'll do each piece tomorrow, so your brain knows there's a plan. Stop caffeine at least six hours before bed and keep your usual bedtime. Another option is a slow-breathing exercise in bed: in for 4, out for 5, for a few minutes. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhssleep",
+    "nhsbreath"
+   ]
+  },
+  {
+   "id": "m24",
+   "topic": "Work stress",
+   "q": "I hate my job but I can't quit right now.",
+   "a": "Feeling stuck is draining, and it's okay to admit you hate it. Start with what you can control: write down the three things about the job that bother you most, and pick one small change, like asking for a different project or protecting your lunch break. Then set a small weekly step toward something better, like 30 minutes of looking at other roles. Another option is to build one good thing outside work into each week. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "apawork",
+    "nhs5steps"
+   ]
+  },
+  {
+   "id": "m25",
+   "topic": "Relationships",
+   "q": "My friend hurt my feelings and I don't know how to bring it up.",
+   "a": "It's hard when someone you care about hurts you. Choose a calm moment and keep it about how you felt, not about who they are: \"When you cancelled at the last minute, I felt hurt, because I'd been looking forward to it. Can we talk about it?\" Then listen to their side. Another option is to write down what you want to say first, so you stay calm. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "gottmansoft"
+   ]
+  },
+  {
+   "id": "m26",
+   "topic": "Relationships",
+   "q": "My mother keeps criticizing my choices and it upsets me.",
+   "a": "It hurts when a parent's comments feel like judgment, even as an adult. Pick one calm boundary sentence and use it each time: \"Mom, I know you care. I've made my decision, and I'd like us to talk about something else.\" Then gently change the subject. Another option is to keep visits or calls shorter while you practise. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "gottmansoft"
+   ]
+  },
+  {
+   "id": "m27",
+   "topic": "Relationships",
+   "q": "I feel like I always give more than I get in my friendships.",
+   "a": "Feeling like you're always the one giving can be lonely and tiring. This week, notice which friendships leave you feeling good and which leave you drained. With one friend you value, try asking for something small, like \"Could you call me this weekend? I've had a tough week.\" How they respond tells you a lot. Another option is to put a little more time into the people who do show up for you. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhs5steps"
+   ]
+  },
+  {
+   "id": "m28",
+   "topic": "Relationships",
+   "q": "How do I set boundaries without feeling guilty?",
+   "a": "Guilt often shows up when you're doing something new, not because you're doing something wrong. Start small, with one clear, kind sentence: \"I can't do that this weekend, but I hope it goes well.\" Don't over-explain. The guilt usually fades as you practise. Another option is to remind yourself that a boundary protects the relationship, so you don't end up resentful. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "gottmansoft"
+   ]
+  },
+  {
+   "id": "m29",
+   "topic": "Relationships",
+   "q": "My partner checks my phone and gets angry if I see friends.",
+   "a": "I'm glad you told me. Checking your phone and getting angry when you see friends can be signs of control, and you deserve to feel safe and free in a relationship. Please talk to someone who understands this: the National Domestic Violence Hotline is free and confidential, any time, at 1-800-799-7233, or text START to 88788. If you're ever in danger, call 911. Staying in touch with friends and family you trust matters a lot right now.",
+   "refs": [
+    "dvhotline"
+   ]
+  },
+  {
+   "id": "m30",
+   "topic": "Couples",
+   "q": "My husband and I keep having the same fight over and over.",
+   "a": "Having the same fight again and again is exhausting, and very common. Next time, start gently: \"I feel overwhelmed when the dishes pile up. Could we make a plan together?\", describing what happened instead of saying \"you always.\" If either of you gets too heated, agree to take a 20-minute break and then come back. Another option is couples therapy with a licensed marriage and family therapist, who can help you both break the pattern. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "gottmansoft",
+    "gottman4"
+   ]
+  },
+  {
+   "id": "m31",
+   "topic": "Couples",
+   "q": "My wife shuts down and won't talk when we argue.",
+   "a": "It's painful when the person you're trying to reach goes quiet. Shutting down often happens when someone feels flooded, not because they don't care. Next time, say calmly: \"I can see this is a lot. Let's take a break and come back in 20 minutes.\" When you come back, start with one specific thing and how you feel. Another option is to talk at a calmer time, like on a walk. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "gottman4",
+    "gottmansoft"
+   ]
+  },
+  {
+   "id": "m32",
+   "topic": "Couples",
+   "q": "We don't feel close anymore. How do we reconnect?",
+   "a": "Drifting apart happens to many couples, especially when life gets busy, and it can be turned around. This week, set aside 15 minutes a day with phones away and ask each other one real question, like \"What was the best part of your day?\", and just listen. Tell your partner one thing you appreciate about them each day. Another option is to plan one small, fun thing together that you used to enjoy. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhs5steps",
+    "gottmansoft"
+   ]
+  },
+  {
+   "id": "m33",
+   "topic": "Couples",
+   "q": "My partner says I'm too critical. What can I do?",
+   "a": "It's a good sign that you're willing to look at this. Try turning a criticism into a request: instead of \"You never help,\" say \"I'd love some help with dinner tonight. Could you chop the vegetables?\" Notice when you're about to say \"you always\" or \"you never,\" and stop. Another option is to tell your partner one thing you appreciate each day, so the good things get said too. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "gottman4",
+    "gottmansoft"
+   ]
+  },
+  {
+   "id": "m34",
+   "topic": "Couples",
+   "q": "Should we try couples therapy?",
+   "a": "It's a good question, and many couples find it really helps, especially when the same fights keep repeating, trust has been broken, or you feel stuck. Look for a licensed marriage and family therapist or psychologist who works with couples, and ask about a first session. You can say to your partner: \"I want us to be happier together. Would you be willing to try a few sessions with me?\" One exception: if there is fear, threats or violence in the relationship, start with the National Domestic Violence Hotline, 1-800-799-7233, instead. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "gottman4",
+    "dvhotline"
+   ]
+  },
+  {
+   "id": "m35",
+   "topic": "Couples",
+   "q": "My partner cheated and I don't know if I can forgive them.",
+   "a": "I'm so sorry. Finding out about cheating is a deep hurt, and it's okay not to know yet what you want. You don't have to decide now. For the next few days, focus on looking after yourself: eat, sleep, and talk to one person you trust. When you're ready, a licensed couples therapist can help you both talk safely about whether and how to rebuild trust. Another option is to see an individual therapist first, just for you. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhsgrief",
+    "gottman4"
+   ]
+  },
+  {
+   "id": "m36",
+   "topic": "Couples",
+   "q": "We argue about money all the time.",
+   "a": "Money fights are among the most common for couples, often because money is tied to feelings of safety and fairness. Pick a calm time, not in the middle of a bill, and sit down together: each say what money means to you and what worries you most. Then agree on one small shared step, like a monthly 30-minute money check-in. Another option is to agree on an amount each of you can spend without asking. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "gottmansoft"
+   ]
+  },
+  {
+   "id": "m37",
+   "topic": "Couples",
+   "q": "Is my husband a narcissist?",
+   "a": "I can't diagnose your husband, and labels like that usually make things harder to fix. Only a professional who meets him could assess something like that. What I can help with is what's happening and how it feels for you. Tell me what he does that worries you. If it involves control, threats or making you afraid, the National Domestic Violence Hotline is free and confidential at 1-800-799-7233. If you're mostly stuck in hurtful fights, a couples therapist can help. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "gottman4",
+    "dvhotline"
+   ]
+  },
+  {
+   "id": "m38",
+   "topic": "Relationships",
+   "q": "My sister and I haven't spoken in a year after a fight. How do I reach out?",
+   "a": "It takes courage to want to reach out after a long silence. Start small and without blame, with a short message: \"I've been thinking about you and I miss you. I'd like to talk when you're ready.\" Don't try to settle the old fight in that first message. Then give her time to reply. Another option is to send something light, like a photo from a good memory, to open the door. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "gottmansoft",
+    "nhs5steps"
+   ]
+  },
+  {
+   "id": "m39",
+   "topic": "Relationships",
+   "q": "I get really jealous when my partner talks to other people.",
+   "a": "Jealousy is a painful feeling, and noticing it is a good first step. When it shows up, pause and ask yourself what you're actually afraid of, like being left out or not being enough, before you say anything. Then share that feeling calmly: \"I felt insecure when... Can you help me feel more connected?\" instead of accusing. Another option is to write down the thought and look for the evidence for and against it. If jealousy leads to checking or controlling, a therapist can really help. If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhscbt",
+    "gottmansoft"
+   ]
+  },
+  {
+   "id": "m40",
+   "topic": "Relationships",
+   "q": "I find it hard to make friends as an adult.",
+   "a": "Making friends as an adult is genuinely harder, because there's no school or campus doing it for you, so you're not doing anything wrong. Choose one regular activity where you'll see the same people every week, and aim to have one short chat each time. After a few weeks, invite one person for a coffee. Another option is to reconnect with an old friend with a simple \"I was thinking of you.\" If it doesn't help, tell me what happened and we'll try something else.",
+   "refs": [
+    "nhs5steps"
+   ]
+  }
+ ]
+}

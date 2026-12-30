@@ -73,6 +73,7 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 ## Minds With Love: separate adult chatbot (Shahrokh, 30 Dec 2026), locked
 - A separate chatbot for adults' own psychology questions, which Shahrokh uses to show psychologists and psychiatrists. It shares nothing with the parenting chatbot: `src/mind-chat.js` (rules, crisis check, validator), `src/mind-sources.json` (checked sources), `src/routes/mind-lab.js`, and `lab/` (page files, kept out of `public/`).
 - **Locked:** `/lab/mind` works only with the admin login, isn't linked anywhere, is noindex and stores nothing. Keep it that way until Shahrokh says to open it after a professional review.
+- Topics for now (Shahrokh, 30 Dec 2026): anxiety, low mood/depression, work stress, relationships and couples. Trauma, psychosis, mania and eating disorders are referred to a professional, not handled. A 40-question library (`lab/mind-library.json`) shows on the locked page, each answer with its checked sources.
 - Crisis words get a fixed 988/911 reply (English and Persian) before any AI call. Violence at home gets the DV hotline. Sexual topics are referred. It never diagnoses and never advises on medication.
 
 ## Environment variables (names only; values live in Render)

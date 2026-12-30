@@ -21,3 +21,12 @@ h1 { margin: 10px 0 4px; font-size: 28px; color: #1f6f6b; }
 .mind-sources { margin-top: 10px; padding-top: 8px; border-top: 1px solid #e3ddd3; font-size: 13px; white-space: normal; display: grid; gap: 6px; }
 .mind-sources a { color: #1f6f6b; font-weight: 600; }
 .mind-point { color: #5d6968; }
+.mind-tabs { display: flex; gap: 8px; margin: 0 0 16px; }
+.mind-tab, .mind-chip { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 999px; border: 1px solid #1f6f6b; background: #fff; color: #1f6f6b; cursor: pointer; }
+.mind-tab.is-on, .mind-chip.is-on { background: #1f8a84; border-color: #1f8a84; color: #fff; }
+.mind-topics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.mind-chip { padding: 6px 12px; font-size: 14px; }
+.mind-q { background: #fff; border: 1px solid #e3ddd3; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.mind-q summary { font-weight: 600; cursor: pointer; line-height: 1.45; }
+.mind-q p { line-height: 1.55; margin: 10px 0 0; }
+[hidden] { display: none !important; }
