@@ -1,0 +1,46 @@
+// Admin-only test page for the separate "Minds With Love" adult chatbot
+// (src/mind-chat.js). Not linked anywhere on the site and not served from
+// public/: every file here needs the admin session, and the page is marked
+// noindex. Nothing is stored; the conversation lives in the browser only.
+const express = require("express");
+const path = require("path");
+const { requireAdminAuth, hasValidAdminSession, isAdminAvailable } = require("../admin-auth");
+const { rateLimit } = require("../rate-limit");
+const { getMindReply } = require("../mind-chat");
+
+const router = express.Router();
+const LAB_DIR = path.join(__dirname, "..", "..", "lab");
+const FILES = { "": "mind.html", "mind.js": "mind.js", "mind.css": "mind.css" };
+
+const mindLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 40,
+  keyFn: (req) => req.ip,
+  message: "Too many messages in a short time. Please wait a few minutes."
+});
+
+// Pages: /lab/mind, /lab/mind/mind.js, /lab/mind/mind.css
+router.get(["/lab/mind", "/lab/mind/:file"], (req, res) => {
+  const file = FILES[req.params.file || ""];
+  if (!isAdminAvailable || !file) return res.status(404).end();
+  if (!hasValidAdminSession(req)) {
+    if (!req.params.file) return res.redirect("/admin.html");
+    return res.status(401).end();
+  }
+  res.set("X-Robots-Tag", "noindex, nofollow");
+  res.set("Cache-Control", "no-store");
+  res.sendFile(path.join(LAB_DIR, file));
+});
+
+router.post("/api/lab/mind-chat", requireAdminAuth, mindLimiter, async (req, res) => {
+  try {
+    const out = await getMindReply(req.body && req.body.history);
+    res.json(out);
+  } catch (err) {
+    if (err.message === "Empty message") return res.status(400).json({ error: "Please type a message." });
+    console.error("mind-lab error:", err.message);
+    res.status(500).json({ error: "Something went wrong. Please try again." });
+  }
+});
+
+module.exports = router;
