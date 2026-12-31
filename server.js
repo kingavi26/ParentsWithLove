@@ -115,6 +115,21 @@ app.get("/app", (req, res) => {
 for (const page of ["chat", "library", "understand", "practice", "stories", "research"]) {
   app.get("/" + page, (req, res) => res.sendFile(path.join(__dirname, "public", page + ".html")));
 }
+// The library, with answers rewritten from the checked sources in place of
+// the old ones (src/library-grounded.js). Before static on purpose.
+app.get("/question-library.json", (req, res) => {
+  res.set("Cache-Control", "no-cache");
+  res.json(require("./src/library-grounded").mergedLibrary());
+});
+// Shahrokh (30 Dec 2026): rewrite the whole library from the sources by
+// itself. On each start it fills in any question not yet rewritten (so a
+// restart mid-run just carries on); already rewritten ones are skipped.
+{
+  const engine = require("./src/reply-engine");
+  if (!engine.isDemoMode && process.env.NODE_ENV !== "test" && !/^(off|0|false|no)$/i.test(process.env.EVIDENCE_GROUNDING || "")) {
+    setTimeout(() => require("./src/library-grounded").rewriteAll({ getReply: engine.getReply }), 30000);
+  }
+}
 // Admin-only test page for the separate adult chatbot; before static on purpose.
 app.use(mindLabRoutes);
 app.use(express.static(path.join(__dirname, "public")));

@@ -108,6 +108,19 @@ router.get(["/lab/library", "/lab/library/:file"], (req, res) => {
   res.sendFile(path.join(LAB_DIR, file));
 });
 
+const libraryGrounded = require("../library-grounded");
+router.post("/api/lab/library-rewrite-all", requireAdminAuth, (req, res) => {
+  if (isParentDemo) return res.status(503).json({ error: "This needs the real AI (OpenAI key), so it only works on the live site." });
+  res.json(libraryGrounded.rewriteAll({ getReply: getParentReply, force: Boolean(req.body && req.body.force) }));
+});
+router.get("/api/lab/library-rewrite-status", requireAdminAuth, (req, res) => res.json(libraryGrounded.status()));
+router.post("/api/lab/library-use-old", requireAdminAuth, (req, res) => {
+  const id = String((req.body && req.body.id) || "");
+  if (!/^Q\d{3}$/.test(id)) return res.status(400).json({ error: "Bad id." });
+  libraryGrounded.useOld(id);
+  res.json({ ok: true });
+});
+
 router.post("/api/lab/library-grounded", requireAdminAuth, mindLimiter, async (req, res) => {
   const q = String((req.body && req.body.q) || "").trim().slice(0, 1000);
   if (!q) return res.status(400).json({ error: "No question." });
