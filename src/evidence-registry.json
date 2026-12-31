@@ -5001,6 +5001,248 @@
       ],
       "verified_on": "2026-12-30",
       "passages_checked_on": "2026-12-30"
+    },
+    "cdctimeout": {
+      "title": "How to Use Time-Out",
+      "short": "Centers for Disease Control and Prevention: how to use time-out",
+      "organization": "Centers for Disease Control and Prevention",
+      "type": "guidance",
+      "url": "https://www.cdc.gov/parenting-toddlers/responding-to-behavior/time-out.html",
+      "summary": "Use a short, calm, boring time-out right after a broken rule, warning first, then praise the next good behavior.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "Use time-out for dangerous or hurtful behavior, a broken family rule, or not following a direction after one warning; give the warning calmly and wait about five seconds.",
+        "Explain the reason once, briefly, without lecturing, arguing or accepting excuses, and keep time-out short and boring: about one minute per year of age with no talking, toys or attention.",
+        "End time-out after a few seconds of calm, repeat the direction, and quickly notice and praise the child's next good behavior.",
+        "Use time-out right away, the same way each time, only when you will follow through, and practice it when everyone is calm."
+      ],
+      "passages_checked_on": "2026-12-30"
+    },
+    "cdcdirections": {
+      "title": "Tips for Giving Directions",
+      "short": "Centers for Disease Control and Prevention: giving directions children follow",
+      "organization": "Centers for Disease Control and Prevention",
+      "type": "guidance",
+      "url": "https://www.cdc.gov/parenting-toddlers/communication/giving-directions.html",
+      "summary": "Get the child's attention, give one clear direction that says what to do, praise compliance and follow through.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "Say what to do instead of what to stop: 'Stop it' doesn't tell a child what to do instead.",
+        "Get the child's attention first, with eye contact at their level, and give one direction at a time in a calm, polite voice.",
+        "Offering two simple choices can build independence.",
+        "Check whether the child followed the direction, praise them when they do, and follow through with the consequence you warned about when they don't; practice consistently, because children often don't follow directions at first."
+      ],
+      "passages_checked_on": "2026-12-30"
+    },
+    "nhstantrums": {
+      "title": "Temper tantrums",
+      "short": "NHS (UK National Health Service): temper tantrums",
+      "organization": "NHS (UK National Health Service)",
+      "type": "guidance",
+      "url": "https://www.nhs.uk/baby/babys-development/behaviour/temper-tantrums/",
+      "summary": "Tantrums are common in toddlers; stay calm, distract, don't give in, and help the child name feelings.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "Tantrums usually start around 18 months, often because a toddler can't yet put feelings into words; tiredness, hunger or jealousy can set them off, and they become much less common by about age 4.",
+        "During a tantrum, stay calm and try distracting the child; shouting back won't end it.",
+        "Don't give in or bribe, or the child may learn that tantrums get results; if the child is more upset than angry, gently holding them can help.",
+        "Help children name their feelings ('I know you're feeling angry about...'), and give plenty of affection and praise for good behavior."
+      ],
+      "passages_checked_on": "2026-12-30"
+    },
+    "rcnsiblings": {
+      "title": "How to handle sibling fights: steps & tips for parents",
+      "short": "Raising Children Network (Australia): handling sibling fights",
+      "organization": "Raising Children Network (Australia)",
+      "type": "guidance",
+      "url": "https://raisingchildren.net.au/school-age/behaviour/friends-siblings/handling-fights",
+      "summary": "Step in for hurtful words or violence, stay calm, coach children through solving the problem, and praise cooperation.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "Step in when a fight involves shouting, hurtful words, hitting or threats; if it's only a disagreement, you can stand back and let the children sort it out.",
+        "Keep your own voice calm and wait until everyone has settled before talking about the fight.",
+        "When tempers have cooled, help children name the problem from both sides, say what each wants, think of ideas together and try the best one.",
+        "Use short, clear family rules, such as speaking kindly and no hitting, and notice and praise children when they cooperate, share or solve a problem together.",
+        "Treat children fairly, which doesn't always mean the same, and avoid negative labels like 'You're the troublemaker.'"
+      ],
+      "passages_checked_on": "2026-12-30"
+    },
+    "cochraneparenting": {
+      "title": "Behavioural and cognitive-behavioural group-based parenting programmes for early-onset conduct problems in children aged 3 to 12 years",
+      "short": "Cochrane review: group parenting programmes for behavior problems, 13 trials (Furlong et al.)",
+      "organization": "Cochrane",
+      "authors": "Furlong M, McGilloway S, Bywater T, Hutchings J, Smith SM, Donnelly M.",
+      "publication": "Cochrane Database of Systematic Reviews",
+      "type": "research",
+      "url": "https://www.cochrane.org/evidence/CD008225_group-parenting-programmes-improving-behavioural-problems-children-aged-3-12-years",
+      "summary": "Across 13 trials with children 3 to 12, group parenting programmes reduced behavior problems and harsh parenting and improved parents' mental health.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "A Cochrane review of 13 trials with 1,078 families of children aged 3 to 12 found that group parenting programmes reduced children's behavior problems, as rated by parents and by independent observers.",
+        "The programmes also increased positive parenting, reduced harsh parenting and improved parents' own mental health, at least in the short term."
+      ],
+      "passages_checked_on": "2026-12-30"
+    },
+    "rcnlies": {
+      "title": "Lying: school-age children",
+      "short": "Raising Children Network (Australia): children and lying",
+      "organization": "Raising Children Network (Australia)",
+      "type": "guidance",
+      "url": "https://raisingchildren.net.au/school-age/behaviour/common-concerns/lies",
+      "summary": "Children lie for many reasons; talk about honesty, praise owning up, don't set them up to lie, and never label them a liar.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "Children may start lying around 2 to 3, to avoid trouble, get something they want, get attention or spare someone's feelings.",
+        "Talk about honesty and trust, praise your child when they own up to a mistake, and model honesty by admitting your own mistakes.",
+        "Avoid questions that set a child up to lie; calmly say lying isn't okay and why, without grilling them.",
+        "Don't call your child a 'liar', because they may start to see themselves that way; handle the lie separately from the behavior it was covering, and don't treat imaginary stories in children under 4 as lies."
+      ],
+      "passages_checked_on": "2026-12-30"
+    },
+    "cmilies": {
+      "title": "Why Kids Lie",
+      "short": "Child Mind Institute: why kids lie and how to respond",
+      "organization": "Child Mind Institute",
+      "authors": "Arky B; clinical expert Rouse MH, PhD",
+      "type": "guidance",
+      "url": "https://childmind.org/article/why-kids-lie/",
+      "summary": "Work out why the child lied, respond calmly, give a short known consequence for serious lies, and praise honesty.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "Work out why the child lied (to test it out, to impress, to avoid trouble, or on impulse) before deciding how to respond.",
+        "Instead of cornering a child with accusing questions, say what you already know.",
+        "For serious lies, give a short, clear consequence the child knows ahead of time, and deal with the problem underneath, such as finishing the homework they said was done.",
+        "Praise honesty, let the child take a moment to correct an answer without penalty, and remind them mistakes are expected and they are loved no matter what."
+      ],
+      "passages_checked_on": "2026-12-30"
+    },
+    "rcnteenrespect": {
+      "title": "How to deal with disrespectful teenagers: parent tips",
+      "short": "Raising Children Network (Australia): disrespectful teenagers",
+      "organization": "Raising Children Network (Australia)",
+      "type": "guidance",
+      "url": "https://raisingchildren.net.au/teens/behaviour/behaviour-questions-issues/disrespectful-behaviour",
+      "summary": "Stay calm, model respect, set clear rules about respectful talk together, and describe how the behavior affects you.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "Rudeness in teens often comes with growing independence and changing brains, and sometimes signals stress or sadness; it usually passes.",
+        "Stay calm and take a breath; ignore small eye-rolls if your teen is still talking to you, and praise them when they communicate well.",
+        "Model the respect you want, set clear family rules about respectful speech with your teen's input, and describe how their words affect you rather than attacking their character.",
+        "Avoid arguing when either of you is angry, lecturing, nagging or sarcasm, and keep consequences for rudeness few."
+      ],
+      "passages_checked_on": "2026-12-30"
+    },
+    "unicefteen": {
+      "title": "11 tips for communicating with your teen",
+      "short": "UNICEF: 11 tips for communicating with your teen",
+      "organization": "UNICEF",
+      "type": "guidance",
+      "url": "https://www.unicef.org/parenting/child-care/11-tips-communicating-your-teen",
+      "summary": "Show interest, listen actively, ask open questions, accept their feelings and let them know you're there when they're ready.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "Show real interest in what matters to your teen, and ask for their opinions so you understand how they feel.",
+        "Listen actively, ask open-ended questions, and repeat back in your own words what you heard.",
+        "Accept their feelings as valid even when you disagree, and give specific praise.",
+        "If your teen isn't ready to talk, let them know you're there and don't push; make room for humor and fun together."
+      ],
+      "passages_checked_on": "2026-12-30"
+    },
+    "apadivorce": {
+      "title": "Healthy divorce: How to make your split as smooth as possible",
+      "short": "American Psychological Association: helping children through divorce",
+      "organization": "American Psychological Association",
+      "type": "guidance",
+      "url": "https://www.apa.org/topics/healthy-divorce",
+      "summary": "Keep conflict away from children, tell them a shared plan together, keep routines steady and keep close ties with both parents.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "Ongoing conflict between parents raises children's risk of emotional and social problems, so keep conflict away from them.",
+        "Work out a plan together and tell the children together, and keep talking so they can ask honest questions.",
+        "Where possible, give a few weeks' notice before big changes such as a move, and keep other routines steady.",
+        "Children tend to cope better when they stay close to both parents."
+      ],
+      "passages_checked_on": "2026-12-30"
+    },
+    "rcnchores": {
+      "title": "Household chores for kids",
+      "short": "Raising Children Network (Australia): household chores for children",
+      "organization": "Raising Children Network (Australia)",
+      "type": "guidance",
+      "url": "https://raisingchildren.net.au/school-age/family-life/routines-rituals-rules/chores-for-children",
+      "summary": "Chores build skills and a sense of being capable; match them to age, show how, and praise effort.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "Chores teach practical skills and teamwork, and children who help often feel capable and responsible.",
+        "Match chores to the child's age and ability; let children over 6 have a say in which chores they take on.",
+        "Show them how by doing the chore together until they can manage alone, give clear instructions, and write down who does what.",
+        "Praise effort and say thank you; reward charts can help with a new chore, and rotating jobs keeps it fair and interesting."
+      ],
+      "passages_checked_on": "2026-12-30"
+    },
+    "understoodhw": {
+      "title": "5 ways to avoid homework battles with your grade-schooler",
+      "short": "Understood.org: avoiding homework battles",
+      "organization": "Understood.org",
+      "authors": "Morin A; expert reviewer Osewalt G",
+      "type": "guidance",
+      "url": "https://www.understood.org/en/articles/5-tips-for-avoiding-homework-battles-with-your-grade-schooler",
+      "summary": "Stay nearby without hovering, build in breaks, keep a routine, find what's really hard, and encourage effort.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "Stay nearby and available to help without hovering.",
+        "Build in short breaks between subjects, such as a snack or a bit of movement.",
+        "Keep a routine with the same homework spot and time.",
+        "Find what is really causing the complaints, such as a lot of writing or reading, and tackle it one piece at a time; praise effort and give something to look forward to when it's done."
+      ],
+      "passages_checked_on": "2026-12-30"
+    },
+    "cmigrief": {
+      "title": "Helping Children Deal With Grief",
+      "short": "Child Mind Institute: helping children deal with grief",
+      "organization": "Child Mind Institute",
+      "authors": "Ehmke R; clinical expert Saltz G, MD",
+      "type": "guidance",
+      "url": "https://childmind.org/article/helping-children-deal-grief/",
+      "summary": "Use plain words about death, answer questions honestly by age, let children express feelings, keep routines and reassure them about who cares for them.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "Children's grief can come and go: they may cry and then play, or act younger for a while, and that doesn't mean they aren't sad.",
+        "Use plain words about death rather than phrases like 'went to sleep', because children take words literally, and answer questions honestly without too much detail.",
+        "Drawing, books, scrapbooks and sharing stories help children who can't put feelings into words, and keeping routines is comforting.",
+        "Never force a child to attend a funeral, but prepare them if they want to go; it's okay to show your own grief, and reassure children about who will take care of them."
+      ],
+      "passages_checked_on": "2026-12-30"
+    },
+    "harvardserve": {
+      "title": "Serve and Return",
+      "short": "Harvard University Center on the Developing Child: serve and return",
+      "organization": "Center on the Developing Child at Harvard University",
+      "type": "guidance",
+      "url": "https://developingchild.harvard.edu/key-concept/serve-and-return/",
+      "summary": "Back-and-forth exchanges between a young child and a caring adult build the brain's foundations.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "When a baby or young child babbles, points or cries and an adult responds with eye contact, words or a hug, this back-and-forth 'serve and return' builds brain connections for language, social skills and emotional well-being.",
+        "When responses are often missing or harsh, a child's development can be disrupted."
+      ],
+      "passages_checked_on": "2026-12-30"
+    },
+    "rcnroutines": {
+      "title": "Routines for families: how & why they work",
+      "short": "Raising Children Network (Australia): family routines",
+      "organization": "Raising Children Network (Australia)",
+      "type": "guidance",
+      "url": "https://raisingchildren.net.au/school-age/family-life/routines-rituals-rules/family-routines",
+      "summary": "Predictable routines help children feel safe and reduce family stress and conflict.",
+      "verified_on": "2026-12-30",
+      "passages": [
+        "A predictable home helps children feel safe and learn responsibility and time management, and routines reduce stress and conflict for parents.",
+        "A set order for getting ready helps mornings run more smoothly; after school, make time for activities, chores and homework.",
+        "Keep steps in the same order at the same times until they become habit, make sure each child knows their jobs, and let older children help plan the routine.",
+        "Loosen routines a little in holidays, adjust them as children grow, and leave room for free play and downtime."
+      ],
+      "passages_checked_on": "2026-12-30"
     }
   }
 }
