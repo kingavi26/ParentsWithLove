@@ -1,0 +1,345 @@
+{
+ "ui": {
+  "ph-daily-eyebrow": "Günde beş dakika",
+  "ph-daily-title": "Her gün küçük bir şey",
+  "ph-daily-sub": "Çocuğunuzla beş dakika, söyleyeceğiniz sözler ve fikrin kaynağı.",
+  "daily-subheading": "Çocuğunuzun yaşını seçin. Bugün için küçük bir şey alacaksınız. Yarın geri gelin, nasıl geçtiğini söyleyin ve sonrakini alın.",
+  "daily-age-label": "Çocuğun yaşı",
+  "daily-back-label": "Nasıl geçti?",
+  "daily-good": "İyi geçti",
+  "daily-hard": "Zordu",
+  "daily-skip": "Yapmadım",
+  "daily-note": "Her kartta gösterilen kaynaktan yola çıkılarak yapay zekâ tarafından yazıldı ve çevrildi. Bunları henüz hiçbir doktor incelemedi. Seçtiğiniz yaş ve cevaplarınız bu cihazda kalır, bize gönderilmez. Sizi endişelendiren bir şey varsa veya zor olmaya devam ediyorsa çocuğunuzun doktoruyla konuşun.",
+  "today": "Bugün, yaklaşık 5 dakika",
+  "say": "Şöyle deyin:",
+  "easy": "Zor bir gün mü? Daha kolay bir yol",
+  "from": "Fikrin kaynağı:",
+  "tomorrow": "Sonraki için yarın geri gelin.",
+  "mGood": "Ne güzel. O dakikalar önemli. İşte bugünkü.",
+  "mSkip": "Sorun değil. Bazı günler böyledir. İşte yine aynısı.",
+  "mHard": "Dürüstlüğünüz için teşekkürler. Bu, yanlış yaptığınız anlamına gelmez. İşte daha kolay bir yol.",
+  "mTwo": "İki zor deneme yeter. Bunu bırakalım ve başka bir şey deneyelim.",
+  "choose": "Seçin…",
+  "fail": "Bugünün fikri yüklenemedi. Lütfen biraz sonra tekrar deneyin.",
+  "point": "Kaynağın ana noktası (İngilizce):"
+ },
+ "ages": {
+  "baby": "1 yaş altı",
+  "toddler": "1-3 yaş",
+  "pre": "3-6 yaş",
+  "school": "6-12 yaş",
+  "teen": "13-18 yaş"
+ },
+ "cards": {
+  "baby": [
+   [
+    "Sese cevap verin",
+    "Yüz yüze oturun. Bebeğiniz bir ses çıkarınca aynı sesi çıkarın, sonra bir sonrakini bekleyin.",
+    "Aaa? Bana bir şey anlatıyorsun!",
+    "Bebeğiniz başka yere bakarsa bu bir mola, hayır demek değil. Bekleyin ve sonra bir dakika yeniden deneyin."
+   ],
+   [
+    "Bez değiştirme masalı",
+    "Bebeğinizi değiştirirken veya giydirirken ellerinizin ne yaptığını söyleyin.",
+    "Şimdi sol ayağın. İşte burada!",
+    "Yalnızca üç kısa şey söyleyin. Gülücükler ve sesler de konuşma sayılır."
+   ],
+   [
+    "Bir kucak, telefonsuz",
+    "Telefonu başka odaya bırakın ve bebeğinizi beş dakika kucağınızda tutun. Yapılacak başka bir şey yok.",
+    "Buradayım. Seni seviyorum.",
+    "Sakin olan her an olur, beslerken bir dakika bile."
+   ],
+   [
+    "Bakışını izleyin",
+    "Bebeğinizin neye baktığını görün. Adını söyleyin ve ona yaklaştırın.",
+    "Işığı buldun! Işık.",
+    "Odadan bir şey seçin ve bebeğinizin ona bakmasını bekleyin."
+   ],
+   [
+    "Yerde oyun",
+    "Uyanık bebeğinizin yanına, yere uzanın ve bir hareketini taklit edin.",
+    "Tekme attın! Ben de atıyorum.",
+    "Yakınında kalın ve sadece gülümseyin. Oyun, orada olmanızdır."
+   ],
+   [
+    "Basit oyuncak, gerçek sohbet",
+    "Büyük yumuşak bir küp veya kumaş kitap gibi güvenli, basit bir şey alın. Birlikte bakın.",
+    "Yumuşak! Bak ne kadar yumuşak.",
+    "Oyuncak gerekmez. Bebeğinizin en sevdiği şey sizin yüzünüz."
+   ],
+   [
+    "Minik bir şarkı",
+    "Kısa bir şarkıyı yavaşça söyleyin ve son kelimeden önce durun. Bebeğinizin yüzünü izleyin.",
+    "Onu bekliyordun!",
+    "Söylemek yerine mırıldanın. Önemli olan sizin sesiniz."
+   ],
+   [
+    "Ce-e!",
+    "Ellerinizin arkasına saklanın, bir saniye bekleyin ve kocaman bir gülümsemeyle geri gelin.",
+    "Buradayım! Ben hep geri gelirim.",
+    "Yüzünüzün yalnızca yarısını saklayın ve daha yavaş oynayın."
+   ],
+   [
+    "Bir kitaba bakın",
+    "Resimli bir kitabın iki üç sayfasını gösterin. Gördüğünüzü işaret edip adını söyleyin.",
+    "Bir köpek! Köpek hav der.",
+    "Bir sayfa yeter. Bebeğinizin dokunmasına izin verin."
+   ],
+   [
+    "Kendiniz için güzel bir söz",
+    "Bugün bebeğiniz için iyi yaptığınız bir şeyi yüksek sesle söyleyin.",
+    "Yorgundum ama yine de sana geldim. Seni seviyorum.",
+    "Bugün zorduysa sadece şunu deyin: “Yarın yine deneriz. Seni seviyorum.”"
+   ]
+  ],
+  "toddler": [
+   [
+    "Beş dakika, yönetim çocukta",
+    "Yere oturun. Oyunu çocuğunuz seçsin, siz öğretmeden ve düzeltmeden ona uyun.",
+    "Sen seç. Sen ne oynarsan ben de onu oynarım.",
+    "Çocuğunuzun zaten sevdiği bir şeyin hemen ardından iki dakika deneyin."
+   ],
+   [
+    "Bir duygunun adını koyun",
+    "Bugün bir duygu ortaya çıkınca, başka bir şey söylemeden önce adını söyleyin.",
+    "Kızgınsın. Mavi bardağı istiyordun.",
+    "Konuşmak için çok gürültülüyse sessizce yanında kalın ve adını sonra söyleyin."
+   ],
+   [
+    "İki iyi seçenek",
+    "Sizin için ikisi de uygun olan iki seçenek verin.",
+    "Kırmızı tişört mü, yeşil tişört mü?",
+    "İkisini de gösterin ve çocuğunuz işaret etsin."
+   ],
+   [
+    "Yaptığını övün",
+    "Küçük bir çabayı yakalayın ve tam olarak ne gördüğünüzü söyleyin.",
+    "O kapakla uğraşmaya devam ettin!",
+    "Üç saniye beklemek gibi minicik bir şey arayın."
+   ],
+   [
+    "Bir kitap, yavaşça",
+    "Resimler hakkında sorun ve cevabı bekleyin; bir kelime ya da bir işaret bile olur.",
+    "Kedi nerede? Buldun!",
+    "Sayfaları çocuğunuz çevirsin, bazılarını atlasın. Bu da okumaktır."
+   ],
+   [
+    "Küçük yardımcı",
+    "Kaşıkları masaya koymak gibi küçücük, gerçek bir iş verin.",
+    "Teşekkür ederim. Ailemize yardım ettin.",
+    "Birlikte, el ele yapın."
+   ],
+   [
+    "Ekranı sonunda kapatın",
+    "Ekranı ortasında değil, bölüm bitince kapatın ve hemen sıradaki işe geçin.",
+    "Bitti! Güle güle program. Şimdi elmaları yıkıyoruz.",
+    "Sıradaki işi program başlamadan seçin ve her gün aynı şekilde yapın."
+   ],
+   [
+    "Hareketli ama nazik oyun",
+    "Kovalamaca veya gıdıklama oynayın. Çocuğunuz dur dediği an durun.",
+    "Dur dedin, ben de durdum.",
+    "Yavaş tutun: bir topu birbirinize yuvarlayın."
+   ],
+   [
+    "Dışarıda, plansız",
+    "Beş dakika dışarı çıkın. Çocuğunuz nerede durursa siz de durun.",
+    "Bir karınca buldun. Hadi bakalım.",
+    "Birlikte pencereden bakın ve hareket edenlerin adını söyleyin."
+   ],
+   [
+    "Zor bir andan sonra sevgi",
+    "Bugün bir öfke nöbetinden sonra önce yanına gidin. Sonra konuşun.",
+    "Kızgınken de seni seviyorum.",
+    "Öfke nöbeti olmadı mı? Yine de söyleyin, hiçbir neden olmadan."
+   ]
+  ],
+  "pre": [
+   [
+    "Özel zaman",
+    "Beş dakikaya saat kurun. Telefon uzakta. Bütün oyunu çocuğunuz yönetsin.",
+    "Beş dakika boyunca sadece seninleyim. Ne oynayalım?",
+    "Çok yorgunsanız siz uzanırken çocuğunuz “doktor olsun”."
+   ],
+   [
+    "Duyguyu tahmin edin",
+    "Gördüğünüz duygunun adını söyleyin ve çocuğunuzun sizi düzeltmesine izin verin.",
+    "Hayal kırıklığına uğramış gibisin. Doğru mu bildim?",
+    "Bunu bir kitap ya da çizgi film kahramanıyla yapın."
+   ],
+   [
+    "Denemeyi övün",
+    "Çocuğunuzun ne kadar zeki olduğunu değil, bir çabasını övün.",
+    "O köprüyü kurmak için üç yol denedin.",
+    "Gördüğünüzü “aferin” demeden söyleyin: “Mavilerin hepsini kullandın.”"
+   ],
+   [
+    "Beş kez karşılıklı",
+    "Çocuğunuzun sevdiği bir şey hakkında bir soru sorun ve sohbeti beş tur sürdürün.",
+    "Peki sonra ejderha ne yaptı?",
+    "Komik, yanlış bir tahminle başlayın ve çocuğunuz sizi düzeltsin."
+   ],
+   [
+    "Gerçek bir iş",
+    "Çorap eşleştirmek gibi küçük bir işi yan yana öğretin.",
+    "Eşini buldun! Yardım ettiğin için teşekkürler.",
+    "Oyuna çevirin: “Şarkı bitmeden bitirebilir miyiz?”"
+   ],
+   [
+    "Bir şeye çocuğunuz karar versin",
+    "Bugün gerçek bir şeyi çocuğunuz seçsin: şarkı, oyun, eve dönüş yolu.",
+    "Buna sen karar ver.",
+    "Serbest seçim zorsa iki seçenek sunun."
+   ],
+   [
+    "Bugünü çizin",
+    "İkiniz de bugünden bir güzel, bir zor şey çizin.",
+    "Bu benim zor anımdı. Seninki neydi?",
+    "Yalnızca güzel şeyi çizin. Çöp adamlar harika olur."
+   ],
+   [
+    "Hissettiğinizi sakince söyleyin",
+    "Biraz canınız sıkıldığında bunu tek bir sakin cümleyle söyleyin.",
+    "Biraz canım sıkkın. Senin suçun değil. Bir nefes alıyorum.",
+    "Birlikte nefes alın: çiçek koklar gibi içinize, mum üfler gibi dışarı."
+   ],
+   [
+    "“Neden”in peşinden gidin",
+    "Bir “neden” sorusunu ciddiye alın ve cevabı birlikte arayın.",
+    "Harika bir soru. Nasıl öğrenebiliriz?",
+    "Enerjiniz yoksa: “Yarın için not edelim.”"
+   ],
+   [
+    "Nedensiz sevgi",
+    "Özel bir şey olmamışken çocuğunuza onu sevdiğinizi söyleyin.",
+    "Seni seviyorum. Bir şey yaptığın için değil. Sadece sen olduğun için.",
+    "Sözler garip geliyorsa tabağının yanına çizilmiş küçük bir kalp koyun."
+   ]
+  ],
+  "school": [
+   [
+    "On dakika, soru yok",
+    "Çocuğunuzun sevdiği bir şeyi yanında yapın, okulu sormadan.",
+    "Yanına oturabilir miyim?",
+    "Beş dakika ve bir atıştırmalıkla başlayın."
+   ],
+   [
+    "Çözmeden önce dinleyin",
+    "Çocuğunuz bir sorun anlatınca önce duyguyu söyleyin. Henüz çözmeyin.",
+    "Utandırıcı olmalı. Biraz daha anlat.",
+    "Ağzınızdan öğüt kaçarsa durun ve deyin: “Pardon, önce dinlemek istiyorum.”"
+   ],
+   [
+    "Küçük, dürüst övgü",
+    "Çocuğunuzun yaptığı bir şey için basit ve doğru bir övgü söyleyin.",
+    "Dönüp yaptığın işi kontrol ettin.",
+    "Söylemek yerine bir nota yazın."
+   ],
+   [
+    "Fikrini sorun",
+    "Ailenin gerçek bir konusunda çocuğunuzun ne düşündüğünü sorun ve cevabının bir kısmını kullanın.",
+    "Sabahları senin için ne kolaylaştırır?",
+    "Cuma akşamı yemeği gibi hafif bir şey sorun."
+   ],
+   [
+    "Önemli bir iş",
+    "Ailenin gerçekten ihtiyaç duyduğu bir işi çocuğunuz seçsin ve ilk seferinde birlikte yapın.",
+    "Hangisinden sen sorumlu olmak istersin?",
+    "En küçük işi seçin ve teşekkür edin."
+   ],
+   [
+    "Üç güzel şey",
+    "Her biriniz bugün şükrettiği bir şeyi ve nedenini söylesin.",
+    "Bu sabah beni güldürdüğün için minnettarım.",
+    "Önce siz söyleyin, çocuğunuz sadece dinlesin."
+   ],
+   [
+    "Suçlamayın, tarif edin",
+    "Bir şikâyeti sorunun kısa bir tarifine çevirin.",
+    "Havlu yerde.",
+    "Dostça bir sesle tek bir kelime deneyin: “Havlu.”"
+   ],
+   [
+    "Güzelce özür dileyin",
+    "Son zamanlarda sert davrandıysanız, “ama” demeden onarın.",
+    "Bağırdım. Bu doğru değildi ve senin suçun değildi. Özür dilerim.",
+    "Onarılacak bir şey yok mu? Onun yaşındayken yaptığınız bir hatayı anlatın."
+   ],
+   [
+    "Bana öğret",
+    "Çocuğunuzdan size bir şey öğretmesini isteyin: bir oyun, bir şarkı, bir resim.",
+    "Nasıl yapıldığını göster. Ben bu işte yeniyim.",
+    "Yalnızca bir ipucu isteyin."
+   ],
+   [
+    "Koşulsuz sevgi",
+    "Sevginizin notlarla veya davranışla değişmediğini açıkça söyleyin.",
+    "Seni iyi günlerde de kötü günlerde de seviyorum. Her zaman.",
+    "Mesajla ya da beslenme çantasına koyacağınız bir notla söyleyin."
+   ]
+  ],
+  "teen": [
+   [
+    "Yakınında olun",
+    "Konuşulacak bir konu olmadan aynı odada on dakika geçirin.",
+    "Çayımla burada oturacağım, o kadar.",
+    "Bir atıştırmalık verip çıkın. Bu da sayılır."
+   ],
+   [
+    "Bir açık soru",
+    "Evet ya da hayırla cevaplanamayacak bir soru sorun. Sonra öğüt vermeden dinleyin.",
+    "İnsanlar senin yaşındakiler hakkında neyi yanlış anlıyor?",
+    "Kimsenin kimseye bakmak zorunda olmadığı arabada sorun."
+   ],
+   [
+    "Duyduğunuzu geri söyleyin",
+    "Kendi görüşünüzü söylemeden önce onu kendi sözlerinizle tekrar edin.",
+    "Yani sana haksızlık gibi geldi, çünkü ona zaten söylemiştin. Doğru mu?",
+    "Yalnızca şunu deyin: “Seni anlıyorum.”"
+   ],
+   [
+    "Onun müziği, onun dizisi",
+    "Ergen çocuğunuzdan sevdiği bir şarkıyı ya da videoyu size açmasını isteyin. Eleştiri yok.",
+    "Bunun nesini sevdiğini anlat.",
+    "Adını sorun ve sonra kendi başınıza dinleyin."
+   ],
+   [
+    "Birlikte bir şey yiyin",
+    "Sizinki dahil bütün telefonlar uzaktayken birlikte bir şeyler yiyin.",
+    "On dakika telefon yok. Önce benimki gidiyor.",
+    "Sevdiği atıştırmalığı hazırlayın ve beş dakika oturun."
+   ],
+   [
+    "Bir kararı paylaşın",
+    "Bir aile kuralını koyarken ergen çocuğunuz yardım etsin.",
+    "Ne adil olur ve ne beni daha az endişelendirir?",
+    "Yalnızca şunu sorun: “Bu kuralın hangi kısmı sana uymuyor?”"
+   ],
+   [
+    "Gerçek bir özür",
+    "Aranızda bir şey ters gittiyse, kendinizi savunmadan onu incittiğiniz için özür dileyin.",
+    "Dinlemedim ve bu seni incitti. Özür dilerim.",
+    "Mesaj olarak gönderin. Cevap beklemeyin."
+   ],
+   [
+    "Kolay anlatılan biri olun",
+    "Ergen çocuğunuz size bir şey anlatırsa, her şeyden önce teşekkür edin.",
+    "Bana söylediğin için teşekkür ederim.",
+    "Bugün bir şey anlatmadı mı? Kendi gününüzden küçük bir şey paylaşın."
+   ],
+   [
+    "Birlikte yapın",
+    "Yan yana yemek pişirin, tamir edin, yürüyün ya da alışveriş yapın.",
+    "Ben bunu yaparken bana eşlik eder misin?",
+    "İyi olduğu bir konuda beş dakika yardım isteyin."
+   ],
+   [
+    "Yine de söyleyin",
+    "Gözlerini devirse bile ergen çocuğunuza onu sevdiğinizi söyleyin.",
+    "Bir şey söylemek zorunda değilsin. Seni seviyorum.",
+    "Kısa bir mesaj da olur: “Aklımdasın. Seni seviyorum.”"
+   ]
+  ]
+ }
+}

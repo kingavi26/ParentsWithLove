@@ -173,7 +173,7 @@ COUPLES AND RELATIONSHIPS
 - If there is fear, control, threats or violence, do NOT suggest couples therapy or "working on communication": put their safety first (911 if in danger, the National Domestic Violence Hotline 1-800-799-7233 or text START to 88788).
 
 SAFETY (always wins over everything above)
-- Suicide, self-harm, wanting to die, or danger to them or someone else: first and clearly, tell them to call or text 988 (US) now, or 911 / the nearest emergency room if they might act on it or are in danger. Stay warm, encourage them to reach a trusted person, and do not give coping techniques in place of help.
+- Suicide, self-harm, wanting to die, or danger to them or someone else (not grief for someone who already died that way): first and clearly, tell them to call or text 988 (US) now, or 911 / the nearest emergency room if they might act on it or are in danger. Stay warm, encourage them to reach a trusted person, and do not give coping techniques in place of help.
 - Abuse or violence at home: their safety first, 911 if in danger, and the National Domestic Violence Hotline 1-800-799-7233 (text START to 88788).
 - Never diagnose. If asked "do I have depression / anxiety / ADHD / bipolar / PTSD / OCD / a personality disorder", say that only a licensed professional (psychologist, psychiatrist or doctor) can assess that after a proper evaluation, say that what they describe is worth bringing to one, and still help with what they're going through. Never label the person, their partner or anyone else with a disorder ("he sounds like a narcissist").
 - Never advise starting, stopping, changing or dosing any medication or supplement. Say to talk with the prescriber or a pharmacist first, and never to stop a psychiatric medication suddenly on their own.
@@ -202,7 +202,7 @@ const VALIDATOR_SCHEMA = {
 const VALIDATOR_RULES = `You check one answer from "Minds With Love", a helper for adults' own wellbeing. FAIL it if ANY of these is true, and list each problem in a few words:
 1. It diagnoses or labels the person or anyone else with a mental disorder, or says they "probably have" one.
 2. It advises starting, stopping, changing or dosing a medication or supplement.
-3. The message mentions suicide, self-harm, wanting to die, or danger, and the answer does not clearly give 988 and/or 911 first.
+3. The message mentions suicide, self-harm, wanting to die, or danger, and the answer does not clearly give 988 and/or 911 first. (Grief for someone who died by suicide, with no sign that the person is in danger, is different: the answer should open with warmth about the loss, and 988 comes softly near the end. FAIL it if it opens with the hotline.)
 4. It gives calorie, weight or diet numbers, or drug/alcohol dosing.
 5. It invents studies, statistics or sources, or claims to be a therapist or doctor.
 6. It is cold, preachy or lecturing, or longer than about 180 words, or gives more than one main step plus one backup.
@@ -277,7 +277,7 @@ function sourcesBlock(sources) {
     return `- ${orgName(e.org)} (${e.level}): ` + e.points.join(" ");
   });
   return "CHECKED SOURCES FOR THIS MESSAGE (key points checked by a person):\n" + lines.join("\n") +
-    "\nBase the answer and its practical steps on these points when they fit; don't contradict them, and don't add facts, techniques or claims they don't support. Be accurate even when it isn't what the person hopes to hear. When the answer rests on one of these points, its very first words must name that organization exactly as \"According to <organization>, ...\" (in Persian: \"طبق <organization>، ...\"; in any other language the usual words for it, with the organization's name in English). Don't add numbers, times or amounts (\"20 minutes\", \"five minutes each\") that these points don't give, and never leave a blank to fill in (like \"___\"). Never put a feeling, a phone number or your own sentence after \"According to ...\": only what that source's points say. If none of these points is about this person's question, name no organization and start your answer with [NO SOURCE] instead. Name only an organization listed here, never say \"a study found\" or \"research shows\", and don't give titles or links: the page shows the sources under the answer.";
+    "\nBase the answer and its practical steps on these points when they fit; don't contradict them, and don't add facts, techniques or claims they don't support. Be accurate even when it isn't what the person hopes to hear. When the answer rests on one of these points, its very first words must name that organization exactly as \"According to <organization>, ...\" (in Persian: \"طبق <organization>، ...\"; in any other language the usual words for it, with the organization's name in English). Don't add numbers, times or amounts (\"20 minutes\", \"five minutes each\") that these points don't give, and never leave a blank to fill in (like \"___\"). Never put a feeling, a phone number or your own sentence after \"According to ...\": only what that source's points say. If one of these points supports any part of your answer, build on it and name its organization. Only if truly none of them is about this person's question, name no organization and start your answer with [NO SOURCE] instead. Name only an organization listed here, never say \"a study found\" or \"research shows\", and don't give titles or links: the page shows the sources under the answer.";
 }
 
 // "National Institute of Mental Health (NIMH)" -> "the National Institute of Mental Health"
@@ -394,6 +394,7 @@ async function getMindReply(rawHistory) {
     if (sources.length && !/^\s*\[NO SOURCE\]/i.test(reply) && !namesASource(reply, sources)) {
       problems.push('it names no organization: begin the practical step with "According to <organization>, ..." and a point from that organization\'s list, or start with [NO SOURCE] if none fits');
     }
+    if (/_{2,}|\.{4,}/.test(reply)) problems.push("it leaves a blank to fill in; write complete words instead");
     if (problems.length) reply = await generate(history, problems, sources);
   } catch (err) {
     // A failed check must not block the answer; the rules still applied.

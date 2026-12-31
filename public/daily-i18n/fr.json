@@ -1,0 +1,345 @@
+{
+ "ui": {
+  "ph-daily-eyebrow": "Cinq minutes par jour",
+  "ph-daily-title": "Une petite chose, chaque jour",
+  "ph-daily-sub": "Cinq minutes avec votre enfant, les mots à dire et d'où vient l'idée.",
+  "daily-subheading": "Choisissez l'âge de votre enfant. Vous recevrez une petite chose pour aujourd'hui. Revenez demain, dites-nous comment cela s'est passé et recevez la suivante.",
+  "daily-age-label": "Âge de l'enfant",
+  "daily-back-label": "Comment cela s'est-il passé ?",
+  "daily-good": "C'était bien",
+  "daily-hard": "C'était difficile",
+  "daily-skip": "Je ne l'ai pas fait",
+  "daily-note": "Écrit et traduit par une IA à partir de la source indiquée sur chaque carte. Aucun médecin ne les a encore relues. L'âge choisi et vos réponses restent sur cet appareil et ne nous sont pas envoyés. Si quelque chose vous inquiète, ou si cela reste difficile, parlez-en au médecin de votre enfant.",
+  "today": "Aujourd'hui, environ 5 minutes",
+  "say": "Dites :",
+  "easy": "Journée difficile ? Plus simple",
+  "from": "D'où vient l'idée :",
+  "tomorrow": "Revenez demain pour la suivante.",
+  "mGood": "Très bien. Ces minutes comptent. Voici celle d'aujourd'hui.",
+  "mSkip": "Ce n'est pas grave. Il y a des jours comme ça. La revoici.",
+  "mHard": "Merci de votre franchise. Cela ne veut pas dire que vous avez mal fait. Voici une façon plus simple.",
+  "mTwo": "Deux essais difficiles, cela suffit. Laissons celle-là et essayons autre chose.",
+  "choose": "Choisissez…",
+  "fail": "Impossible de charger l'idée du jour. Réessayez dans un instant.",
+  "point": "Le point clé de la source (en anglais) :"
+ },
+ "ages": {
+  "baby": "Moins de 1 an",
+  "toddler": "1 à 3 ans",
+  "pre": "3 à 6 ans",
+  "school": "6 à 12 ans",
+  "teen": "13 à 18 ans"
+ },
+ "cards": {
+  "baby": [
+   [
+    "Répondre au son",
+    "Asseyez-vous face à face. Quand votre bébé fait un son, refaites-le, puis attendez le suivant.",
+    "Aaah ? Tu me racontes quelque chose !",
+    "Si votre bébé détourne le regard, c'est une pause, pas un refus. Attendez et réessayez plus tard, une minute."
+   ],
+   [
+    "L'histoire de la couche",
+    "Pendant que vous changez ou habillez votre bébé, dites ce que font vos mains.",
+    "Maintenant ton pied gauche. Le voilà !",
+    "Dites juste trois petites choses. Les sourires et les sons, c'est déjà parler."
+   ],
+   [
+    "Un câlin, sans téléphone",
+    "Laissez le téléphone dans une autre pièce et tenez votre bébé cinq minutes. Rien d'autre à faire.",
+    "Je suis là. Je t'aime.",
+    "N'importe quel moment calme convient, même une minute pendant le repas."
+   ],
+   [
+    "Suivre son regard",
+    "Voyez ce que regarde votre bébé. Dites son nom et rapprochez-le.",
+    "Tu as trouvé la lumière ! Lumière.",
+    "Choisissez une chose dans la pièce et attendez que votre bébé la regarde."
+   ],
+   [
+    "Le jeu par terre",
+    "Allongez-vous par terre près de votre bébé éveillé et imitez un de ses mouvements.",
+    "Tu as donné un coup de pied ! Moi aussi.",
+    "Restez près et souriez. Être là, c'est le jeu."
+   ],
+   [
+    "Jouet simple, vraie conversation",
+    "Prenez une chose simple et sans danger, comme un gros cube mou ou un livre en tissu. Regardez-la ensemble.",
+    "C'est doux ! Touche comme c'est doux.",
+    "Pas besoin de jouet. Votre visage est ce que votre bébé préfère."
+   ],
+   [
+    "Une toute petite chanson",
+    "Chantez lentement une courte chanson et arrêtez-vous avant le dernier mot. Regardez le visage de votre bébé.",
+    "Tu l'attendais !",
+    "Fredonnez au lieu de chanter. C'est votre voix qui compte."
+   ],
+   [
+    "Coucou, me voilà",
+    "Cachez-vous derrière vos mains, attendez une seconde et revenez avec un grand sourire.",
+    "Me voilà ! Je reviens toujours.",
+    "Cachez seulement la moitié du visage, et allez plus lentement."
+   ],
+   [
+    "Regarder un livre",
+    "Montrez deux ou trois pages d'un livre d'images. Montrez du doigt et nommez ce que vous voyez.",
+    "Un chien ! Le chien fait ouaf.",
+    "Une page suffit. Laissez votre bébé la toucher."
+   ],
+   [
+    "Un mot gentil sur vous",
+    "Dites à voix haute une chose que vous avez bien faite pour votre bébé aujourd'hui.",
+    "J'étais à bout de forces et je suis quand même là pour toi. Je t'aime.",
+    "Si la journée a été dure, dites juste : « On réessaiera demain. Je t'aime. »"
+   ]
+  ],
+  "toddler": [
+   [
+    "Cinq minutes, c'est l'enfant qui mène",
+    "Asseyez-vous par terre. Votre enfant choisit le jeu et vous suivez, sans enseigner ni corriger.",
+    "Tu choisis. Je joue à ce que tu joues.",
+    "Essayez deux minutes, juste après quelque chose que votre enfant aime déjà."
+   ],
+   [
+    "Nommer une émotion",
+    "Quand une émotion se montre aujourd'hui, dites son nom avant toute autre chose.",
+    "Tu es en colère. Tu voulais le gobelet bleu.",
+    "Si c'est trop bruyant pour parler, restez tout près en silence et nommez-la plus tard."
+   ],
+   [
+    "Deux bons choix",
+    "Donnez deux choix qui vous conviennent tous les deux.",
+    "Le tee-shirt rouge ou le vert ?",
+    "Montrez les deux et laissez votre enfant pointer du doigt."
+   ],
+   [
+    "Féliciter ce qu'il a fait",
+    "Repérez un petit effort et dites exactement ce que vous avez vu.",
+    "Tu as continué d'essayer avec ce couvercle !",
+    "Cherchez quelque chose de minuscule, comme attendre trois secondes."
+   ],
+   [
+    "Lire un livre, lentement",
+    "Posez des questions sur les images et attendez une réponse, même un mot ou un geste.",
+    "Où est le chat ? Tu l'as trouvé !",
+    "Laissez votre enfant tourner les pages et en sauter. C'est quand même lire."
+   ],
+   [
+    "Une petite aide",
+    "Confiez une toute petite tâche réelle, comme mettre les cuillères sur la table.",
+    "Merci. Tu as aidé notre famille.",
+    "Faites-le ensemble, main dans la main."
+   ],
+   [
+    "Éteindre l'écran à la fin",
+    "Éteignez l'écran quand l'épisode se termine, pas au milieu, et passez tout de suite à la suite.",
+    "C'est fini ! Au revoir l'émission. Maintenant on lave les pommes.",
+    "Choisissez l'activité suivante avant l'émission, et faites de même chaque jour."
+   ],
+   [
+    "Jeu qui bouge, en douceur",
+    "Jouez à vous poursuivre ou aux chatouilles. Arrêtez dès que votre enfant dit stop.",
+    "Tu as dit stop, alors j'ai arrêté.",
+    "Restez calme : faites rouler un ballon de l'un à l'autre."
+   ],
+   [
+    "Dehors, sans plan",
+    "Sortez cinq minutes. Arrêtez-vous partout où votre enfant s'arrête.",
+    "Tu as trouvé une fourmi. Regardons.",
+    "Regardez ensemble par la fenêtre et nommez ce qui bouge."
+   ],
+   [
+    "De l'amour après un moment dur",
+    "Aujourd'hui, après une crise, rapprochez-vous d'abord. Parlez-en plus tard.",
+    "Je t'aime aussi quand tu es en colère.",
+    "Pas de crise ? Dites-le quand même, sans aucune raison."
+   ]
+  ],
+  "pre": [
+   [
+    "Un moment spécial",
+    "Réglez un minuteur sur cinq minutes. Sans téléphone. Votre enfant mène tout le jeu.",
+    "Pendant cinq minutes, je suis rien que pour toi. On joue à quoi ?",
+    "Si vous n'en pouvez plus, laissez votre enfant « faire le docteur » pendant que vous êtes sur le canapé."
+   ],
+   [
+    "Deviner l'émotion",
+    "Nommez l'émotion que vous voyez et laissez votre enfant vous corriger.",
+    "On dirait que tu es triste, tu espérais autre chose. J'ai bien deviné ?",
+    "Faites-le plutôt avec un personnage de livre ou de dessin animé."
+   ],
+   [
+    "Féliciter l'essai",
+    "Félicitez un effort, pas l'intelligence de votre enfant.",
+    "Tu as essayé trois façons de construire ce pont.",
+    "Dites ce que vous voyez, sans « bravo » : « Tu as utilisé tous les bleus. »"
+   ],
+   [
+    "Cinq allers-retours",
+    "Posez une question sur ce que votre enfant adore et faites durer l'échange cinq tours.",
+    "Et après, qu'a fait le dragon ?",
+    "Commencez par une réponse fausse et drôle, et laissez votre enfant vous corriger."
+   ],
+   [
+    "Une vraie tâche",
+    "Apprenez une petite tâche, côte à côte, comme assortir les chaussettes.",
+    "Tu as trouvé la paire ! Merci de ton aide.",
+    "Faites-en un jeu : « On finit avant la chanson ? »"
+   ],
+   [
+    "Votre enfant décide d'une chose",
+    "Laissez votre enfant choisir une vraie chose aujourd'hui : la chanson, le jeu, le chemin du retour.",
+    "Là, c'est toi qui décides.",
+    "Proposez deux choix si un choix libre est trop difficile."
+   ],
+   [
+    "Dessiner la journée",
+    "Dessinez tous les deux une bonne chose et une chose difficile de la journée.",
+    "Voilà mon moment difficile. Et le tien ?",
+    "Dessinez seulement la bonne chose. Les bonshommes bâtons sont parfaits."
+   ],
+   [
+    "Dire calmement ce que l'on ressent",
+    "Quand quelque chose vous contrarie un peu, dites-le en une phrase calme.",
+    "Quelque chose me contrarie un peu. Ce n'est pas ta faute. Je respire.",
+    "Respirez ensemble : inspirez comme pour sentir une fleur, soufflez comme sur une bougie."
+   ],
+   [
+    "Suivre le « pourquoi »",
+    "Prenez un « pourquoi » au sérieux et cherchez la réponse ensemble.",
+    "Bonne question. Comment pourrait-on le découvrir ?",
+    "Si vous n'avez plus d'énergie : « On le note pour demain. »"
+   ],
+   [
+    "De l'amour sans raison",
+    "Dites à votre enfant que vous l'aimez alors qu'il ne s'est rien passé de spécial.",
+    "Je t'aime. Pas parce que tu as fait quelque chose. Juste parce que c'est toi.",
+    "Si les mots vous gênent, posez un petit cœur dessiné près de son assiette."
+   ]
+  ],
+  "school": [
+   [
+    "Dix minutes, sans questions",
+    "Faites ce que votre enfant aime, à côté de lui, sans parler de l'école.",
+    "Je peux m'asseoir avec toi ?",
+    "Commencez par cinq minutes et un goûter."
+   ],
+   [
+    "Écouter avant de réparer",
+    "Quand votre enfant vous confie un problème, nommez d'abord l'émotion. Ne cherchez pas encore de solution.",
+    "Ça devait être gênant. Raconte-moi.",
+    "Si un conseil vous échappe, arrêtez-vous et dites : « Pardon, je veux d'abord écouter. »"
+   ],
+   [
+    "Un petit compliment sincère",
+    "Faites un compliment simple et vrai sur quelque chose que votre enfant a fait.",
+    "Tu es revenu sur ton travail pour le vérifier.",
+    "Écrivez-le sur un mot au lieu de le dire."
+   ],
+   [
+    "Demander son avis",
+    "Demandez à votre enfant ce qu'il pense d'une vraie question de famille, et utilisez une partie de sa réponse.",
+    "Qu'est-ce qui rendrait les matins plus faciles pour toi ?",
+    "Choisissez un sujet léger, comme le dîner de vendredi."
+   ],
+   [
+    "Une tâche qui compte",
+    "Laissez votre enfant choisir une tâche dont la famille a vraiment besoin, et faites-la ensemble la première fois.",
+    "De laquelle veux-tu t'occuper ?",
+    "Choisissez la plus petite tâche possible, et dites merci."
+   ],
+   [
+    "Trois bonnes choses",
+    "Chacun nomme une chose pour laquelle il est reconnaissant aujourd'hui, et pourquoi.",
+    "Je te remercie de m'avoir fait rire ce matin.",
+    "Commencez, et laissez votre enfant simplement écouter."
+   ],
+   [
+    "Décrire, sans accuser",
+    "Transformez un reproche en courte description du problème.",
+    "La serviette est par terre.",
+    "Essayez un seul mot, d'une voix amicale : « Serviette. »"
+   ],
+   [
+    "Bien demander pardon",
+    "Si vous avez été trop dur récemment, réparez-le sans aucun « mais ».",
+    "J'ai crié. Ce n'était pas bien, et ce n'était pas ta faute. Pardon.",
+    "Rien à réparer ? Racontez une erreur que vous avez faite à son âge."
+   ],
+   [
+    "Apprends-moi",
+    "Demandez à votre enfant de vous apprendre quelque chose : un jeu, une chanson, un dessin.",
+    "Montre-moi. Je débute.",
+    "Demandez juste une astuce."
+   ],
+   [
+    "Un amour sans condition",
+    "Dites clairement que votre amour ne change pas avec les notes ou le comportement.",
+    "Je t'aime les bons jours et les mauvais jours. Toujours.",
+    "Dites-le par message, ou sur un mot dans sa boîte à déjeuner."
+   ]
+  ],
+  "teen": [
+   [
+    "Être à côté",
+    "Passez dix minutes dans la même pièce, sans rien avoir à discuter.",
+    "Je m'assieds juste là avec mon thé.",
+    "Proposez quelque chose à grignoter et repartez. Ça compte."
+   ],
+   [
+    "Une question ouverte",
+    "Posez une question à laquelle on ne peut pas répondre par oui ou non. Puis écoutez sans conseiller.",
+    "Qu'est-ce que les gens comprennent mal sur les jeunes de ton âge ?",
+    "Posez-la en voiture, où personne n'a besoin de se regarder."
+   ],
+   [
+    "Redire ce que vous avez entendu",
+    "Redites-le avec vos mots avant de donner votre avis.",
+    "Donc tu as trouvé ça injuste, parce que tu le lui avais déjà dit. C'est ça ?",
+    "Dites seulement : « Je comprends. »"
+   ],
+   [
+    "Sa musique, sa série",
+    "Demandez à votre ado de vous faire écouter une chanson ou voir une vidéo qu'il aime. Aucune critique.",
+    "Dis-moi ce qui te plaît là-dedans.",
+    "Demandez le titre et écoutez de votre côté."
+   ],
+   [
+    "Manger quelque chose ensemble",
+    "Partagez un repas ou un goûter, tous les téléphones rangés, le vôtre aussi.",
+    "Pas de téléphone pendant dix minutes. Le mien en premier.",
+    "Préparez son goûter préféré et asseyez-vous cinq minutes."
+   ],
+   [
+    "Partager une décision",
+    "Laissez votre ado aider à fixer une règle de la famille.",
+    "Qu'est-ce qui serait juste, et qu'est-ce qui m'inquiéterait moins ?",
+    "Demandez seulement : « Qu'est-ce qui ne va pas pour toi dans cette règle ? »"
+   ],
+   [
+    "De vraies excuses",
+    "Si quelque chose s'est mal passé entre vous, excusez-vous du mal que cela lui a fait, sans vous défendre.",
+    "Je ne t'ai pas écouté, et ça t'a fait mal. Pardon.",
+    "Envoyez-le par message. N'attendez pas de réponse."
+   ],
+   [
+    "Quelqu'un à qui on peut parler",
+    "Si votre ado vous confie quelque chose, dites merci avant tout.",
+    "Merci de me l'avoir dit.",
+    "Rien aujourd'hui ? Racontez une petite chose de votre journée."
+   ],
+   [
+    "Le faire ensemble",
+    "Cuisinez, réparez, marchez ou faites les courses, côte à côte.",
+    "Tu me tiens compagnie pendant que je fais ça ?",
+    "Demandez cinq minutes d'aide pour quelque chose qu'il fait bien."
+   ],
+   [
+    "Le dire quand même",
+    "Dites à votre ado que vous l'aimez, même s'il lève les yeux au ciel.",
+    "Tu n'as rien à répondre. Je t'aime.",
+    "Un petit message suffit : « Je pense à toi. Je t'aime. »"
+   ]
+  ]
+ }
+}

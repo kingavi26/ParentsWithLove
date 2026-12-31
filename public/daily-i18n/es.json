@@ -1,0 +1,345 @@
+{
+ "ui": {
+  "ph-daily-eyebrow": "Cinco minutos al día",
+  "ph-daily-title": "Una cosa pequeña, cada día",
+  "ph-daily-sub": "Cinco minutos con su hijo, las palabras para decirle y de dónde viene la idea.",
+  "daily-subheading": "Elija la edad de su hijo. Recibirá una cosa pequeña para hoy. Vuelva mañana, cuéntenos cómo fue y reciba la siguiente.",
+  "daily-age-label": "Edad del niño o la niña",
+  "daily-back-label": "¿Cómo fue?",
+  "daily-good": "Fue bien",
+  "daily-hard": "Fue difícil",
+  "daily-skip": "No lo hice",
+  "daily-note": "Escrito y traducido por IA a partir de la fuente que aparece en cada tarjeta. Ningún médico las ha revisado todavía. La edad que elige y sus respuestas se quedan en este dispositivo y no se nos envían. Si algo le preocupa, o sigue siendo difícil, hable con el médico de su hijo.",
+  "today": "Hoy, unos 5 minutos",
+  "say": "Diga:",
+  "easy": "¿Día difícil? Una forma más fácil",
+  "from": "De dónde viene la idea:",
+  "tomorrow": "Vuelva mañana para recibir la siguiente.",
+  "mGood": "Qué bien. Esos minutos cuentan. Aquí está la de hoy.",
+  "mSkip": "No pasa nada. Hay días así. Aquí está otra vez.",
+  "mHard": "Gracias por su sinceridad. No significa que lo haya hecho mal. Aquí tiene una forma más fácil.",
+  "mTwo": "Dos intentos difíciles son suficientes. Dejemos esa y probemos algo distinto.",
+  "choose": "Elija…",
+  "fail": "No se pudo cargar la idea de hoy. Inténtelo de nuevo en un momento.",
+  "point": "El punto clave de la fuente (en inglés):"
+ },
+ "ages": {
+  "baby": "Menos de 1 año",
+  "toddler": "1 a 3 años",
+  "pre": "3 a 6 años",
+  "school": "6 a 12 años",
+  "teen": "13 a 18 años"
+ },
+ "cards": {
+  "baby": [
+   [
+    "Responda al sonido",
+    "Siéntense cara a cara. Cuando su bebé haga un sonido, repítalo y espere el siguiente.",
+    "¿Aaah? ¡Me estás contando algo!",
+    "Si su bebé mira a otro lado, es un descanso, no un no. Espere y pruebe más tarde, un minuto."
+   ],
+   [
+    "El cuento del pañal",
+    "Mientras cambia o viste a su bebé, diga lo que hacen sus manos.",
+    "Ahora el pie izquierdo. ¡Aquí está!",
+    "Diga solo tres cosas cortas. Las sonrisas y los sonidos también son hablar."
+   ],
+   [
+    "Un abrazo, sin teléfono",
+    "Deje el teléfono en otra habitación y tenga a su bebé en brazos cinco minutos. No hay nada más que hacer.",
+    "Aquí estoy contigo. Te quiero.",
+    "Sirve cualquier momento tranquilo, incluso un minuto mientras le da de comer."
+   ],
+   [
+    "Siga su mirada",
+    "Fíjese en lo que mira su bebé. Diga su nombre y acérqueselo.",
+    "¡Encontraste la luz! Luz.",
+    "Elija una cosa de la habitación y espere a que su bebé la mire."
+   ],
+   [
+    "El juego en el suelo",
+    "Acuéstese en el suelo junto a su bebé despierto y copie uno de sus movimientos.",
+    "¡Pateaste! Yo también pateo.",
+    "Quédese cerca y sonría. Estar ahí es el juego."
+   ],
+   [
+    "Juguete simple, charla de verdad",
+    "Tome una cosa segura y simple, como un bloque grande y blando o un libro de tela. Mírenla juntos.",
+    "¡Suave! Mira qué suave.",
+    "No hace falta juguete. Su cara es lo que más le gusta a su bebé."
+   ],
+   [
+    "Una canción chiquita",
+    "Cante despacio una canción corta y pare antes de la última palabra. Mire la cara de su bebé.",
+    "¡La estabas esperando!",
+    "Tararee en vez de cantar. Lo que cuenta es su voz."
+   ],
+   [
+    "¿Dónde estoy?",
+    "Escóndase detrás de las manos, espere un segundo y vuelva con una gran sonrisa.",
+    "¡Aquí estoy! Siempre vuelvo.",
+    "Tápese solo media cara y vaya más despacio."
+   ],
+   [
+    "Miren un libro",
+    "Muestre dos o tres páginas de un libro con dibujos. Señale y nombre lo que ve.",
+    "¡Un perro! El perro dice guau.",
+    "Una página basta. Deje que su bebé la toque."
+   ],
+   [
+    "Algo amable sobre usted",
+    "Diga en voz alta una cosa que hizo bien hoy por su bebé.",
+    "Tenía cansancio y aun así vine contigo. Te quiero.",
+    "Si hoy fue difícil, diga solo: «Mañana lo intentamos otra vez. Te quiero»."
+   ]
+  ],
+  "toddler": [
+   [
+    "Cinco minutos, manda el niño",
+    "Siéntese en el suelo. Su hijo elige el juego y usted lo sigue, sin enseñar ni corregir.",
+    "Tú eliges. Yo juego a lo que tú juegues.",
+    "Pruebe dos minutos, justo después de algo que ya le gusta."
+   ],
+   [
+    "Ponga nombre a una emoción",
+    "Cuando hoy aparezca una emoción, diga su nombre antes de decir otra cosa.",
+    "Tienes enojo. Querías el vaso azul.",
+    "Si hay demasiado ruido para hablar, quédese cerca y en silencio, y nómbrela después."
+   ],
+   [
+    "Dos buenas opciones",
+    "Dé dos opciones que a usted le parezcan bien.",
+    "¿Camisa roja o camisa verde?",
+    "Muestre las dos cosas y deje que su hijo señale."
+   ],
+   [
+    "Elogie lo que hizo",
+    "Fíjese en un esfuerzo pequeño y diga exactamente lo que vio.",
+    "¡Seguiste intentando con esa tapa!",
+    "Busque algo diminuto, como esperar tres segundos."
+   ],
+   [
+    "Lean un libro, despacio",
+    "Pregunte por los dibujos y espere una respuesta, aunque sea una palabra o un gesto.",
+    "¿Dónde está el gato? ¡Lo encontraste!",
+    "Deje que su hijo pase las páginas y se salte algunas. Eso también es leer."
+   ],
+   [
+    "Un pequeño ayudante",
+    "Dele una tarea real muy pequeña, como poner las cucharas en la mesa.",
+    "Gracias. Ayudaste a nuestra familia.",
+    "Háganlo juntos, mano con mano."
+   ],
+   [
+    "Apague la pantalla al final",
+    "Apague la pantalla cuando termine el episodio, no a la mitad, y pasen enseguida a lo siguiente.",
+    "¡Se acabó! Adiós, programa. Ahora lavamos las manzanas.",
+    "Elija la actividad siguiente antes de empezar el programa y hágalo igual cada día."
+   ],
+   [
+    "Juego movido, con cuidado",
+    "Jueguen a perseguirse o a las cosquillas. Pare en el momento en que su hijo diga basta.",
+    "Dijiste basta, y paré.",
+    "Vayan despacio: hagan rodar una pelota de uno a otro."
+   ],
+   [
+    "Afuera, sin plan",
+    "Salgan cinco minutos. Deténgase en todo lo que detenga a su hijo.",
+    "Encontraste una hormiga. Vamos a mirarla.",
+    "Miren juntos por la ventana y nombren lo que se mueve."
+   ],
+   [
+    "Cariño después de un momento difícil",
+    "Hoy, después de un berrinche, primero acérquese. Hablen de ello más tarde.",
+    "Te quiero también cuando te enojas.",
+    "¿No hubo berrinche? Dígaselo igual, sin ningún motivo."
+   ]
+  ],
+  "pre": [
+   [
+    "Tiempo especial",
+    "Ponga un temporizador de cinco minutos. Sin teléfono. Su hijo dirige todo el juego.",
+    "Durante cinco minutos estoy solo para ti. ¿A qué jugamos?",
+    "Si ya no puede más, deje que su hijo «sea el doctor» mientras usted se acuesta."
+   ],
+   [
+    "Adivine la emoción",
+    "Nombre la emoción que ve y deje que su hijo le corrija.",
+    "Parece que esperabas otra cosa y te dio pena. ¿Acerté?",
+    "Hágalo con un personaje de un libro o de un programa."
+   ],
+   [
+    "Elogie el intento",
+    "Elogie un esfuerzo, no la inteligencia de su hijo.",
+    "Probaste tres maneras de construir ese puente.",
+    "Diga lo que ve, sin «muy bien»: «Usaste todas las azules»."
+   ],
+   [
+    "Cinco idas y vueltas",
+    "Haga una pregunta sobre algo que a su hijo le encanta y mantenga la charla durante cinco turnos.",
+    "¿Y qué hizo después el dragón?",
+    "Empiece con una respuesta equivocada y graciosa, y deje que su hijo le corrija."
+   ],
+   [
+    "Una tarea de verdad",
+    "Enseñe una tarea pequeña, lado a lado, como emparejar calcetines.",
+    "¡Encontraste el par! Gracias por ayudar.",
+    "Hágalo un juego: «¿Terminamos antes que la canción?»."
+   ],
+   [
+    "Su hijo decide una cosa",
+    "Deje que su hijo elija hoy una cosa real: la canción, el juego, el camino a casa.",
+    "Esta la decides tú.",
+    "Ofrezca dos opciones si una elección abierta es demasiado."
+   ],
+   [
+    "Dibujen el día",
+    "Dibujen los dos una cosa buena y una difícil de hoy.",
+    "Esta fue mi parte difícil. ¿Cuál fue la tuya?",
+    "Dibujen solo lo bueno. Los monigotes son perfectos."
+   ],
+   [
+    "Diga lo que siente, con calma",
+    "Cuando algo le disguste un poco, dígalo en una frase tranquila.",
+    "Algo me disgustó un poco. No es tu culpa. Estoy respirando.",
+    "Respiren juntos: hacia dentro como oliendo una flor, hacia fuera como soplando una vela."
+   ],
+   [
+    "Siga el «¿por qué?»",
+    "Tómese en serio un «¿por qué?» y busquen juntos la respuesta.",
+    "Qué buena pregunta. ¿Cómo podríamos averiguarlo?",
+    "Si no le queda energía: «Vamos a anotarla para mañana»."
+   ],
+   [
+    "Cariño sin motivo",
+    "Dígale a su hijo que le quiere cuando no ha pasado nada especial.",
+    "Te quiero. No porque hayas hecho algo. Solo porque eres tú.",
+    "Si las palabras le resultan raras, ponga un corazoncito dibujado junto a su plato."
+   ]
+  ],
+  "school": [
+   [
+    "Diez minutos, sin preguntas",
+    "Haga algo que le guste a su hijo, a su lado, sin preguntar por la escuela.",
+    "¿Puedo sentarme contigo?",
+    "Empiece con cinco minutos y una merienda."
+   ],
+   [
+    "Escuche antes de arreglar",
+    "Cuando su hijo le cuente un problema, nombre primero la emoción. No lo resuelva todavía.",
+    "Eso suena vergonzoso. Cuéntame más.",
+    "Si se le escapa un consejo, pare y diga: «Perdón, primero quiero escuchar»."
+   ],
+   [
+    "Un elogio pequeño y sincero",
+    "Haga un comentario simple y verdadero sobre algo que hizo su hijo.",
+    "Volviste a revisar tu trabajo.",
+    "Escríbalo en una nota en vez de decirlo."
+   ],
+   [
+    "Pida su opinión",
+    "Pregunte a su hijo qué piensa de un tema real de la familia y use parte de la respuesta.",
+    "¿Qué te haría más fáciles las mañanas?",
+    "Pregunte por algo ligero, como la cena del viernes."
+   ],
+   [
+    "Una tarea que importa",
+    "Deje que su hijo elija una tarea que la familia necesite de verdad, y háganla juntos la primera vez.",
+    "¿De cuál quieres encargarte?",
+    "Elija la tarea más pequeña que haya y dé las gracias."
+   ],
+   [
+    "Tres cosas buenas",
+    "Cada uno dice algo que agradece hoy, y por qué.",
+    "Agradezco que me hicieras reír esta mañana.",
+    "Empiece usted y deje que su hijo solo escuche."
+   ],
+   [
+    "Describa, no culpe",
+    "Convierta una queja en una descripción corta del problema.",
+    "La toalla está en el suelo.",
+    "Pruebe con una sola palabra, en tono amable: «Toalla»."
+   ],
+   [
+    "Pida perdón bien",
+    "Si últimamente fue brusco o brusca, repárelo sin ningún «pero».",
+    "Grité. Eso no estuvo bien, y no fue tu culpa. Lo siento.",
+    "¿Nada que reparar? Cuente un error que cometió a su edad."
+   ],
+   [
+    "Enséñame",
+    "Pídale a su hijo que le enseñe algo: un juego, una canción, un dibujo.",
+    "Muéstrame cómo. Yo apenas empiezo con esto.",
+    "Pida solo un consejo."
+   ],
+   [
+    "Un cariño que no depende de nada",
+    "Diga claramente que su cariño no cambia con las notas ni con el comportamiento.",
+    "Te quiero en los días buenos y en los malos. Siempre.",
+    "Dígalo en un mensaje o en una nota en la lonchera."
+   ]
+  ],
+  "teen": [
+   [
+    "Esté cerca",
+    "Pase diez minutos en la misma habitación sin nada que discutir.",
+    "Solo voy a sentarme aquí con mi té.",
+    "Ofrezca algo de comer y váyase. Eso cuenta."
+   ],
+   [
+    "Una pregunta abierta",
+    "Haga una pregunta que no se pueda contestar con sí o no. Luego escuche sin dar consejos.",
+    "¿Qué es lo que la gente entiende mal de los de tu edad?",
+    "Pregunte en el auto, donde nadie tiene que mirar a nadie."
+   ],
+   [
+    "Repita lo que oyó",
+    "Repítalo con sus propias palabras antes de dar su opinión.",
+    "Entonces te pareció injusto, porque ya se lo habías dicho. ¿Es así?",
+    "Diga solo: «Tiene sentido»."
+   ],
+   [
+    "Su música, su programa",
+    "Pídale a su hijo adolescente que le ponga una canción o un video que le guste. Sin críticas.",
+    "Cuéntame qué te gusta de esto.",
+    "Pida el nombre y escúchelo después por su cuenta."
+   ],
+   [
+    "Coman algo juntos",
+    "Compartan una comida o una merienda con todos los teléfonos lejos, el suyo también.",
+    "Diez minutos sin teléfonos. El mío va primero.",
+    "Prepare su merienda favorita y siéntese cinco minutos."
+   ],
+   [
+    "Comparta una decisión",
+    "Deje que su hijo adolescente ayude a poner una regla de la familia.",
+    "¿Qué sería justo, y qué haría que yo me preocupara menos?",
+    "Pregunte solo: «¿Qué parte de esta regla no te funciona?»."
+   ],
+   [
+    "Una disculpa de verdad",
+    "Si algo salió mal entre ustedes, pida perdón por cómo le dolió, sin defenderse.",
+    "No te escuché, y eso te dolió. Lo siento.",
+    "Mándelo por mensaje. No espere respuesta."
+   ],
+   [
+    "Que sea fácil contarle",
+    "Si su hijo adolescente le cuenta algo, dé las gracias antes que nada.",
+    "Gracias por contármelo.",
+    "¿Hoy no contó nada? Comparta algo pequeño de su propio día."
+   ],
+   [
+    "Háganlo juntos",
+    "Cocinen, arreglen algo, caminen o compren, lado a lado.",
+    "¿Me acompañas mientras hago esto?",
+    "Pida cinco minutos de ayuda con algo que se le dé bien."
+   ],
+   [
+    "Dígalo de todos modos",
+    "Dígale a su hijo adolescente que le quiere, aunque ponga los ojos en blanco.",
+    "No tienes que decir nada. Te quiero.",
+    "Un mensaje corto sirve: «Pienso en ti. Te quiero»."
+   ]
+  ]
+ }
+}
