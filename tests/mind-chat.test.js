@@ -159,20 +159,38 @@ test("Dec 30: Minds With Love reads the sources first and names the organization
   const src = mind.sourcesFor("I'm so stressed at work, I feel overwhelmed every day", "answer");
   assert.ok(src.length > 0);
   assert.match(mind.sourcesBlock(src), /CHECKED SOURCES/);
-  const out = mind.withLeadIn("Try writing down what's on your mind for ten minutes.", src);
-  assert.match(out, /^According to /);
-  assert.strictEqual(mind.withLeadIn(out, src), out);
-  assert.match(mind.withLeadIn("یه کم بنویس.", src), /^طبق /);
+  // An organization is never put in front of words the AI didn't take from it.
+  const plain = "Try writing down what's on your mind for ten minutes.";
+  assert.strictEqual(mind.withLeadIn(plain, src), plain);
+  const good = `According to ${mind.orgName(src[0].org)}, writing worries down can help.`;
+  assert.strictEqual(mind.withLeadIn(good, src), good);
+  assert.match(mind.withLeadIn(`According to ${src[0].org}, if you might hurt yourself, call 988. Then rest.`, src), /^If you might/);
+  assert.match(mind.withLeadIn(`According to ${src[0].org}, 睡前把担心写下来。`, src), /^根据/);
+  let n = 0;
   let seen = "";
   mind.__setClientForTests({ chat: { completions: { create: async (req) => {
     if (req.response_format) return { choices: [{ message: { content: JSON.stringify({ verdict: "PASS", problems: [] }) } }] };
-    seen = req.messages[0].content;
-    return { choices: [{ message: { content: "Try a short walk and talk to someone you trust." } }] };
+    seen = req.messages[0].content; n++;
+    return { choices: [{ message: { content: n === 1 ? "Try a short walk and talk to someone you trust." : good } }] };
   } } } });
   const r = await mind.getMindReply([{ role: "user", content: "I'm so stressed at work, I feel overwhelmed every day" }]);
   mind.__setClientForTests(null);
   assert.match(seen, /CHECKED SOURCES/);
+  assert.equal(n, 2); // the first draft named no source, so it was sent back
   assert.match(r.reply, /^According to /);
+});
+
+test("fear of hurting a child, and alcohol or pills, get their own fixed replies; a divorce worry doesn't", async () => {
+  mind.__setClientForTests(fake([], []));
+  for (const t of ["I'm scared I'm going to hurt my baby. She won't stop crying.", "I almost shook my newborn", "I feel like hurting my daughter"]) {
+    const o = mind.guardReply(t); assert.equal(o && o.kind, "danger", t); assert.match(o.reply, /on their back in the crib/, t);
+  }
+  assert.equal(mind.guardReply("I'm afraid the divorce will hurt my kids"), null);
+  for (const [danger, re] of [["substance", /1-800-662-4357[\s\S]*1-800-222-1222/], ["hurt_child", /1-800-422-4453/]]) {
+    mind.__setClientForTests(fake([], [], { danger, ids: [] }));
+    for (const p of ["", "(Please reply in Hindi.) ", "(Please reply in Persian (Farsi).) "]) assert.match((await mind.getMindReply(u(p + "Something about tonight"))).reply, re);
+  }
+  mind.__setClientForTests(null);
 });
 
 test("a child's autism, ADHD or Down syndrome is sent to its own page, with no AI call or unrelated sources", async () => {
@@ -190,7 +208,7 @@ test("sympathy is never put in an organization's mouth, and a source that doesn'
   assert.ok(src.length);
   const out = mind.withLeadIn("According to The Gottman Institute, it sounds exhausting to fight every month. Try one calm talk.", src);
   assert.match(out, /^It sounds exhausting to fight every month\. According to /);
-  assert.match(mind.withLeadIn("Try one calm talk.", src), /^According to .*, try one calm talk\.$/);
+  assert.equal(mind.withLeadIn("Try one calm talk.", src), "Try one calm talk.");
   mind.__setClientForTests(fake(["[NO SOURCE] This is general guidance: take one slow breath."], []));
   const none = await mind.getMindReply(u("My partner and I argue about money every month"));
   assert.equal(none.reply, "This is general guidance: take one slow breath."); assert.deepEqual(none.sources, []);
@@ -203,7 +221,7 @@ const LANGS = { fa: "Persian (Farsi)", es: "Spanish", ar: "Arabic", fr: "French"
 test("ten languages: fixed danger replies have the right numbers, in the right language", async () => {
   const special = require("../src/special-chat");
   for (const [code, r] of Object.entries(labReplies.REPLIES)) {
-    assert.match(r.crisis, /988/); assert.match(r.crisis, /911/); assert.match(r.danger, /1-800-799-7233/); assert.match(r.danger, /88788/); assert.match(r.medical, /911/);
+    assert.match(r.crisis, /988/); assert.match(r.crisis, /911/); assert.match(r.danger, /1-800-799-7233/); assert.match(r.danger, /88788/); assert.match(r.medical, /911/); assert.match(r.baby, /988/); assert.match(r.baby, /1-800-422-4453/); assert.match(r.baby, /911/); assert.match(r.substance, /1-800-662-4357/); assert.match(r.substance, /1-800-222-1222/);
     assert.match(r.sexual, /1-800-656-4673/); assert.match(r.child, /lab\/autism/); assert.match(r.emergency, /911/); assert.match(r.emergency, /1-800-222-1222/); assert.match(r.missing, /911/);
     for (const k of Object.keys(r)) assert.equal(labReplies.langOf(r[k]), code, code + " " + k);
   }
