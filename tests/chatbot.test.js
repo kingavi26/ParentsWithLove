@@ -1155,3 +1155,10 @@ test("grounded answers: validator allows one 'According to <organization>'; norm
   const vb = b.calls.find((c) => c.response_format && c.response_format.json_schema.name === "validator_verdict");
   assert.match(vb.messages[0].content, /never written in the reply/);
 });
+
+test("lead-in check understands short names like AAP and CDC", () => {
+  const { checkLeadIn } = engine;
+  const r = "According to the AAP, set screen limits together. Say: 'Two more minutes.'";
+  assert.equal(checkLeadIn(r, ["American Academy of Pediatrics (HealthyChildren.org)"]), r);
+  assert.equal(checkLeadIn("According to the CDC, routines help.", ["U.S. Centers for Disease Control and Prevention"]), "According to the CDC, routines help.");
+});
