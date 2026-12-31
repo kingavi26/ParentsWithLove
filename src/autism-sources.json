@@ -1,0 +1,1130 @@
+{
+ "_about": "Checked sources for the private autism chatbot (src/autism-chat.js). Points are short summaries in our own words, taken from the abstract, summary or page found on checked_on. Not reviewed by a doctor yet.",
+ "entries": [
+  {
+   "id": "aap2020",
+   "topic": "Diagnosis and screening",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics (clinical report, 2020)",
+   "title": "Identification, Evaluation, and Management of Children With Autism Spectrum Disorder",
+   "url": "https://publications.aap.org/pediatrics/article/145/1/e20193447/36917",
+   "match": "diagnos|evaluat|screen|sign|first step|what should|manage|تشخیص|علائم|چی کار",
+   "points": [
+    "Autism affects two areas: social communication and interaction, and restricted, repetitive patterns of behavior.",
+    "Clinicians should look for co-occurring conditions such as sleep and feeding disorders, gastrointestinal symptoms, obesity, seizures, ADHD, anxiety and wandering, because they affect function and quality of life.",
+    "Families should be partners in the evaluation and in choosing interventions.",
+    "Children and youth with autism can need behavioral, educational, health, leisure and family support services."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "aapnews2020",
+   "topic": "Diagnosis and screening",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "AAP updates its autism recommendations: identification, evaluation and management",
+   "url": "https://www.healthychildren.org/English/news/Pages/Identification-Evaluation-Management-of-Children-with-Autism.aspx",
+   "match": "diagnos|screen|wait|early|18 month|24 month|speech delay|زود|تشخیص|صبر",
+   "points": [
+    "Autism-specific screening is recommended at 18 and 24 months, and autism can be diagnosed as young as 18 months.",
+    "There is no reason to wait for an autism diagnosis before starting some services, such as speech or behavioral therapy."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ajmc2020",
+   "topic": "Diagnosis and screening",
+   "level": "Expert guidance",
+   "org": "American Journal of Managed Care (summary of the AAP report)",
+   "title": "Report: Pediatricians Should Be Ready to Screen Youngest Children for Autism",
+   "url": "https://www.ajmc.com/view/report-pediatricians-should-be-ready-screen-youngest-children-for-autism",
+   "match": "outgrow|keep the diagnosis|stab|girl|mild|trajectory|prognos|خوب می",
+   "points": [
+    "According to the AAP report, at least 80 percent of children diagnosed after a comprehensive evaluation before age 3 keep the diagnosis, although no one can predict one child's path.",
+    "Girls may show less pronounced signs than boys, and milder presentations can be hard to diagnose."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cdcabout",
+   "topic": "Diagnosis and screening",
+   "level": "Expert guidance",
+   "org": "Centers for Disease Control and Prevention",
+   "title": "About Autism Spectrum Disorder",
+   "url": "https://www.cdc.gov/autism/about/index.html",
+   "match": "what is autism|sign|blood test|diagnos|regress|lost (words|skills)|اوتیسم چیه|آزمایش",
+   "points": [
+    "Signs can show in the first year or later, and some children lose skills they had.",
+    "No blood test diagnoses autism; clinicians look at behavior and development, and a diagnosis by an experienced professional is generally reliable by age 2.",
+    "In the US, families can request a free early childhood evaluation without a referral."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "actearly",
+   "topic": "Diagnosis and screening",
+   "level": "Expert guidance",
+   "org": "Centers for Disease Control and Prevention",
+   "title": "Concerned About Your Child's Development?",
+   "url": "https://cdc.gov/act-early/families/concerned.html",
+   "match": "concern|worried|evaluat|early intervention|school district|free|milestone|نگران|ارزیابی",
+   "points": [
+    "Under age 3, US families can ask the local early intervention system for a free evaluation; from age 3, the local public elementary school. No referral is needed.",
+    "General developmental screening is recommended at 9, 18 and 30 months and autism screening at 18 and 24 months, or whenever there is a concern."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "mchat2023",
+   "topic": "Diagnosis and screening",
+   "level": "Research study",
+   "org": "JAMA Pediatrics, 2023 (meta-analysis of 50 studies)",
+   "title": "Sensitivity and Specificity of the Modified Checklist for Autism in Toddlers",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9941975/",
+   "match": "m-?chat|screen|questionnaire|sensitiv|specific|غربال",
+   "points": [
+    "Across 50 studies, the M-CHAT(-R/F) had a pooled sensitivity of 0.83 and a pooled specificity of 0.94, with wide variation between studies."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "mchatppv",
+   "topic": "Diagnosis and screening",
+   "level": "Research study",
+   "org": "Systematic review, 2026 (PMC13264941)",
+   "title": "Comparative screening accuracy of the M-CHAT-R/F for early autism",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13264941/",
+   "match": "m-?chat|false positive|positive screen|failed the screen|predictive|غربال",
+   "points": [
+    "In low-risk populations about half of children with a positive M-CHAT-R/F screen are later diagnosed with autism, so a positive screen means 'evaluate', not 'autism'.",
+    "A negative screen is usually right, but accuracy depends on age, and a concern still deserves an evaluation."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cochranediag",
+   "topic": "Diagnosis and screening",
+   "level": "Research study",
+   "org": "Cochrane Review",
+   "title": "How accurate are diagnostic tools for autism spectrum disorder in preschool children?",
+   "url": "https://www.cochrane.org/evidence/CD009044_how-accurate-are-diagnostic-tools-autism-spectrum-disorder-preschool-children",
+   "match": "ados|cars|adi|diagnostic (tool|test|instrument)|accura|ابزار",
+   "points": [
+    "ADOS was best at not missing preschool children who have autism, and similar to CARS and ADI-R in not falsely diagnosing it.",
+    "ADOS accuracy is acceptable where autism is common in the group tested; an instrument score alone is not a diagnosis."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "diagstab",
+   "topic": "Diagnosis and screening",
+   "level": "Research study",
+   "org": "Review, 2025 (PMC11866554)",
+   "title": "Latest clinical frontiers related to autism diagnostic strategies",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11866554/",
+   "match": "stab|age 2|toddler|too early|18 months|change.*diagnos|نوپا",
+   "points": [
+    "In a cohort of 1,269 toddlers, the overall stability of an autism diagnosis made between 12 and 36 months was 0.84.",
+    "Some children diagnosed at 3 years were not yet identified at 18 months, so an early 'no' should be followed up if concerns continue."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "adosmeta",
+   "topic": "Diagnosis and screening",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2024 (PMC10951453)",
+   "title": "Screening and diagnostic tools for autism spectrum disorder",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10951453/",
+   "match": "ados|adi-?r|cars|tool|instrument",
+   "points": [
+    "Pooled sensitivity and specificity were 87% and 75% for ADOS, and 77% and 68% for ADI-R; the authors recommend M-CHAT-R/F for screening and CARS and ADOS for diagnosis."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cdcprev",
+   "topic": "Diagnosis and screening",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics",
+   "title": "Autism in primary care: quick facts and resources",
+   "url": "https://www.aap.org/en/patient-care/autism/?form=donate",
+   "match": "how common|prevalence|rate|1 in|increase|epidemic|شیوع|چند نفر",
+   "points": [
+    "CDC monitoring found that about 1 in 31 US children aged 8 had been identified with autism (2022 data).",
+    "The report's authors link the rise to better understanding and more screening."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "epi2020",
+   "topic": "Diagnosis and screening",
+   "level": "Research study",
+   "org": "Translational Pediatrics, 2020 (PMC7082249)",
+   "title": "Autism spectrum disorder: definition, epidemiology, causes, and clinical evaluation",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082249/",
+   "match": "definition|differential|work-?up|evaluat|medical|comorbid",
+   "points": [
+    "In a surveillance study of over 2,000 autistic children, 83% had another developmental diagnosis, 10% a psychiatric one and 16% a neurologic one.",
+    "Food selectivity, sleep disorders, obesity and seizures are common and should be looked for."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "tick2016",
+   "topic": "Causes and genetics",
+   "level": "Research study",
+   "org": "Journal of Child Psychology and Psychiatry, 2016 (Tick et al.)",
+   "title": "Heritability of autism spectrum disorders: a meta-analysis of twin studies",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4996332/",
+   "match": "cause|genetic|herit|inherit|twin|my fault|why.*autis|علت|ژنتیک|ارثی|تقصیر",
+   "points": [
+    "Twin studies show strong genetic effects on the likelihood of autism."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "genetic2021",
+   "topic": "Causes and genetics",
+   "level": "Research study",
+   "org": "Genetics review, 2021 (PMC8477228)",
+   "title": "Genetic contributions to autism spectrum disorder",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8477228/",
+   "match": "cause|genetic|herit|gene|ژن|علت",
+   "points": [
+    "A meta-analysis of seven twin studies put heritability between 64% and 93%."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "acmg",
+   "topic": "Causes and genetics",
+   "level": "Research study",
+   "org": "Pediatric Clinics review of ACMG recommendations (PMC4449456)",
+   "title": "Diagnosis and management of autism in the era of genomics",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4449456/",
+   "match": "genetic test|microarray|fragile|rett|mecp2|exome|gene|آزمایش ژن",
+   "points": [
+    "The American College of Medical Genetics recommends a three-generation family history and chromosomal microarray for all autistic children, Fragile X testing for boys and MECP2 testing for girls.",
+    "With microarray and exome sequencing, more than 25% of autistic children had an identifiable genetic variant or syndrome."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "gwasrecur",
+   "topic": "Causes and genetics",
+   "level": "Research study",
+   "org": "Molecular Autism, 2017 (PMC5441062)",
+   "title": "Meta-analysis of GWAS of over 16,000 individuals with autism",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5441062/",
+   "match": "sibling|another (child|baby)|next (child|baby)|recurr|second child|pregnan|بچه بعدی|خواهر|برادر",
+   "points": [
+    "The chance of autism in a sibling of an autistic child has been estimated at about 7 to 19 percent."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "vaxmeta",
+   "topic": "Causes and genetics",
+   "level": "Research study",
+   "org": "Vaccine, 2014 (Taylor et al.)",
+   "title": "Vaccines are not associated with autism: a meta-analysis of case-control and cohort studies",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24814559/",
+   "match": "vaccin|mmr|shot|thimerosal|واکسن",
+   "points": [
+    "Cohort studies with 1,256,407 children found no relationship between vaccination and autism (odds ratio 0.99), and none for the MMR vaccine."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "vaxaap",
+   "topic": "Causes and genetics",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Vaccine Safety: Examine the Evidence",
+   "url": "https://www.healthychildren.org/English/safety-prevention/immunizations/Pages/Vaccine-Studies-Examine-the-Evidence.aspx",
+   "match": "vaccin|mmr|shot|cdc|واکسن",
+   "points": [
+    "Hundreds of large studies over several decades have found that recommended childhood vaccines are safe and do not cause autism."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "apapsib",
+   "topic": "Causes and genetics",
+   "level": "Research study",
+   "org": "JAMA, 2024 (Ahlqvist et al.)",
+   "title": "Acetaminophen Use During Pregnancy and Children's Risk of Autism, ADHD, and Intellectual Disability",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11004836/",
+   "match": "acetaminophen|tylenol|paracetamol|pregnan|تایلنول|استامینوفن|بارداری",
+   "points": [
+    "Comparing full siblings, acetaminophen use in pregnancy was not associated with autism (hazard ratio 0.98)."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "apap2026",
+   "topic": "Causes and genetics",
+   "level": "Research study",
+   "org": "JAMA Internal Medicine, 2026 (sibling-matched cohorts)",
+   "title": "Prenatal Acetaminophen Use and the Risk of Autism and/or ADHD Among Sibling-Matched Cohorts",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42371637/",
+   "match": "acetaminophen|tylenol|paracetamol|pregnan|تایلنول|استامینوفن",
+   "points": [
+    "In sibling-matched cohorts including 124,333 children for the autism analysis, prenatal acetaminophen exposure was not associated with autism."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "apapmeta",
+   "topic": "Causes and genetics",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2026 (PMC13399481)",
+   "title": "Prenatal exposure to paracetamol and risk of autism: meta-analysis of observational studies",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13399481/",
+   "match": "acetaminophen|tylenol|paracetamol|تایلنول|استامینوفن",
+   "points": [
+    "Pooled ordinary observational studies show a small increase in autism diagnoses (18%), but that association disappears when siblings are compared, which points to family factors."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "lai2019",
+   "topic": "Co-occurring conditions",
+   "level": "Research study",
+   "org": "Lancet Psychiatry, 2019 (Lai et al.)",
+   "title": "Prevalence of co-occurring mental health diagnoses in the autism population: meta-analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31447415/",
+   "match": "co-?occur|comorbid|adhd|anxiety|also has|other condition|depress|همراه|بیش ?فعال|اضطراب",
+   "points": [
+    "Pooled estimates in autistic people: ADHD 28%, anxiety disorders 20%, sleep-wake disorders 13%, disruptive behavior disorders 12%."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "mutluer2022",
+   "topic": "Co-occurring conditions",
+   "level": "Research study",
+   "org": "Frontiers in Psychiatry, 2022 (PMC9186340)",
+   "title": "Population-Based Psychiatric Comorbidity in Children and Adolescents With Autism: meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9186340/",
+   "match": "comorbid|co-?occur|intellectual|adhd|anxiety|sleep|iq|ذهنی",
+   "points": [
+    "In population-based samples of children and teens: intellectual disability 22.9%, ADHD 26.2%, anxiety disorders 11.1%, sleep disorders 19.7%. Clinic samples give higher numbers."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "somatic2026",
+   "topic": "Co-occurring conditions",
+   "level": "Research study",
+   "org": "Narrative review, 2026 (PMC13512144)",
+   "title": "Somatic, Psychiatric and Neurodevelopmental Comorbidities in People with Autism",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13512144/",
+   "match": "stomach|constipat|gastro|gut|belly|diarrh|gi |دل ?درد|یبوست|معده",
+   "points": [
+    "Gastrointestinal symptoms are more common in autistic people; the largest meta-analysis estimated about 33%."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "epilepsyasd",
+   "topic": "Co-occurring conditions",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2024 (PMC11589854)",
+   "title": "Psychiatric Comorbidities in Persons With Epilepsy: systematic review and meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11589854/",
+   "match": "epilep|seizure|staring|eeg|تشنج|صرع",
+   "points": [
+    "Autism is far more common in people with epilepsy than in people without it (10.9% vs 1.0%), so the two conditions should be thought of together."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "crisisdx",
+   "topic": "Co-occurring conditions",
+   "level": "Research study",
+   "org": "Study of psychiatric crisis presentations, 2024 (PMC11046722)",
+   "title": "Discordance Between Psychiatric Diagnoses and Medication Use in Autism Presenting in Crisis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11046722/",
+   "match": "crisis|sudden|worse|aggress|self-?injur|medical cause|pain|پرخاش|ناگهان",
+   "points": [
+    "Among autistic people presenting in crisis, 75.4% of caregivers thought a medical condition could be contributing, so pain and illness should be checked when behavior suddenly worsens."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "aim2023",
+   "topic": "Therapies and evidence",
+   "level": "Research study",
+   "org": "BMJ, 2023 (Project AIM, Sandbank et al.)",
+   "title": "Autism intervention meta-analysis of early childhood studies: updated systematic review",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37963634/",
+   "match": "therap|intervention|best treatment|evidence|aba|ndbi|early|effective|درمان|ای ?بی ?ای|موثر",
+   "points": [
+    "Naturalistic developmental behavioral interventions improved core challenges, particularly social communication, and developmental interventions improved social communication with caregivers.",
+    "When studies at high risk of detection bias were left out, only one significant summary effect remained: naturalistic developmental behavioral interventions on measures of diagnostic characteristics of autism.",
+    "Adverse effects have been poorly monitored, so benefits can't be fully weighed against harms."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "aimdose",
+   "topic": "Therapies and evidence",
+   "level": "Research study",
+   "org": "Meta-analysis (Sandbank, Pustejovsky, Bottema-Beutel et al.)",
+   "title": "Determining Associations Between Intervention Amount and Outcomes for Young Autistic Children",
+   "url": "https://njms.rutgers.edu/autismcenter/rcrc/documents/2024/Relevant%20Articles/Determining%20Associations%20Between%20Intervention%20Amount%20and%20Outcomes%20for%20Young%20Autistic%20Children.pdf",
+   "match": "hours|intens|how much|40 hours|20 hours|per week|چند ساعت|ساعت",
+   "points": [
+    "Programs of 20 to 40 hours a week are often recommended, but meta-analyses have broadly failed to find that more hours give better outcomes.",
+    "Some autistic adults report that high-intensity programs in childhood were harmful to them."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "apa2026",
+   "topic": "Therapies and evidence",
+   "level": "Expert guidance",
+   "org": "American Psychological Association (2026)",
+   "title": "Strengthening the evidence for early childhood interventions for autism",
+   "url": "https://www.apa.org/topics/autism-spectrum-disorder/early-childhood-interventions",
+   "match": "therap|intervention|harm|evidence|aba|درمان",
+   "points": [
+    "Researchers are still working out which children benefit, which early interventions work best and whether some cause unintended harm."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ndbi",
+   "topic": "Therapies and evidence",
+   "level": "Research study",
+   "org": "Journal of Autism and Developmental Disorders, 2015 (Schreibman et al.)",
+   "title": "Naturalistic Developmental Behavioral Interventions: Empirically Validated Treatments for Autism",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25737021/",
+   "match": "ndbi|esdm|jasper|play|natural|therap|early start|بازی|درمان",
+   "points": [
+    "Naturalistic developmental behavioral interventions teach through everyday life and play; adult and child share the lead, and the reward is part of the activity itself."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ebp28",
+   "topic": "Therapies and evidence",
+   "level": "Research study",
+   "org": "Journal of Autism and Developmental Disorders, 2021 (Hume et al.)",
+   "title": "Evidence-Based Practices for Children, Youth, and Young Adults with Autism: Third Generation Review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8510990/",
+   "match": "evidence-?based|practice|what works|therap|school|teach|درمان|مدرسه",
+   "points": [
+    "A review of 972 articles found 28 focused practices with evidence of positive effects for autistic children and youth, including visual supports, video modeling, prompting and time delay."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ncaepsum",
+   "topic": "Therapies and evidence",
+   "level": "Research study",
+   "org": "National Clearinghouse on Autism Evidence and Practice, 2020",
+   "title": "Evidence-Based Practices for Children, Youth, and Young Adults with Autism: executive summary",
+   "url": "https://ncaep.fpg.unc.edu/wp-content/uploads/EBP-Executive-Summary_Accessible.pdf",
+   "match": "pecs|jasper|social stor|peers|sensory integration|music|aac|prt|داستان",
+   "points": [
+    "The 2020 review added augmentative and alternative communication, Ayres Sensory Integration, behavior momentum, direct instruction and music-mediated intervention to the evidence-based list.",
+    "Programs with enough evidence include PECS, PRT, JASPER, Project ImPACT, Stepping Stones Triple P, Social Stories and PEERS."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "nice170",
+   "topic": "Therapies and evidence",
+   "level": "Clinical guideline",
+   "org": "National Institute for Health and Care Excellence (NICE CG170)",
+   "title": "Autism spectrum disorder in under 19s: support and management",
+   "url": "https://www.nice.org.uk/guidance/cg170/chapter/recommendations",
+   "match": "cure|chelat|hyperbaric|secretin|diet|gluten|casein|medic|treat|رژیم|گلوتن|درمان|شفا",
+   "points": [
+    "Never use secretin, chelation or hyperbaric oxygen to manage autism in children and young people.",
+    "Do not use antipsychotics, antidepressants, anticonvulsants or exclusion diets (such as gluten- or casein-free) for the core features of autism.",
+    "Care should be coordinated by local specialist multidisciplinary teams, with good communication with the child and family."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "pact2016",
+   "topic": "Therapies and evidence",
+   "level": "Research study",
+   "org": "The Lancet, 2016 (Pickles et al.)",
+   "title": "Parent-mediated social communication therapy for young children with autism (PACT): long-term follow-up",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27793431/",
+   "match": "pact|parent-?mediated|parent.*(train|coach|therap)|long-?term|communicat|والد|ارتباط",
+   "points": [
+    "PACT coached parents of autistic children aged 2 to 4 in social communication, and years later the children who had it still showed somewhat fewer autism symptoms than those who had not."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "parentimpl",
+   "topic": "Therapies and evidence",
+   "level": "Research study",
+   "org": "Meta-analysis, 2022",
+   "title": "Effects of Parent-Implemented Interventions on Outcomes of Children with Autism",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35996037/",
+   "match": "parent|at home|coach|train|خونه|والد",
+   "points": [
+    "When parents are coached to support their autistic child at home, children tend to gain in social skills, communication and behavior; gains in daily living skills are smaller."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "parentplay",
+   "topic": "Therapies and evidence",
+   "level": "Research study",
+   "org": "Review Journal of Autism and Developmental Disorders (meta-analysis)",
+   "title": "Parent-Mediated Play-Based Interventions to Improve Social Communication of Preschool Autistic Children",
+   "url": "https://link.springer.com/article/10.1007/s40489-024-00463-0",
+   "match": "play|follow.*lead|connect|engage|preschool|بازی",
+   "points": [
+    "For preschool-age autistic children, playing with a parent who has learned to follow the child's lead helped them connect and communicate."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bearss",
+   "topic": "Behavior, meltdowns and routines",
+   "level": "Research study",
+   "org": "JAMA, 2015 (Bearss et al.)",
+   "title": "Effect of Parent Training vs Parent Education on Behavioral Problems in Children With Autism",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9078140/",
+   "match": "meltdown|tantrum|hit|bite|aggress|behavio|refus|scream|transition|عصبان|می‌زن|جیغ|لج",
+   "points": [
+    "In a 24-week trial with 180 children aged 3 to 7, 68.5% responded well when parents were trained in practical strategies, versus 39.6% with information alone; both groups improved.",
+    "The gain on parent-rated measures did not reach the study's own bar for a clinically important difference.",
+    "A useful first step is to notice what happens just before and just after a hard moment, and to change what comes before."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ptonline",
+   "topic": "Behavior, meltdowns and routines",
+   "level": "Research study",
+   "org": "Randomized controlled trial (PMC12864344)",
+   "title": "Parent Training for Disruptive Behaviors in Referred Children with Autism: randomized trial",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12864344/",
+   "match": "meltdown|aggress|behavio|refus|parent train|online|رفتار",
+   "points": [
+    "In a trial with 97 autistic children aged 4 to 13, face-to-face parent training gave improvements in disruptive behavior that lasted 6 months."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "visual",
+   "topic": "Behavior, meltdowns and routines",
+   "level": "Expert guidance",
+   "org": "AFIRM, University of North Carolina",
+   "title": "Visual Supports",
+   "url": "https://afirm.fpg.unc.edu/wp-content/uploads/Visual-Supports-Brief-Packet-Sam-AFIRM-Team-Updated-2024.pdf",
+   "match": "visual|schedule|routine|transition|change|first.then|picture|برنامه|تصویر|تغییر",
+   "points": [
+    "Visual supports, such as picture schedules, are an evidence-based practice from infancy to age 22, backed by 104 single-case and 2 group studies."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "wandertips",
+   "topic": "Safety",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Keep Autistic Children Safe from Wandering",
+   "url": "https://www.healthychildren.org/English/health-issues/conditions/Autism/Pages/Autism-Wandering-Tips-AAP.aspx",
+   "match": "wander|elop|run(s|ning)? (away|off)|bolt|pool|water|swim|escape|فرار|گم|استخر|آب",
+   "points": [
+    "Almost half of 1,218 autistic children in one study had wandered off from a safe place at least once after age 4.",
+    "Teach water and swimming safety, and surround a home pool with a fence that keeps the child from reaching it from the house.",
+    "Good sleep management may make wandering at night less likely."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "wander2012",
+   "topic": "Safety",
+   "level": "Research study",
+   "org": "Pediatrics, 2012 (Anderson et al.)",
+   "title": "Occurrence and Family Impact of Elopement in Children With Autism",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4524545/",
+   "match": "wander|elop|run(s|ning)? (away|off)|bolt|escape|فرار|گم",
+   "points": [
+    "49% of families reported an attempt to elope after age 4; 26% of children were missing long enough to cause concern.",
+    "Among those who went missing, 65% were in danger from traffic and 24% from drowning."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "drown",
+   "topic": "Safety",
+   "level": "Research study",
+   "org": "Injury Epidemiology, 2017 (PMC5721095)",
+   "title": "Characteristics of unintentional drowning deaths in children with autism",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5721095/",
+   "match": "drown|pool|water|swim|wander|lake|غرق|استخر|آب",
+   "points": [
+    "In the drowning deaths studied, wandering led to 73.9% of incidents, usually in water near home and in the afternoon."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cdcwander",
+   "topic": "Safety",
+   "level": "Expert guidance",
+   "org": "Centers for Disease Control and Prevention",
+   "title": "Wandering (Elopement)",
+   "url": "https://www.cdc.gov/child-development/disability-safety/wandering.html",
+   "match": "wander|elop|school|store|run(s|ning)? (away|off)|فرار",
+   "points": [
+    "Children wander most often from home or another home, stores, and classrooms or schools, so the school needs a safety plan too."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "aacspeech",
+   "topic": "Communication and speech",
+   "level": "Research study",
+   "org": "American Journal of Speech-Language Pathology (Schlosser & Wendt)",
+   "title": "Effects of AAC Intervention on Speech Production in Children With Autism: systematic review",
+   "url": "https://pubs.asha.org/doi/10.1044/1058-0360(2008/021)",
+   "match": "aac|device|tablet.*talk|picture|speech|talk|nonverbal|non-?speaking|pecs|sign|حرف|گفتار",
+   "points": [
+    "Augmentative and alternative communication does not hold back speech; most studies reported some gain in speech, though modest."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "minverbal",
+   "topic": "Communication and speech",
+   "level": "Research study",
+   "org": "Systematic review, 2026 (PMC13414371)",
+   "title": "Interventions to Promote Communication in Minimally Verbal Autistic Children",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13414371/",
+   "match": "nonverbal|non-?speaking|minimally verbal|not talking|doesn'?t (talk|speak)|device|aac|حرف نمی",
+   "points": [
+    "When speech-generating devices were introduced from the start rather than later, children gained more spontaneous spoken language and social initiations."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "aacganz",
+   "topic": "Communication and speech",
+   "level": "Research study",
+   "org": "American Journal on Intellectual and Developmental Disabilities, 2014 (Ganz et al.)",
+   "title": "Interaction of Participant Characteristics and Type of AAC With Individuals With ASD: meta-analysis",
+   "url": "https://apps.asha.org/EvidenceMaps/Articles/ArticleSummary/6d971d8e-b37c-47fe-9fd5-55d911c99514",
+   "match": "pecs|device|aac|picture exchange|preschool",
+   "points": [
+    "For preschool-aged children, both the Picture Exchange Communication System and speech-generating devices were effective, and aided AAC is unlikely to hold back speech."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ashafc",
+   "topic": "Communication and speech",
+   "level": "Clinical guideline",
+   "org": "American Speech-Language-Hearing Association",
+   "title": "Facilitated Communication (position statement)",
+   "url": "https://www.asha.org/policy/PS2018-00352/",
+   "match": "facilitated|spelling|rpm|letterboard|spell",
+   "points": [
+    "Facilitated communication is a discredited technique that should not be used, and there is extensive evidence of harm."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "asharpm",
+   "topic": "Communication and speech",
+   "level": "Expert guidance",
+   "org": "American Speech-Language-Hearing Association",
+   "title": "A Number of Organizations Caution Against Use of FC and RPM",
+   "url": "https://www.asha.org/slp/cautions-against-use-of-fc-and-rpm-widely-shared/",
+   "match": "rpm|rapid prompt|spelling|letterboard|facilitated",
+   "points": [
+    "The Rapid Prompting Method is not recommended because of prompt dependency and a lack of scientific validity."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "everyoneaac",
+   "topic": "Communication and speech",
+   "level": "Research study",
+   "org": "Perspectives of the ASHA Special Interest Groups, 2021",
+   "title": "'Everyone Deserves AAC': speaking autistic adults who use AAC",
+   "url": "https://pubs.asha.org/doi/10.1044/2021_PERSP-20-00220",
+   "match": "minimally verbal|nonverbal|speaking|aac|adult|حرف",
+   "points": [
+    "An estimated 25 to 35 percent of autistic children may stay minimally verbal even after early intervention, and some autistic people who do speak also find AAC useful."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "woodcbt",
+   "topic": "Anxiety and mental health",
+   "level": "Research study",
+   "org": "JAMA Psychiatry, 2020 (Wood et al.)",
+   "title": "Cognitive Behavioral Treatments for Anxiety in Children With Autism: randomized trial",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6902190/",
+   "match": "anxi|worr|fear|cbt|phobi|اضطراب|نگران|ترس",
+   "points": [
+    "In 167 autistic children with interfering anxiety, CBT adapted for autism lowered anxiety more than standard CBT and usual care; both kinds of CBT beat usual care."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cbtmeta",
+   "topic": "Anxiety and mental health",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2021 (PMC8487131)",
+   "title": "Cognitive behavioural therapy for anxiety in young people on the autism spectrum: meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8487131/",
+   "match": "anxi|cbt|therap|اضطراب",
+   "points": [
+    "CBT reduced anxiety with a large effect on clinician ratings (g = 0.88) and a smaller one on parent ratings (g = 0.40)."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "teenmood",
+   "topic": "Anxiety and mental health",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Autism and Mental Health: How to Support Your Teen",
+   "url": "https://www.healthychildren.org/English/health-issues/conditions/Autism/Pages/autism-and-mental-health-how-to-support-your-teen.aspx",
+   "match": "teen|depress|sad|withdraw|mood|نوجوان|افسرد|غمگین",
+   "points": [
+    "Watch for eating or sleeping more or less than usual, more time alone, or losing interest in favorite activities; some teens become more emotional when anxious or depressed."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "suicidality",
+   "topic": "Anxiety and mental health",
+   "level": "Research study",
+   "org": "Molecular Autism, 2018 (Cassidy et al.)",
+   "title": "Risk markers for suicidality in autistic adults",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6069847/",
+   "match": "suicid|self-?harm|risk|camouflag|mask|خودکشی",
+   "points": [
+    "72% of autistic adults surveyed scored above the clinical cut-off for suicide risk, versus 33% of other adults.",
+    "Hiding autistic traits, self-injury and unmet support needs each predicted higher risk."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "maskmh",
+   "topic": "Anxiety and mental health",
+   "level": "Research study",
+   "org": "Scoping review, 2026 (PMC13270291)",
+   "title": "The relationship between autistic camouflaging and mental health",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13270291/",
+   "match": "mask|camouflag|burnout|exhaust|hold.*together|after school|پنهان|نقاب|خسته",
+   "points": [
+    "Across 48 studies, more camouflaging went with poorer mental health, most of all when the person was trying to fit in."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "girlsbias",
+   "topic": "Girls, masking and late diagnosis",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2024 (PMC11965184)",
+   "title": "Is There a Bias Towards Males in the Diagnosis of Autism?",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11965184/",
+   "match": "girl|daughter|female|woman|women|late diagnos|missed|دختر|زن",
+   "points": [
+    "Females are more likely to be missed or misdiagnosed; on standard measures males showed more social difficulties, while females showed more cognitive and behavioral ones."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "womendx",
+   "topic": "Girls, masking and late diagnosis",
+   "level": "Research study",
+   "org": "Narrative review, 2025 (PMC12467426)",
+   "title": "Diagnostic challenges of autism in women without intellectual or language impairments",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12467426/",
+   "match": "girl|daughter|female|woman|mask|late|دختر",
+   "points": [
+    "Girls and women often show subtler social differences, interests that fit in with those of peers and more camouflaging, which makes standard screening tools less sensitive."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bpdmis",
+   "topic": "Girls, masking and late diagnosis",
+   "level": "Research study",
+   "org": "Conceptual analysis, 2024 (PMC11861065)",
+   "title": "Borderline Personality as a Factor in Late, Missed, and Mis-Diagnosis in Autistic Girls and Women",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11861065/",
+   "match": "misdiagnos|borderline|bpd|girl|woman|late",
+   "points": [
+    "Autistic girls and women may be at risk of being misdiagnosed with borderline personality disorder."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cochraneaap",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Cochrane Review, 2025 (Meza et al.)",
+   "title": "Atypical antipsychotics for autism spectrum disorder: a network meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12093454/",
+   "match": "medic|risperidone|aripiprazole|abilify|risperdal|antipsychotic|irritab|lurasidone|دارو|ریسپریدون",
+   "points": [
+    "Risperidone and aripiprazole may reduce irritability in autistic children over a short period; lurasidone probably makes little or no difference.",
+    "Effects on aggression, weight gain and movement side effects remain very uncertain."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "fung2016",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Pediatrics, 2016 (Fung et al.)",
+   "title": "Pharmacologic Treatment of Severe Irritability and Problem Behaviors in Autism: meta-analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26908468/",
+   "match": "medic|risperidone|aripiprazole|irritab|aggress|دارو",
+   "points": [
+    "Across 46 randomized trials, risperidone and aripiprazole had the strongest evidence for severe irritability; sedation, movement side effects and weight gain need weighing."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "aripcochrane",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Cochrane Review, 2016 (Hirsch & Pringsheim)",
+   "title": "Aripiprazole for autism spectrum disorders",
+   "url": "https://cochranelibrary.com/cdsr/doi/10.1002/14651858.CD009043.pub3/full?cookiesEnabled=",
+   "match": "aripiprazole|abilify|side effect|weight|دارو",
+   "points": [
+    "Children taking aripiprazole showed less irritability and hyperactivity in the short term, but gained on average 1.13 kg more than with placebo and were more often sedated."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "med2026",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Review, 2026 (PMC13217184)",
+   "title": "Medical treatment of autism in children: current evidence, controversies and clinical challenges",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13217184/",
+   "match": "medic|risperidone|drug|weight|metabolic|monitor|دارو",
+   "points": [
+    "Atypical antipsychotics are the only medicines with robust evidence for severe irritability, and risperidone carries a greater metabolic burden than aripiprazole."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "leucaap",
+   "topic": "Medicines (for the doctor)",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics (interim guidance)",
+   "title": "Use of Leucovorin in Autistic Pediatric Patients",
+   "url": "https://www.aap.org/en/patient-care/autism/use-of-leucovorin-in-autistic-pediatric-patients/",
+   "match": "leucovorin|folinic|folate|لوکوورین|فولینیک",
+   "points": [
+    "The AAP does not recommend routine use of leucovorin (folinic acid) for autistic children.",
+    "Small early studies suggest possible benefit in carefully selected cases, especially documented cerebral folate deficiency; larger controlled trials are needed."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "leucacmt",
+   "topic": "Medicines (for the doctor)",
+   "level": "Clinical guideline",
+   "org": "American College of Medical Toxicology (July 2026)",
+   "title": "Position Statement: Use of Leucovorin for Autism Spectrum Disorder",
+   "url": "https://www.acmt.net/wp-content/uploads/2026/07/Leucovorin-Position-Statement.pdf",
+   "match": "leucovorin|folinic|folate|shortage|لوکوورین",
+   "points": [
+    "Data supporting leucovorin for autism in general are limited, and wide use could cause shortages for patients who depend on it.",
+    "No causal link between autism and vaccines or acetaminophen in pregnancy has been established."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "aansleep",
+   "topic": "Sleep",
+   "level": "Clinical guideline",
+   "org": "American Academy of Neurology, 2020",
+   "title": "Treatment for Insomnia and Disrupted Sleep Behavior in Children and Adolescents with Autism",
+   "url": "https://www.aan.com/Guidelines/home/GetGuidelineContent/997",
+   "match": "sleep|insomnia|melatonin|night|bedtime|wak|خواب|شب|ملاتونین",
+   "points": [
+    "First check for medicines and co-occurring conditions that could be disturbing sleep.",
+    "Behavioral strategies come first, alone or together with other treatment.",
+    "Clinicians should offer melatonin only if behavioral strategies haven't helped and those other causes have been addressed; dosing is in the guideline and belongs to the child's doctor."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "aanrelease",
+   "topic": "Sleep",
+   "level": "Expert guidance",
+   "org": "American Academy of Neurology",
+   "title": "Sleep Problems in Children, Teens with Autism Are Focus of New AAN Guideline",
+   "url": "https://www.aan.com/PressRoom/Home/PressRelease/3770",
+   "match": "sleep|bedtime|night|routine|خواب|شب",
+   "points": [
+    "Helpful behavioral steps include a consistent routine with regular bed and wake times, and choosing a bedtime close to when the child usually gets sleepy."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "foodguide",
+   "topic": "Eating and tummy problems",
+   "level": "Research study",
+   "org": "Clinical review, 2023 (PMC10048794)",
+   "title": "Food Selectivity in Children with Autism: Guidelines for Assessment and Clinical Interventions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10048794/",
+   "match": "eat|food|picky|feeding|arfid|diet|nutrition|غذا|بدغذا|تغذیه",
+   "points": [
+    "A meta-analysis found autistic children took in less protein, calcium, vitamin D, B12 and several other nutrients than other children, so a very narrow diet deserves a nutrition check."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "foodsens",
+   "topic": "Eating and tummy problems",
+   "level": "Research study",
+   "org": "Systematic review, 2022 (PMC9545673)",
+   "title": "Sensory processing and eating behaviours in autism: a systematic review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9545673/",
+   "match": "eat|food|picky|texture|smell|sensory|غذا|بافت|بو",
+   "points": [
+    "Food selectivity in autism goes together with differences in sensory processing, so refusing a food is often about how it feels, smells or looks."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "feed2026",
+   "topic": "Eating and tummy problems",
+   "level": "Research study",
+   "org": "Systematic review, 2026 (PMC13522876)",
+   "title": "Feeding Behaviours in Families With Children or Young People With Autism",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13522876/",
+   "match": "eat|food|picky|refus|feeding|غذا",
+   "points": [
+    "Across 88 studies, food selectivity, refusal and sensory feeding challenges were the most consistent difficulties, linked with nutritional deficiencies and parental stress."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "toilet",
+   "topic": "Daily skills",
+   "level": "Research study",
+   "org": "Review, 2024 (PMC10774556)",
+   "title": "Behavioral Interventions for Autism: A Brief Review and Guidelines",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774556/",
+   "match": "toilet|potty|bathroom|diaper|wet|dress|brush|دستشویی|پوشک|جیش",
+   "points": [
+    "A review of 28 studies found that structured toilet training programs using small steps, gradually fading help can work for autistic children."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "lancetcom",
+   "topic": "Growing up and outcomes",
+   "level": "Research study",
+   "org": "The Lancet Commission, 2021 (summary, PMC10388786)",
+   "title": "The future of care and clinical research in autism",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10388786/",
+   "match": "profound|future|severe|level 3|need.*care|personal|آینده|شدید",
+   "points": [
+    "The Commission calls for personalized, stepped, evidence-based assessment and support that is affordable to all, and for more appreciation of neurodiversity.",
+    "In three cohorts, between 18% and 48% of autistic people met criteria for 'profound autism', meaning a need for round-the-clock care."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "profcritic",
+   "topic": "Growing up and outcomes",
+   "level": "Expert guidance",
+   "org": "Public Health Reports, 2023 (Kripke-Ludwig)",
+   "title": "'Profound Autism' Label Does Not Predict Strengths or Help Plan Supports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10576471/",
+   "match": "profound|severe|label|level|functioning|شدید|برچسب",
+   "points": [
+    "The term 'profound autism' is debated: critics say it doesn't predict a person's strengths or help plan support."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "adultout",
+   "topic": "Growing up and outcomes",
+   "level": "Research study",
+   "org": "Review, 2024 (PMC10914322)",
+   "title": "The autism constellation and neurodiversity: long-term and adult outcomes",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10914322/",
+   "match": "adult|future|outcome|independent|job|prognos|grow up|آینده|بزرگ|مستقل|شغل",
+   "points": [
+    "Earlier diagnosis and intervention, milder early signs and a quicker response to intervention go with better adult outcomes.",
+    "In older cohorts many autistic adults stayed dependent on others, which shows how much adult support matters."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "anderson2014",
+   "topic": "Growing up and outcomes",
+   "level": "Research study",
+   "org": "Journal of Child Psychology and Psychiatry, 2014 (Anderson, Liang & Lord)",
+   "title": "Predicting Young Adult Outcome among More and Less Cognitively Able Individuals with Autism",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5819743/",
+   "match": "outcome|outgrow|lose the diagnosis|iq|future|predict|آینده|خوب می",
+   "points": [
+    "By age 19, 9% of young people followed from age 2 no longer had a diagnosis; for those with average or higher intelligence, adult outcome was hard to predict early."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "parentstress",
+   "topic": "Family and siblings",
+   "level": "Research study",
+   "org": "Translational Pediatrics, 2019 (PMC6776235)",
+   "title": "The effects of early autism intervention on parents and family adaptive functioning",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6776235/",
+   "match": "stress|exhaust|tired|parent|burn|cope|خسته|استرس|والد",
+   "points": [
+    "Parents of autistic children consistently report more parenting stress than other parents, including parents of children with other disabilities."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "mindparents",
+   "topic": "Family and siblings",
+   "level": "Research study",
+   "org": "Autism, 2023 (PMC10853488)",
+   "title": "Mindfulness-Based Stress Reduction and Psychoeducational Support for parents of autistic preschoolers",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853488",
+   "match": "stress|exhaust|mindful|support group|cope|burn|خسته|استرس",
+   "points": [
+    "Both mindfulness training and education with support lowered parents' stress; mindfulness lowered it more, and the difference was clearest a year later."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "parentnma",
+   "topic": "Family and siblings",
+   "level": "Research study",
+   "org": "Network meta-analysis of 69 studies, 2024",
+   "title": "Interventions to promote the mental health of parents of children with autism",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39489145/",
+   "match": "stress|depress|anxi|parent.*(help|support)|therapy for me|خسته|والد",
+   "points": [
+    "Mindfulness-based programs worked best for parenting stress, and cognitive behavioral therapy for parents' own anxiety and depression."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "sibplay",
+   "topic": "Family and siblings",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Siblings as Playmates",
+   "url": "https://www.healthychildren.org/English/family-life/power-of-play/Pages/helping-siblings-play-together-peacefully.aspx",
+   "match": "sibling|brother|sister|play together|خواهر|برادر",
+   "points": [
+    "Autistic children may need extra help playing with another child. Prompt siblings to play as a team, and agree ahead of time where each can rest when play gets heated."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_unique",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Barry M. Prizant with Tom Fields-Meyer",
+   "title": "Uniquely Human: A Different Way of Seeing Autism",
+   "url": "https://www.readbrightly.com/inspiring-books-on-autism-for-kids-tweens-and-teens/",
+   "match": "book|read|stim|flap|repetit|behavio|understand|respect|کتاب|تکرار|درک",
+   "points": [
+    "Autism is a different way of being human, not only a list of deficits: behaviors such as repeating words or movements often have a purpose, so ask 'why?' before trying to stop them."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_neuro",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Steve Silberman",
+   "title": "NeuroTribes: The Legacy of Autism and the Future of Neurodiversity",
+   "url": "https://fivebooks.com/best-books/autism-books-steve-silberman/",
+   "match": "book|history|neurodivers|kanner|asperger|کتاب|تاریخ",
+   "points": [
+    "A social history of autism showing how old ideas shaped who was diagnosed, and why many autistic people see autism as part of human diversity."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_early",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Sally J. Rogers, Geraldine Dawson & Laurie A. Vismara",
+   "title": "An Early Start for Your Child with Autism",
+   "url": "https://www.choosingtherapy.com/?p=5610",
+   "match": "book|at home|toddler|everyday|early start|esdm|play|بازی|کتاب|خونه",
+   "points": [
+    "Written by the developers of the Early Start Denver Model for parents of young children: use play, meals, bath time and other everyday activities to help the child connect, communicate and learn."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_words",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Fern Sussman (The Hanen Centre)",
+   "title": "More Than Words / TalkAbility",
+   "url": "https://www.autismparentingmagazine.com/?p=67458",
+   "match": "book|talk|speech|communicat|conversation|words|حرف|ارتباط|کتاب",
+   "points": [
+    "Guides for parents on building communication in everyday situations by observing the child and joining what already interests them."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_ten",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Ellen Notbohm",
+   "title": "Ten Things Every Child with Autism Wishes You Knew",
+   "url": "https://www.choosingtherapy.com/?p=5610#ten-things",
+   "match": "book|explain|relative|family|teacher|understand|sensory|فامیل|معلم|کتاب",
+   "points": [
+    "Explains autism from the child's side, which helps relatives and teachers listen before they correct."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_brain",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Temple Grandin & Richard Panek",
+   "title": "The Autistic Brain: Thinking Across the Spectrum",
+   "url": "https://fivebooks.com/book/the-autistic-brain-thinking-across-the-spectrum",
+   "match": "book|strength|talent|brain|interest|job|استعداد|مغز|کتاب",
+   "points": [
+    "Written by an autistic scientist: look for how a person thinks and what they are good at, and build on those strengths."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_adult",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Susan Senator",
+   "title": "Autism Adulthood: Strategies and Insights for a Fulfilling Life",
+   "url": "https://fivebooks.com/category/psychology/autism-books/",
+   "match": "book|adult|future|transition|job|housing|آینده|بزرگسال|کتاب",
+   "points": [
+    "For families planning adult life with an autistic son or daughter, including living, working and support."
+   ],
+   "checked_on": "2026-12-30"
+  }
+ ]
+}

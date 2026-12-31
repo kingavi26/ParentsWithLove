@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Autism chatbot (private)</title>
+  <link rel="stylesheet" href="/lab/autism/mind.css?v=1">
+  <link rel="stylesheet" href="/lab/autism/autism.css?v=1">
+</head>
+<body>
+  <main class="mind-wrap au-wrap">
+    <header>
+      <div class="mind-badge">Private · admin login only · not reviewed by a doctor yet</div>
+      <h1>Autism chatbot</h1>
+      <p class="mind-sub">Questions about autism only, answered from <span id="au-count">checked</span> sources. Conversations are not saved. Please don't type a child's name.</p>
+    </header>
+    <nav class="mind-tabs au-tabs">
+      <button type="button" class="mind-tab is-on" data-view="chat">Chat</button>
+      <button type="button" class="mind-tab" data-view="questions">Test questions</button>
+      <button type="button" class="mind-tab" data-view="sources">Sources and books</button>
+      <button type="button" class="mind-tab" data-view="reviews">Doctor's reviews</button>
+    </nav>
+    <section id="v-chat">
+      <fieldset class="au-mode">
+        <legend>Answer for</legend>
+        <label><input type="radio" name="mode" value="parent" checked> A parent <span class="mind-point">plain words, what to do</span></label>
+        <label><input type="radio" name="mode" value="doctor"> A doctor <span class="mind-point">clinical detail and evidence</span></label>
+      </fieldset>
+      <div id="au-log" class="mind-log" aria-live="polite"></div>
+      <form id="au-form" class="mind-form">
+        <textarea id="au-input" rows="3" dir="auto" aria-label="Your question about autism" placeholder="Ask anything about autism…" required></textarea>
+        <div class="mind-row">
+          <button type="button" id="au-clear" class="mind-ghost">New conversation</button>
+          <button type="submit" id="au-send">Ask</button>
+        </div>
+      </form>
+    </section>
+    <section id="v-questions" hidden>
+      <p class="mind-sub">Tap a question to ask it. Each one is marked for a parent or a doctor.</p>
+      <div id="au-questions"></div>
+    </section>
+    <section id="v-sources" hidden>
+      <p class="mind-sub">Everything the chatbot reads before it answers, with the short key points taken from each.</p>
+      <input id="au-search" class="lp-search" type="search" aria-label="Search the sources" placeholder="Search the sources…">
+      <div id="au-sources"></div>
+    </section>
+    <section id="v-reviews" hidden>
+      <p class="mind-sub">Answers a doctor marked correct or in need of a change.</p>
+      <p><a class="au-link" href="/api/lab/autism-reviews?format=csv">Download as a spreadsheet file (CSV)</a></p>
+      <div id="au-reviews"></div>
+    </section>
+    <p class="mind-foot">AI-generated information, not a diagnosis or medical advice, and not a replacement for the child's own doctor. In an emergency call 911. In the US, for suicidal thoughts, call or text 988 any time.</p>
+  </main>
+  <script src="/lab/autism/autism.js?v=1"></script>
+</body>
+</html>
