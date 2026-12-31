@@ -351,6 +351,16 @@ const STUDY_RULES = [
   [/\broutines?\b|mornings? (are|is) (chaos|chaotic|a battle|hard|stressful)|getting (out the door|ready for school)/i, ["rcnroutines"]],
   [/\b(behaviou?r (problems?|issues)|misbehav\w*|disobe\w*|defian\w*|won'?t obey)\b|parenting (program|programme|class|course|group)s?\b/i, ["cochraneparenting"]],
   [/\b(baby|babies|infant|toddler)\b[^.?!]{0,50}\b(talk\w*|language|words|babbl\w*)\b|talk(ing)? (to|with) (my|our) (baby|infant)/i, ["harvardserve"]],
+  // More organizations (Shahrokh, 30 Dec 2026), for the topics that only had
+  // AAP pages: screens, social media, phones, potty training, sharing,
+  // child care drop-off, pocket money.
+  [/screen ?time|how much (tv|television|screens?)\b|\b(tv|tablet|ipad|videos?|cartoons?|screens?)\b[^.?!]{0,40}\b(baby|babies|toddler|infant|\d{1,2}[- ]?month|[1-4][- ]?(year|yr)s?[- ]?old|preschool\w*)|\b(baby|babies|toddler|infant|\d{1,2}[- ]?month|[1-4][- ]?(year|yr)s?[- ]?old|preschool\w*)\b[^.?!]{0,40}\b(tv|tablet|ipad|videos?|cartoons?|screens?)\b/i, ["whoscreen"]],
+  [/social media|instagram|tiktok|snapchat|\bscroll\w*|influencer|youtuber/i, ["sgsocialmedia"]],
+  [/\b(cell ?phones?|mobile phones?|smart ?phones?)\b|\b(own|first|a|her|his) phone\b|ready for a phone|put down (their|his|her) phones?|(reliant|dependent|hooked) on (their|his|her) phones?/i, ["rcnphones"]],
+  [/\bpott(y|ies)\b|toilet[- ]?train\w*/i, ["nhspotty"]],
+  [/\bshar(e|es|ing)\b(?! (a|the|his|her|their) (room|bed|bedroom))|tak(e|es|ing) turns/i, ["rcnsharing"]],
+  [/\b(daycare|day care|child ?care|nursery|preschool|kindergarten)\b[^.?!]{0,60}\b(drop[- ]?off|cr(y|ies|ying)|cling\w*|goodbye|leav\w*|misses me)|drop[- ]?offs?\b/i, ["rcnchildcare"]],
+  [/\ballowance\b|pocket money/i, ["rcnpocket"]],
 ];
 
 // Which registry entries a piece of text is about (used both to pick and
@@ -366,6 +376,10 @@ function idsForText(text) {
   // tantrum question: show only the page that is about it.
   if (HEAD_INJURY.test(text)) return ["concussion"].filter(entry);
   if (PARENT_LOW.test(text)) return ["postpartum"].filter(entry);
+  // The WHO screen guideline is for children under 5 only.
+  if (ids.includes("whoscreen") && /\bteen\w*|\btween\w*|adolescen\w*|\b([5-9]|1[0-9])[- ]?(year|yr)s?[- ]?old|\b([5-9]|1[0-9])-year|\bgrade\b|school[- ]?age|elementary|middle school|high school/i.test(text)) {
+    ids.splice(ids.indexOf("whoscreen"), 1);
+  }
   // Adults shouting at each other isn't a child's tantrum.
   if (PARENTS_FIGHT.test(text)) {
     for (const k of ["gottman", "emotioncoachtrial", "naming", "tantrum"]) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
@@ -477,7 +491,7 @@ function selectForQuestion(hints, question, childAge) {
 // another organization fits the question, it goes first in place of the last
 // AAP parent page among the top ones; studies and guidelines are never pushed
 // out, and if no AAP parent page is there the list stays as it is.
-const OTHER_ORG = new Set(["rcnsiblings", "nhstantrums", "cdctimeout", "cdcdirections", "rcnlies", "cmilies", "rcnteenrespect", "unicefteen", "apadivorce", "cmigrief", "understoodhw", "rcnchores", "rcnroutines", "cochraneparenting", "harvardserve"]);
+const OTHER_ORG = new Set(["whoscreen", "sgsocialmedia", "rcnphones", "nhspotty", "rcnsharing", "rcnchildcare", "rcnpocket", "rcnsiblings", "nhstantrums", "cdctimeout", "cdcdirections", "rcnlies", "cmilies", "rcnteenrespect", "unicefteen", "apadivorce", "cmigrief", "understoodhw", "rcnchores", "rcnroutines", "cochraneparenting", "harvardserve"]);
 function varyOrganizations(ids) {
   const other = ids.find((id) => OTHER_ORG.has(id));
   if (!other) return ids.slice(0, MAX_STUDIES);
