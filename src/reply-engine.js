@@ -34,7 +34,9 @@ const MAX_REGENERATIONS = 1;
 // and a support check afterwards keeps only sources whose points the answer
 // actually agrees with. Off unless EVIDENCE_GROUNDING=on, so it can be
 // compared with the current answers before it goes live.
-let EVIDENCE_GROUNDING = /^(on|1|true|yes)$/i.test(process.env.EVIDENCE_GROUNDING || "");
+// On for everyone since 30 Dec 2026 (Shahrokh: "everything according to the sources").
+// Set EVIDENCE_GROUNDING=off in Render to switch it off.
+let EVIDENCE_GROUNDING = !/^(off|0|false|no)$/i.test(process.env.EVIDENCE_GROUNDING || "");
 function __setGroundingForTests(on) { EVIDENCE_GROUNDING = Boolean(on); }
 const SUPPORT_MODEL = process.env.SUPPORT_MODEL || VALIDATOR_MODEL;
 

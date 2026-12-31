@@ -12,9 +12,14 @@
     <div class="mind-badge">Private preview · only you (admin login) · parents still see the current answers</div>
     <h1>Question library: answers from sources</h1>
     <p class="mind-sub">For each question, the current answer is on the left. Press "Answer from sources" to have the chatbot read the checked sources first and write the answer, shown on the right with the sources it agrees with. Nothing is saved or changed for parents.</p>
+    <div class="mind-setup">
+      <strong>Rewrite the whole library from the sources</strong>
+      <div>Press the button and the site's AI rewrites every library answer from the checked sources and publishes it to parents. Questions with no checked source, or that now go to the doctor, keep their old answer. It takes about 15 to 30 minutes; you can close this page.</div>
+      <div class="mind-row"><span id="lp-status" class="mind-point"></span><button type="button" id="lp-rewrite" class="mind-chip">Rewrite all and publish</button></div>
+    </div>
     <input id="lp-search" class="lp-search" type="search" placeholder="Search questions…">
     <div id="lp-list"></div>
   </main>
-  <script src="/lab/library/library-preview.js?v=lp1"></script>
+  <script src="/lab/library/library-preview.js?v=lp2"></script>
 </body>
 </html>

@@ -866,12 +866,15 @@
         box.appendChild(body);
         // Per-answer references (scripts/assign-library-refs.js): only ones
         // about what this question asks, never the whole topic's list.
-        var refs = (o.refs || TOPIC_REFS[o.topic] || []).filter(function (k) { return REFS[k]; });
+        // Answers rewritten from the sources carry their own source list.
+        var own = Array.isArray(o.refList) ? o.refList.filter(function (r) { return r && /^https:\/\//.test(r[1]); }) : [];
+        var refs = own.length ? own.map(function (r, i) { return "__own" + i; }) : (o.refs || TOPIC_REFS[o.topic] || []).filter(function (k) { return REFS[k]; });
+        own.forEach(function (r, i) { REFS["__own" + i] = r; });
         if (refs.length) {
           var h = document.createElement("p");
           h.className = "library-src";
           var b = document.createElement("strong");
-          b.textContent = "Research and expert guidance behind answers on this topic";
+          b.textContent = own.length ? "This answer is based on these sources" : "Research and expert guidance behind answers on this topic";
           h.appendChild(b);
           var ul = document.createElement("ul");
           ul.className = "library-src";

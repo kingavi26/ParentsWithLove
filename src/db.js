@@ -150,6 +150,16 @@ function initDb() {
     -- One goal per family for the Tools screen's goal tracker (src/tools.js),
     -- with a JSON log of the last 30 daily check-ins: [{day, rating, note}].
     -- References users, so account deletion (src/routes/account.js) clears it.
+    -- Library answers rewritten from the checked sources (Shahrokh, 30 Dec
+    -- 2026). One row per library question id; the public library shows this
+    -- answer instead of the written-in-advance one. No user data.
+    CREATE TABLE IF NOT EXISTS library_grounded (
+      id TEXT PRIMARY KEY,
+      answer TEXT NOT NULL,
+      studies TEXT NOT NULL DEFAULT '[]',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
     CREATE TABLE IF NOT EXISTS family_goals (
       user_id INTEGER PRIMARY KEY REFERENCES users(id),
       goal_text TEXT NOT NULL,
