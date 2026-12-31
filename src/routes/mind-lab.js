@@ -8,6 +8,7 @@ const { requireAdminAuth, hasValidAdminSession, isAdminAvailable } = require("..
 const { rateLimit } = require("../rate-limit");
 const { getMindReply } = require("../mind-chat");
 const practice = require("../mind-practice");
+const { getReply: getParentReply, isDemoMode: isParentDemo } = require("../reply-engine");
 const voice = require("../voice");
 const rawAudio = express.raw({ type: () => true, limit: "4mb" });
 const VOICE_LANGS = ["en", "fa", "es", "ar", "fr", "pt", "zh", "hi", "ru", "tr"];
@@ -15,6 +16,7 @@ const VOICE_LANGS = ["en", "fa", "es", "ar", "fr", "pt", "zh", "hi", "ru", "tr"]
 const router = express.Router();
 const LAB_DIR = path.join(__dirname, "..", "..", "lab");
 const FILES = { "": "mind.html", "mind.js": "mind.js", "mind.css": "mind.css", "mind-library.json": "mind-library.json" };
+const LIB_FILES = { "": "library-preview.html", "library-preview.js": "library-preview.js" };
 
 const mindLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -90,6 +92,34 @@ router.post("/api/lab/mind-voice/speak", requireAdminAuth, mindLimiter, async (r
   } catch (err) {
     console.error("mind-voice speak failed:", err.message);
     res.status(502).json({ error: "Couldn't read that aloud." });
+  }
+});
+
+// Admin-only preview (Shahrokh, 30 Dec 2026): each parenting library
+// question with its current answer beside an answer written from the
+// checked sources (grounding on), so he and doctors can compare before any
+// library answer changes. Nothing is saved.
+router.get(["/lab/library", "/lab/library/:file"], (req, res) => {
+  const file = LIB_FILES[req.params.file || ""];
+  if (!isAdminAvailable || !file) return res.status(404).end();
+  if (!hasValidAdminSession(req)) return req.params.file ? res.status(401).end() : res.redirect("/admin.html");
+  res.set("X-Robots-Tag", "noindex, nofollow");
+  res.set("Cache-Control", "no-store");
+  res.sendFile(path.join(LAB_DIR, file));
+});
+
+router.post("/api/lab/library-grounded", requireAdminAuth, mindLimiter, async (req, res) => {
+  const q = String((req.body && req.body.q) || "").trim().slice(0, 1000);
+  if (!q) return res.status(400).json({ error: "No question." });
+  const age = req.body && Number.isInteger(req.body.age) && req.body.age >= 0 && req.body.age <= 17 ? req.body.age : null;
+  const familyState = age === null ? { children: [], topics_discussed: [], notes: [] }
+    : { children: [{ name: null, age: age === 0 ? "under 1" : age }], topics_discussed: [], notes: [] };
+  try {
+    const out = await getParentReply({ history: [{ role: "user", content: q }], familyState, grounding: true });
+    res.json({ reply: out.reply, studies: out.studies || [], kind: out.kind || "answer", demo: isParentDemo });
+  } catch (err) {
+    console.error("library-grounded failed:", err.message);
+    res.status(500).json({ error: "Something went wrong. Please try again." });
   }
 });
 

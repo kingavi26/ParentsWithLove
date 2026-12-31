@@ -76,6 +76,11 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 - Topics for now (Shahrokh, 30 Dec 2026): anxiety, low mood/depression, work stress, relationships and couples. Trauma, psychosis, mania and eating disorders are referred to a professional, not handled. A 40-question library (`lab/mind-library.json`) shows on the locked page, each answer with its checked sources.
 - Crisis words get a fixed 988/911 reply (English and Persian) before any AI call. Violence at home gets the DV hotline. Sexual topics are referred. It never diagnoses and never advises on medication.
 
+## Read-the-source-first answers (Shahrokh, 30 Dec 2026): admin only for now
+- With a valid admin session, the homepage and app chat pass `grounding: true` to `getReply`, so the admin's own questions are answered from the checked key points (evidence block, support check, only supported sources shown). Parents are unchanged until `EVIDENCE_GROUNDING=on` is set in Render, after a doctor has reviewed it.
+- Shahrokh's wishes for these answers: accurate even when it isn't what the parent hopes to hear, and the exact words to say to the child must follow the approach the sources recommend, not invented techniques.
+- `/lab/library` (admin only) shows each parenting library question with its current answer beside a source-first answer, for review with doctors. Nothing is saved; library answers change only after approval.
+
 ## Environment variables (names only; values live in Render)
 `SESSION_SECRET`, `OPENAI_API_KEY`, `APP_BASE_URL`, `DB_PATH`, `NODE_ENV`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`. Optional: `INSTAGRAM_ACCESS_TOKEN`, model, voice and `TWILIO_*` settings. See `.env.example`.
 

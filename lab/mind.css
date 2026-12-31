@@ -39,3 +39,10 @@ h1 { margin: 10px 0 4px; font-size: 28px; color: #1f6f6b; }
 #mind-practice .mind-chip { text-align: left; }
 .mind-aloud { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
 #pr-mic.is-rec { background: #c0392b; color: #fff; border-color: #c0392b !important; }
+.lp-wrap { max-width: 1100px; }
+.lp-search { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #d6cfc3; border-radius: 10px; margin: 6px 0 14px; background: #fff; }
+.lp-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 12px; }
+.lp-col { background: #fbfaf7; border: 1px solid #ece6db; border-radius: 10px; padding: 10px 12px; }
+.lp-h { font-weight: 700; font-size: 13px; color: #1f6f6b; margin-bottom: 6px; }
+.lp-text { white-space: pre-wrap; line-height: 1.55; }
+@media (min-width: 722px) { .lp-grid { grid-template-columns: 1fr 1fr; } }
