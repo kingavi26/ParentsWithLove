@@ -584,6 +584,500 @@
     "A pediatrician's guide to staying calmer and less stressed as a parent of a child with ADHD."
    ],
    "checked_on": "2026-12-30"
+  },
+  {
+   "id": "nice87",
+   "topic": "Treatment",
+   "level": "Clinical guideline",
+   "org": "NICE (UK guideline NG87)",
+   "title": "Attention deficit hyperactivity disorder: diagnosis and management",
+   "url": "https://www.nice.org.uk/guidance/ng87/chapter/recommendations",
+   "match": "monitor|height|weight|growth|medic|treat|label|دارو|وزن|قد",
+   "points": [
+    "For a child on ADHD medicine, height is measured every 6 months, and weight every 3 months up to age 10.",
+    "Changes to the child's surroundings, such as seating, lighting and noise, should be made before medicine is started.",
+    "Families should hear about the good sides of a diagnosis, such as understanding and strengths, and about stigma and labels.",
+    "Parents are encouraged to oversee their child's medicine."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "nice87why",
+   "topic": "Preschool",
+   "level": "Clinical guideline",
+   "org": "NICE (UK guideline NG87, reasons behind it)",
+   "title": "Rationale and impact: managing ADHD in children under 5",
+   "url": "https://www.nice.org.uk/guidance/ng87/chapter/rationale-and-impact",
+   "match": "under 5|preschool|toddler|age 3|age 4|3-year|4-year|weight|پیش‌دبستانی",
+   "points": [
+    "Under age 5, a group parent-training program comes first, because evidence on medicine at that age is limited and long-term effects on growth are uncertain.",
+    "In older children and teens, weight is checked at least every 6 months."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "jama2026",
+   "topic": "Overview",
+   "level": "Research study",
+   "org": "Review article, 2026 (PubMed 43147548)",
+   "title": "Attention-Deficit/Hyperactivity Disorder: A Review",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43147548/",
+   "match": "medic|mortality|risk|benefit|دارو",
+   "points": [
+    "In target trial emulations of people aged 6 to 64 with ADHD, starting medicine went together with lower 2-year mortality (17.3 versus 31.8 per 10,000)."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bmjrisk",
+   "topic": "Medicine and safety",
+   "level": "Research study",
+   "org": "BMJ, 2025 (Zhang et al., Swedish national data)",
+   "title": "ADHD drug treatment and risk of suicidal behaviours, substance misuse, accidental injuries, transport accidents and criminality",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12344785/",
+   "match": "suicid|accident|injur|crime|substance|drug|risk|medic|تصادف|خطر|دارو",
+   "points": [
+    "Over two years, medicine went together with lower first-time rates of suicidal behavior, substance misuse, transport accidents and crime, but not of accidental injuries.",
+    "The link was stronger in people who had had such events before. This is observational evidence built to imitate a trial, not a trial."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cvd",
+   "topic": "Medicine and safety",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2022 (PMC9685490)",
+   "title": "Risk of Cardiovascular Diseases Associated With Medications Used in ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9685490/",
+   "match": "heart|cardi|blood pressure|safe|side effect|قلب|فشار",
+   "points": [
+    "Across 19 observational studies with more than 3.9 million people, ADHD medicines had no statistically significant link with heart and vessel disease at any age.",
+    "More evidence is needed on cardiac arrest and fast heart rhythms, on people who already have heart disease, on females and on long-term use."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cvd2026",
+   "topic": "Medicine and safety",
+   "level": "Research study",
+   "org": "Systematic review, 2026 (PubMed 43098801)",
+   "title": "Cardiovascular Risk Associated With Psychostimulant Therapy in ADHD",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43098801/",
+   "match": "heart|cardi|blood pressure|pulse|قلب|فشار",
+   "points": [
+    "Stimulants raise heart rate and systolic blood pressure modestly, without a significant rise in heart attack, stroke or sudden cardiac death in healthy people.",
+    "The risk in older adults and people with heart conditions is still uncertain."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "mphcoch",
+   "topic": "Medicine and safety",
+   "level": "Research study",
+   "org": "Cochrane review, 2023 update",
+   "title": "Methylphenidate for children and adolescents with ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10042435/",
+   "match": "methylphenidate|ritalin|side effect|appetite|sleep|stomach|دارو|عوارض|اشتها",
+   "points": [
+    "Methylphenidate may improve teacher-rated ADHD symptoms and general behavior, with no clear effect on serious harms or on quality of life.",
+    "About half of the children had some non-serious side effect: lower appetite in 31.1%, sleep trouble in 17.9% and stomach pain in 10.7%."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "mortmeta",
+   "topic": "Medicine and safety",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis (PMC13681224)",
+   "title": "Mortality Among People With ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13681224/",
+   "match": "mortality|death|long-term|life expectancy",
+   "points": [
+    "In 19 studies with more than 15.9 million people, ADHD went together with higher mortality, including from injury and suicide, and use of ADHD medicine with lower all-cause mortality."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "vilox",
+   "topic": "Medicine and safety",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2022 (PMC9125110)",
+   "title": "Viloxazine for ADHD: randomized clinical trials",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9125110/",
+   "match": "viloxazine|qelbree|non-?stimulant|sleepy",
+   "points": [
+    "Viloxazine worked better than placebo, but side effects were more common (risk ratio 1.52), above all sleepiness (3.93)."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "pharmrev",
+   "topic": "Medicine and safety",
+   "level": "Expert guidance",
+   "org": "Review of medicines for children with ADHD, 2025 (PMC11725655)",
+   "title": "A Review and an Update on Pharmacological Treatment of Children With ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11725655/",
+   "match": "atomoxetine|viloxazine|non-?stimulant|mood|boxed|warning|tic|anxi",
+   "points": [
+    "Viloxazine and atomoxetine carry a boxed warning about suicidal thoughts and behavior in young people.",
+    "Atomoxetine can be useful when a stimulant takes away sleep or appetite, or when there are tics or an anxiety disorder."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "sleeprct",
+   "topic": "Sleep",
+   "level": "Research study",
+   "org": "Randomized trial, Australia (Hiscock et al., 2015)",
+   "title": "Impact of a behavioural sleep intervention on symptoms and sleep in children with ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4299655/",
+   "match": "sleep|bedtime|night|tired|خواب|شب",
+   "points": [
+    "In a trial of 244 children aged 5 to 12, a brief behavioral sleep program modestly improved ADHD symptoms; most of the children were taking stimulants."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "sleepnew",
+   "topic": "Sleep",
+   "level": "Research study",
+   "org": "Systematic review, 2026 (PMC13790029)",
+   "title": "Sleep disturbance in ADHD and autism (section on treatment by age)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13790029/",
+   "match": "sleep|bedtime|melatonin|insomnia|خواب|ملاتونین",
+   "points": [
+    "In a meta-analysis of three trials, behavioral sleep programs added 24 minutes of sleep and shortened falling asleep by 18 minutes; parents weren't blinded, so bias is possible.",
+    "Behavioral programs have moderate-certainty evidence at ages 5 to 13; melatonin has low-certainty evidence for total sleep time."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "sleepprot",
+   "topic": "Sleep",
+   "level": "Research study",
+   "org": "BMJ Open trial protocol, 2017 (PMC5387988)",
+   "title": "Brief behavioural intervention for sleep problems in children with ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5387988/",
+   "match": "sleep|bedtime|night|common|خواب",
+   "points": [
+    "Up to 70% of children with ADHD have sleep problems."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ost",
+   "topic": "School",
+   "level": "Research study",
+   "org": "Clinical Psychology Review, 2017 (Bikic et al.)",
+   "title": "Meta-analysis of organizational skills interventions for children and adolescents with ADHD",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28088557/",
+   "match": "organi|planner|forget|lose|homework|time|school|نظم|گم|تکلیف",
+   "points": [
+    "Organizational skills training teaches a child to manage time and materials for schoolwork.",
+    "Across ten studies with 893 young people, it moderately lowered inattention as rated by parents."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "gmt",
+   "topic": "Teens",
+   "level": "Research study",
+   "org": "Randomized trial, 2026 (PMC13782229)",
+   "title": "Goal Management Training for Adolescents with ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13782229/",
+   "match": "teen|adolesc|group|CBT|therapy|skills|نوجوان",
+   "points": [
+    "A group skills program for teens added nothing measurable to usual clinical care. The authors stress that this doesn't apply to CBT or behavioral programs in general, which have shown benefit in other trials."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "socialcoch",
+   "topic": "Friends",
+   "level": "Research study",
+   "org": "Cochrane review, 2019 (Storebø et al.)",
+   "title": "Social skills training for ADHD in children aged 5 to 18 years",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6587063/",
+   "match": "friend|social|peer|lonely|دوست|تنها",
+   "points": [
+    "Social skills groups didn't clearly improve social skills, emotional skills or general behavior as rated by teachers."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "friendcoach",
+   "topic": "Friends",
+   "level": "Research study",
+   "org": "Meta-analysis, 2021 (PMC8785297)",
+   "title": "Psychoeducation Intervention Effectiveness to Improve Social Skills in Young People with ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8785297/",
+   "match": "friend|playdate|social|peer|parent coach|دوست|بازی",
+   "points": [
+    "When parents were taught to coach friendships (Parental Friendship Coaching), children had less conflict on playdates."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "exercise",
+   "topic": "Activity",
+   "level": "Research study",
+   "org": "Umbrella review with meta-analysis, 2026 (PubMed 42284935)",
+   "title": "Physical exercise interventions in children and adolescents with ADHD",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42284935/",
+   "match": "exercise|sport|activity|move|run|energy|ورزش|انرژی",
+   "points": [
+    "Across 45 meta-analyses, exercise improved core ADHD symptoms (SMD 0.50) and executive functions (SMD 0.77)."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "exercise22",
+   "topic": "Activity",
+   "level": "Research study",
+   "org": "Meta-analysis, 2022 (PubMed 35305344)",
+   "title": "Effects of physical exercise on attention deficit and other major symptoms in children with ADHD",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35305344/",
+   "match": "exercise|sport|activity|hyperactiv|ورزش",
+   "points": [
+    "Exercise improved attention, executive function and motor skills, but not hyperactivity."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cdc2022",
+   "topic": "Numbers",
+   "level": "Research study",
+   "org": "CDC study, National Survey of Children's Health 2022",
+   "title": "ADHD Prevalence Among U.S. Children and Adolescents in 2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11334226/",
+   "match": "how many|common|prevalence|number|treat|percent|شایع|چند",
+   "points": [
+    "In 2022, about 1 in 9 US children aged 3 to 17 (11.4%, 7.1 million) had ever been diagnosed with ADHD.",
+    "Of those with ADHD now, 77.9% had at least one other condition, 53.6% took medicine, 44.4% had behavioral treatment in the past year and 30.1% had neither."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cdcdata",
+   "topic": "Numbers",
+   "level": "Expert guidance",
+   "org": "CDC",
+   "title": "Data on ADHD in Children",
+   "url": "https://www.cdc.gov/adhd/data/index.html",
+   "match": "girl|boy|state|number|prevalence|دختر|پسر",
+   "points": [
+    "Boys (13%) are diagnosed more often than girls (7%)."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "parentadhd",
+   "topic": "Parents",
+   "level": "Research study",
+   "org": "Study, 2020 (PMC7567125)",
+   "title": "Do Parents' ADHD Symptoms Affect Treatment for their Children?",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7567125/",
+   "match": "parent.{0,20}ADHD|my own|I have ADHD|adult|mother|father|خودم|مادر|پدر",
+   "points": [
+    "Nearly half of young people with ADHD have at least one parent who also meets criteria for it, and that can make parent training harder to carry through."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "tpac",
+   "topic": "Parents",
+   "level": "Research study",
+   "org": "Randomized trial, 2026 (PMC13873152)",
+   "title": "Treating parents with ADHD and their children (TPAC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873152/",
+   "match": "parent.{0,20}ADHD|my own|I have ADHD|mother|father|خودم|مادر|پدر",
+   "points": [
+    "Treating a parent's own ADHD together with parent training helped both the parent and the child, and improved the parenting skills it aimed at."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "momtreat",
+   "topic": "Parents",
+   "level": "Research study",
+   "org": "Randomized multicenter trial, 2015 (PubMed 26123832)",
+   "title": "Does intensive multimodal treatment for maternal ADHD improve the efficacy of parent training?",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26123832/",
+   "match": "parent.{0,20}ADHD|mother|maternal|I have ADHD|مادر",
+   "points": [
+    "Intensive treatment of mothers' ADHD helped the mothers more, but the children's behavior improved about the same with or without it."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "readrd",
+   "topic": "Learning",
+   "level": "Research study",
+   "org": "Randomized trial, 2017 (Tamm et al.)",
+   "title": "Comparing Treatments for Children with ADHD and Word Reading Difficulties",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5398920/",
+   "match": "read|dyslexia|learning|spell|tutor|خواندن",
+   "points": [
+    "ADHD treatment improved ADHD symptoms and reading instruction improved word reading; neither did the other's job, so a child with both needs both."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "preterm",
+   "topic": "Causes",
+   "level": "Research study",
+   "org": "Pediatrics meta-analysis, 2018 (PubMed 29255083)",
+   "title": "ADHD and Very Preterm/Very Low Birth Weight",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29255083/",
+   "match": "premature|preterm|birth|cause|born early|نارس|علت",
+   "points": [
+    "Children born very early or very small have a higher risk of ADHD, strongest in the earliest and smallest group."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "causes",
+   "topic": "Causes",
+   "level": "Research study",
+   "org": "Practitioner review, 2013 (Thapar et al.)",
+   "title": "What have we learnt about the causes of ADHD?",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3572580/",
+   "match": "cause|why|gene|lead|smok|fault|علت|چرا|تقصیر",
+   "points": [
+    "A relative with ADHD, rare genetic changes, extreme early adversity, lead exposure and being born early or small are the most consistent risk factors, but none is known to be definitely causal."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "relage",
+   "topic": "Diagnosis",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2026 (PMC13799979)",
+   "title": "Younger Among Peers, Higher at Risk? The Relative Age Effect on ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13799979/",
+   "match": "youngest|age|grade|immature|kindergarten|diagnos|کوچک|کلاس",
+   "points": [
+    "Across 28 studies, the youngest children in a school grade were more likely to be diagnosed with ADHD and, to a lesser extent, treated, than older classmates."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "suicmeta",
+   "topic": "Mental health",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2025 (PMC12177204)",
+   "title": "Longitudinal Suicide Risk in Children and Adolescents With ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12177204/",
+   "match": "suicid|self-harm|depress|risk",
+   "points": [
+    "Young people with ADHD have a raised long-term risk of suicidal behavior, and it differs a lot by sex, age, other conditions and social problems."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "suicmod",
+   "topic": "Mental health",
+   "level": "Research study",
+   "org": "Systematic review, 2025 (PMC12634774)",
+   "title": "ADHD and Suicidality in Adolescents: Moderators and Mediators",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12634774/",
+   "match": "suicid|self-harm|teen|adolesc",
+   "points": [
+    "Across 28 studies, ADHD was an independent risk factor for suicide among adolescents."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "seqcost",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Trial and cost analysis, 2016 (Pelham et al.)",
+   "title": "Sequential Behavioral, Pharmacological and Combined Treatments for Childhood ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4930413/",
+   "match": "first|sequence|start|behavior|medic|order|اول",
+   "points": [
+    "In a trial of 152 children, starting with a low dose of behavior support gave results as good as, or better than, starting with medicine."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "initmed",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Randomized study, 2024 (PMC12356095)",
+   "title": "Reduced Efficacy of Behavior Therapy Following Initial Multimodal Treatment of ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12356095/",
+   "match": "first|sequence|start|combined|order",
+   "points": [
+    "Children who began with medicine plus behavior therapy and then stopped the medicine misbehaved more than those who had begun with behavior therapy alone."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "crash",
+   "topic": "Teens",
+   "level": "Research study",
+   "org": "Pediatrics, 2019 (Curry et al.)",
+   "title": "Traffic Crashes, Violations, and Suspensions Among Young Drivers With ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6564068/",
+   "match": "driv|car|crash|license|teen|رانندگی|ماشین|گواهینامه",
+   "points": [
+    "In the first four years after getting a license, the crash rate of teens with ADHD was 37% higher than that of other new drivers."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "sud",
+   "topic": "Teens",
+   "level": "Research study",
+   "org": "JAMA Psychiatry meta-analysis, 2013 (Humphreys et al.)",
+   "title": "Stimulant Medication and Substance Use Outcomes",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6688478/",
+   "match": "addict|substance|drug|alcohol|stimulant|اعتیاد|مواد",
+   "points": [
+    "An early meta-analysis found that stimulants in childhood protected against later substance disorders; later long-term studies haven't found that protection."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "misuse",
+   "topic": "Teens",
+   "level": "Research study",
+   "org": "Systematic review, 2025 (PMC12280905)",
+   "title": "Misuse and diversion of stimulant medications prescribed for ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12280905/",
+   "match": "misuse|sell|share|diver|college|abuse|teen|مواد",
+   "points": [
+    "Among people prescribed stimulants, on average 22.6% had misused them in the past year and 18.2% had given or sold them to someone, so safe storage and supervision matter."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bully",
+   "topic": "Friends",
+   "level": "Research study",
+   "org": "National Survey of Children's Health 2016-2020 (PMC12476435)",
+   "title": "Bullying Victimization Is Associated with Anxiety and Depression Among Autistic and ADHD Youth",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12476435/",
+   "match": "bull|teas|friend|school|anxi|depress|قلدر|مسخره",
+   "points": [
+    "Meta-analyses put bullying of autistic young people and those with ADHD at 40 to 60%, and it goes together with more anxiety and depression."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "asdadhd",
+   "topic": "Co-occurring",
+   "level": "Research study",
+   "org": "Systematic review, 2025 (PMC12156790)",
+   "title": "Children and Adolescents with Co-Occurring ADHD and Autism: Multimodal Interventions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12156790/",
+   "match": "autis|both|co-?occur|اوتیسم",
+   "points": [
+    "Methylphenidate and atomoxetine were studied most and lowered ADHD symptoms compared with placebo.",
+    "Response to methylphenidate seems lower with autism: about 50 to 60%, against 75% with ADHD alone."
+   ],
+   "checked_on": "2026-12-30"
   }
  ]
 }

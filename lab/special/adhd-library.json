@@ -396,6 +396,248 @@
     "remission",
     "height"
    ]
+  },
+  {
+   "id": "A038",
+   "topic": "Sleep, movement and daily life",
+   "mode": "parent",
+   "q": "My child with ADHD can't fall asleep. What can I do?",
+   "a": "You're not alone: up to 70% of children with ADHD have sleep problems [1]. According to a trial of 244 children, a short behavioral sleep program even improved ADHD symptoms a little [2]. Start small: the same three quiet steps every night, in the same order, with screens off before them. Say: \"Teeth, story, cuddle. I love you, see you in the morning.\" Tell the doctor about it, because snoring, worry or the timing of a medicine can be the cause. Ask before giving melatonin.",
+   "refs": [
+    "sleepprot",
+    "sleeprct"
+   ]
+  },
+  {
+   "id": "A039",
+   "topic": "Sleep, movement and daily life",
+   "mode": "parent",
+   "q": "Does sport help a child with ADHD?",
+   "a": "Yes, it can. According to a review of 45 meta-analyses, exercise improved ADHD symptoms and skills such as planning and self-control [1]. An earlier analysis found better attention, but no change in hyperactivity [2], so don't expect a calm child after football. Choose what your child loves, because that is what lasts. Say: \"Your body loves to move. Let's give it what it needs.\" Never take sport or recess away as a punishment.",
+   "refs": [
+    "exercise",
+    "exercise22"
+   ]
+  },
+  {
+   "id": "A040",
+   "topic": "Sleep, movement and daily life",
+   "mode": "parent",
+   "q": "He loses everything: books, jackets, homework. How do I help?",
+   "a": "He isn't careless; keeping track of things is truly harder for him. According to a meta-analysis, teaching organization skills lowered inattention as parents rated it [1]. Practice one habit at a time: one hook, one folder, one two-minute bag check each evening, side by side. Say: \"Let's check the bag together. Folder, water, jacket. Done!\" Notice what he remembered. If school is suffering, ask whether they teach planner skills.",
+   "refs": [
+    "ost"
+   ]
+  },
+  {
+   "id": "A041",
+   "topic": "Sleep, movement and daily life",
+   "mode": "parent",
+   "q": "Are screens causing my child's ADHD?",
+   "a": "None of our checked sources shows that screens cause ADHD, so please don't blame yourself. According to a review of causes, the most consistent risks are family history, rare genetic changes, early hardship, lead, and being born early or small, and even these aren't proven causes [1]. Screens can still push out sleep, play and movement. Agree on fixed times and give a warning: \"Five more minutes, then the tablet sleeps, and we go outside.\" This advice on limits is general guidance.",
+   "refs": [
+    "causes"
+   ]
+  },
+  {
+   "id": "A042",
+   "topic": "More about diagnosis and causes",
+   "mode": "parent",
+   "q": "My son is the youngest in his class. Could it just be his age?",
+   "a": "That's a wise question. According to a review of 28 studies, the youngest children in a grade were more likely to get an ADHD diagnosis than their older classmates [1]. It doesn't mean your son has no ADHD; it means he should be compared with children his own age. Tell the doctor his birthday and place in the class, and ask the teacher what he can do on a good day. Meanwhile: \"You're growing at your own speed, and I'm with you.\"",
+   "refs": [
+    "relage"
+   ]
+  },
+  {
+   "id": "A043",
+   "topic": "More about diagnosis and causes",
+   "mode": "parent",
+   "q": "My daughter was born very early. Is that why she has ADHD?",
+   "a": "It may play a part, but nobody can say so for one child. According to a meta-analysis, children born very early or very small have a higher risk of ADHD [1]. Experts call this a risk factor, not a proven cause [2]. An early birth isn't your fault. What helps now is the same as for any child: support at home, support at school, and a doctor who knows her history.",
+   "refs": [
+    "preterm",
+    "causes"
+   ]
+  },
+  {
+   "id": "A044",
+   "topic": "More about diagnosis and causes",
+   "mode": "parent",
+   "q": "How common is ADHD?",
+   "a": "Very common. According to the CDC, about 1 in 9 US children aged 3 to 17 had been diagnosed by 2022, and nearly 8 in 10 of those with ADHD now also have another condition, such as anxiety or a learning or behavior disorder [1]. Boys are diagnosed more often than girls [2]. So your child isn't the only one in the class, and you aren't the only parent. If one part of life stays hard, ask the doctor what else might be there.",
+   "refs": [
+    "cdc2022",
+    "cdcdata"
+   ]
+  },
+  {
+   "id": "A045",
+   "topic": "More about diagnosis and causes",
+   "mode": "parent",
+   "q": "My child has ADHD and can't read well. Will the ADHD medicine fix the reading?",
+   "a": "Usually not by itself. According to a trial of children with both, ADHD treatment improved ADHD and reading lessons improved reading; each problem needed its own help [1]. Ask the school in writing for a reading evaluation. At home read together for ten minutes, you one page, your child one line, and stop while it's still nice. Say: \"Reading is hard work for your brain, and you're brave to practice.\"",
+   "refs": [
+    "readrd"
+   ]
+  },
+  {
+   "id": "A046",
+   "topic": "More about diagnosis and causes",
+   "mode": "doctor",
+   "q": "How much does relative age affect ADHD diagnosis, and what follows for practice?",
+   "a": "A 2026 meta-analysis (28 studies) supports a persistent relative age effect: the youngest in a grade are more likely to be diagnosed and, to a lesser extent, treated [1]. The data are observational and can't tell over-diagnosis in younger pupils from under-diagnosis in older ones. In practice, record birth date against the school cut-off, use age-based rather than grade-based norms, require impairment in more than one setting [2], and re-evaluate after a grade change when the picture is borderline. The advice on norms and re-evaluation is general clinical knowledge.",
+   "refs": [
+    "relage",
+    "aap2019"
+   ]
+  },
+  {
+   "id": "A047",
+   "topic": "Friends and feelings",
+   "mode": "parent",
+   "q": "Other kids tease my child with ADHD. What should I do?",
+   "a": "That hurts, and it isn't your child's fault. According to survey research, 40 to 60% of autistic children and children with ADHD are bullied, and it goes together with anxiety and sadness [1]. First listen: \"Thank you for telling me. You didn't deserve that. I'm on your side.\" Write down what, where and when. Take it to the teacher and ask for a plan with one safe adult and a date to check again. If your child seems hopeless or talks about dying, call or text 988.",
+   "refs": [
+    "bully"
+   ]
+  },
+  {
+   "id": "A048",
+   "topic": "Friends and feelings",
+   "mode": "parent",
+   "q": "Should I put my child in a social skills group?",
+   "a": "It may be pleasant, but don't expect too much. According to a Cochrane review, such groups didn't clearly improve social skills [1]. Coaching by you looks more promising: in one program where parents learned to coach friendships, playdates had less conflict [2]. Try one friend, one hour, one planned activity. Before: \"What will you do if he wants another game?\" After: \"I saw you wait for your turn.\" End while it's still going well.",
+   "refs": [
+    "socialcoch",
+    "friendcoach"
+   ]
+  },
+  {
+   "id": "A049",
+   "topic": "Friends and feelings",
+   "mode": "doctor",
+   "q": "What is the suicide risk in young people with ADHD, and what should I do about it?",
+   "a": "Longitudinal meta-analysis shows a raised risk of suicidal behavior, with marked differences by sex, age, comorbidity and social factors [1]; a review of 28 studies found ADHD to be an independent risk factor in adolescents [2]. In Swedish target trial emulation, medication was associated with fewer first suicidal behaviors over two years [3], though residual confounding is possible. Screen directly and repeatedly, ask about depression, substance use, bullying and access to means, and note the boxed warnings for atomoxetine and viloxazine [4]. Safety planning is standard clinical practice.",
+   "refs": [
+    "suicmeta",
+    "suicmod",
+    "bmjrisk",
+    "pharmrev"
+   ]
+  },
+  {
+   "id": "A050",
+   "topic": "More about medicine",
+   "mode": "parent",
+   "q": "Will ADHD medicine hurt my child's heart?",
+   "a": "It's right to ask. According to a review of 19 studies with more than 3.9 million people, ADHD medicines had no significant link with heart disease [1]. They do raise pulse and blood pressure a little [2], so the doctor checks both. Before starting, tell the doctor if your child has a heart condition, has fainted during exercise, or if a relative died suddenly when young. If your child faints or has chest pain, get medical help right away.",
+   "refs": [
+    "cvd",
+    "cvd2026"
+   ]
+  },
+  {
+   "id": "A051",
+   "topic": "More about medicine",
+   "mode": "parent",
+   "q": "My child stopped eating lunch since starting the medicine. Is that normal?",
+   "a": "It's common, and the doctor needs to know. According to a Cochrane review, about 31% of children on methylphenidate ate less and about 18% had trouble sleeping [1]. UK guidance has weight checked every 3 months up to age 10 and height every 6 months [2]. Many families find that a good breakfast and a later dinner help; that is general advice. Don't change or stop the medicine by yourself: call the doctor, who has several ways to help.",
+   "refs": [
+    "mphcoch",
+    "nice87"
+   ]
+  },
+  {
+   "id": "A052",
+   "topic": "More about medicine",
+   "mode": "parent",
+   "q": "What do I do if my teen's friends ask for his pills?",
+   "a": "Talk about it before it happens. According to a systematic review, about 18% of people prescribed stimulants had given or sold them in the past year [1]. Keep the medicine locked, count it, and hand over one dose at a time. Say: \"These were chosen for your body. For a friend they can be dangerous, and sharing them is against the law. If anyone pushes you, blame me.\" Then listen more than you talk.",
+   "refs": [
+    "misuse"
+   ]
+  },
+  {
+   "id": "A053",
+   "topic": "More about medicine",
+   "mode": "doctor",
+   "q": "What is the cardiovascular safety evidence, and what work-up is needed?",
+   "a": "Pooled observational data (19 studies, >3.9 million) show no significant association between ADHD medication and cardiovascular disease, but leave uncertainty about cardiac arrest, tachyarrhythmia, female patients, pre-existing disease and long-term exposure [1]. A 2026 systematic review confirms modest rises in heart rate and systolic pressure without excess infarction, stroke or sudden death in healthy populations [2]. General clinical practice: personal and family cardiac history, examination, baseline pulse and blood pressure, repeated on treatment; ECG or cardiology referral when history or examination suggests it, not routinely.",
+   "refs": [
+    "cvd",
+    "cvd2026"
+   ]
+  },
+  {
+   "id": "A054",
+   "topic": "More about medicine",
+   "mode": "doctor",
+   "q": "Does medication change real-world outcomes such as accidents, crime or mortality?",
+   "a": "Probably, within observational limits. In Swedish target trial emulation, treatment was associated with lower first-event rates of suicidal behavior, substance misuse, transport accidents and criminality over two years, but not accidental injuries, with larger effects in those with previous events [1]. A 2026 review cites 2-year mortality of 17.3 versus 31.8 per 10,000 [2], and a meta-analysis associates medication with lower all-cause mortality [3]. Confounding by indication, adherence and health-seeking behavior remains, and absolute differences are small. Don't present this as proof for one patient.",
+   "refs": [
+    "bmjrisk",
+    "jama2026",
+    "mortmeta"
+   ]
+  },
+  {
+   "id": "A055",
+   "topic": "More about medicine",
+   "mode": "doctor",
+   "q": "Behavior therapy first or medication first in school-age children?",
+   "a": "Guidance and trials differ. The AAP recommends FDA-approved medication together with parent training and/or classroom behavioral support from age 6 [1]. In a sequential randomized trial (N=152), starting with low-intensity behavioral treatment gave equivalent or better outcomes than starting with medication [2], and related work suggests that initial medication may weaken later behavior therapy [3]. NICE asks for environmental modification before medication [4]. Severity, safety, access and family preference should decide the order; mild to moderate impairment is a reasonable case for behavior first.",
+   "refs": [
+    "aap2019",
+    "seqcost",
+    "initmed",
+    "nice87"
+   ]
+  },
+  {
+   "id": "A056",
+   "topic": "More about medicine",
+   "mode": "doctor",
+   "q": "When would you choose viloxazine or atomoxetine?",
+   "a": "Mainly when stimulants fail, aren't tolerated or are undesirable. Atomoxetine can suit children with stimulant-related insomnia or appetite loss, tics or anxiety [1]. Viloxazine beat placebo, with more adverse events (RR 1.52) and somnolence (RR 3.93) [2]. Both carry a boxed warning for suicidal ideation in young people [1]. Non-stimulants are less effective than stimulants on average [3]. Monitor mood, blood pressure, pulse, appetite and sleepiness, and check drug interactions; dosing belongs to the label.",
+   "refs": [
+    "pharmrev",
+    "vilox",
+    "catala"
+   ]
+  },
+  {
+   "id": "A057",
+   "topic": "More about medicine",
+   "mode": "doctor",
+   "q": "What is the evidence for treating sleep problems in ADHD?",
+   "a": "Start with behavior. In an RCT of 244 children aged 5 to 12, a brief behavioral intervention modestly improved ADHD severity [1]. Pooled data from three trials show 24 more minutes of sleep and 18 minutes shorter onset, with unblinded raters; certainty is moderate for behavioral treatment at ages 5 to 13 and low for melatonin on total sleep time [2]. First review sleep apnea, restless legs, anxiety, screens and stimulant timing; that work-up is general clinical knowledge.",
+   "refs": [
+    "sleeprct",
+    "sleepnew"
+   ]
+  },
+  {
+   "id": "A058",
+   "topic": "Teens and parents",
+   "mode": "parent",
+   "q": "My teen with ADHD wants to drive. Is it safe?",
+   "a": "Most teens with ADHD can learn, with more practice than others. According to a large US study, new drivers with ADHD had 37% more crashes in their first four years than other new drivers [1]. Give many hours beside you, begin on quiet roads, and add one hard thing at a time: night, rain, highway. Make the rules before the keys: phone in the glove box, no friends at first. Say: \"I trust you, and I want you home.\" Ask the doctor whether treatment should cover driving hours.",
+   "refs": [
+    "crash"
+   ]
+  },
+  {
+   "id": "A059",
+   "topic": "Teens and parents",
+   "mode": "doctor",
+   "q": "Should a parent's own ADHD be treated to improve the child's outcome?",
+   "a": "Screen for it: nearly half of affected youth have a parent who also meets criteria, which can hinder parent training [1]. The evidence on the child's benefit is mixed. A multicenter RCT found that intensive maternal treatment improved the mother's ADHD, without added gain in the child's externalizing symptoms [2]. A newer trial of parent stimulant medication plus integrated parent training reported benefits for both parent and child [3]. Treat the parent for the parent's own sake, and adapt training with reminders, short tasks and written steps.",
+   "refs": [
+    "parentadhd",
+    "momtreat",
+    "tpac"
+   ]
   }
  ]
 }

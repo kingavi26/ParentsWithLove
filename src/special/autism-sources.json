@@ -1205,6 +1205,176 @@
     "A free guide that takes families through the first 100 days after a diagnosis, including a week-by-week plan and care for siblings and caregivers."
    ],
    "checked_on": "2026-12-30"
+  },
+  {
+   "id": "gimeta",
+   "topic": "Health",
+   "level": "Research study",
+   "org": "Pediatrics meta-analysis, 2014 (PubMed 24777214)",
+   "title": "Gastrointestinal symptoms in autism spectrum disorder",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24777214/",
+   "match": "stomach|constipat|diarrhea|belly|pain|gut|poop|یبوست|دل ?درد|شکم",
+   "points": [
+    "Autistic children had more constipation (odds ratio 3.86), diarrhea (3.63) and belly pain (2.45) than other children."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "somaticguide",
+   "topic": "Health",
+   "level": "Research study",
+   "org": "Meta-analysis of clinical guidelines, 2022 (PMC9777418)",
+   "title": "Worldwide Clinical Practice Guidelines for the Initial Somatic Assessment in Autism",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9777418/",
+   "match": "epilep|seizure|medical|check|work-?up|genetic|تشنج|صرع",
+   "points": [
+    "The median prevalence of epilepsy in people with autism was 12.1%."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "gimed",
+   "topic": "Health",
+   "level": "Research study",
+   "org": "Integrative review, 2019 (PMC6354568)",
+   "title": "Characterizing the Interplay Between Autism and Comorbid Medical Conditions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6354568/",
+   "match": "constipat|stomach|epilep|medical|behav|یبوست",
+   "points": [
+    "Chronic constipation is among the most common medical conditions in autism, with a median prevalence of 22%."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "peers",
+   "topic": "Friends",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2022 (PubMed 33512626)",
+   "title": "UCLA PEERS for Adolescents: Improving Social Knowledge and Skills",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33512626/",
+   "match": "friend|social|teen|lonely|group|دوست|نوجوان|تنها",
+   "points": [
+    "PEERS, a program for teens with parents taking part, had moderate to large effects, largest for knowing what to do and smallest for how often teens really met friends."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "asi",
+   "topic": "Sensory",
+   "level": "Research study",
+   "org": "Autism Research, 2019 (Schoen et al.)",
+   "title": "A systematic review of Ayres Sensory Integration intervention for children with autism",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6590432/",
+   "match": "sensory|occupational|swing|brush|OT |حسی|کاردرمانی",
+   "points": [
+    "Sensory integration is one of the most used therapies in autism, yet experts don't agree on how strong its evidence is."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "victim",
+   "topic": "School",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2023 (PubMed 35524162)",
+   "title": "Prevalence of Victimisation in Autistic Individuals",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35524162/",
+   "match": "bull|teas|school|hurt by|قلدر|مسخره|مدرسه",
+   "points": [
+    "About 47% of autistic people had been bullied and 13% cyberbullied; results varied a lot between studies."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bullymh",
+   "topic": "School",
+   "level": "Research study",
+   "org": "National Survey of Children's Health 2016-2020 (PMC12476435)",
+   "title": "Bullying Victimization Is Associated with Anxiety and Depression Among Autistic and ADHD Youth",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12476435/",
+   "match": "bull|teas|anxi|depress|school|قلدر|اضطراب",
+   "points": [
+    "Being bullied goes together with more anxiety and depression in autistic young people."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "refusal",
+   "topic": "School",
+   "level": "Research study",
+   "org": "Scoping review, 2024 (PMC11191666)",
+   "title": "School absenteeism in autistic children and adolescents",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11191666/",
+   "match": "school|refus|absent|won'?t go|attend|مدرسه|نمی‌ره",
+   "points": [
+    "In a Norwegian study, 42.6% of autistic students showed school refusal behavior within 20 days, against 7.1% of other students."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "catat",
+   "topic": "Mental health",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2022 (PMC8792870)",
+   "title": "Catatonia in autism spectrum disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8792870/",
+   "match": "cataton|frozen|slow|stuck|regress|lost skills|mute|کند|قفل",
+   "points": [
+    "About 10.4% of autistic people in the studies had catatonia (95% CI 5.8 to 18.0); most studies weren't in children."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "catatmis",
+   "topic": "Mental health",
+   "level": "Research study",
+   "org": "Clinical study, 2026 (PMC13596598)",
+   "title": "Catatonic Features That May Be Mistaken for Worsening Autism Show Treatment-Associated Improvement",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13596598/",
+   "match": "cataton|frozen|slow|stuck|regress|lost skills|mute|کند|قفل",
+   "points": [
+    "Catatonia can look like autism getting worse; what counts is a change from how the person was before, and it can improve with treatment."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "asdadhd",
+   "topic": "Co-occurring",
+   "level": "Research study",
+   "org": "Systematic review, 2025 (PMC12156790)",
+   "title": "Children and Adolescents with Co-Occurring ADHD and Autism: Multimodal Interventions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12156790/",
+   "match": "ADHD|hyperactiv|attention|methylphenidate|بیش ?فعال|تمرکز",
+   "points": [
+    "Methylphenidate and atomoxetine lowered ADHD symptoms compared with placebo in young people with both.",
+    "Response to methylphenidate seems lower than in ADHD alone: about 50 to 60%, against 75%."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "mphirrit",
+   "topic": "Co-occurring",
+   "level": "Research study",
+   "org": "Review, 2014 (PMC4010758)",
+   "title": "The Co-Occurrence of Autism and ADHD in Children: What Do We Know?",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4010758/",
+   "match": "ADHD|methylphenidate|stimulant|irritab|بیش ?فعال",
+   "points": [
+    "Methylphenidate seems to make irritability worse in some autistic patients, and 18% left one trial."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "sleepneuro",
+   "topic": "Sleep",
+   "level": "Research study",
+   "org": "Narrative review, 2026 (PMC13246903)",
+   "title": "Behavioral Sleep Interventions for Neurodivergent Youth",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13246903/",
+   "match": "sleep|bedtime|night|routine|خواب|شب",
+   "points": [
+    "Predictability helps: picture schedules and sleep steps built into routines the child already knows."
+   ],
+   "checked_on": "2026-12-30"
   }
  ]
 }

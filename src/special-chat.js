@@ -47,7 +47,7 @@ if (process.env.OPENAI_API_KEY) {
 }
 const PIPELINE_MODEL = process.env.PIPELINE_MODEL || "gpt-5.6-terra";
 const SPECIAL_MODEL = process.env.SPECIAL_MODEL || PIPELINE_MODEL;
-const MAX_SOURCES = 7, MAX_TURNS = 20, MAX_CHARS = 4000;
+const MAX_SOURCES = 9, MAX_TURNS = 20, MAX_CHARS = 4000;
 const MODES = ["parent", "doctor"];
 
 const isArabicScript = (t) => /[\u0600-\u06FF]/.test(t);
@@ -90,7 +90,7 @@ async function pick(history, topic) {
   const talk = history.slice(-6).map((m) => `${m.role === "user" ? "Person" : "Helper"}: ${m.content.slice(0, 1200)}`).join("\n");
   const c = await client.chat.completions.create({ model: SPECIAL_MODEL, response_format: { type: "json_schema", json_schema: PICK_SCHEMA },
     messages: [
-      { role: "system", content: `You choose sources for a private information helper about ${T.name}. From the list, give the ids (at most ${MAX_SOURCES}, best first) whose key points really help answer the person's latest message, in any language. Prefer guidelines and meta-analyses for facts, and add a book only when it adds something. Give an empty list if none fit. crisis_now: true only if someone in the message is suicidal or self-harming now, not for a general question about risk. emergency_now: true only if someone may be in immediate physical danger right now.\n\nSOURCES:\n${list}` },
+      { role: "system", content: `You choose sources for a private information helper about ${T.name}. From the list, give the ids (at most ${MAX_SOURCES}, best first) whose key points really help answer the person's latest message, in any language. Prefer guidelines and meta-analyses for facts, prefer newer over older when they conflict, include a source that disagrees when there is one, and add a book only when it adds something. Give an empty list if none fit. crisis_now: true only if someone in the message is suicidal or self-harming now, not for a general question about risk. emergency_now: true only if someone may be in immediate physical danger right now.\n\nSOURCES:\n${list}` },
       { role: "user", content: talk }
     ] });
   const out = JSON.parse(c.choices[0].message.content);
@@ -128,6 +128,8 @@ const PARENT_RULES = `WHO IS ASKING: a parent. Write in plain, warm words, no ja
 const DOCTOR_RULES = `WHO IS ASKING: a physician or specialist (such as a child psychiatrist) who is testing your knowledge. Answer at the level of a specialist colleague, precisely, with correct clinical terms.
 - Start with the direct answer in one or two sentences. Then short sections that fit the question, such as: Evidence (design, size of effect, limits), Differential or work-up, Management options, Safety, What is uncertain.
 - Medicines may be discussed as evidence (what was studied, effect, side effects, what to monitor), without giving a dose; point to the guideline or label for dosing.
+- For each main claim say how strong its evidence is: strong (guidelines or several good meta-analyses agree), moderate (trials or one meta-analysis, with limits) or weak (small, observational or conflicting studies).
+- When two sources disagree, give both sides and the likely reason.
 - Name the main limits of the evidence. Say where US and UK guidance differ if it matters. About 250 to 400 words; longer only if asked.`;
 
 function sourcesBlock(sources) {

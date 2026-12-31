@@ -399,6 +399,234 @@
     "adultcheck",
     "transition"
    ]
+  },
+  {
+   "id": "D038",
+   "topic": "Sleep, ears and illness",
+   "mode": "parent",
+   "q": "My child with Down syndrome sleeps badly every night. What helps?",
+   "a": "Tired nights are hard on all of you. According to a study of 108 children, 76% of children with Down syndrome had sleep problems [1]. Ask the doctor first about sleep apnea, even without snoring. Then make evenings predictable: the same few steps, shown in pictures, built into a routine your child already knows [2]. Say few words: \"Bath, book, bed. I'm close by.\" Progress is often slow, so celebrate one better night.",
+   "refs": [
+    "sleepprof",
+    "sleepneuro"
+   ]
+  },
+  {
+   "id": "D039",
+   "topic": "Sleep, ears and illness",
+   "mode": "parent",
+   "q": "Why does my child get so many ear infections, and does it matter for speech?",
+   "a": "It's very common: narrow ear passages let fluid stay behind the eardrum. According to a study of 107 children, two out of three had such fluid at age 1, and more than half at 6 to 7 [1]. Fluid can muffle hearing and hold back speech [2]. So ask for regular hearing tests even when your child seems to hear, and ask the ear doctor what can be done. Face your child, come close, and use signs with your words.",
+   "refs": [
+    "ome",
+    "entpath"
+   ]
+  },
+  {
+   "id": "D040",
+   "topic": "Sleep, ears and illness",
+   "mode": "parent",
+   "q": "Are colds more dangerous for my child?",
+   "a": "They can be, so trust your instinct. According to a meta-analysis, children with Down syndrome were more likely to need hospital care for a virus called RSV [1], and lung infections are their most common reason for an urgent hospital stay [2]. Ask the doctor about vaccines and RSV protection, and make a plan for when to call. Hard or fast breathing, pauses, blue lips, or a child who can't drink or wake up well: call 911.",
+   "refs": [
+    "rsv2026",
+    "airway"
+   ]
+  },
+  {
+   "id": "D041",
+   "topic": "Sleep, ears and illness",
+   "mode": "parent",
+   "q": "I read about leukemia and Down syndrome. Should I be scared?",
+   "a": "It's a frightening word, and most children with Down syndrome never get it. According to a review, the risk is higher than for other children [1], and the kind called myeloid leukemia of Down syndrome responds very well to treatment [2]. See the doctor soon for unusual paleness, many bruises, tiny red spots, bleeding, fever that keeps coming back, or a child who is suddenly very tired. Those signs usually have simpler causes, and a blood test can tell.",
+   "refs": [
+    "leuk",
+    "mlds"
+   ]
+  },
+  {
+   "id": "D042",
+   "topic": "Sleep, ears and illness",
+   "mode": "parent",
+   "q": "My baby makes strange sudden jerking movements. What could it be?",
+   "a": "Please have this checked today, not next week. According to a study of toddlers, infantile spasms are the most common epilepsy in young children with Down syndrome, and they can harm development [1], so early treatment matters. They can look like short bends or startles, one after another, often on waking. Film them on your phone and call the doctor now; if you can't reach one, go to the emergency department. If your baby has trouble breathing or won't wake up, call 911.",
+   "refs": [
+    "toddlermed"
+   ]
+  },
+  {
+   "id": "D043",
+   "topic": "Sleep, ears and illness",
+   "mode": "parent",
+   "q": "Could my child have celiac disease?",
+   "a": "It's possible, and worth asking. According to a review of international guidelines, celiac disease is more common with Down syndrome, and easy to miss because its signs look like other things [1]. Tell the doctor about a swollen belly, diarrhea or constipation, poor growth, tiredness or a change in mood. Don't start a gluten-free diet before testing, because it can hide the answer; that is general medical advice.",
+   "refs": [
+    "celiacds"
+   ]
+  },
+  {
+   "id": "D044",
+   "topic": "Sleep, ears and illness",
+   "mode": "parent",
+   "q": "My baby needs heart surgery. How risky is it for a child with Down syndrome?",
+   "a": "Of course your heart is full of fear. According to a review, the risk of dying from heart surgery is no higher than for other children, except in rare defects with a single working heart chamber [1]. Another study found that by school age these children did as well as children with Down syndrome who had no heart disease [2]. Ask the surgeon: \"What is my baby's own risk, and how many have you done?\" And ask who will care for you on that day.",
+   "refs": [
+    "heartsurg",
+    "heartdev"
+   ]
+  },
+  {
+   "id": "D045",
+   "topic": "Sleep, ears and illness",
+   "mode": "doctor",
+   "q": "Which infections and preventive steps matter most?",
+   "a": "Respiratory infection dominates morbidity: lower respiratory disease is the leading cause of acute and intensive care admission [1]. A 2026 meta-analysis gives a pooled OR of 3.90 for RSV hospitalization [2]. Consider heart disease, airway anomalies, aspiration and immune dysregulation as contributors. Keep immunizations current, including influenza and pneumococcal vaccines, review RSV antibody eligibility against current national guidance, and have a low threshold for assessment. Recurrent pneumonia should prompt evaluation of swallowing, airway and immunity. The preventive steps are general clinical knowledge.",
+   "refs": [
+    "airway",
+    "rsv2026"
+   ]
+  },
+  {
+   "id": "D046",
+   "topic": "Sleep, ears and illness",
+   "mode": "doctor",
+   "q": "Summarize the hematological issues from birth through childhood.",
+   "a": "Neonates: transient abnormal myelopoiesis in about 10%; about 80% resolve within 3 to 6 months, but some later develop myeloid leukemia [1]. GATA1 mutation is the molecular hallmark. Childhood: raised risk of both myeloid leukemia and ALL, the latter about 20-fold [2]. ML-DS does very well with reduced-intensity chemotherapy [3]. Obtain a CBC with differential at birth, follow infants with TAM closely and educate parents on warning signs. GATA1 and the CBC advice are general clinical knowledge; follow AAP health supervision for timing.",
+   "refs": [
+    "hemato",
+    "leuk",
+    "mlds"
+   ]
+  },
+  {
+   "id": "D047",
+   "topic": "Sleep, ears and illness",
+   "mode": "doctor",
+   "q": "What autoimmune disease burden should I anticipate, and how do I screen?",
+   "a": "Autoimmune thyroid disease, type 1 diabetes and celiac disease occur roughly four to six times as often as in the general population [1]. For thyroid, TSH at 6 and 12 months and annually afterwards is recommended [2]. For celiac disease, clinical features overlap with those of the syndrome and guideline bodies have been compared critically [3]; symptom review at each visit with a low threshold for serology is the usual approach. New behavior change should trigger both checks. The approach to serology is general clinical knowledge.",
+   "refs": [
+    "autoimm",
+    "endo",
+    "celiacds"
+   ]
+  },
+  {
+   "id": "D048",
+   "topic": "Sleep, ears and illness",
+   "mode": "doctor",
+   "q": "What is the evidence on ear disease and hearing, and what does it mean for language?",
+   "a": "Effusion peaks at about 1 year (66.7%) and again at 6 to 7 years (60%), falling after 8; bilateral effusion brings mild to moderate loss [1]. Reviews cite hearing loss in up to 77%, mostly conductive [2]. These are largely observational data. Because hearing loss compounds an existing expressive language weakness, repeat audiology at the intervals in AAP guidance, use objective testing when behavioral testing is unreliable, and involve ENT early. The benefit of tubes on language isn't settled by the sources here.",
+   "refs": [
+    "ome",
+    "entpath"
+   ]
+  },
+  {
+   "id": "D049",
+   "topic": "Learning, behavior and feelings",
+   "mode": "parent",
+   "q": "My child talks to himself. Should I worry?",
+   "a": "Usually not. According to a survey of families, 74% of people with Down syndrome talk to themselves, and it mostly helps them: it calms them and lets them go over the day [1]. It's thinking out loud. You can listen gently, because it may tell you what is on his mind. Give a private place: \"You can talk it out in your room.\" Call the doctor if the tone turns angry or frightened, if he pulls away from people, or if it changes suddenly.",
+   "refs": [
+    "selftalk"
+   ]
+  },
+  {
+   "id": "D050",
+   "topic": "Learning, behavior and feelings",
+   "mode": "parent",
+   "q": "I tell her three things and she forgets two. Is she ignoring me?",
+   "a": "Probably not. According to a study, holding things in mind is a weak spot in Down syndrome, while managing feelings is a relative strength [1]. So give one step at a time and show it. \"Shoes.\" Wait. \"Great! Now coat.\" Pictures by the door can hold the rest. Wait ten slow seconds before you repeat, because she may still be working on it. Your patience tells her she is safe with you.",
+   "refs": [
+    "exec"
+   ]
+  },
+  {
+   "id": "D051",
+   "topic": "Learning, behavior and feelings",
+   "mode": "parent",
+   "q": "My son with Down syndrome hits and throws things. What can I do?",
+   "a": "First ask what he is telling you: pain, tiredness, or words that won't come. If it's new, see the doctor. According to a study, trouble holding back impulses predicts later aggression [1], so it's a skill still growing, not meanness. Stay close and calm: \"I won't let you hit. You're angry. Show me.\" Then teach one replacement, such as a sign for \"stop\" or \"help,\" and praise it every time. A small pilot of a parent program looked promising [2]; ask if one is near you.",
+   "refs": [
+    "efbehav",
+    "rubids"
+   ]
+  },
+  {
+   "id": "D052",
+   "topic": "Learning, behavior and feelings",
+   "mode": "parent",
+   "q": "My teenager with Down syndrome seems sad and doesn't want to go anywhere. What should I do?",
+   "a": "Take it seriously, and stay close. According to a clinic study, young people with Down syndrome can have serious depression, sometimes with marked slowing of movement or speech [1]. Ask the doctor to check mood and also thyroid, sleep, hearing and pain. Think of recent losses: a friend, a teacher, a sibling who moved out. Say: \"I see you're sad. I'm here, and we'll find help together.\" If your teen talks about dying, call or text 988.",
+   "refs": [
+    "psych15"
+   ]
+  },
+  {
+   "id": "D053",
+   "topic": "Learning, behavior and feelings",
+   "mode": "parent",
+   "q": "When will my child with Down syndrome be out of diapers?",
+   "a": "Later than others, and it does come. According to a study of families, training began on average at 3.4 years, daytime diapers ended around 5, and full training came at about 6.6 years [1]. Look for readiness: staying dry for a while, noticing a wet diaper, following a simple step. Use a picture, a sign for \"potty,\" and regular calm sits. \"You sat on the potty. Well done!\" Never shame. Tell the doctor about hard or painful stools, because constipation is very common [2].",
+   "refs": [
+    "toiletds",
+    "constipds"
+   ]
+  },
+  {
+   "id": "D054",
+   "topic": "Learning, behavior and feelings",
+   "mode": "doctor",
+   "q": "How would you assess low mood and functional decline in an adolescent?",
+   "a": "Keep a wide differential: depression, regression disorder, catatonia, hypothyroidism, sleep apnea, celiac disease, pain, hearing or vision loss, seizures, medication effects, and bereavement or bullying. In one psychiatric clinic sample, psychosis NOS or depression with psychotic features was found in 43% of patients with Down syndrome versus 13% with other intellectual disability, and marked motor slowing in 17% [1]; referral bias limits this. Severe problems are otherwise relatively uncommon in childhood [2], so new change deserves work-up, not attribution to the syndrome. The differential is general clinical knowledge.",
+   "refs": [
+    "psych15",
+    "psychrev"
+   ]
+  },
+  {
+   "id": "D055",
+   "topic": "Learning, behavior and feelings",
+   "mode": "doctor",
+   "q": "What does the evidence say about mainstream versus special schooling?",
+   "a": "It is weak and mixed. A 2025 systematic review found only three comparative studies in adolescents (246 participants); two reported better attainment in mainstream, all at risk of bias [1]. An older comparison showed large gains in expressive language and literacy in mainstream classes with no difference in daily living skills [2]. A Campbell review across special needs found no sizeable average effect of inclusion [3]. Selection confounds all of this. Advise on the quality of support, staff skills, friendships and the child's own wishes rather than the label of the school.",
+   "refs": [
+    "sec2025",
+    "mainteen",
+    "inclusion"
+   ]
+  },
+  {
+   "id": "D056",
+   "topic": "Healthy body and growing up",
+   "mode": "parent",
+   "q": "My child is gaining weight. How do I help without hurting her feelings?",
+   "a": "Kindly, and as a whole family. According to a review, extra weight is common in young people with Down syndrome, and research on the best help is still thin [1]. Ask the doctor to check her thyroid and sleep. Change the house, not the child: the same good food for everyone, and joyful movement every day, such as dancing or swimming; studies of these report better balance and mood [2]. Never tease or put her on a diet by yourselves. Say: \"Your body is strong. Let's dance!\"",
+   "refs": [
+    "weightds",
+    "activeds"
+   ]
+  },
+  {
+   "id": "D057",
+   "topic": "Healthy body and growing up",
+   "mode": "parent",
+   "q": "What kinds of jobs do adults with Down syndrome have?",
+   "a": "Real ones, though not enough of them. According to a US survey, unemployment was high, and many jobs were in food service, cleaning, landscaping and offices [1]. A review found that adults with Down syndrome were employed more often than other disability groups, usually for fewer hours, and that interest and ability were main reasons for working [2]. Start early: a small daily job at home that others truly need. \"We count on you for the table.\" Ask the school about job training in the teen years.",
+   "refs": [
+    "jobsds",
+    "qolds"
+   ]
+  },
+  {
+   "id": "D058",
+   "topic": "Healthy body and growing up",
+   "mode": "parent",
+   "q": "I feel worn out and alone with this. Is that only me?",
+   "a": "No, and it doesn't mean you love your child less. According to a study, mothers of children with Down syndrome reported less distress on average than mothers of children with other intellectual disabilities, but money worries and family circumstances mattered a lot [1]. So asking for practical help is good parenting. Pick one thing this week: a parent group, respite care, or a friend for two hours. If you're low most days, see your doctor. If you ever think of ending your life, call or text 988.",
+   "refs": [
+    "momwell"
+   ]
   }
  ]
 }

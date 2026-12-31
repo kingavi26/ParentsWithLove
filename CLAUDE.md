@@ -85,6 +85,7 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 - Every answer says where it comes from ("According to ... [1]", "I took this answer from:"). Two ways to answer: "A parent" (plain words, with love) and "A doctor" (clinical detail, evidence and its limits; medicines as evidence only, never a dose). Anything without a checked source must be called general clinical knowledge.
 - Conversations aren't stored. A doctor's Correct / Needs a change, with name and note, is saved in `autism_reviews` (column `topic`; no user data).
 - The doctor must not be given the admin password (it opens users' accounts). A separate doctor login touches login: ask Avi first.
+- Made stronger the same day (Shahrokh: "as strong as you can"): autism 103 sources / 74 questions, ADHD 81 / 59, Down syndrome 81 / 58. Doctor mode says how strong the evidence is for each main claim. Order he wants next: one condition at a time, then other conditions.
 
 ## Read-the-source-first answers (Shahrokh, 30 Dec 2026): on for everyone
 - Shahrokh asked (30 Dec 2026) that the whole site answer "according to the sources", nothing made up. Grounding is now on by default for every chat answer (`EVIDENCE_GROUNDING` defaults on; set it to `off` in Render to switch back). Answers lead with "According to <organization>", only supported sources are shown, and no source means it says it's general guidance.
