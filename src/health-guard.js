@@ -143,6 +143,10 @@ const SPECIAL = re(
 );
 const ADD_CAPS = /\b(?:has|have|with|got) ADD\b/;
 
+// Not eating or drinking at all can't wait for a visit: the serious reply
+// ("hasn't eaten anything for two days" got the mild one, test of 31 Dec 2026).
+const NOT_EATING = re(w(["(?:hasn't|has not|haven't|won't|refuses to|not|doesn't|isn't) (?:eat(?:en|ing)?|drink(?:ing)?|had) (?:anything|a thing|at all|for (?:\\p{L}+ )?(?:days?|a week)|in (?:\\p{L}+ )?days?)", "(?:won't|refuses to|stopped|isn't|not) drink(?:ing)?(?: (?:any )?(?:water|fluids|milk))?(?! (?:his|her|their|the))", "(?:هیچی|هیچ ?چیز|اصلا|اصلاً) (?:غذا )?نمی ?خور\\p{L}*", "آب نمی ?خور\\p{L}*"]));
+
 // Everyday eating ("only wants pasta") is answered since 31 Dec 2026
 // (Shahrokh); serious eating problems are not.
 // Eating disorders, anxiety, mental-health disorders and severe aggression are the
@@ -152,8 +156,9 @@ const ADD_CAPS = /\b(?:has|have|with|got) ADD\b/;
 // violent rages: the doctor.
 const TOPIC = re(
   w(["(?:lost|losing|no|loss of|loses) (?:\\p{L}+ ){0,2}appetite", "weight", "diet(?:s|ing)?", "(?:called|calls|says|thinks|feels)[^.?!]{0,20} (?:is |too |so )*fat", "skip(?:s|ping|ped)? (?:\\p{L}+ )?(?:meals?|breakfast|lunch|dinner)",
-    // Everyday eating is answered since 31 Dec 2026; not eating or drinking at all, or trouble swallowing, is not.
-    "(?:hasn't|has not|haven't|won't|refuses to|not|doesn't|isn't) (?:eat(?:en|ing)?|drink(?:ing)?|had) (?:anything|a thing|at all|for (?:\\p{L}+ )?(?:days?|a week)|in (?:\\p{L}+ )?days?)", "(?:won't|refuses to|stopped|isn't|not) drink(?:ing)?(?: (?:any )?(?:water|fluids|milk))?(?! (?:his|her|their|the))", "gag(?:s|ging|ged)?", "hid(?:es|ing|den) food", "eat(?:s|ing)? (?:dirt|paper|hair|chalk|soap|sand|non-?food)", "(?:trouble|problem|hard time|difficulty) (?:chewing|swallowing)", "(?:هیچی|هیچ ?چیز|اصلا|اصلاً) (?:غذا )?نمی ?خور\\p{L}*", "آب نمی ?خور\\p{L}*", "starv\\p{L}*", "binge\\p{L}*", "anorexi\\p{L}*", "bulimi\\p{L}*", "anxi\\p{L}*", "panic\\p{L}*", "phobi\\p{L}*", "ocd", "obsessi\\p{L}*", "compulsi\\p{L}*", "depress\\p{L}*", "disorders?", "selective mutism", "mutism", "tics?", "tourette\\p{L}*", "trauma\\p{L}*", "ptsd", "bipolar", "psychos\\p{L}*", "psychotic", "hallucinat\\p{L}*", "violent", "violence", "rages?", "raging", "aggressi\\p{L}*", "out of control", "اشتها\\p{L}*", "وزن", "اضطراب\\p{L}*", "وسواس\\p{L}*", "افسرد\\p{L}*", "اختلال\\p{L}*", "پرخاشگر\\p{L}*", "خشونت\\p{L}*", "ansiedad", "ansios[oa]", "trastorno\\p{L}*", "agresiv\\p{L}*", "anxiété", "anxieu(?:x|se)", "agressi\\p{L}*", "ansiedade", "transtorno\\p{L}*", "قلق", "اضطراب\\p{L}*", "عدوان\\p{L}*", "тревог\\p{L}*", "расстройств\\p{L}*", "агресси\\p{L}*", "kaygı\\p{L}*", "anksiyete", "bozukluk\\p{L}*", "saldırgan\\p{L}*"]),
+    // Everyday eating is answered since 31 Dec 2026; trouble swallowing isn't, and
+    // not eating or drinking at all is in NOT_EATING below.
+    "gag(?:s|ging|ged)?", "hid(?:es|ing|den) food", "eat(?:s|ing)? (?:dirt|paper|hair|chalk|soap|sand|non-?food)", "(?:trouble|problem|hard time|difficulty) (?:chewing|swallowing)", "starv\\p{L}*", "binge\\p{L}*", "anorexi\\p{L}*", "bulimi\\p{L}*", "anxi\\p{L}*", "panic\\p{L}*", "phobi\\p{L}*", "ocd", "obsessi\\p{L}*", "compulsi\\p{L}*", "depress\\p{L}*", "disorders?", "selective mutism", "mutism", "tics?", "tourette\\p{L}*", "trauma\\p{L}*", "ptsd", "bipolar", "psychos\\p{L}*", "psychotic", "hallucinat\\p{L}*", "violent", "violence", "rages?", "raging", "aggressi\\p{L}*", "out of control", "اشتها\\p{L}*", "وزن", "اضطراب\\p{L}*", "وسواس\\p{L}*", "افسرد\\p{L}*", "اختلال\\p{L}*", "پرخاشگر\\p{L}*", "خشونت\\p{L}*", "ansiedad", "ansios[oa]", "trastorno\\p{L}*", "agresiv\\p{L}*", "anxiété", "anxieu(?:x|se)", "agressi\\p{L}*", "ansiedade", "transtorno\\p{L}*", "قلق", "اضطراب\\p{L}*", "عدوان\\p{L}*", "тревог\\p{L}*", "расстройств\\p{L}*", "агресси\\p{L}*", "kaygı\\p{L}*", "anksiyete", "bozukluk\\p{L}*", "saldırgan\\p{L}*"]),
   "厌食|什么都不吃|焦虑|障碍|攻击性|चिंता|विकार|आक्रामक"
 );
 // A child's sexual orientation or gender identity: not answered here
@@ -252,6 +257,7 @@ function healthLevel(text) {
   if (has(EMERGENCY) && !preventing) return "emergency";
   if ((HEAD_RE.test(t) && HEAD_SIGNS.test(t))) return "emergency";
   if (has(HEALTH) || has(EMERGENCY)) return !has(EMERGENCY) && !has(SPECIAL) && !has(TOPIC) && calmOnly(t) ? "checkup" : "health";
+  if (has(NOT_EATING)) return "health";
   if (SPECIAL_NEEDS_ON_HOLD && (has(SPECIAL) || ADD_CAPS.test(String(text || "")))) return "special";
   const noHyphen = t.replace(/\b(?:bi|trans|gay)-[a-z]+/gi, " ").replace(/\b(?:came|comes|coming) out (?!to (?:us|me|his|her|the family|our)\b|as\b)/gi, " ");
   if (IDENTITY.test(noHyphen) || (/[يك]/.test(raw) && IDENTITY.test(raw))) return "identity";
