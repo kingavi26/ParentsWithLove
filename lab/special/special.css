@@ -29,3 +29,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
 .mind-q .au-pre { margin: 10px 0 0; }
 .mind-q summary { overflow-wrap: anywhere; }
 .au-live { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 10px; margin-top: 12px; cursor: pointer; }
+.au-switch { gap: 8px; }
+.au-switch a { border: 1px solid #1f8a84; border-radius: 10px; padding: 8px 16px; background: #fff; text-decoration: none; }
+.au-switch a[aria-current] { background: #1f8a84; color: #fff; border-bottom: 1px solid #1f8a84; }
+h2.au-now { font-size: 22px; margin: 18px 0 4px; }
