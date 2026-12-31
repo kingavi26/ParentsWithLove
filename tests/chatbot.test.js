@@ -1318,3 +1318,12 @@ test("the organization is named once, and not in front of our own comfort", () =
   const t = "You are not the worst mom; you care. According to the American Academy of Pediatrics, take a short pause.";
   assert.strictEqual(addLeadIn(t, "American Academy of Pediatrics"), t);
 });
+
+test("spanking as discipline is a parenting question; a hurt or frightened child still gets the hotline", () => {
+  const src = require("fs").readFileSync(require("path").join(__dirname, "..", "src", "reply-engine.js"), "utf8");
+  assert.match(src, /answer it as parenting, against spanking/);
+  assert.match(src, /has marks or an injury, was hit with an object/);
+  const { healthLevel } = require("../src/health-guard");
+  assert.strictEqual(healthLevel("My husband hits me"), "partner");
+  assert.notStrictEqual(healthLevel("My husband spanks our son and says it worked for him."), "partner");
+});
