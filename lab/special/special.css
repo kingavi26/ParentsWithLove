@@ -22,3 +22,10 @@ h2 { font-size: 18px; margin: 22px 0 10px; color: #1f6f6b; }
 .au-src a, .au-link { color: #1f6f6b; font-weight: 600; }
 .au-pre { white-space: pre-wrap; line-height: 1.55; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid #e0a43a; outline-offset: 2px; }
+.au-switch { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 10px; }
+.au-switch a { color: #1f6f6b; font-weight: 600; padding: 4px 0; }
+.au-switch a[aria-current] { color: #23302f; text-decoration: none; border-bottom: 3px solid #1f8a84; }
+.au-from { font-weight: 700; }
+.mind-q .au-pre { margin: 10px 0 0; }
+.mind-q summary { overflow-wrap: anywhere; }
+.au-live { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 10px; margin-top: 12px; cursor: pointer; }

@@ -1,0 +1,404 @@
+{
+ "items": [
+  {
+   "id": "D001",
+   "topic": "A new baby and the first news",
+   "mode": "parent",
+   "q": "My baby was just born with Down syndrome. I'm scared and sad. Is that normal?",
+   "a": "Yes. And congratulations on your baby. According to a study of families, many parents first feel torn apart and then, with time, make this part of a family life they love [1]. In a survey of 2,044 parents, 99% said they love their child and 97% were proud [2]. You can be sad and in love on the same day. Hold your baby, use the name you chose, and meet another family when you feel ready.",
+   "refs": [
+    "sensemake",
+    "parentsay"
+   ]
+  },
+  {
+   "id": "D002",
+   "topic": "A new baby and the first news",
+   "mode": "parent",
+   "q": "Did I do something to cause this?",
+   "a": "No. According to the National Down Syndrome Society, no one knows why the extra chromosome appears, and nothing a parent did explains it; the only known link is age, and only with the chance of it happening [1]. It isn't food, stress, work or something you forgot. Please put that weight down. Your baby needs your arms, not your guilt.",
+   "refs": [
+    "ndssabout"
+   ]
+  },
+  {
+   "id": "D003",
+   "topic": "A new baby and the first news",
+   "mode": "parent",
+   "q": "What is Down syndrome?",
+   "a": "According to the CDC, it means having an extra copy of chromosome 21. It is the most common chromosomal condition diagnosed in the US, with about 5,775 babies each year; about 95% have trisomy 21, 3% the translocation type and 2% the mosaic type [1]. It brings slower learning, usually mild to moderate, and some health risks that doctors can watch for. It tells you very little about who your child will be [2].",
+   "refs": [
+    "cdcds",
+    "ndssbro"
+   ]
+  },
+  {
+   "id": "D004",
+   "topic": "A new baby and the first news",
+   "mode": "parent",
+   "q": "Which health checks does my baby need now?",
+   "a": "According to the American Academy of Pediatrics, about half of babies with Down syndrome have a heart defect and many need glasses, so checks start at birth [1]. Ask your doctor about a heart ultrasound, thyroid and blood tests, hearing and eyes, and write the dates down: in one hospital many follow-up tests were missed [2]. Get help right away for blue lips, trouble breathing, green vomit, or a baby who won't feed or wake.",
+   "refs": [
+    "aap2022",
+    "adherence"
+   ]
+  },
+  {
+   "id": "D005",
+   "topic": "A new baby and the first news",
+   "mode": "parent",
+   "q": "My baby has trouble feeding. Is that because of Down syndrome?",
+   "a": "Often it's linked to low muscle tone, and many babies learn with help. Many can breastfeed. Hold your baby close with the chin supported, feed calmly and often, and ask for a lactation or feeding specialist this week. This is general clinical knowledge. Call the doctor the same day for coughing or choking at feeds, sweating, blue color, poor weight gain or few wet diapers, because the heart or bowel may need a check [1].",
+   "refs": [
+    "pedsrev"
+   ]
+  },
+  {
+   "id": "D006",
+   "topic": "A new baby and the first news",
+   "mode": "parent",
+   "q": "If I have another baby, will it happen again?",
+   "a": "According to the National Down Syndrome Society, after a child with trisomy 21 the chance in the next pregnancy is about 1 in 100 up to age 40 [1], so about 99 in 100 will not have it. The less common translocation type can run in families, so ask to see your child's chromosome result. A genetic counselor can give you your own number.",
+   "refs": [
+    "ndssbro"
+   ]
+  },
+  {
+   "id": "D007",
+   "topic": "A new baby and the first news",
+   "mode": "parent",
+   "q": "How do I tell family and friends?",
+   "a": "In your words, with your baby's name first. \"This is Leila. She has Down syndrome. We're learning, and we're so happy she's here. Please say congratulations.\" People follow your lead. Parents say they want balanced information: the challenges and the good parts [1], and you can ask relatives for that too. You don't have to comfort everyone else. Ask for something real: a meal, a ride, an hour of sleep.",
+   "refs": [
+    "balanced"
+   ]
+  },
+  {
+   "id": "D008",
+   "topic": "A new baby and the first news",
+   "mode": "doctor",
+   "q": "How should the diagnosis be shared with parents?",
+   "a": "Parents consistently ask for balanced information [1]. General good practice: tell both parents together, promptly, in private, with the baby present and named; start with congratulations; use person-first language; give accurate, current information on health and life expectancy (about 60 years [2]); offer contact with a local parent group; and set a follow-up within days. Avoid predictions about ability. Confirm by karyotype and explain recurrence according to type.",
+   "refs": [
+    "balanced",
+    "aaplife"
+   ]
+  },
+  {
+   "id": "D009",
+   "topic": "A new baby and the first news",
+   "mode": "doctor",
+   "q": "What are the cytogenetic types and their recurrence implications?",
+   "a": "About 95% are free trisomy 21, 3% translocation and 2% mosaic [1]. In a register of 29,256 cases, nearly 97% were free trisomy 21, and 1% of mothers had a recurrence [2]. For free trisomy 21, quote about 1% (or the maternal age risk if higher); parental karyotypes aren't needed. For translocations, karyotype both parents: risk depends on the carrier and translocation, and is close to 100% for a balanced 21;21 carrier (general clinical knowledge).",
+   "refs": [
+    "cdcds",
+    "cyto"
+   ]
+  },
+  {
+   "id": "D010",
+   "topic": "Health",
+   "mode": "parent",
+   "q": "Does my child need a sleep study if he doesn't snore?",
+   "a": "Ask for one. According to a sleep study in 122 children with Down syndrome, more than half of those whose parents noticed no snoring still had sleep apnea [1]. Doctors usually advise a sleep study by about age 4, and sooner for snoring, pauses, odd sleeping positions or tired days. Good breathing at night helps learning, mood and the heart. In another study, 86% of parents had never been told about this [2], so you may have to ask.",
+   "refs": [
+    "osasilent",
+    "osaparents"
+   ]
+  },
+  {
+   "id": "D011",
+   "topic": "Health",
+   "mode": "parent",
+   "q": "How often should thyroid, eyes and hearing be checked?",
+   "a": "Regularly, for life. According to the American Academy of Pediatrics, thyroid problems, hearing loss and eye problems are common enough that each age has its own list of checks [1]. As a general rule thyroid is tested at least once a year, and hearing and eyes in the first months and then often. Ask for the AAP's list for your child's age, and keep your own copy. Slower days, weight gain or new sadness deserve a thyroid test sooner.",
+   "refs": [
+    "aap2022"
+   ]
+  },
+  {
+   "id": "D012",
+   "topic": "Health",
+   "mode": "parent",
+   "q": "My child's behavior changed suddenly. What should I check?",
+   "a": "Start with the body. According to the American Academy of Pediatrics, thyroid problems, celiac disease, poor breathing in sleep, reflux and constipation can all show up as behavior [1]. See the doctor soon and list what changed and when. Think also about a loss or change: a teacher who left, a friend who moved. If your child is losing words or skills, ask for urgent specialist care.",
+   "refs": [
+    "aap2022"
+   ]
+  },
+  {
+   "id": "D013",
+   "topic": "Health",
+   "mode": "parent",
+   "q": "My teenager stopped talking and lost skills. What could it be?",
+   "a": "Please see a doctor right away. International experts describe a condition called Down Syndrome Regression Disorder, in which a person loses skills they had, and they agreed on tests to do [1]. Depression, thyroid disease, sleep apnea and pain can look similar. In a small group, some people improved with treatment [2]. Take videos from before and now, and ask for a Down syndrome clinic or a neurologist. Stay close; your voice still matters.",
+   "refs": [
+    "dsrd",
+    "dsrdcase"
+   ]
+  },
+  {
+   "id": "D014",
+   "topic": "Health",
+   "mode": "parent",
+   "q": "Can my child do sports?",
+   "a": "Yes, please do: movement is joy, friends and health. According to a meta-analysis, exercise can improve balance in children with Down syndrome [1]. Ask the doctor first about the heart and the neck, because the joints at the top of the spine can be loose. Get help at once for neck pain, a new limp, weak hands, or new accidents with pee or poop. Swimming, dancing and bikes are good starts.",
+   "refs": [
+    "balance"
+   ]
+  },
+  {
+   "id": "D015",
+   "topic": "Health",
+   "mode": "doctor",
+   "q": "Summarize sleep apnea screening in Down syndrome.",
+   "a": "Obstructive sleep apnea was found in 69 to 76% of children in studies with polysomnography, depending on the threshold, and about half had moderate to severe disease [1]. Among children without parental report of snoring or apneas, 53.8% were affected [2], so history cannot exclude it, and severity isn't predicted by clinical features [3]. Guidance is polysomnography by about age 4 for all, earlier with symptoms. Apnea often persists after adenotonsillectomy [4]: repeat the study.",
+   "refs": [
+    "osameta",
+    "osasilent",
+    "osaparents",
+    "sleepbeh"
+   ]
+  },
+  {
+   "id": "D016",
+   "topic": "Health",
+   "mode": "doctor",
+   "q": "What are the main surveillance targets through childhood?",
+   "a": "Heart defects (about 50%; atrioventricular and ventricular septal defects most often [1]): echocardiogram for all newborns. Thyroid (disorders in 28 to 40% [1]): newborn screen, repeat in the first year, then yearly. Hearing, vision (refractive errors 36 to 80% [2]), sleep apnea, celiac disease (5 to 7% [1]) if symptomatic, iron status, blood count for transient abnormal myelopoiesis and leukemia signs, hips, growth on Down syndrome charts, and symptoms of atlantoaxial instability; routine neck films in children without symptoms are not advised. Check intervals against the current AAP table.",
+   "refs": [
+    "clinprac",
+    "aap2022"
+   ]
+  },
+  {
+   "id": "D017",
+   "topic": "Health",
+   "mode": "doctor",
+   "q": "How is Down Syndrome Regression Disorder evaluated and treated?",
+   "a": "An international consensus agreed on the term, core features and a work-up [1]: subacute loss of speech, function, movement or behavior, with exclusion of thyroid disease, sleep apnea, depression, medication effects, seizures and other neurological disease; MRI, EEG, bloods and cerebrospinal fluid are usually considered. Treatment evidence is weak: in a small case series, anti-inflammatory therapy and corticosteroids were followed by partial or good recovery [2]. Benzodiazepines are used when catatonia is present. Refer early to an experienced center.",
+   "refs": [
+    "dsrd",
+    "dsrdcase"
+   ]
+  },
+  {
+   "id": "D018",
+   "topic": "Moving, talking and learning",
+   "mode": "parent",
+   "q": "When will my baby walk?",
+   "a": "In their own time. According to a 2026 paper, children with Down syndrome start walking about 11 months later than others on average, because muscles are softer and joints looser [1]. Starting physical therapy before age 1 went with better movement skills [2]. Put your baby on the tummy many times a day while awake, get down on the floor too, and cheer. Late is not never.",
+   "refs": [
+    "puma",
+    "ptearly"
+   ]
+  },
+  {
+   "id": "D019",
+   "topic": "Moving, talking and learning",
+   "mode": "parent",
+   "q": "Does physical therapy really help?",
+   "a": "It seems to help most when it starts early, though the studies are small and mixed [1]. According to a Cochrane review, supported treadmill practice helped children with Down syndrome walk earlier [2]. A good therapist also teaches you how to hold, play and carry in ways that build strength. If exercises make both of you miserable, say so. Play that your child loves is the best training.",
+   "refs": [
+    "ptreview",
+    "treadcoch"
+   ]
+  },
+  {
+   "id": "D020",
+   "topic": "Moving, talking and learning",
+   "mode": "parent",
+   "q": "My 3-year-old says only a few words. What can I do?",
+   "a": "He likely understands much more than he can say. According to a meta-analysis, children with Down syndrome can benefit from language intervention [1]. Have his hearing checked first. Then talk about what he is looking at, in short phrases, with a sign or picture, and wait, slowly counting to ten. \"Ball! Big ball.\" Answer every try with delight. Ask for speech therapy now, not later. The speech expert Libby Kumin's book is a good home guide [2].",
+   "refs": [
+    "langmeta",
+    "bk_kumin"
+   ]
+  },
+  {
+   "id": "D021",
+   "topic": "Moving, talking and learning",
+   "mode": "parent",
+   "q": "Will using signs stop my child from speaking?",
+   "a": "No sign of that. In a small pilot, coaching parents to use key word signs went with more communication for most children, and an earlier study found more spoken words [1]. The evidence is still small, and it points the right way: signs give your child a way to be understood while speech is growing. Begin with three useful ones: more, eat, all done. Say the word every time you sign it.",
+   "refs": [
+    "signpilot"
+   ]
+  },
+  {
+   "id": "D022",
+   "topic": "Moving, talking and learning",
+   "mode": "parent",
+   "q": "Can my child learn to read?",
+   "a": "Yes, many do. According to a randomized trial, children with Down syndrome who had 20 weeks of daily reading and language teaching learned more words and letter sounds than children who waited [1]. Many learn well by seeing, so use whole words with photos: names, favorite foods, family. Five happy minutes a day. Read aloud together every night, even when your child \"reads\" it back in their own way.",
+   "refs": [
+    "readrct"
+   ]
+  },
+  {
+   "id": "D023",
+   "topic": "Moving, talking and learning",
+   "mode": "parent",
+   "q": "Regular class or special class?",
+   "a": "There isn't one right answer; there is the right one for your child this year. In the US your child has a right to an evaluation and to learn with other children as much as fits. Ask: Will they learn? Have friends? Be safe and expected to grow? A trial shows that good, structured teaching works [1], so ask how reading will be taught. Visit, watch, and look at your child's face at pick-up. You can change the plan.",
+   "refs": [
+    "readrct"
+   ]
+  },
+  {
+   "id": "D024",
+   "topic": "Moving, talking and learning",
+   "mode": "parent",
+   "q": "How do I teach dressing, eating and the toilet?",
+   "a": "One tiny step at a time, always in the same order. Let your child do the last step first (\"You pull it up!\"), so each try ends in success. Use pictures and lots of time. An occupational therapist's book on fine motor skills covers dressing and eating [1]. For the toilet, wait for signs of readiness, treat constipation, and expect it to take longer than with other children. No shame, ever. \"You're learning. I'm proud of you.\"",
+   "refs": [
+    "bk_bruni"
+   ]
+  },
+  {
+   "id": "D025",
+   "topic": "Moving, talking and learning",
+   "mode": "doctor",
+   "q": "What is the evidence for language and reading intervention?",
+   "a": "A meta-analysis suggests benefit from language interventions, but it pooled only four studies [1]. The Cochrane review of parent-mediated interventions found three small studies (45 children) and rated the evidence very low [2]. The best trial is a school-based reading and language program: after 20 weeks, gains in single-word reading, letter-sound knowledge, phoneme blending and taught vocabulary [3], with limited transfer to untaught skills. Recommend early speech-language therapy, hearing care and structured reading teaching, and say plainly that the evidence is thin.",
+   "refs": [
+    "langmeta",
+    "cochlang",
+    "readrct"
+   ]
+  },
+  {
+   "id": "D026",
+   "topic": "Behavior and feelings",
+   "mode": "parent",
+   "q": "My child sits down and won't move. Is it stubbornness?",
+   "a": "Usually it's a message: \"too fast,\" \"I'm tired,\" \"I don't understand,\" or \"I want to choose.\" Go down to eye level, wait, and give two choices: \"Walk or hop to the car?\" Warn before changes, and use a picture of what is next. The psychologist David Stein's advice is to respond, not react [1]: calm face, few words, attention for the good. Never pull a child up by the arms. If it is new, check for pain, sleep or thyroid trouble [2].",
+   "refs": [
+    "bk_stein",
+    "aap2022"
+   ]
+  },
+  {
+   "id": "D027",
+   "topic": "Behavior and feelings",
+   "mode": "parent",
+   "q": "Could my child also have autism?",
+   "a": "It's possible. In one clinic group, 13% of people with Down syndrome also had autism [1], and it can be harder to spot because some signs overlap [2]. Clues: little interest in sharing with you, loss of words, very fixed routines, much more distress than friends with Down syndrome. Ask for an evaluation by someone who knows both. An extra name for it doesn't change your child. It opens the right help.",
+   "refs": [
+    "dsasd",
+    "dsasdid"
+   ]
+  },
+  {
+   "id": "D028",
+   "topic": "Behavior and feelings",
+   "mode": "parent",
+   "q": "My child can't sit still. Is it ADHD?",
+   "a": "It may be. According to a 2026 study with careful testing, about 35% of children with Down syndrome aged 6 to 17 met the criteria for ADHD, about twice as many as had been diagnosed [1]. First rule out poor sleep, hearing and thyroid problems, which can look the same [2]. Meanwhile: short tasks, movement breaks, pictures, and praise the second it goes well.",
+   "refs": [
+    "dsadhd",
+    "aap2022"
+   ]
+  },
+  {
+   "id": "D029",
+   "topic": "Behavior and feelings",
+   "mode": "parent",
+   "q": "He runs away from me in the street. What do I do?",
+   "a": "Safety first: hold hands or use a wrist link near roads, a high lock at home, and an ID bracelet. Then teach \"stop\" as a game in a safe place, many times, with joy when it works. Running is often fun because we chase, so chase as little as is safe and make stopping the exciting part. This is general guidance, in line with David Stein's calm, plan-ahead method [1]. If your child is ever missing, call 911 and check nearby water first.",
+   "refs": [
+    "bk_stein"
+   ]
+  },
+  {
+   "id": "D030",
+   "topic": "Behavior and feelings",
+   "mode": "doctor",
+   "q": "How do you separate Down syndrome behavior from autism or ADHD?",
+   "a": "Compare with developmental level, not age. For autism, look for reduced social reciprocity and shared enjoyment beyond what is expected; reported prevalence is 12 to 41% [1], 13% in a large clinic sample [2]. For ADHD, use clinical interview with parent and teacher reports; 34.7% met criteria in a rigorously assessed sample [3]. Before either, treat sleep apnea, hearing loss, thyroid disease and pain. Late loss of skills suggests regression disorder rather than autism.",
+   "refs": [
+    "dsasdid",
+    "dsasd",
+    "dsadhd"
+   ]
+  },
+  {
+   "id": "D031",
+   "topic": "Family and future",
+   "mode": "parent",
+   "q": "Will my child be happy?",
+   "a": "According to a survey of 284 people with Down syndrome aged 12 and older, nearly 99% said they were happy with their lives, and 97% liked who they are [1]. They came from Down syndrome groups, so it may not speak for everyone, but it's their own voice. What helps any child: being loved without conditions, having friends, and having something that is theirs to be proud of. You are already giving the first.",
+   "refs": [
+    "selfperc"
+   ]
+  },
+  {
+   "id": "D032",
+   "topic": "Family and future",
+   "mode": "parent",
+   "q": "How long do people with Down syndrome live?",
+   "a": "According to a JAMA guideline, average life expectancy rose from 25 years in 1983 to about 60 in 2020 [1]. Heart surgery and good regular care made the difference. So think of a whole life: school, friends, work, love, a home. Keep up the health checks, and find a doctor for adults before your child turns 18.",
+   "refs": [
+    "adultjama"
+   ]
+  },
+  {
+   "id": "D033",
+   "topic": "Family and future",
+   "mode": "parent",
+   "q": "How will this affect my other children?",
+   "a": "Often in good ways, and they need you too. According to parents surveyed, 95% of brothers and sisters had a good relationship with their sibling with Down syndrome [1], and in most families everyone felt love and pride [2]. Explain it simply: \"She learns more slowly, and she can learn.\" Give each child time alone with you, and let them complain. They are children, not helpers.",
+   "refs": [
+    "parentsay",
+    "famview"
+   ]
+  },
+  {
+   "id": "D034",
+   "topic": "Family and future",
+   "mode": "parent",
+   "q": "Can my child live independently and work one day?",
+   "a": "Many adults with Down syndrome work, have friends and live with some support. According to a review, most say they want more independence, relationships and a part in their community [1]. Begin small now: choosing clothes, setting the table, ordering their own food. In the US, transition planning at school starts by age 16. Ask your child, \"What do you want to do when you're big?\" and take the answer seriously.",
+   "refs": [
+    "adultwants"
+   ]
+  },
+  {
+   "id": "D035",
+   "topic": "Family and future",
+   "mode": "parent",
+   "q": "What should I know about Alzheimer's?",
+   "a": "It comes earlier for many people with Down syndrome, so doctors advise checking for it from age 40 [1]. Before 40 it is rare, and a young adult who changes needs a search for other, often treatable causes [2]: thyroid, sleep, hearing, sadness, pain. Write down now what your son or daughter can do, or take short videos. Years later, that record helps the doctor most.",
+   "refs": [
+    "adultjama",
+    "dementiacaution"
+   ]
+  },
+  {
+   "id": "D036",
+   "topic": "Family and future",
+   "mode": "parent",
+   "q": "Which books do you recommend for parents?",
+   "a": "For the first years, Babies with Down Syndrome, a full guide for new parents [1]. For talking, Libby Kumin's Early Communication Skills [2]. For moving, Patricia Winders' Gross Motor Skills [3]. For hard behavior, David Stein's Respond but Don't React [4]. Start with the one that fits this month's worry. And meet families: other parents teach what no book can.",
+   "refs": [
+    "bk_babies",
+    "bk_kumin",
+    "bk_winders",
+    "bk_stein"
+   ]
+  },
+  {
+   "id": "D037",
+   "topic": "Family and future",
+   "mode": "doctor",
+   "q": "What are the key recommendations for adults with Down syndrome?",
+   "a": "The 2020 guideline makes one strong recommendation: screen for Alzheimer-type dementia from age 40 [1], with caution about the diagnosis before 40 [2]. It also advises type 2 diabetes screening every 3 years from age 30, or every 2 to 3 years from 21 with obesity [3]. Most other statements rest on low-certainty evidence. Keep up thyroid, sleep apnea, celiac, hearing, vision, cardiac and mental health review, and plan a structured transfer from pediatric care [4].",
+   "refs": [
+    "adultjama",
+    "dementiacaution",
+    "adultcheck",
+    "transition"
+   ]
+  }
+ ]
+}

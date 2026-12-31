@@ -1,9 +1,13 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
+  var topic = (location.pathname.match(/^\/lab\/(autism|adhd|down)/) || [])[1] || "autism", API = "/api/lab/special/" + topic + "/";
+  var allSources = null, reviews = {};
+  document.querySelectorAll(".au-switch a").forEach(function (a) { if (a.getAttribute("href") === "/lab/" + topic) a.setAttribute("aria-current", "page"); });
+  $("au-csv").href = API + "reviews?format=csv";
   var log = $("au-log"), form = $("au-form"), input = $("au-input"), send = $("au-send");
   var history = [], round = 0, reviewer = "";
-  try { reviewer = localStorage.getItem("pwl-autism-reviewer") || ""; } catch (e) {}
+  try { reviewer = localStorage.getItem("pwl-special-reviewer") || ""; } catch (e) {}
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function mode() { return document.querySelector('input[name="mode"]:checked').value; }
@@ -26,7 +30,16 @@
     return d;
   }
 
-  function reviewBox(q, m, data) {
+  function sourceBox(list, title) {
+    var box = el("div", "mind-sources"); box.dir = "ltr"; box.appendChild(el("div", "au-from", title));
+    list.forEach(function (s, i) {
+      var r = el("div"); r.appendChild(document.createTextNode("[" + (i + 1) + "] ")); r.appendChild(link(s));
+      r.appendChild(document.createTextNode(" · " + s.org + " · " + s.level)); box.appendChild(r);
+    });
+    return box;
+  }
+
+  function reviewBox(q, m, data, done) {
     var box = el("div", "au-review"); box.dir = "ltr";
     box.appendChild(el("strong", null, "Doctor's check: is this answer correct?"));
     var name = el("input"); name.placeholder = "Your name"; name.setAttribute("aria-label", "Your name"); name.value = reviewer;
@@ -36,10 +49,10 @@
     function save(verdict) {
       ok.disabled = ch.disabled = true; msg.textContent = "Saving…";
       reviewer = name.value.trim();
-      try { localStorage.setItem("pwl-autism-reviewer", reviewer); } catch (e) {}
-      getJson("/api/lab/autism-review", { question: q, answer: data.reply, mode: m, sources: data.sources.map(function (s) { return s.id; }), verdict: verdict, reviewer: reviewer, note: note.value })
+      try { localStorage.setItem("pwl-special-reviewer", reviewer); } catch (e) {}
+      getJson(API + "review", { question: q, answer: data.reply, mode: m, sources: data.sources.map(function (s) { return s.id; }), verdict: verdict, reviewer: reviewer, note: note.value })
         .then(function (x) {
-          if (x.ok) { box.textContent = ""; box.appendChild(el("strong", null, verdict === "correct" ? "Saved: marked correct by " + reviewer + "." : "Saved: change requested by " + reviewer + ".")); return; }
+          if (x.ok) { box.textContent = ""; box.appendChild(el("strong", null, verdict === "correct" ? "Saved: marked correct by " + reviewer + "." : "Saved: change requested by " + reviewer + ".")); if (done) done(verdict); return; }
           msg.textContent = x.j.error || "Couldn't save."; ok.disabled = ch.disabled = false;
         }).catch(function () { msg.textContent = "Couldn't reach the server."; ok.disabled = ch.disabled = false; });
     }
@@ -56,19 +69,14 @@
     bubble("user", text); history.push({ role: "user", content: text });
     send.disabled = true;
     var wait = bubble("assistant", "Reading the sources…");
-    getJson("/api/lab/autism-chat", { history: history, mode: m }).then(function (x) {
+    getJson(API + "chat", { history: history, mode: m }).then(function (x) {
       if (mine !== round) return;
       wait.remove();
       if (!x.ok) { history.pop(); input.value = input.value || text; bubble("assistant", x.status === 401 ? "Your login has ended. Please log in to the admin page again." : x.j.error || "Something went wrong.", "error"); return; }
       var b = bubble("assistant", x.j.reply, x.j.kind);
       if (x.j.kind === "answer" && !x.j.checked) b.insertBefore(el("div", "au-warn", "The automatic check did not fully pass this answer. Please read it with extra care."), b.firstChild);
       if (x.j.sources.length) {
-        var box = el("div", "mind-sources"); box.dir = "ltr";
-        x.j.sources.forEach(function (s, i) {
-          var r = el("div"); r.appendChild(document.createTextNode("[" + (i + 1) + "] ")); r.appendChild(link(s));
-          r.appendChild(document.createTextNode(" · " + s.org + " · " + s.level)); box.appendChild(r);
-        });
-        b.appendChild(box);
+        b.appendChild(sourceBox(x.j.sources, x.j.kind === "demo" ? "It would read these sources first:" : "I took this answer from:"));
       } else if (x.j.kind === "answer") b.appendChild(el("div", "mind-sources", "No checked source was used: this is general knowledge from the AI."));
       if (x.j.kind === "answer") b.appendChild(reviewBox(text, m, x.j));
       history.push({ role: "assistant", content: x.j.reply });
@@ -91,23 +99,50 @@
   }
   document.querySelectorAll(".mind-tab").forEach(function (t) { t.addEventListener("click", function () { view(t.dataset.view); }); });
 
+  var ready = getJson(API + "sources").then(function (x) {
+    allSources = x.j.entries;
+    document.title = x.j.title + " chatbot (private)";
+    document.querySelectorAll(".au-title").forEach(function (n) { n.textContent = x.j.title; });
+    return x.j.entries;
+  });
+
+  // The written questions and answers, one subject at a time, each with its
+  // sources and a doctor's check. The newest check of a question counts.
   function loadQuestions() {
-    getJson("/lab/autism/autism-questions.json").then(function (x) {
-      x.j.topics.forEach(function (t) {
-        $("au-questions").appendChild(el("h2", null, t.topic));
-        t.items.forEach(function (i) {
-          var b = el("button", "au-q"); b.type = "button";
-          b.appendChild(el("span", "au-tag" + (i.mode === "doctor" ? " is-doctor" : ""), i.mode === "doctor" ? "Doctor" : "Parent"));
-          b.appendChild(document.createTextNode(i.q));
-          b.addEventListener("click", function () { reset(); document.querySelector('input[name="mode"][value="' + i.mode + '"]').checked = true; view("chat"); ask(i.q); });
-          $("au-questions").appendChild(b);
+    Promise.all([getJson("/lab/" + topic + "/library.json"), ready, getJson(API + "reviews")]).then(function (res) {
+      var items = res[0].j.items, by = {}, topics = [];
+      res[1].forEach(function (s) { by[s.id] = s; });
+      res[2].j.reviews.slice().reverse().forEach(function (r) { reviews[r.question + "\n" + r.answer] = r.verdict; });
+      items.forEach(function (i) { if (topics.indexOf(i.topic) === -1) topics.push(i.topic); });
+      function verdict(i) { return reviews[i.q + "\n" + i.a]; }
+      function progress() {
+        var done = items.filter(verdict).length;
+        $("au-progress").textContent = "Checked by a doctor so far: " + done + " of " + items.length + ".";
+      }
+      $("au-qcount").textContent = items.length + " questions with answers.";
+      function show(t) {
+        var box = $("au-questions"); box.textContent = "";
+        Array.prototype.forEach.call($("au-topics").children, function (b) { b.classList.toggle("is-on", b.textContent === t); b.setAttribute("aria-pressed", String(b.textContent === t)); });
+        items.filter(function (i) { return i.topic === t; }).forEach(function (i) {
+          var d = el("details", "mind-q"), sm = el("summary"), tag = el("span"), src = i.refs.map(function (id) { return by[id]; });
+          function mark() { var v = verdict(i); tag.className = v ? "au-tag is-" + v : ""; tag.textContent = v ? (v === "correct" ? "Correct" : "Needs a change") : ""; }
+          sm.appendChild(el("span", "au-tag" + (i.mode === "doctor" ? " is-doctor" : ""), i.mode === "doctor" ? "Doctor" : "Parent"));
+          sm.appendChild(tag); mark(); sm.appendChild(document.createTextNode(i.q)); d.appendChild(sm);
+          var a = el("p", "au-pre"); rich(a, i.a); d.appendChild(a);
+          d.appendChild(sourceBox(src, "I took this answer from:"));
+          var live = el("button", "mind-ghost au-live", "Ask the chatbot this question"); live.type = "button";
+          live.addEventListener("click", function () { reset(); document.querySelector('input[name="mode"][value="' + i.mode + '"]').checked = true; view("chat"); ask(i.q); });
+          d.appendChild(reviewBox(i.q, i.mode, { reply: i.a, sources: src }, function (v) { reviews[i.q + "\n" + i.a] = v; mark(); progress(); }));
+          d.appendChild(live); box.appendChild(d);
         });
-      });
+      }
+      topics.forEach(function (t) { var b = el("button", "mind-chip", t); b.type = "button"; b.addEventListener("click", function () { show(t); }); $("au-topics").appendChild(b); });
+      progress(); show(topics[0]);
     }).catch(function () { loaded.q = false; $("au-questions").textContent = "Couldn't load the questions."; });
   }
 
-  getJson("/api/lab/autism-sources").then(function (x) {
-    var all = x.j.entries; $("au-count").textContent = all.length + " checked";
+  ready.then(function (all) {
+    $("au-count").textContent = all.length + " checked";
     function draw() {
       var q = $("au-search").value.trim().toLowerCase(), box = $("au-sources"), topic = ""; box.textContent = "";
       all.filter(function (s) { return !q || JSON.stringify(s).toLowerCase().indexOf(q) !== -1; }).forEach(function (s) {
@@ -121,7 +156,7 @@
   }).catch(function () { $("au-sources").textContent = "Couldn't load the sources."; });
 
   function loadReviews() {
-    getJson("/api/lab/autism-reviews").then(function (x) {
+    getJson(API + "reviews").then(function (x) {
       var box = $("au-reviews"); box.textContent = "";
       if (!x.j.reviews.length) { box.textContent = "No reviews yet."; return; }
       x.j.reviews.forEach(function (r) {

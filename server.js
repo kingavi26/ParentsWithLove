@@ -132,8 +132,8 @@ app.get("/question-library.json", (req, res) => {
 }
 // Admin-only test page for the separate adult chatbot; before static on purpose.
 app.use(mindLabRoutes);
-// Admin-only autism chatbot for Shahrokh and a reviewing doctor.
-app.use(require("./src/routes/autism-lab"));
+// Admin-only autism, ADHD and Down syndrome chatbots, for a reviewing doctor.
+app.use(require("./src/routes/special-lab"));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/api", authRoutes);

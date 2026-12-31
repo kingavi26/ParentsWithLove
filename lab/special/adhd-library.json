@@ -1,0 +1,401 @@
+{
+ "items": [
+  {
+   "id": "A001",
+   "topic": "Understanding and diagnosis",
+   "mode": "parent",
+   "q": "Does my child have ADHD, or is he just an active boy?",
+   "a": "Only an evaluation can tell. According to the American Academy of Pediatrics, ADHD means that inattention, hyperactivity or impulsivity cause real difficulty in more than one place, such as home and school, with reports from parents and teachers [1]. Write down what you see for two weeks, ask his teacher to do the same, and take both to the doctor, who should also look for other causes [2]. Either way, he isn't bad. He may be trying very hard.",
+   "refs": [
+    "aap2019",
+    "aapfam"
+   ]
+  },
+  {
+   "id": "A002",
+   "topic": "Understanding and diagnosis",
+   "mode": "parent",
+   "q": "Is ADHD real, or just an excuse?",
+   "a": "It's real. According to an international group of experts, ADHD has been described in medicine since 1775 and is a valid diagnosis when a licensed clinician makes it; about 5.9% of young people have it [1]. It explains why some things are harder. It doesn't mean your child can't learn them. \"Your brain needs more help with waiting, and I'll help you\" is both true and kind.",
+   "refs": [
+    "wfadhd"
+   ]
+  },
+  {
+   "id": "A003",
+   "topic": "Understanding and diagnosis",
+   "mode": "parent",
+   "q": "Did I cause my child's ADHD with my parenting?",
+   "a": "No. According to a research review, about 74% of the differences between people in ADHD come from genes [1]. Warm, structured parenting doesn't cause or cure ADHD, but it makes daily life much easier for a child who has it. If you recognize yourself in your child, that is common, and your own doctor can help you too. Swap guilt for one small change this week.",
+   "refs": [
+    "genes"
+   ]
+  },
+  {
+   "id": "A004",
+   "topic": "Understanding and diagnosis",
+   "mode": "parent",
+   "q": "What is the difference between ADD and ADHD?",
+   "a": "ADD is the older name. Today doctors use ADHD for all of it, with three forms: mainly inattentive (dreamy, forgetful), mainly hyperactive-impulsive, and combined. This is general clinical knowledge from the DSM-5. The quiet form is easy to miss, above all in girls [1]. If your child isn't wild but is always lost in thought and struggling, that is worth asking the doctor about.",
+   "refs": [
+    "girls"
+   ]
+  },
+  {
+   "id": "A005",
+   "topic": "Understanding and diagnosis",
+   "mode": "parent",
+   "q": "Why are so many children diagnosed now?",
+   "a": "According to a 2026 review, more children get the diagnosis, but ADHD itself hasn't clearly become more common; some children are missed while others may be diagnosed too quickly [1]. That is why a careful evaluation matters more than a short form. Ask your doctor what else was considered and how the teacher's view was included.",
+   "refs": [
+    "rising"
+   ]
+  },
+  {
+   "id": "A006",
+   "topic": "Understanding and diagnosis",
+   "mode": "parent",
+   "q": "My daughter is quiet and dreamy. Could it be ADHD?",
+   "a": "It could. According to a 2025 review, girls with ADHD symptoms are much more likely than boys to go undiagnosed [1], and girls more often show worry than wild behavior [2]. Signs to note: lost things, half-finished work, \"I forgot,\" and hours of effort for small tasks. Tell her, \"You're not lazy. Let's find out what makes this hard.\" Take your notes and her teacher's to the doctor.",
+   "refs": [
+    "girls",
+    "girlsint"
+   ]
+  },
+  {
+   "id": "A007",
+   "topic": "Understanding and diagnosis",
+   "mode": "doctor",
+   "q": "What does the AAP guideline require for the diagnosis?",
+   "a": "Evaluate children aged 4 to 18 with academic or behavioral problems and symptoms of inattention, hyperactivity or impulsivity. DSM-5 criteria must be met, with impairment in more than one major setting, using information from parents, teachers and other clinicians [1]. Alternative causes must be ruled out [2]. Screen for co-occurring conditions: oppositional defiant disorder in 34.7% and anxiety in 18.4% in a recent meta-analysis [3]. Rating scales support but do not make the diagnosis; also consider sleep disorders, hearing, trauma, learning disorders and absence seizures.",
+   "refs": [
+    "aap2019",
+    "aapfam",
+    "comorb"
+   ]
+  },
+  {
+   "id": "A008",
+   "topic": "Understanding and diagnosis",
+   "mode": "doctor",
+   "q": "What do genetic and epidemiological data say about causes?",
+   "a": "Heritability in twin samples is about 74%, similar in children and adults and for dimensional and categorical definitions, consistent with ADHD as the extreme of a continuous trait; individual variants have very small effects [1]. Prevalence is estimated at 5.9% in youth and 2.5% in adults [2]. Environmental correlates exist, but many weaken in family-controlled designs, so association should not be presented to parents as cause.",
+   "refs": [
+    "genes",
+    "wfadhd"
+   ]
+  },
+  {
+   "id": "A009",
+   "topic": "Daily life and behavior",
+   "mode": "parent",
+   "q": "How can I get my child with ADHD to follow instructions?",
+   "a": "Make it short, close and kind. Go to your child, touch a shoulder, say one step: \"Shoes on, please.\" Wait. Then notice it right away: \"You did it the first time!\" According to a meta-analysis, training parents in skills like these improved parenting and reduced conduct problems [1], and the gains lasted beyond two months [2]. Pictures or a short checklist on the door help a forgetful brain. Repeating louder rarely does.",
+   "refs": [
+    "daley",
+    "doffer"
+   ]
+  },
+  {
+   "id": "A010",
+   "topic": "Daily life and behavior",
+   "mode": "parent",
+   "q": "He explodes when I ask him to do things. How should I handle this?",
+   "a": "First keep everyone safe and calm; your quiet voice is his brake. According to a review, 50 to 75% of children with ADHD struggle with anger and frustration [1]. In the moment: \"This is hard. I'm here. We'll do it when you're calm.\" Later, solve it together, as the book The Explosive Child suggests [2]: \"I noticed homework is hard to start. What's up?\" If he hurts people or you're afraid, talk with his doctor soon.",
+   "refs": [
+    "ldoverlap",
+    "bk_explosive"
+   ]
+  },
+  {
+   "id": "A011",
+   "topic": "Daily life and behavior",
+   "mode": "parent",
+   "q": "Everything is a fight in the morning. What helps?",
+   "a": "Move the thinking out of his head. The night before: clothes out, bag at the door. In the morning: four pictures in order (dress, eat, teeth, shoes), a visible timer, and something nice at the end. Praise each step. Books on executive skills, such as Smart but Scattered, help parents build planning step by step [1]. These steps are practical guidance rather than results of one study. Change one thing at a time, and laugh when you can.",
+   "refs": [
+    "bk_smart"
+   ]
+  },
+  {
+   "id": "A012",
+   "topic": "Daily life and behavior",
+   "mode": "parent",
+   "q": "I yell too much and feel terrible. What can I do?",
+   "a": "You are not a bad parent; you're a tired one. According to a meta-analysis, parents of children with ADHD use more harsh words on average, and warm, structured, non-coercive parenting is what experts recommend [1]. Repair it today: \"I yelled. That wasn't fair to you. I love you, and I'm working on it.\" Pick your hardest hour and plan for it. Parent training lowered harsh parenting even in strict studies [2]; ask the doctor where to find it.",
+   "refs": [
+    "parentmeta",
+    "daley"
+   ]
+  },
+  {
+   "id": "A013",
+   "topic": "Daily life and behavior",
+   "mode": "parent",
+   "q": "Do rewards work, or is that bribing?",
+   "a": "A bribe comes in the middle of a storm. A plan made ahead is different. According to the CDC, rewards and daily report cards help children with ADHD behave and take part in class [1]. Choose one clear goal (\"backpack packed by 8\"), a small reward the same day, and real praise. Drop it slowly when the habit holds. Your love is never the reward: that stays the same on good and bad days.",
+   "refs": [
+    "cdcschool"
+   ]
+  },
+  {
+   "id": "A014",
+   "topic": "Daily life and behavior",
+   "mode": "parent",
+   "q": "My daughter says she's stupid. How do I help her?",
+   "a": "Hold her first. \"I hear how much that hurts. You're not stupid. Your brain works differently, and school asks for the exact things that are hardest for it.\" Then show proof: name something she did well this week, in detail. Reading disorders affect 15 to 50% of children with ADHD [1], so ask the school for testing if one subject is much harder. Give her time every week for what she loves and does well.",
+   "refs": [
+    "ldoverlap"
+   ]
+  },
+  {
+   "id": "A015",
+   "topic": "Daily life and behavior",
+   "mode": "parent",
+   "q": "My child has no friends because he's too wild. What can I do?",
+   "a": "Set up small wins. One friend, one hour, one planned activity, and you nearby. Before: \"Two things to remember: take turns, and stop when he says stop.\" During: a quiet thumbs up. After: tell him one thing he did well. Playing something active first often helps. If he is being teased, tell the school the same day. The practical steps here are general guidance; school programs that add social skills and parent groups went with better results at school [1].",
+   "refs": [
+    "cls"
+   ]
+  },
+  {
+   "id": "A016",
+   "topic": "Daily life and behavior",
+   "mode": "doctor",
+   "q": "How strong is the evidence for behavioral interventions in ADHD?",
+   "a": "In randomized trials with probably blinded outcomes, behavioral interventions improved positive parenting (SMD 0.63) and negative parenting (0.43) and reduced conduct problems (0.31), but effects on core ADHD symptoms were not clear under blinding [1]. Gains persisted beyond 2 months in 27 studies [2]. The older Cochrane review rated the evidence as weak [3]. They should therefore be offered for functioning, parenting and conduct problems, rather than promised as an equal alternative to medication for core symptoms.",
+   "refs": [
+    "daley",
+    "doffer",
+    "cochrpt"
+   ]
+  },
+  {
+   "id": "A017",
+   "topic": "School",
+   "mode": "parent",
+   "q": "What should I ask the school for?",
+   "a": "According to the CDC, children with ADHD may get help through an IEP or a 504 plan [1]. Ask in writing for an evaluation. Useful supports: a seat near the teacher, short clear directions, fewer problems with the same content, a quiet place [2], movement breaks, and a daily report card. Bring one page: strengths, hardest times, what works at home. Meet again after six weeks to see what is really helping.",
+   "refs": [
+    "cdcschool",
+    "nonpharm"
+   ]
+  },
+  {
+   "id": "A018",
+   "topic": "School",
+   "mode": "parent",
+   "q": "What is a daily report card and how do I start one?",
+   "a": "It's a small note that travels between school and home. According to a review, it has three to five goals chosen by parents and teacher together and worded positively [1], such as \"Raises hand\" or \"Turns in math.\" The teacher marks it, you look at it with your child the same day, and good marks earn a small treat at home. Research supports it as an effective help on its own [2]. Start easy, so your child wins the first week.",
+   "refs": [
+    "drchow",
+    "drc"
+   ]
+  },
+  {
+   "id": "A019",
+   "topic": "School",
+   "mode": "parent",
+   "q": "Homework takes three hours and ends in tears. Help!",
+   "a": "Stop the tears first: after a set time, close the book and write a note to the teacher. Then set it up differently: snack and movement, a quiet place, ten minutes of work, three of break, hardest first. According to a review, schools can reduce the number of problems without losing content [1], so ask for that. A homework plan with a school-home card went with better organization and grades [2]. Being close as a family matters more than one worksheet.",
+   "refs": [
+    "nonpharm",
+    "cls"
+   ]
+  },
+  {
+   "id": "A020",
+   "topic": "School",
+   "mode": "parent",
+   "q": "My teen with ADHD is failing classes. What now?",
+   "a": "Start on the same side: \"I'm not angry. I want to understand what's getting in the way.\" According to a review, teens with ADHD can have extra time, copies of notes and shorter assignments, and programs that teach planning and homework skills exist [1]. Email the counselor this week and ask for a 504 meeting. Pick one class to rescue first. Let your teen choose the tool (phone reminders, a planner), and check in five minutes a day without a lecture.",
+   "refs": [
+    "teenschool"
+   ]
+  },
+  {
+   "id": "A021",
+   "topic": "School",
+   "mode": "doctor",
+   "q": "Which school interventions have the best support?",
+   "a": "Classroom contingency management has the strongest evidence, with emerging support for organizational skills training and homework support [1]. The daily report card is supported as a stand-alone intervention by single-case meta-analysis [2]. Randomized school trials are often multimodal, which makes components hard to separate [3]. Accommodations such as extended time are common, but giving them alone is not treatment. Long-term outcomes remain poor for many, so supports should be monitored and adjusted [4].",
+   "refs": [
+    "smh",
+    "drc",
+    "schoolrct",
+    "adhdstudents"
+   ]
+  },
+  {
+   "id": "A022",
+   "topic": "Treatment and medicines",
+   "mode": "parent",
+   "q": "Does my child need medicine?",
+   "a": "That is a decision for you, your child and the doctor. According to the American Academy of Pediatrics, under age 6 parent training comes first; from 6 to 12, medicine together with behavior support is recommended [1]. Medicine isn't giving up, and saying \"not yet\" isn't neglect. Ask: what is hardest for my child right now? What would we see if it works? How will we check side effects? Then review it together after a few weeks.",
+   "refs": [
+    "aap2019"
+   ]
+  },
+  {
+   "id": "A023",
+   "topic": "Treatment and medicines",
+   "mode": "parent",
+   "q": "My child is 4. What is the first treatment?",
+   "a": "According to the CDC, for children under 6 the first step is training for parents in managing behavior, before any medicine [1]. It isn't because you did something wrong; it's because you are the most important person in your child's day. You learn to give clear short directions, praise at the right second and stay calm in storms. Ask your pediatrician for a program, and ask preschool to use the same words.",
+   "refs": [
+    "cdctreat"
+   ]
+  },
+  {
+   "id": "A024",
+   "topic": "Treatment and medicines",
+   "mode": "parent",
+   "q": "Are ADHD medicines safe? What about growth?",
+   "a": "Every medicine has pros and cons, so ask your doctor to go through them. According to a large study review, these medicines worked better than placebo over about 12 weeks, and long-term evidence is more limited [1]. In one long follow-up, many years of use went with somewhat shorter adult height [2]. Doctors check height, weight, appetite, sleep, pulse and blood pressure. Tell them about heart problems in your child or family. Never change the dose yourself.",
+   "refs": [
+    "cortese",
+    "height"
+   ]
+  },
+  {
+   "id": "A025",
+   "topic": "Treatment and medicines",
+   "mode": "parent",
+   "q": "Will the medicine turn my child into a zombie or an addict?",
+   "a": "A child who seems flat or \"not himself\" may have the wrong dose or medicine: call the doctor, don't wait. As for addiction, according to a review, treatment did not raise the risk of substance problems, and such incidents were about 30 to 35% lower during treatment [1]. Keep the pills locked up, give them yourself, and tell your teen never to share them. Ask your child often, \"How do you feel on it?\" and believe the answer.",
+   "refs": [
+    "adultimp"
+   ]
+  },
+  {
+   "id": "A026",
+   "topic": "Treatment and medicines",
+   "mode": "parent",
+   "q": "Can we treat ADHD without medicine?",
+   "a": "Partly, and the support is worth having either way. According to the CDC, behavior therapy and school support help children manage ADHD [1]; strict studies show clear gains in behavior and parenting, less so in attention itself [2]. Sleep, movement and calm routines help every child. If your child is still suffering or unsafe after a fair try, it is time to talk with the doctor about adding medicine.",
+   "refs": [
+    "cdctreat",
+    "daley"
+   ]
+  },
+  {
+   "id": "A027",
+   "topic": "Treatment and medicines",
+   "mode": "parent",
+   "q": "Should we cut sugar and food colors?",
+   "a": "A big change usually isn't needed. According to a review, there is no convincing evidence that removing food colors treats ADHD [1]; an estimated 8% of children may react to them [2]. If you notice a clear pattern, tell the doctor and try leaving out colored drinks and sweets for a while. Don't start a strict elimination diet alone, because growing children can miss nutrients. Regular meals matter more, especially if medicine lowers appetite.",
+   "refs": [
+    "nutri",
+    "nigg"
+   ]
+  },
+  {
+   "id": "A028",
+   "topic": "Treatment and medicines",
+   "mode": "parent",
+   "q": "Do omega-3 or brain training games work?",
+   "a": "A little, or not clearly. According to a meta-analysis, omega fatty acids had a small effect, and the evidence for brain training was uncertain [1]. Neurofeedback slightly improved attention, but not hyperactivity or overall symptoms [2]. Ask the doctor before any supplement. If money is tight, spend it first on parent training or tutoring.",
+   "refs": [
+    "ffa",
+    "wfadhd"
+   ]
+  },
+  {
+   "id": "A029",
+   "topic": "Treatment and medicines",
+   "mode": "doctor",
+   "q": "Compare stimulants and non-stimulants for children: efficacy and tolerability.",
+   "a": "In the 2018 network meta-analysis, clinician-rated effects near 12 weeks were SMD -1.02 for amphetamines and -0.78 for methylphenidate; balancing efficacy and safety, methylphenidate was the preferred first choice in children and adolescents [1]. Non-stimulants were less effective [2]. Benefit rises with dose and then plateaus while discontinuation for adverse events keeps rising [3]. Evidence beyond 12 weeks is limited. Monitor height, weight, pulse, blood pressure, appetite, sleep, mood and tics; take a cardiac and family history first.",
+   "refs": [
+    "cortese",
+    "catala",
+    "doseresp"
+   ]
+  },
+  {
+   "id": "A030",
+   "topic": "Treatment and medicines",
+   "mode": "doctor",
+   "q": "How should ADHD be treated in preschoolers?",
+   "a": "Evidence-based parent training in behavior management and/or behavioral classroom intervention is first line from age 4 to 6 [1]. If impairment stays moderate to severe, methylphenidate may be considered. A 2023 meta-analysis found stimulants efficacious in this age group, but amphetamines raised diastolic pressure and were less well tolerated than placebo [2]. Start low, monitor growth and mood closely, and reassess the diagnosis over time.",
+   "refs": [
+    "aap2019",
+    "prestim"
+   ]
+  },
+  {
+   "id": "A031",
+   "topic": "Treatment and medicines",
+   "mode": "doctor",
+   "q": "How do you manage ADHD with autism or tics?",
+   "a": "In autism, methylphenidate reduced ADHD symptoms (effect size 0.67), with more adverse events than placebo [1], so titrate cautiously. For tics, a dedicated network meta-analysis exists [2]; tics are not an absolute contraindication to stimulants, and alpha-2 agonists are a reasonable option when tics are prominent. This last point is general clinical knowledge. Treat the most impairing condition first, and add behavioral therapy for tics where available.",
+   "refs": [
+    "asdmph",
+    "tourettemed"
+   ]
+  },
+  {
+   "id": "A032",
+   "topic": "Growing up and family",
+   "mode": "parent",
+   "q": "Will my child outgrow ADHD?",
+   "a": "According to a study that followed 558 children for up to 16 years, about 30% were free of it at some point, but for most of those it came back, and for most children it went up and down over time [1]. So plan for waves, not a finish line. Teach your child to know their own brain: \"I need lists. I need to move.\" Many adults with ADHD have good jobs, loves and lives. Check in with the doctor again at each big change.",
+   "refs": [
+    "remission"
+   ]
+  },
+  {
+   "id": "A033",
+   "topic": "Growing up and family",
+   "mode": "parent",
+   "q": "I'm worried about drugs and my teen with ADHD.",
+   "a": "It's good to think ahead. According to an umbrella review, ADHD can bring a higher risk of substance misuse, and treatment with methylphenidate is linked with a lower one [1]. The best protection at home is a teen who still talks to you: ask more than you lecture, know the friends, make a clear rule, and promise a no-questions ride home. If you suspect use, see the doctor soon. SAMHSA's free helpline is 1-800-662-4357, day and night.",
+   "refs": [
+    "impacts"
+   ]
+  },
+  {
+   "id": "A034",
+   "topic": "Growing up and family",
+   "mode": "parent",
+   "q": "I think I have ADHD too. Does that matter?",
+   "a": "Yes, and it can be a gift to your child: you know how it feels. ADHD runs strongly in families [1], and about 2.5% of adults have it [2]. Talk with your own doctor; when you get help, the whole house gets calmer. Share your tools aloud: \"I put my keys here because my brain forgets too.\" Your child learns there is nothing to be ashamed of.",
+   "refs": [
+    "genes",
+    "wfadhd"
+   ]
+  },
+  {
+   "id": "A035",
+   "topic": "Growing up and family",
+   "mode": "parent",
+   "q": "How do I look after myself in all this?",
+   "a": "Like someone your child depends on, because you are. Ask for one hour a week that is yours. Trade the hardest task with another adult if you can. A pediatrician's book, Mindful Parenting for ADHD, teaches staying calmer as a parent [1], and the gains of parent training include parents' own confidence [2]. If you're low most days, see your doctor. If you ever fear hurting yourself or your child, call or text 988.",
+   "refs": [
+    "bk_mindful",
+    "doffer"
+   ]
+  },
+  {
+   "id": "A036",
+   "topic": "Growing up and family",
+   "mode": "parent",
+   "q": "How do I explain ADHD to my child?",
+   "a": "Short, true and proud. \"Your brain is like a fast car. It has great power, and the brakes are still being built. That's ADHD. Lots of people have it. It isn't your fault, and we'll practice the brakes together. I love you when you're fast and when you're slow.\" Let your child ask anything, and tell a story of someone they admire who has ADHD. This wording is general guidance; experts agree ADHD is real and common [1].",
+   "refs": [
+    "wfadhd"
+   ]
+  },
+  {
+   "id": "A037",
+   "topic": "Growing up and family",
+   "mode": "doctor",
+   "q": "What does the MTA follow-up tell us about course and long-term medication?",
+   "a": "Among 558 participants followed up to 16 years, about 30% had full remission at some point, but 60% of them relapsed, and most fluctuated [1]. Extended medication use was associated with reduced adult height and not with lower adult symptom severity [2]; treatment after the trial phase was self-selected, so confounding by severity is likely. Implications: plan continuing monitoring, review the need for medicine yearly, track growth, and prepare the move to adult care.",
+   "refs": [
+    "remission",
+    "height"
+   ]
+  }
+ ]
+}
