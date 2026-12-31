@@ -406,6 +406,19 @@ async function routerAnalyze(history, familyState) {
   return JSON.parse(completion.choices[0].message.content);
 }
 
+// The parent says how they feel themselves ("It hurts", "I feel guilty").
+function parentFeeling(text) {
+  return /\b(?:it|that|this) (?:really |just |so )?(?:hurts|breaks my heart)(?: me)?(?=\s*[.,!?]|\s*$| so | a lot| when)|\bi(?:'|\u2019)?(?:m| am| feel)(?: (?:so|really|very|just|completely|totally|such|like))*(?: an?)? (?:guilty|exhausted|tired|worn out|burn(?:ed|t) out|overwhelmed|ashamed|heartbroken|hurt|rejected|helpless|lonely|sad|bad (?:mom|dad|mother|father|parent)|terrible (?:mom|dad|mother|father|parent)|failure|failing)\b|\bi (?:can(?:'|\u2019)?t take|cry|cried)\b|دلم (?:می|شکست)|ناراحتم|خسته ?(?:ام|م|شدم)|عذاب وجدان|احساس گناه/i.test(String(text || ""));
+}
+
+// Last resort for a placeholder left in the text ("time with [parent] now").
+function fillPlaceholders(reply) {
+  return String(reply || "")
+    .replace(/\[(?:the |your )?(?:parent|mom\/dad|dad\/mom|mom or dad|caregiver|your name|parent(?:'|\u2019)s name)\]/gi, "me")
+    .replace(/,?\s*\[(?:the |your )?(?:child|kid|name|son|daughter|child(?:'|\u2019)s name)\](?=[,.!?])/gi, "")
+    .replace(/\[(?:the |your )?(?:child|kid|name|son|daughter|child(?:'|\u2019)s name)\]/gi, "my love");
+}
+
 async function generateReply(history, familyState, routerResult, failureNote, passages) {
   let systemPrompt = buildSystemPrompt(familyState);
 
@@ -425,6 +438,14 @@ async function generateReply(history, familyState, routerResult, failureNote, pa
   }
 
   systemPrompt += evidenceBlock(passages);
+  systemPrompt += '\n\nNever write a placeholder in brackets such as "[parent]" or "[name]": every sentence must be ready to say out loud. When you don\'t know whether the parent is the mom or the dad, use "me" or "I".';
+
+  // Last, so it wins over the "According to..." opening (a father who wrote
+  // "It hurts" got no answer to that, twice, 31 Dec 2026).
+  const lastMessage = [...history].reverse().find((m) => m.role === "user");
+  if (lastMessage && parentFeeling(lastMessage.content)) {
+    systemPrompt += '\n\nTHE PARENT SAID HOW THEY FEEL. Your first sentence must be only for the parent: one short, sincere sentence that answers that feeling (for example "I\'m sorry, that really hurts." or, in the parent\'s own language, the same thought). No organization in that sentence. After it, continue with the "According to <organization>, ..." sentence when the notes support it.';
+  }
 
   if (failureNote) {
     systemPrompt += `\n\nThe previous answer failed an internal quality check.\n${failureNote}\nRewrite the answer to correct these specific failures while preserving everything that was already good. Never mention validation, a rewrite, or this process to the parent.`;
@@ -434,7 +455,7 @@ async function generateReply(history, familyState, routerResult, failureNote, pa
     model: GENERATOR_MODEL,
     messages: [{ role: "system", content: systemPrompt }, ...history]
   });
-  return completion.choices[0].message.content.trim();
+  return fillPlaceholders(completion.choices[0].message.content.trim());
 }
 
 // Router results of source-first (grounded) answers, whose validator may
@@ -933,4 +954,4 @@ function __setClientForTests(fake) {
   client = fake;
 }
 
-module.exports = { addLeadIn, checkLeadIn, getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey, __setClientForTests, endsComplete, trimToLastSentence, __setGroundingForTests };
+module.exports = { parentFeeling, fillPlaceholders, addLeadIn, checkLeadIn, getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey, __setClientForTests, endsComplete, trimToLastSentence, __setGroundingForTests };
