@@ -179,6 +179,12 @@ test("special: a quiet wish not to wake up always gets the fixed 988 reply; slee
   for (const q of ["I wish he wouldn't wake up at 5 am", "I wish my baby wouldn't wake up so early", "She wishes she didn't have to wake up for school", "He wants to not wake up early", "کاش بچه\u200cام ساعت پنج بیدار نشه", "نمی\u200cخواد مدرسه بره"]) assert.equal(kind(q), undefined, q);
 });
 
+test("public chatbot: a quiet wish not to wake up counts as a crisis, not as a sleep question", () => {
+  for (const q of ["He wants to sleep and never wake up", "She wishes she wouldn’t wake up", "پسرم میگه کاش بیدار نشم", "دخترم میگه کاش مرده بودم", "میگه دیگه نمیخوام زنده باشم"]) assert.equal(healthLevel(q), "crisis", q);
+  assert.equal(healthLevel("I wish he wouldn't wake up at 5 am"), "sleep");
+  for (const q of ["I wish my baby wouldn't wake up so early", "She wishes she didn't have to wake up for school", "نمی‌خواد مدرسه بره"]) assert.notEqual(healthLevel(q), "crisis", q);
+});
+
 test("anxiety: the FDA boxed warning goes along whenever medicine is in play, and an answer gets at most two rewrites", async () => {
   assert.match(au.sharedRules(au.TOPICS.anxiety), /boxed warning/); assert.match(au.checkRules(au.TOPICS.anxiety), /boxed warning/);
   assert.doesNotMatch(au.sharedRules(au.TOPICS.adhd), /boxed warning|undefined/);

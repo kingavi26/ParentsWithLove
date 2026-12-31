@@ -39,6 +39,16 @@ const CRISIS = re(
   "自杀|自残|想死|आत्महत्या"
 );
 
+// Someone wishing not to wake up, said more quietly (test of 31 Dec 2026:
+// "sometimes she wishes she wouldn't wake up" got an AI answer, and "he wants
+// to sleep and never wake up" counted as a sleep question). A parent wishing
+// the baby slept longer, or a child afraid of not waking up, is not this.
+const QUIET_CRISIS = new RegExp([
+  "\\b(i (just )?(wish|hope|pray) (that )?i|(he|she|they)( just)? (wish|hope|pray)(es|s|ed)? (that )?(he|she|they)|(want|wants|wanted|like|likes) to\\b[^.?!]{0,25}?)( could| would| can)?( just)? ?(wouldn['’]?t|won['’]?t|don['’]?t|doesn['’]?t|didn['’]?t|not|never)( ever)? (wake|woke|waken) up\\b(?! ?(so |too |this |that )?(early|late|at \\d|for |in the|during|at night|crying|before))",
+  "کاش[^.؟!]{0,20}(بیدار ن(می)?[\u200c ]?ش(م|وم|دم)|مرده بود|زنده نبود)",
+  "نمی[\u200c ]?خوا(م|د|ه|هم|هد)[^.؟!]{0,14}(زنده (باش|بمون)|زندگی کن)"
+].join("|"), "i");
+
 const HEAD = `(?:hit|hits|bump(?:ed|s)?|bang(?:ed|s)?|hurt|knocked|injured|landed on|fell on) ${POSS} head|head injur(?:y|ies)|concussion`;
 const HEAD_RE = re(w([HEAD]));
 const HEAD_SIGNS = /sleepy|drows|vomit|throw(?:s|ing|n)? up|threw up|confus|dizz|passed out|faint|won't wake|blood|bleed/i;
@@ -246,7 +256,7 @@ function healthLevel(text) {
   let t = normalize(text);
   for (const r of NOT_HEALTH) t = t.replace(r, " ");
   const has = (r) => r.test(t) || (/[يك]/.test(raw) && r.test(raw));
-  if (has(CRISIS)) return "crisis";
+  if (has(CRISIS) || QUIET_CRISIS.test(raw)) return "crisis";
   // Not now, or not violence: the parent's own childhood, "never hits", a game.
   const past = /\b(?:when|while) (?:i|we) (?:was|were) (?:a |an |just |only )?(?:kid|kids|child|children|little|young|small|growing|teen\w*|\d+)|\b(?:as a (?:kid|child)|growing up|in my childhood)\b/i.test(t) || /\b(?:never|doesn't|didn't|don't|does not|did not) (?:ever )?(?:hits?|beats?|hurts?|slap|kick|punch|push)\b|\bbeats? (?:me|us) (?:at|in|every)\b/i.test(t);
   // "He only wants his mom and pushes me away": the child pushes, not the mom.
