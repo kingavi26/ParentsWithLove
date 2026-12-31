@@ -389,7 +389,7 @@ const FIT_RULES = [
   [/\bplease and thank you\b|\b(good |bad |table )?manners\b|\bpolite\w*\b|\bsay (hi|hello|thank you|sorry|please)\b/i, ["shapebehavior", "kindnessstudy", "gratitudestudy"], []],
   [/\bplays? with (much )?(older|younger) (kids|children)\b/i, ["friendsupport"], []],
   [/\b(hates?|refus\w*|won'?t|doesn'?t want to|dreads?) (going to|go to|to go to) school\b|\bhates? school\b/i, ["schoolinterest", "stress"], []],
-  [/\bschool is (so |really |too )?(boring|stupid|useless)\b|\b(bored|unmotivated|no interest) (at|in|about) school\b/i, ["motivationmeta", "schoolinterest"], []],
+  [/^(?!.*\bgifted\b).*(?:\bschool is (so |really |too )?(boring|stupid|useless)\b|\b(bored|unmotivated|no interest) (at|in|about) school\b)/i, ["motivationmeta", "schoolinterest"], []],
   [/\b(won'?t|doesn'?t|don'?t|never|can'?t) (let me )?(leave|go to) (the room|the bathroom|alone)\b|\bfollows? me (everywhere|around|to the bathroom)\b|\bcries when i leave\b|\bcling\w*\b/i, ["separation"], []],
   [/\bhelp (with|in|out|around)( the)? (cleaning|house\w*|home|dishes|laundry)\b|\bmake (his|her|their) beds?\b/i, ["rcnchores", "choresstudy"], []],
   [/\bwhy (do )?(people|we|everyone|animals|pets?) die\b|\basks? (me )?(about|if|why|when)[^.?!]{0,30}\b(death|die|dies|dying)\b/i, ["cmigrief", "grief"], []],
