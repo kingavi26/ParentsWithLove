@@ -130,3 +130,18 @@ test("special: hard doctor questions have a source, and the page is told what th
   try { const out = await au.getSpecialReply("adhd", [{ role: "user", content: "Tics and stimulants?" }], "doctor"); assert.equal(out.checked, false); assert.deepEqual(out.problems, ["says it is proven"]); }
   finally { au.__setClientForTests(null); }
 });
+
+test("special: an emergency gets a fitting reply; prevention and doctor's cases get a real answer", async () => {
+  const ask = async (mode, emergency_now) => {
+    const f = fake({ picks: { emergency_now, ids: [] }, answers: ["An answer."] });
+    au.__setClientForTests(f);
+    return { out: await au.getSpecialReply("autism", u("Something about my child"), mode), prompt: f.calls[0].messages[0].content };
+  };
+  const e = await ask("parent", true);
+  assert.equal(e.out.kind, "emergency"); assert.match(e.out.reply, /911/); assert.match(e.out.reply, /head and neck/);
+  assert.doesNotMatch(e.out.reply, /only help with parenting/);
+  assert.match(e.prompt, /false for a risk to prevent/);
+  assert.equal((await ask("doctor", true)).out.reply, "An answer.");
+  assert.match((await au.getSpecialReply("autism", u("He drank bleach"), "parent")).reply, /1-800-222-1222/);
+  assert.match((await au.getSpecialReply("autism", u("پسرم بیهوش شده"), "parent")).reply, /۹۱۱/);
+});

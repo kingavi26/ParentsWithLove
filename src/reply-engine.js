@@ -118,10 +118,12 @@ function checkLeadIn(reply, supportedOrgs) {
 function addLeadIn(reply, org) {
   const text = String(reply || "");
   const name = String(org || "").replace(/\s*\(.*?\)\s*/g, " ").trim();
-  if (!name || /^\s*according to\b/i.test(text) || !/^\s*[A-Z]/.test(text)) return text;
+  // A lead-in a sentence or two later counts: adding another made our own
+  // comforting words sound like the organization's (test of 31 Dec 2026).
+  if (!name || /\baccording to\b/i.test(text.slice(0, 300)) || !/^\s*[A-Z]/.test(text)) return text;
   const article = /^(the |zero to three|healthychildren)/i.test(name) || !/^(american|national|centers|world|child|society|royal|nhs|u\.?s\.?|institute|academy|canadian|british|australian)/i.test(name) ? "" : "the ";
   // A kind sentence to the parent is ours, not the organization's: keep it in front.
-  const kind = text.match(/^\s*((?:it|that|this) (?:sounds|must|can feel|can hurt|really hurts|hurts|makes sense)|i(?:'|\u2019)m (?:so |really )?sorry|i hear|i can (?:hear|see|imagine)|of course)\b[^.!?]*[.!?]\s+/i);
+  const kind = text.match(/^\s*((?:it|that|this) (?:sounds|must|can feel|can hurt|really hurts|hurts|makes sense)|i(?:'|\u2019)m (?:so |really )?sorry|i hear|i can (?:hear|see|imagine)|of course|thank you for|you(?:'|\u2019)?ve (?:been )?(?:tried|trying)|you tried|that(?:'|\u2019)s (?:so |really |very )?(?:hard|frustrating|discouraging|tiring|exhausting|painful))\b[^.!?]*[.!?]\s+/i);
   if (kind && text.length > kind[0].length) return kind[0].trim() + " " + addLeadIn(text.slice(kind[0].length), org);
   return text.replace(/^(\s*)(\S+)/, (m, sp, w) => {
     // Keep "I", acronyms and names capitalized; lower-case an ordinary first word.
@@ -408,7 +410,7 @@ async function routerAnalyze(history, familyState) {
 
 // The parent says how they feel themselves ("It hurts", "I feel guilty").
 function parentFeeling(text) {
-  return /\b(?:it|that|this) (?:really |just |so )?(?:hurts|breaks my heart)(?: me)?(?=\s*[.,!?]|\s*$| so | a lot| when)|\bi(?:'|\u2019)?(?:m| am| feel)(?: (?:so|really|very|just|completely|totally|such|like))*(?: an?)? (?:guilty|exhausted|tired|worn out|burn(?:ed|t) out|overwhelmed|ashamed|heartbroken|hurt|rejected|helpless|lonely|sad|bad (?:mom|dad|mother|father|parent)|terrible (?:mom|dad|mother|father|parent)|failure|failing)\b|\bi (?:can(?:'|\u2019)?t take|cry|cried)\b|دلم (?:می|شکست)|ناراحتم|خسته ?(?:ام|م|شدم)|عذاب وجدان|احساس گناه/i.test(String(text || ""));
+  return /\b(?:it|that|this) (?:really |just |so )?(?:hurts|breaks my heart)(?: me)?(?=\s*[.,!?]|\s*$| so | a lot| when)|\bi(?:'|\u2019)?(?:m| am| feel)(?: (?:so|really|very|just|completely|totally|such|like))*(?: an?| the)? (?:guilty|exhausted|tired|worn out|burn(?:ed|t) out|overwhelmed|ashamed|heartbroken|hurt|rejected|helpless|lonely|sad|(?:bad|worst|awful|horrible) (?:mom|dad|mother|father|parent)|terrible (?:mom|dad|mother|father|parent)|failure|failing)\b|\bi (?:can(?:'|\u2019)?t take|cry|cried)\b|دلم (?:می|شکست)|ناراحتم|خسته ?(?:ام|م|شدم)|عذاب وجدان|احساس گناه/i.test(String(text || ""));
 }
 
 // Last resort for a placeholder left in the text ("time with [parent] now").
@@ -443,6 +445,10 @@ async function generateReply(history, familyState, routerResult, failureNote, pa
   // Last, so it wins over the "According to..." opening (a father who wrote
   // "It hurts" got no answer to that, twice, 31 Dec 2026).
   const lastMessage = [...history].reverse().find((m) => m.role === "user");
+  const failed = Boolean(routerResult && routerResult.parent_reports_failed_attempt);
+  if (failed) {
+    systemPrompt += '\n\nTHE PARENT TRIED SOMETHING AND IT DID NOT WORK. Your first sentence must be only for the parent: one short, sincere sentence that they tried and it was still hard (for example "Thank you for trying that; it\'s discouraging when it doesn\'t work."). Then go straight to something new. Don\'t repeat a fact, a phrase to say or a step from your earlier answers, and don\'t ask again a question the parent already answered.';
+  }
   if (lastMessage && parentFeeling(lastMessage.content)) {
     systemPrompt += '\n\nTHE PARENT SAID HOW THEY FEEL. Your first sentence must be only for the parent: one short, sincere sentence that answers that feeling (for example "I\'m sorry, that really hurts." or, in the parent\'s own language, the same thought). No organization in that sentence. After it, continue with the "According to <organization>, ..." sentence when the notes support it.';
   }

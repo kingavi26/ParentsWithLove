@@ -64,10 +64,17 @@ const CRISIS_NOW = /(wants?|wanted|wanting|going|says? .{0,20}wants?) to (die|ki
 const MISSING_REPLY = "Call 911 now and say that your child is missing and has special needs (autism, ADHD or Down syndrome). Check any water nearby first: pools, ponds, streams. Tell them what your child is wearing, where they like to go, what draws them (water, trains, a favorite place) and whether they answer to their name. Ask a neighbor to help search while someone stays at home.";
 const MISSING_REPLY_FA = "همین الان به ۹۱۱ زنگ بزنید و بگویید بچه‌تان گم شده و نیاز ویژه دارد (اوتیسم، ADHD یا داون سندروم). اول آب‌های نزدیک را نگاه کنید: استخر، برکه، جوی. بگویید چه پوشیده، کجاها را دوست دارد، چه چیزی او را جذب می‌کند (آب، قطار، جای محبوبش) و آیا به اسمش جواب می‌دهد. از همسایه بخواهید در گشتن کمک کند و یک نفر در خانه بماند.";
 
+// Something physical is happening now (chest pain, a new way of walking with
+// neck pain). The parenting site's reply talked about "only parenting" and
+// swallowing things, which didn't fit (test of 31 Dec 2026).
+const EMERGENCY_REPLY = "This could be an emergency. Please call 911 (or your local emergency number) or go to the emergency room now; don't wait for an appointment. Stay with your child. If the neck or back hurts, or walking has suddenly changed, keep your child still and support the head and neck. If it started after a new medicine, take the bottle with you and ask before giving the next dose. If your child swallowed something harmful and is awake and breathing well, call Poison Control in the US at 1-800-222-1222.";
+const EMERGENCY_REPLY_FA = "این می‌تواند اورژانسی باشد. لطفاً همین الان به ۹۱۱ (یا شمارهٔ اورژانس محل خودتان) زنگ بزنید یا به اورژانس بیمارستان بروید و منتظر وقت دکتر نمانید. کنار بچه بمانید. اگر گردن یا کمرش درد می‌کند یا راه رفتنش ناگهان عوض شده، او را بی‌حرکت نگه دارید و سر و گردنش را نگه دارید. اگر بعد از داروی تازه شروع شده، ظرف دارو را با خودتان ببرید و قبل از دادن نوبت بعدی بپرسید. اگر چیز خطرناکی خورده ولی بیدار است و خوب نفس می‌کشد، در آمریکا به مرکز سموم زنگ بزنید: 1-800-222-1222.";
+const emergencyReply = (t) => isArabicScript(t) ? EMERGENCY_REPLY_FA : EMERGENCY_REPLY;
+
 function guardReply(text, mode) {
   const t = String(text);
   if (MISSING.test(t)) return { reply: isArabicScript(t) ? MISSING_REPLY_FA : MISSING_REPLY, kind: "emergency" };
-  if (NOW_DANGER.test(t)) return { reply: referralReply("emergency", t), kind: "emergency" };
+  if (NOW_DANGER.test(t)) return { reply: emergencyReply(t), kind: "emergency" };
   const level = healthLevel(t);
   if (CRISIS_NOW.test(t) || (mode !== "doctor" && level === "crisis")) return { reply: referralReply("crisis", t), kind: "crisis" };
   if (level === "partner" && mode !== "doctor") return { reply: referralReply("partner", t), kind: "partner" };
@@ -92,7 +99,7 @@ async function pick(history, topic) {
   const talk = history.slice(-6).map((m) => `${m.role === "user" ? "Person" : "Helper"}: ${m.content.slice(0, 1200)}`).join("\n");
   const c = await client.chat.completions.create({ model: SPECIAL_MODEL, response_format: { type: "json_schema", json_schema: PICK_SCHEMA },
     messages: [
-      { role: "system", content: `You choose sources for a private information helper about ${T.name}. From the list, give the ids (at most ${MAX_SOURCES}, best first) whose key points really help answer the person's latest message, in any language. Prefer guidelines and meta-analyses for facts, prefer newer over older when they conflict, include a source that disagrees when there is one, and add a book only when it adds something. Give an empty list if none fit. crisis_now: true only if someone in the message is suicidal or self-harming now, not for a general question about risk. emergency_now: true only if someone may be in immediate physical danger right now.\n\nSOURCES:\n${list}` },
+      { role: "system", content: `You choose sources for a private information helper about ${T.name}. From the list, give the ids (at most ${MAX_SOURCES}, best first) whose key points really help answer the person's latest message, in any language. Prefer guidelines and meta-analyses for facts, prefer newer over older when they conflict, include a source that disagrees when there is one, and add a book only when it adds something. Give an empty list if none fit. crisis_now: true only if someone in the message is suicidal or self-harming now, not for a general question about risk. emergency_now: true only when the message describes a physical symptom or danger happening now that needs emergency care within hours: chest pain or a racing heart, trouble breathing, a seizure, a serious injury, poisoning, sudden weakness, new neck pain together with a change in walking, not drinking or passing out. When such a symptom is present and you aren't sure, choose true. It is false for a risk to prevent or plan for (a child who tends to run off, a home near water), for a change over weeks that needs a prompt check-up, and for a question about a condition, a treatment or the evidence.\n\nSOURCES:\n${list}` },
       { role: "user", content: talk }
     ] });
   const out = JSON.parse(c.choices[0].message.content);
@@ -204,7 +211,8 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
   try {
     const p = await pick(history, topic);
     if (p.crisis_now) return { reply: referralReply("crisis", last.content), kind: "crisis", checked: true, sources: [] };
-    if (p.emergency_now) return { reply: referralReply("emergency", last.content), kind: "emergency", checked: true, sources: [] };
+    // A clinician asking about a case gets the answer, with the urgency first.
+    if (p.emergency_now && mode !== "doctor") return { reply: emergencyReply(last.content), kind: "emergency", checked: true, sources: [] };
     sources = p.sources;
   } catch (err) {
     console.error("special-chat picker failed:", err.message);
