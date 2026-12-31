@@ -1,0 +1,682 @@
+{
+ "items": [
+  {
+   "id": "X001",
+   "topic": "Understanding anxiety",
+   "mode": "parent",
+   "q": "How do I know if it's normal worry or an anxiety disorder?",
+   "a": "Some fear is a normal part of growing up. According to the American Academy of Child and Adolescent Psychiatry, it's time for an evaluation when anxiety interferes with school or friendships [1]. Ask yourself two things: is she avoiding things other children her age enjoy, and has it gone on for weeks? UPMC Children's Hospital says to call the doctor when it lasts four weeks or longer, or starts to get in the way of daily life [2]. You don't have to be sure before you call.",
+   "refs": [
+    "aacap47",
+    "upmc"
+   ]
+  },
+  {
+   "id": "X002",
+   "topic": "Understanding anxiety",
+   "mode": "parent",
+   "q": "How common are anxiety disorders in children?",
+   "a": "Very common. According to the US Preventive Services Task Force, about 7.8% of US children aged 3 to 17 had an anxiety disorder in 2018-2019 [1]. A review for family doctors puts it at about 6.5% of children worldwide [2]. So your child isn't strange or weak, and there are well-studied ways to help.",
+   "refs": [
+    "uspstf",
+    "aafp"
+   ]
+  },
+  {
+   "id": "X003",
+   "topic": "Understanding anxiety",
+   "mode": "parent",
+   "q": "My child is quiet and well behaved. Can she still have serious anxiety?",
+   "a": "Yes. According to the American Academy of Child and Adolescent Psychiatry, anxious children can be quiet and eager to please, so their anxiety can go unnoticed [1]. Look for asking again and again if everything is okay, headaches or stomachaches, and being very hard on herself [2]. You could say, \"You don't have to be perfect for me. Is there a worry you carry by yourself?\" If you see these signs often, tell her doctor.",
+   "refs": [
+    "aacap47",
+    "cmi"
+   ]
+  },
+  {
+   "id": "X004",
+   "topic": "Understanding anxiety",
+   "mode": "parent",
+   "q": "Can anxiety look like anger or tantrums?",
+   "a": "Yes. According to the National Institutes of Health, children with anxiety may seem irritable or angry [1]. A review for family doctors lists crying, tantrums and clinging when a child faces something feared [2]. Look at what happened just before: a new place, a goodbye, a test? You can say, \"I think something felt scary. I'm here.\" Stay kind about the fear and keep the limit about hitting. If it happens often, ask his doctor about anxiety.",
+   "refs": [
+    "nihspace",
+    "aafp"
+   ]
+  },
+  {
+   "id": "X005",
+   "topic": "Understanding anxiety",
+   "mode": "parent",
+   "q": "What are the different kinds of anxiety disorders in children?",
+   "a": "According to a review in American Family Physician, they are specific phobias, social anxiety, separation anxiety, agoraphobia (fear of places that are hard to leave), panic disorder and generalized anxiety, which is worry about many things [1]. The Child Mind Institute also describes selective mutism, when a child who speaks at home can't speak at school [2]. A child can have more than one. The name matters less than finding someone who treats childhood anxiety.",
+   "refs": [
+    "aafp",
+    "cmi"
+   ]
+  },
+  {
+   "id": "X006",
+   "topic": "Understanding anxiety",
+   "mode": "parent",
+   "q": "Did I cause my child's anxiety?",
+   "a": "Please don't carry that alone. According to a review for family doctors, many things play a part together: heredity, temperament, hardship, violence, trauma and a parent's own anxiety [1]. Too much control and protection is linked to more worry [2], but a link doesn't prove a cause, and anxious children also draw more protection from loving parents. What you do now can really help: small brave steps, with you nearby.",
+   "refs": [
+    "aafp",
+    "overpar"
+   ]
+  },
+  {
+   "id": "X007",
+   "topic": "Understanding anxiety",
+   "mode": "parent",
+   "q": "How can I tell if my teenager is anxious? He says he's fine.",
+   "a": "According to the American Academy of Pediatrics, teens may not say they are anxious, or even know it [1]. Look for irritability, avoiding friends or school, dropping grades, trouble sleeping, and frequent headaches or stomachaches [1]. Try it side by side, in the car: \"You don't have to explain. I've noticed you skip things you used to like, and I'm on your side.\" Offer him time alone with the doctor, too [2].",
+   "refs": [
+    "aapteen",
+    "aaptalk"
+   ]
+  },
+  {
+   "id": "X008",
+   "topic": "Understanding anxiety",
+   "mode": "parent",
+   "q": "Should my child be screened for anxiety?",
+   "a": "According to the US Preventive Services Task Force, children and teens aged 8 to 18 should be screened, even without signs; under 8 there isn't enough evidence to say [1]. It's a short questionnaire at the doctor's office. A positive result isn't a diagnosis; it means a fuller talk is needed [1]. If you are worried about a younger child, don't wait for a screening. Tell the doctor what you see.",
+   "refs": [
+    "uspstf"
+   ]
+  },
+  {
+   "id": "X009",
+   "topic": "Understanding anxiety",
+   "mode": "parent",
+   "q": "Will my child grow out of it?",
+   "a": "Nobody can promise that, and it's better not to just wait. According to the American Academy of Child and Adolescent Psychiatry, early treatment can prevent lasting harm [1]. When young people were followed for about 4 to 12 years after treatment, only about 1 in 5 never had an anxiety disorder again at any check [2]. So anxiety can come back, as asthma can. A child who has learned the skills has something to use when it does.",
+   "refs": [
+    "aacap47",
+    "camels"
+   ]
+  },
+  {
+   "id": "X010",
+   "topic": "Helping at home",
+   "mode": "parent",
+   "q": "What should I say when my child is panicking about something small?",
+   "a": "To her it isn't small. Mayo Clinic Health System advises showing the child you understand, and not brushing the fear aside [1]. Try: \"This feels really scary right now. I'm with you. Let's breathe slowly together.\" Breathe into the belly, in through the nose and out through the mouth [2]. When she is calmer, ask one question: \"What do you think will happen?\" Then find one small next step together. If this happens most days, talk with her doctor.",
+   "refs": [
+    "mayo",
+    "nhsbreath"
+   ]
+  },
+  {
+   "id": "X011",
+   "topic": "Helping at home",
+   "mode": "parent",
+   "q": "My son asks \"are you sure nothing bad will happen?\" twenty times a day. What do I do?",
+   "a": "That is exhausting for you both. According to the Child Mind Institute, asking for reassurance again and again is a sign of anxiety [1]. Endless answers help for a minute, then the worry asks again. Pick a calm time and tell him the plan: \"I'll answer a worry question once. After that I'll say: I know this is the worry talking, and I know you can handle it.\" Say it warmly every time. Expect it to be harder at first. If the questions take over the day, his doctor can refer you for CBT, talk therapy that teaches skills [1].",
+   "refs": [
+    "cmi"
+   ]
+  },
+  {
+   "id": "X012",
+   "topic": "Helping at home",
+   "mode": "parent",
+   "q": "Is it wrong to let my child skip what scares him?",
+   "a": "It's a loving instinct, and it works for today. But according to the National Institutes of Health, always changing things so a child never meets the fear can keep the anxiety going [1]. The Child Mind Institute says the same: avoiding makes it stronger [2]. The middle way is small steps. If the party is too much, go for ten minutes, and stay near. Say, \"You were scared and you went. That's brave.\" Don't trick or force him.",
+   "refs": [
+    "nihspace",
+    "cmi"
+   ]
+  },
+  {
+   "id": "X013",
+   "topic": "Helping at home",
+   "mode": "parent",
+   "q": "How do I build small steps for a fear, like a fear of dogs?",
+   "a": "Make a ladder together, from easy to hard. For example: look at pictures of dogs, watch one from across the street, stand near a calm dog on a leash, then touch it. Stay on one step until it feels easier, and praise the trying [1]. According to a trial with 268 young people aged 7 to 16, facing a phobia gradually, even in one long session with a therapist, worked about as well as several sessions of CBT [2]. If the fear limits daily life, ask for a therapist who does this.",
+   "refs": [
+    "cmi",
+    "aspect"
+   ]
+  },
+  {
+   "id": "X014",
+   "topic": "Helping at home",
+   "mode": "parent",
+   "q": "Should I force my child to face her fear?",
+   "a": "No. Forcing breaks the trust she needs to be brave. According to the Child Mind Institute, treatment helps a child face feared things gradually, in a safe setting, while learning to tolerate the feeling [1]. So the steps are small, she knows them ahead of time, and she helps choose them. \"Which step feels possible today?\" is a better question than \"Why can't you just do it?\" If even tiny steps bring terror, a trained therapist should lead.",
+   "refs": [
+    "cmi"
+   ]
+  },
+  {
+   "id": "X015",
+   "topic": "Helping at home",
+   "mode": "parent",
+   "q": "How can I help my child at bedtime when worries come?",
+   "a": "Worries get louder when the house is quiet. The American Psychological Association notes that children often talk at bedtime, so be there to listen [1]. Set a short \"worry time\" earlier in the evening instead: he tells you or draws the worries, and you put the paper in a box. At bedtime say, \"The worries are in the box. I'm here, and you are safe.\" Slow belly breathing can help too [2]. If fear keeps him from sleeping night after night, talk with his doctor.",
+   "refs": [
+    "apa",
+    "nhsbreath"
+   ]
+  },
+  {
+   "id": "X016",
+   "topic": "Helping at home",
+   "mode": "parent",
+   "q": "Does exercise help an anxious child?",
+   "a": "It may. According to a review of 22 trials, physical activity may ease anxiety symptoms, but most of the studies were of low quality, and more are needed with children who have a disorder [1]. So see it as a good extra, not as the treatment. Choose something he likes, without pressure to win: biking with you, dancing in the kitchen, playing ball outside.",
+   "refs": [
+    "exercise"
+   ]
+  },
+  {
+   "id": "X017",
+   "topic": "Helping at home",
+   "mode": "parent",
+   "q": "Can energy drinks or coffee make my teen's anxiety worse?",
+   "a": "They can. According to a review for family doctors, caffeine is one of the substances that can look like anxiety, along with nicotine, alcohol and stimulants [1]. Don't start with a lecture. \"Your heart races a lot lately. How about we check how much caffeine is in that can?\" Tell the doctor honestly about energy drinks, vaping and any medicines he takes, because they change what the doctor looks for.",
+   "refs": [
+    "aafpdx"
+   ]
+  },
+  {
+   "id": "X018",
+   "topic": "Helping at home",
+   "mode": "parent",
+   "q": "The news scares my child. How much should I tell her?",
+   "a": "Less than the news does, and always the truth. According to the American Psychological Association, children often assume the worst when things are hidden, and calm, honest words help [1]. Ask first: \"What have you heard?\" Correct what is wrong, in two or three sentences. Then say what is being done to keep her safe. Turn off news that runs in the background. The American Academy of Pediatrics suggests letting children talk about their fear as often as they need [2].",
+   "refs": [
+    "apa",
+    "violence"
+   ]
+  },
+  {
+   "id": "X019",
+   "topic": "Helping at home",
+   "mode": "parent",
+   "q": "My child is terrified of shots and the dentist. What helps?",
+   "a": "He has plenty of company: in a review of many studies, about 1 in 3 preschoolers and 1 in 4 schoolchildren had dental anxiety [1]. Tell him the truth in simple words: \"There will be a pinch, and it will be over quickly.\" Practice at home with a toy, and let him choose something, such as which arm or what to listen to. Tell the office before you come. If he can't get care he needs because of the fear, ask about treatment for phobias, which works in small steps [2].",
+   "refs": [
+    "dentalanx",
+    "aspect"
+   ]
+  },
+  {
+   "id": "X020",
+   "topic": "Helping at home",
+   "mode": "parent",
+   "q": "Which books can I read to help my anxious child?",
+   "a": "Two good places to start are \"Helping Your Anxious Child\" by Ronald Rapee and colleagues, a step-by-step guide based on CBT [1], and \"Breaking Free of Child Anxiety and OCD\" by Eli Lebowitz, a program that parents do themselves [2]. For ages 5 to 12 there is also \"The Resilience Recipe\" by Muniya Khanna and Philip Kendall [3]. A book can support treatment. It doesn't replace an evaluation when anxiety gets in the way of school, friends or sleep.",
+   "refs": [
+    "bkrapee",
+    "bklebow",
+    "bkkhanna"
+   ]
+  },
+  {
+   "id": "X021",
+   "topic": "School and separation",
+   "mode": "parent",
+   "q": "My 8-year-old still can't be away from me. Is that separation anxiety?",
+   "a": "It could be, and it's worth asking about. According to the American Academy of Pediatrics, separation anxiety is normal in babies and toddlers and rarely continues every day after the preschool years [1]. Practice short goodbyes: \"I'm going to the store for ten minutes. I'll be back before the show ends.\" Then keep that promise. Keep goodbyes brief and the same each time [1]. If she can't go to school, to friends or to bed alone, talk with her doctor.",
+   "refs": [
+    "aapsep"
+   ]
+  },
+  {
+   "id": "X022",
+   "topic": "School and separation",
+   "mode": "parent",
+   "q": "My child refuses to go to school. What should I do first?",
+   "a": "This is hard, and he isn't being bad. According to the American Academy of Child and Adolescent Psychiatry, anxiety is the most common reason [1]. First, see the doctor to rule out a physical cause [1]. The same week, talk with the school and ask about bullying, a class he fears, or trouble learning. Then agree on one plan with small steps, such as two hours a day at first, with one trusted adult waiting for him. Say, \"School feels too big now. We'll make it smaller, and you won't do it alone.\" Get help early: the longer he is out, the harder it is to go back [2].",
+   "refs": [
+    "refusal",
+    "refparent"
+   ]
+  },
+  {
+   "id": "X023",
+   "topic": "School and separation",
+   "mode": "parent",
+   "q": "He has a stomachache every school morning and feels fine by noon. Is he lying?",
+   "a": "Probably not. Worry can really hurt the belly. According to the American Academy of Child and Adolescent Psychiatry, headaches and stomachaches before school often fade once the child stays home, and they can be a sign of school refusal [1]. See the doctor once to make sure he is well. Then you can say, \"Your stomach really hurts, and the doctor says you are healthy. I think worry is squeezing it. Let's go, and Ms. Lee will check on you at ten.\" Pain with fever, vomiting, blood or weight loss needs the doctor soon.",
+   "refs": [
+    "refusal"
+   ]
+  },
+  {
+   "id": "X024",
+   "topic": "School and separation",
+   "mode": "parent",
+   "q": "What can I ask the school to do for my anxious child?",
+   "a": "Ask for a meeting and bring one page: what scares her, what helps, what doesn't. According to the American Academy of Child and Adolescent Psychiatry, a plan may start with a shorter day and check-ins with a trusted adult, and a 504 Plan or an IEP may help [1]. You can also ask for a quiet place for five minutes and a private signal to the teacher. The aim is for her to stay in class a little more each week, not to have a permanent way out.",
+   "refs": [
+    "refusal"
+   ]
+  },
+  {
+   "id": "X025",
+   "topic": "School and separation",
+   "mode": "parent",
+   "q": "How is school refusal different from skipping school?",
+   "a": "In school refusal, the child is very upset about going, and the parents know. In truancy, the child hides it from the parents [1]. According to a research review, common reasons are trouble leaving a parent, wanting to avoid something at school, or fear of things like speaking in class [1]. So punishment misses the point. Ask, \"What is the hardest part of the day?\" and pass the answer to the school.",
+   "refs": [
+    "refparent"
+   ]
+  },
+  {
+   "id": "X026",
+   "topic": "School and separation",
+   "mode": "parent",
+   "q": "My child is being bullied and is now anxious about everything. Which comes first?",
+   "a": "Safety comes first. Bullying isn't something a child should learn to live with. According to the American Academy of Pediatrics, children who are bullied do worse in school and face more anxiety and depression later, and it should never be explained away [1]. Tell her, \"Thank you for telling me. It's not your fault, and I'll act.\" Write down what happened and meet the school this week. If the fear stays after the bullying stops, or if she says she wants to die, get help right away: call or text 988.",
+   "refs": [
+    "bully"
+   ]
+  },
+  {
+   "id": "X027",
+   "topic": "School and separation",
+   "mode": "parent",
+   "q": "School lockdown drills frighten my child. What can I do?",
+   "a": "Ask the school when drills are planned, and tell them that your child has anxiety. The American Academy of Pediatrics advises telling the school when a child needs extra support during a drill because of anxiety or past trauma [1]. At home, keep it short: \"It's practice, like a fire drill. The grown-ups have a plan, and I know how to find you.\" Go over your own family plan, including how you'll meet again [1]. If fear lasts for weeks, talk with the doctor.",
+   "refs": [
+    "drill"
+   ]
+  },
+  {
+   "id": "X028",
+   "topic": "Shyness, social anxiety and not speaking",
+   "mode": "parent",
+   "q": "Is my child shy, or is it social anxiety?",
+   "a": "Shyness is common, and many shy children were simply born that way [1]. Social anxiety is more than that. According to the Child Mind Institute, it means strong self-consciousness and fear of embarrassment that makes being with other children or speaking in class hard [2]. Look at what it costs him. Does he warm up after a while, or does he miss birthdays, lunch with others and class because of fear? If fear decides for him, ask his doctor for an evaluation.",
+   "refs": [
+    "aapshy",
+    "cmi"
+   ]
+  },
+  {
+   "id": "X029",
+   "topic": "Shyness, social anxiety and not speaking",
+   "mode": "parent",
+   "q": "My daughter talks at home but never at school. What is this?",
+   "a": "It may be selective mutism. She isn't being stubborn. According to a research review, it often starts between ages 2 and 5 and affects about 1 in 140 children under 8 [1]. Don't push her to speak in front of others, and don't punish silence. Tell the teacher that pointing, nodding or a whisper is fine for now. Ask her doctor for a specialist who works with both home and school in small steps: that approach helped in small trials [1]. A hearing and speech check is sensible too. Earlier help is better.",
+   "refs": [
+    "smmeta"
+   ]
+  },
+  {
+   "id": "X030",
+   "topic": "Shyness, social anxiety and not speaking",
+   "mode": "parent",
+   "q": "How can I help a child with selective mutism day to day?",
+   "a": "Take away the pressure, but keep the invitation. Give choices she can answer by pointing. Wait five seconds before you answer for her. Then make small steps: she talks to you in the empty classroom, then with the teacher at the far end of the room, then closer. According to a 2025 review of 12 studies, behavioral treatment improved speaking [1]. A therapist should plan the steps with the school. When she speaks, a quiet smile is enough. Big applause can feel scary.",
+   "refs": [
+    "sm2025"
+   ]
+  },
+  {
+   "id": "X031",
+   "topic": "Shyness, social anxiety and not speaking",
+   "mode": "parent",
+   "q": "My teen would rather fail than give a presentation. What helps?",
+   "a": "That shows how strong the fear is. For social anxiety, the UK's NICE guideline says young people should be offered CBT, alone or in a group [1]. Ask the teacher for steps instead of an exemption: a video first, then two classmates, then a small group. Practice with role-play at home, and praise the effort, not the result [2]. Say, \"You don't have to do it well. You only have to do the next step.\"",
+   "refs": [
+    "nice159",
+    "mayo"
+   ]
+  },
+  {
+   "id": "X032",
+   "topic": "Shyness, social anxiety and not speaking",
+   "mode": "parent",
+   "q": "Can I prevent anxiety in a very shy preschooler?",
+   "a": "Perhaps in part, and studies don't agree. In the Cool Little Kids trial, when parents of shy four-year-olds got support, the children had fewer signs of anxiety at age 6 [1]. Another trial with 86 very shy preschoolers found no clear benefit over waiting [2]. What costs nothing is this: don't label him \"the shy one\", don't answer for him, and give him many small chances to try, with you close by.",
+   "refs": [
+    "coolkids",
+    "doyle"
+   ]
+  },
+  {
+   "id": "X033",
+   "topic": "Panic",
+   "mode": "parent",
+   "q": "My teenager had a panic attack. What is it, and is it dangerous?",
+   "a": "It is terrifying to go through, and to watch. According to the National Institute of Mental Health, a panic attack is a sudden rush of intense fear with signs like a racing heart, sweating or dizziness; it usually passes within minutes and isn't life-threatening [1]. But don't decide alone that it was panic. The American Academy of Child and Adolescent Psychiatry says a pediatrician should first check for physical causes [2]. For chest pain, fainting or trouble breathing that is new or doesn't pass, call 911.",
+   "refs": [
+    "nimhpanic",
+    "aacap50"
+   ]
+  },
+  {
+   "id": "X034",
+   "topic": "Panic",
+   "mode": "parent",
+   "q": "What do I do during a panic attack the doctor has already explained?",
+   "a": "Be the calm one. Sit near her, speak slowly and use few words: \"This is a panic attack. It will pass. I'm staying.\" Breathe with her, slowly, in through the nose and out through the mouth [1]. According to the National Institute of Mental Health, it usually passes within minutes [2]. Afterward, go back to what you were doing if you can, so the place doesn't become the enemy. If this one feels different, or she faints, has chest pain or can't get her breath, call 911.",
+   "refs": [
+    "nhsbreath",
+    "nimhpanic"
+   ]
+  },
+  {
+   "id": "X035",
+   "topic": "Panic",
+   "mode": "parent",
+   "q": "He won't go to the mall or ride the bus since his panic attack. Should I let it be?",
+   "a": "Be gentle, but don't let the world get smaller. According to the American Academy of Child and Adolescent Psychiatry, avoiding places can follow panic attacks, and early treatment can prevent complications [1]. Go back in steps: stand at the entrance for five minutes, then one shop, then lunch. Tell him, \"The feeling can come, and it also goes.\" Ask his doctor about CBT now, before the list of places grows.",
+   "refs": [
+    "aacap50"
+   ]
+  },
+  {
+   "id": "X036",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "What treatment works best for childhood anxiety?",
+   "a": "Cognitive behavioral therapy (CBT) and medicines called SSRIs have the most support, according to the American Academy of Child and Adolescent Psychiatry [1]. In CBT a child learns about the fear and faces it step by step. In a review of 87 trials, about half of the children no longer had their main anxiety disorder after CBT, against about 1 in 6 without treatment [2]. So it helps many children, but not every child. If the first try doesn't help enough, that isn't failure. Go back and ask what comes next.",
+   "refs": [
+    "aacapcpg",
+    "cochrane"
+   ]
+  },
+  {
+   "id": "X037",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "What happens in CBT for a child?",
+   "a": "First the therapist gets to know your child and explains how fear works in the body. Then they practice skills, like calming the body and checking whether a worry is true. Then comes the most important part: facing feared things little by little, in a safe setting, until the anxiety shrinks [1]. According to a review for family doctors, it usually takes 12 to 20 weeks [2]. Ask, \"Will you practice facing the fear with my child, and what should we do at home?\" A good answer to that is a good sign.",
+   "refs": [
+    "cmi",
+    "aafp"
+   ]
+  },
+  {
+   "id": "X038",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "My child refuses therapy. Can anything still help?",
+   "a": "Yes, you can start without her. According to a trial with 124 children aged 7 to 14, a program called SPACE, with 12 sessions for the parents only, worked as well as 12 sessions of CBT with the child [1]. Parents learn to show understanding and confidence, and to step back, little by little, from the things they do to keep the fear away. Ask her doctor for a therapist trained in SPACE. Tell her, \"I'm going to learn how to help you better.\" It takes the pressure off her.",
+   "refs": [
+    "space"
+   ]
+  },
+  {
+   "id": "X039",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "There is a long waiting list. Is there something that works online?",
+   "a": "There may be. In a study of children aged 5 to 12 in 34 clinics in England and Northern Ireland, an online program led by parents, with support from a therapist, worked no worse than the usual treatment [1]. That exact program may not be available where you live, so ask the doctor what is. While you wait, a CBT-based book for parents can get you started [2]. If things get worse, don't wait for your turn on the list. Call the doctor.",
+   "refs": [
+    "osi",
+    "bkrapee"
+   ]
+  },
+  {
+   "id": "X040",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "The doctor suggested medicine for my child's anxiety. Is it safe?",
+   "a": "It's right to ask. According to the American Academy of Child and Adolescent Psychiatry, SSRIs have considerable support as safe and effective for short-term treatment [1]. They also carry a warning: in studies of antidepressants, suicidal thoughts or behavior were reported in about 4% of young people on medicine and 2% on placebo [2]. So the doctor should follow your child closely, above all in the first weeks. Ask: what should we watch for, whom do we call, and when will we decide if it works? Never start or stop it on your own.",
+   "refs": [
+    "aacapcpg",
+    "boxed"
+   ]
+  },
+  {
+   "id": "X041",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "Therapy, medicine, or both?",
+   "a": "That is a decision for you, your child and the doctor. In a large trial with 488 children, 12 weeks helped about 81% with both, 60% with CBT alone, 55% with medicine alone and 24% with placebo [1]. By 36 weeks the groups were closer [2]. For mild to moderate anxiety, CBT usually comes first; medicine is considered when anxiety is more severe, or when therapy hasn't helped enough [3].",
+   "refs": [
+    "cams",
+    "cams36",
+    "aafp"
+   ]
+  },
+  {
+   "id": "X042",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "How can I tell if treatment is working?",
+   "a": "Watch what he does, not only how he feels. Is he going to more places, asking for less reassurance, and recovering faster after a scare? Write down three goals at the start, such as \"sleeps at Grandma's\" or \"stays at school all day\", and look at them every two weeks with the therapist. CBT usually takes 12 to 20 weeks [1]. If nothing has changed by the middle, say so. According to the same review, medicine is one option to discuss when therapy doesn't help enough [1].",
+   "refs": [
+    "aafp"
+   ]
+  },
+  {
+   "id": "X043",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "Can herbs or supplements like St John's wort help my child?",
+   "a": "Please don't give it on your own. For children with social anxiety, the UK's NICE guideline says St John's wort shouldn't usually be offered [1]. It's also well known in general clinical practice that it can interact badly with other medicines, including SSRIs. Tell the doctor about any herb, gummy or oil your child already takes, even if it is sold as \"natural\". What has the best evidence is CBT [2].",
+   "refs": [
+    "nice159",
+    "aacapcpg"
+   ]
+  },
+  {
+   "id": "X044",
+   "topic": "Family",
+   "mode": "parent",
+   "q": "I have anxiety myself. Will I pass it on?",
+   "a": "Not necessarily, and you can do something about it. Children of anxious parents do have a higher risk. But in a trial with 136 such families, 5% of children had an anxiety disorder a year after a short family program, against 31% of the others [1]. Let your child see you cope: \"I'm nervous about this call. I'll take a breath and do it anyway.\" And get help for yourself. That is also a gift to your child.",
+   "refs": [
+    "ginsburg"
+   ]
+  },
+  {
+   "id": "X045",
+   "topic": "Family",
+   "mode": "parent",
+   "q": "We parents disagree. One says be tough, the other protects.",
+   "a": "You each hold half of it. A child needs both: \"I understand it's scary\" and \"I believe you can do it.\" According to the National Institutes of Health, always changing things to avoid the fear can keep it going [1], and Mayo Clinic Health System warns against brushing the anxiety aside [2]. Agree on one small step for this week and one sentence you both use. Talk about it away from the child, so she doesn't feel she is the problem.",
+   "refs": [
+    "nihspace",
+    "mayo"
+   ]
+  },
+  {
+   "id": "X046",
+   "topic": "With autism or ADHD",
+   "mode": "parent",
+   "q": "My autistic son is very anxious. Does therapy work for him too?",
+   "a": "It can. According to a trial with 167 autistic children, CBT that was adapted for autism lowered anxiety more than standard CBT, and both did better than usual care [1]. Those children were 7 to 13 years old, with an IQ of 70 or more, so we know less about others. Ask for a therapist who knows autism and uses pictures, clear steps and his interests. Also look at noise, changes and lights. Sometimes the world is too much, and that needs fixing first.",
+   "refs": [
+    "auwood"
+   ]
+  },
+  {
+   "id": "X047",
+   "topic": "With autism or ADHD",
+   "mode": "parent",
+   "q": "My child has ADHD. Could she also have anxiety?",
+   "a": "Yes, it's quite common. According to a research review, about 18% of children and teens with ADHD also have an anxiety disorder [1]. The two can look alike: a worried child can't concentrate either. Tell the doctor when the trouble shows up. Is it all the time, or mostly when something feels scary? That helps the doctor to plan care for both.",
+   "refs": [
+    "adcomorb"
+   ]
+  },
+  {
+   "id": "X048",
+   "topic": "When to get help now",
+   "mode": "parent",
+   "q": "When is anxiety an emergency?",
+   "a": "Call 911 for chest pain, fainting or trouble breathing that is new or doesn't pass, or if your child is in danger. If your child talks about wanting to die or hurting himself, call or text 988 right away, any hour [1], and stay with him. Ask him directly. \"Are you thinking about killing yourself?\" doesn't put the idea in his head. Call the doctor this week if he has stopped going to school, hardly eats, or can't leave the house.",
+   "refs": [
+    "life988"
+   ]
+  },
+  {
+   "id": "X049",
+   "topic": "When to get help now",
+   "mode": "parent",
+   "q": "My child washes his hands over and over and gets upset if stopped. Is it anxiety?",
+   "a": "It may be OCD, which is related but has its own treatment. According to the Child Mind Institute, OCD means unwanted, upsetting thoughts and repeated behaviors that ease them, and children may hide them at school [1]. Don't punish it or make jokes about it. Say, \"I see this worry is bossing you around. We'll find someone who knows how to help.\" Ask his doctor for a specialist in childhood OCD. If it started very suddenly, call the doctor within days.",
+   "refs": [
+    "cmi"
+   ]
+  },
+  {
+   "id": "X050",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What do guidelines recommend as first-line treatment for pediatric anxiety disorders?",
+   "a": "The AACAP 2020 guideline finds considerable support for CBT and for SSRIs as safe and effective short-term treatments, and some support for SNRIs as an additional option [1] (strong evidence for short-term benefit). American Family Physician places CBT first for mild to moderate anxiety, usually 12 to 20 weeks, and medicine for moderate to severe anxiety, refusal of therapy or poor response [2]. In the UK, NICE advises against routine medication for children with social anxiety disorder [3]. Uncertain: long-term effects of SSRIs and SNRIs in youth [1].",
+   "refs": [
+    "aacapcpg",
+    "aafp",
+    "nice159"
+   ]
+  },
+  {
+   "id": "X051",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How strong is the evidence for CBT, and what are its limits?",
+   "a": "In the 2020 Cochrane review (87 trials, 5,964 participants), 49.4% reached remission of the primary diagnosis after CBT against 17.8% on waiting list or no treatment, with moderate certainty [1]. Against treatment as usual, attention control or other treatments, certainty was low and superiority wasn't clear; no format was clearly better [1]. Follow-up data are few, and harms were rarely monitored [1]. Waiting-list controls may inflate effects, which is general clinical knowledge. Fair summary: moderate evidence that CBT works, weak evidence that it beats other active care.",
+   "refs": [
+    "cochrane"
+   ]
+  },
+  {
+   "id": "X052",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What did CAMS and its follow-ups show?",
+   "a": "CAMS randomized 488 children aged 7 to 17. Response at 12 weeks was 80.7% with CBT plus sertraline, 59.7% with CBT, 54.9% with sertraline and 23.7% with placebo [1]. At week 36 it was 82.7%, 71.5% and 70.5%, and the difference in response was no longer significant, though severity ratings kept a small advantage for the combination [2]. Over about 4 to 12 years, 21.7% of 319 participants never met criteria for an anxiety disorder [3]. Limits: open follow-up with other treatment allowed, and selective participation in the long-term study.",
+   "refs": [
+    "cams",
+    "cams36",
+    "camels"
+   ]
+  },
+  {
+   "id": "X053",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "SSRIs or SNRIs? How fast is the response, and does dose matter?",
+   "a": "SSRIs. In a meta-analysis, they improved anxiety more than SNRIs from week 2 through week 12 [1]. Higher SSRI doses brought earlier improvement but didn't change the overall course [1]. About 70% of the week-8 improvement had come by week 4 [2], so little change by then should prompt a review of adherence, diagnosis and plan (clinical judgment). SSRIs carried more discontinuation for adverse events, and activation, sedation and insomnia [2]. Duloxetine is the only FDA-approved medicine for pediatric GAD, from age 7 [3]. For dosing, use the label and the AACAP guideline.",
+   "refs": [
+    "strawn",
+    "tenyears",
+    "uspstf"
+   ]
+  },
+  {
+   "id": "X054",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What is the evidence on suicidality with antidepressants in anxious youth?",
+   "a": "The boxed warning rests on the FDA's 2004 analysis of 24 trials with about 4,400 young people: suicidal thoughts or behavior in about 4% on medicine and 2% on placebo [1]. In the 2017 review of anxiety trials (115 studies), the studies were too small or too short to settle suicidality with SSRIs or SNRIs [2]. So the relative signal is real in pooled data, the absolute difference is about 2 percentage points, and evidence specific to anxiety is weak. Monitor closely at the start and with every change, and give the family a plan.",
+   "refs": [
+    "boxed",
+    "wang"
+   ]
+  },
+  {
+   "id": "X055",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How long should an SSRI be continued, and how is it stopped?",
+   "a": "American Family Physician cites AACAP advice to continue for 6 to 12 months after symptoms resolve and then taper during a low-stress period; it also notes that the FDA advises limiting duration because long-term effects are unknown [1]. About half of US youth continue an SSRI for at least 6 months [2]. This is expert guidance, not strong trial evidence: discontinuation trials in children are lacking as far as our sources show. Taper gradually, watch for withdrawal symptoms and relapse, and pair the taper with booster CBT (general clinical knowledge).",
+   "refs": [
+    "aafpdx",
+    "tenyears"
+   ]
+  },
+  {
+   "id": "X056",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What belongs in the differential and work-up?",
+   "a": "Rule out asthma, arrhythmia, hypoglycemia or diabetes, hyperthyroidism, lead poisoning, migraine, pheochromocytoma and lupus, medication side effects, and use of or withdrawal from caffeine, nicotine, alcohol, opioids, sedatives and stimulants [1]. History and examination should decide which tests are needed (general clinical knowledge). Also look for depression, OCD, trauma, ADHD, autism, learning disorders and bullying; with a first episode of school refusal in an older child, several of these are likelier [2]. Ask about suicidality in every case.",
+   "refs": [
+    "aafpdx",
+    "refusal"
+   ]
+  },
+  {
+   "id": "X057",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "Which screening tools are used, and how should a positive screen be read?",
+   "a": "The USPSTF recommends screening at ages 8 to 18 (grade B) and finds the evidence insufficient at 7 and under; SCARED and the Social Phobia Inventory are used most [1]. On SCARED, 25 or more on the 41-item form, or 3 or more on the 5-item form, may indicate a disorder [2]. For ages 30 months to 6.5 years there is the parent-report Preschool Anxiety Scale [2]. A positive screen isn't a diagnosis and needs a full assessment [1]. Screening without access to follow-up care helps little (clinical judgment).",
+   "refs": [
+    "uspstf",
+    "aafpdx"
+   ]
+  },
+  {
+   "id": "X058",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How good is the evidence for parent-only treatment such as SPACE?",
+   "a": "Moderate, and still narrow. In a randomized non-inferiority trial with 124 children aged 7 to 14, 12 parent-only SPACE sessions were as efficacious as 12 sessions of CBT, and family accommodation fell more [1]. Parent-led online CBT with therapist support was also non-inferior to usual care for ages 5 to 12 across 34 UK services [2]. Limits: there was no untreated control in these designs, the developer led the SPACE trial, and data on teens are few. It's a sound option when the child refuses therapy or access is limited.",
+   "refs": [
+    "space",
+    "osi"
+   ]
+  },
+  {
+   "id": "X059",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What is known about treating selective mutism?",
+   "a": "Behavioral treatment that involves home and school is best supported, but the base is thin. A 2023 meta-analysis found g = 1.06 (95% CI 0.57 to 1.56) for speaking in three small trials against waiting list; against active controls the difference wasn't significant, and all six randomized trials had 276 children together [1]. A 2025 meta-analysis (12 studies, 472 participants) also found improved speaking [2]. Results apply mainly to ages 3 to 9 [1]. Strength: weak to moderate. Medicine is used in practice for older or non-responding children, on weaker evidence (general clinical knowledge).",
+   "refs": [
+    "smmeta",
+    "sm2025"
+   ]
+  },
+  {
+   "id": "X060",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What works for school refusal?",
+   "a": "Mostly CBT with a graded return, on moderate-to-weak evidence. A meta-analysis of eight studies (435 participants) found better attendance, but no clear drop in anxiety by the end of treatment [1]. AACAP advises one shared plan for family, school and therapist, a medical visit to rule out physical causes, and a shortened day at first when needed [2]. Most cases don't remit without treatment, and longer duration predicts a harder return [3]. Parental anxiety, depression and overprotection are associated, but the studies are mainly cross-sectional [3].",
+   "refs": [
+    "maynard",
+    "refusal",
+    "refparent"
+   ]
+  },
+  {
+   "id": "X061",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "Can childhood anxiety be prevented in high-risk children?",
+   "a": "Possibly, and findings conflict. In 136 families with an anxious parent, an eight-week family program was followed by disorders in 5% of children at one year, against 31% in the control group [1]. A UK school-based trial of parent-led CBT at ages 4 to 7 found 6.8% against 11.5%, not statistically significant [2]. A trial in 86 inhibited preschoolers showed no clear benefit over waiting list [3], while Cool Little Kids reported fewer anxiety signs at age 6 [4]. Differences in risk level, age and controls are likely reasons. Overall: weak to moderate.",
+   "refs": [
+    "ginsburg",
+    "mycats",
+    "doyle",
+    "coolkids"
+   ]
+  },
+  {
+   "id": "X062",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What predicts long-term outcome after treatment?",
+   "a": "In CAMELS (319 of the 488 CAMS participants, about 4 to 12 years later), stable remission was linked to younger age, male sex, no social anxiety disorder, and better youth and family functioning at baseline; a chronic course was linked to more negative life events [1]. Only 21.7% never met criteria at any check [1]. These are associations in a treated trial sample, so they can't guide prognosis for one child. They do support planning follow-up and booster sessions instead of a single course.",
+   "refs": [
+    "camels"
+   ]
+  },
+  {
+   "id": "X063",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How is panic disorder in adolescents best evaluated and treated?",
+   "a": "AACAP advises a pediatric check for physical causes first, then a full psychiatric evaluation [1]. Panic attacks occur with any anxiety disorder, so one attack isn't panic disorder [2]. Look for agoraphobic avoidance, depression, suicidality and use of substances to calm down [1]. CBT, medicine and family support are used [1]; evidence specific to youth with panic disorder is thinner than for separation, social and generalized anxiety, the three conditions studied in CAMS (general clinical knowledge). Asthma and panic can overlap and need separate assessment (general clinical knowledge).",
+   "refs": [
+    "aacap50",
+    "aafp"
+   ]
+  }
+ ]
+}

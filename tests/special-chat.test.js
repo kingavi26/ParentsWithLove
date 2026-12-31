@@ -51,7 +51,7 @@ test("autism: only cited, listed sources are shown, renumbered; a failed check g
 });
 
 test("special: each topic has its own complete source library, rules and answered questions", () => {
-  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58] };
+  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63] };
   assert.deepEqual(Object.keys(au.TOPICS), Object.keys(least));
   for (const [id, T] of Object.entries(au.TOPICS)) {
     const s = T.sources;
@@ -74,7 +74,7 @@ test("special: each topic has its own complete source library, rules and answere
       const nums = [...new Set([...i.a.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])))].sort((a, b) => a - b);
       assert.deepEqual(nums, i.refs.map((_, n) => n + 1), i.id);
       assert.doesNotMatch(i.a, /\d ?mg\b|suffers? from|high[- ]functioning/i, i.id);
-      assert.equal(au.guardReply(i.q, i.mode), null, i.q);
+      assert.equal(au.guardReply(i.q, i.mode, id), null, i.q);
     }
   }
   assert.match(au.sharedRules(au.TOPICS.autism), /forced eye contact/);
@@ -97,7 +97,7 @@ test("autism: locked to the admin and separate from the public chatbot", () => {
   for (const m of src.matchAll(/router\.(get|post)\(`(\/api[^`]+)`, (\w+)/g)) assert.equal(m[3], "requireAdminAuth", m[2]);
   assert.equal([...src.matchAll(/router\.(get|post)\([`"]\/api/g)].length, 4);
   assert.match(src, /hasValidAdminSession/);
-  for (const f of fs.readdirSync(path.join(__dirname, "../public"))) if (/\.(html|js)$/.test(f)) assert.ok(!fs.readFileSync(path.join(__dirname, "../public", f), "utf8").match(/lab\/(autism|adhd|down)/), f);
+  for (const f of fs.readdirSync(path.join(__dirname, "../public"))) if (/\.(html|js)$/.test(f)) assert.ok(!fs.readFileSync(path.join(__dirname, "../public", f), "utf8").match(/lab\/(autism|adhd|down|anxiety)/), f);
   assert.equal(healthLevel("My son is autistic and hates loud noise"), "special");
 });
 
@@ -105,6 +105,7 @@ test("special: hard questions find the right source even without the AI picker",
   const hard = {
     adhd: { "Does ADHD medicine damage the heart?": "cvd", "teen driving crash risk": "crash", "youngest in the class diagnosis": "relage", "suicide risk in adolescents": "suicmeta", "he can't sleep at bedtime": "sleeprct", "appetite loss on methylphenidate": "mphcoch" },
     down: { "ear fluid and hearing": "ome", "signs of leukemia": "leuk", "heart surgery risk": "heartsurg", "potty training": "toiletds", "jerking, maybe seizures": "toddlermed", "depression in a teenager": "psych15" },
+    anxiety: { "she won't speak at school": "smmeta", "he refuses to go to school": "refusal", "panic attack, heart racing": "aacap50", "is an SSRI safe, suicide warning?": "boxed", "I have anxiety, will I pass it on?": "ginsburg", "afraid of dogs, a phobia": "aspect", "thyroid or caffeine to rule out": "aafpdx", "he refuses therapy, parents only": "space" },
     autism: { "constipation": "gimeta", "school refusal": "refusal", "is he being bullied?": "victim", "catatonia": "catat", "ADHD and autism, stimulant": "mphirrit" }
   };
   for (const [t, qs] of Object.entries(hard)) for (const [q, id] of Object.entries(qs)) assert.ok(au.keywordSources(q, t).some((s) => s.id === id), `${t}: ${q}`);
@@ -147,7 +148,7 @@ test("special: an emergency gets a fitting reply; prevention and doctor's cases 
 });
 
 test("special: the locked five-minutes-a-day cards are complete, from checked sources, and stay behind the login", () => {
-  for (const topic of ["autism", "adhd", "down"]) {
+  for (const topic of ["autism", "adhd", "down", "anxiety"]) {
     const { days } = require(`../lab/special/${topic}-daily.json`);
     assert.equal(days.length, 10);
     const src = new Map(au.TOPICS[topic].sources.map((s) => [s.id, s]));
@@ -158,5 +159,16 @@ test("special: the locked five-minutes-a-day cards are complete, from checked so
       assert.doesNotMatch([d.do, d.say, d.easier].join(" "), /\\b(dose|medicine|cure|sleep|vitamin)/i);
     }
   }
-  assert.ok(!fs.readdirSync(path.join(__dirname, "..", "public")).some((f) => /(autism|adhd|down)-daily/.test(f)));
+  assert.ok(!fs.readdirSync(path.join(__dirname, "..", "public")).some((f) => /(autism|adhd|down|anxiety)-daily/.test(f)));
+});
+
+test("anxiety: panic attacks that have passed get an answer, breathing trouble now gets 911, and it stays hidden", () => {
+  const kind = (q, t = "anxiety", m = "parent") => (au.guardReply(q, m, t) || {}).kind;
+  assert.equal(kind("My daughter gets panic attacks and says she can't breathe. The doctor said she is healthy. What do I do?"), undefined);
+  for (const q of ["She can't breathe", "He is having a panic attack right now and can't breathe", "She had a panic attack, can't breathe and her lips are blue", "He has panic attacks and asthma and can't breathe", "She gets panic attacks and swallowed pills"]) assert.equal(kind(q), "emergency", q);
+  assert.equal(kind("She gets panic attacks and can't breathe", "autism"), "emergency");
+  assert.equal(kind("My daughter is so anxious she wants to die"), "crisis");
+  const rules = au.sharedRules(au.TOPICS.anxiety);
+  assert.match(rules, /only panic/); assert.match(rules, /forcing/); assert.match(rules, /start, stop, change or dose/);
+  assert.equal(healthLevel("My daughter has panic attacks at school") != null, true);
 });

@@ -1,0 +1,858 @@
+{
+ "_about": "Checked sources of the private childhood anxiety chatbot (Shahrokh, 31 Dec 2026). Most were read as abstracts, summaries or official pages, not full papers. Not reviewed by a doctor yet.",
+ "entries": [
+  {
+   "id": "aacapcpg",
+   "topic": "Treatment",
+   "level": "Clinical guideline",
+   "org": "American Academy of Child and Adolescent Psychiatry (clinical practice guideline, 2020)",
+   "title": "Clinical Practice Guideline for the Assessment and Treatment of Children and Adolescents With Anxiety Disorders",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32439401/",
+   "match": "guideline|treat|therap|cbt|ssri|medic|first|best|long-term|درمان|دارو",
+   "points": [
+    "Cognitive behavioral therapy (CBT) and SSRI medicines both have considerable support as safe and effective short-term treatments for anxiety in children and teens; SNRI medicines have some support as an additional option.",
+    "At any given time nearly 7% of young people worldwide have an anxiety disorder.",
+    "Long-term effects of SSRIs and SNRIs in young people still need more research."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "uspstf",
+   "topic": "Understanding anxiety",
+   "level": "Clinical guideline",
+   "org": "US Preventive Services Task Force, 2022",
+   "title": "Screening for Anxiety in Children and Adolescents",
+   "url": "https://uspstf.ahrq.gov/uspstf/recommendation/screening-anxiety-children-adolescents",
+   "match": "screen|questionnaire|scared|check|common|how many|under 8|young|test|تست|شایع",
+   "points": [
+    "Recommends screening for anxiety from age 8 to 18 (grade B); under 8 the evidence is not enough to say.",
+    "The questionnaires used most are the SCARED and the Social Phobia Inventory; a positive result is not a diagnosis and needs a full assessment.",
+    "In 2018-2019 about 7.8% of US children aged 3 to 17 had an anxiety disorder.",
+    "CBT was linked to better response and remission; medicines did better than placebo on clinicians' ratings, with mixed results for daily functioning.",
+    "Duloxetine is the only medicine the FDA has approved for generalized anxiety in children, from age 7."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cochrane",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Cochrane review, 2020 (James et al.)",
+   "title": "Cognitive behavioural therapy for anxiety disorders in children and adolescents",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8092480",
+   "match": "cbt|cognitive|therap|treat|work|group|online|long|lasting|درمان",
+   "points": [
+    "Across 87 trials with 5,964 children and teens, 49.4% no longer had their main anxiety disorder after CBT, against 17.8% on a waiting list or with no treatment; certainty is moderate for this comparison and low for comparisons with other care.",
+    "There is no clear evidence that CBT beats other active treatments, or that one format beats another.",
+    "A small number of studies found the gains continued six months later; no harms were reported, but few studies looked for them.",
+    "Primary-school children commonly worry about injury and natural events; older children and teens more about school performance, social competence and health."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cams",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "New England Journal of Medicine, 2008 (Walkup et al., CAMS trial)",
+   "title": "Cognitive Behavioral Therapy, Sertraline, or a Combination in Childhood Anxiety",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18974308/",
+   "match": "combin|both|sertraline|cbt|medic|ssri|therapy or|which|compare|دارو|درمان",
+   "points": [
+    "In 488 children aged 7 to 17, 12 weeks of treatment helped 80.7% with CBT plus sertraline, 59.7% with CBT, 54.9% with sertraline and 23.7% with placebo.",
+    "The combination did better than either treatment alone; CBT and sertraline each did better than placebo."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cams36",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "CAMS follow-up study, 2014 (PMC3982864)",
+   "title": "24- and 36-week outcomes for the Child/Adolescent Anxiety Multimodal Study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3982864",
+   "match": "follow|last|month|combin|relapse|after|ماندگار",
+   "points": [
+    "At week 36, 82.7% had responded with the combination, 70.5% with sertraline and 71.5% with CBT, and the difference in response was no longer significant; on ratings of severity the combination kept a small advantage.",
+    "About 80% to 83% of those who had responded at week 12 were still responders at weeks 24 and 36."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "camels",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Journal of Consulting and Clinical Psychology, 2021 (Crane et al., on the CAMELS follow-up)",
+   "title": "Change during treatment and long-term outcomes of childhood anxiety (CAMS and CAMELS data)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7959050",
+   "match": "grow out|long[- ]term|future|adult|years|relapse|come back|forever|remission|outcome|آینده|برمی ?گرد",
+   "points": [
+    "In a follow-up of 319 young people about 4 to 12 years after treatment, 21.7% never met criteria for an anxiety disorder at any check.",
+    "Stable remission was linked to younger age, male sex, no social anxiety disorder, and better youth and family functioning at the start; a chronic course was linked to more negative life events."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "space",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Journal of the American Academy of Child and Adolescent Psychiatry, 2020 (Lebowitz et al.)",
+   "title": "Parent-Based Treatment as Efficacious as Cognitive-Behavioral Therapy for Childhood Anxiety (SPACE trial)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30851397/",
+   "match": "parent|space|accommodat|refuses therapy|won't go to|without|program|والد|مادر|پدر",
+   "points": [
+    "In 124 children aged 7 to 14 with anxiety disorders, 12 sessions with parents only (SPACE) worked as well as 12 sessions of CBT with the child.",
+    "Family accommodation (changing family life to keep the child from feeling anxious) dropped more after SPACE than after CBT."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nihspace",
+   "topic": "Day to day",
+   "level": "Research study",
+   "org": "National Institutes of Health",
+   "title": "Supportive parenting can reduce child's anxiety",
+   "url": "https://www.nih.gov/news-events/nih-research-matters/supportive-parenting-can-reduce-childs-anxiety",
+   "match": "parent|accommodat|avoid|angry|irritab|reassur|اجتناب|عصبانی",
+   "points": [
+    "Children with anxiety may seem irritable or angry, have trouble sleeping, or complain of headaches or stomach aches.",
+    "Parents can keep a child's anxiety going without meaning to, by always changing things so the child never meets the fear. The child then doesn't learn to cope.",
+    "In a study of 124 children aged 7 to 14, a parent-focused program called SPACE reduced anxiety about as much as standard therapy (CBT), and parents' stress dropped too."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aacap47",
+   "topic": "Understanding anxiety",
+   "level": "Expert guidance",
+   "org": "American Academy of Child and Adolescent Psychiatry",
+   "title": "Anxiety and Children (Facts for Families No. 47)",
+   "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/The-Anxious-Child-047.aspx",
+   "match": "normal|sign|when|worry|quiet|clingy|early|عادی|نشانه",
+   "points": [
+    "Some fear and anxiety is normal in children; separation distress is typical in toddlers and preschoolers from about 8 months.",
+    "Anxious children may seem tense or clingy, but they can also be quiet and eager to please, so anxiety can go unnoticed.",
+    "Warning signs include refusing school, frequent stomachaches (especially Sunday nights and Monday mornings), panic at separations and few friends outside the family.",
+    "Severe anxiety can be treated, and early treatment can prevent lasting harm; if anxiety interferes with school or friendships, consider an evaluation by a qualified mental health professional."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aaphome",
+   "topic": "Day to day",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Help Your Child Manage Anxiety: Tips for Home & School",
+   "url": "https://www.healthychildren.org/English/family-life/family-dynamics/Pages/help-your-child-manage-fears-and-anxieties.aspx",
+   "match": "home|help|normal|tips|calm|school|خانه|آروم|آرام",
+   "points": [
+    "It's normal for children of any age to feel anxious sometimes, for example before a big test or speaking in front of a group.",
+    "When anxiety gets in the way of normal activities such as sleeping alone, playing outside or going to school, it's time to take action and get support."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aapteen",
+   "topic": "Understanding anxiety",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Anxiety in Teens is Rising: What's Going On?",
+   "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Anxiety-Disorders.aspx",
+   "match": "teen|adolescen|irritab|grades|نوجوان",
+   "points": [
+    "Teens may not say they are anxious or even realize it themselves.",
+    "Signs can include recurring worries about everyday things, irritability, avoiding activities, school or social contact, dropping grades, trouble sleeping or concentrating, and frequent headaches or stomachaches."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aapsep",
+   "topic": "School and separation",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "How to Ease Your Child's Separation Anxiety",
+   "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx",
+   "match": "separat|goodbye|drop|daycare|leave|clingy|جدا|مهد",
+   "points": [
+    "Separation anxiety often gets stronger around 9 months in babies and around 15 to 18 months in toddlers, and it varies a lot between children.",
+    "Keep goodbyes brief with the same ritual each time; lingering tends to make the anxiety last longer.",
+    "Keep your promise to come back when you say you will; that steadiness is what builds the child's trust and independence.",
+    "Separation anxiety rarely continues every day after the preschool years; talk with the pediatrician if you are worried."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aapdrop",
+   "topic": "School and separation",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Making Baby Drop Off at Child Care Easier",
+   "url": "https://www.healthychildren.org/English/family-life/work-and-child-care/Pages/making-baby-drop-off-at-child-care-easier.aspx",
+   "match": "drop|daycare|child ?care|preschool|cry|goodbye|مهد",
+   "points": [
+    "Stranger anxiety normally appears between 7 and 12 months; babies may suddenly be reluctant to stay with anyone outside the family.",
+    "Separation anxiety peaks between 12 and 24 months, when a child may not believe you will return and may cry and cling as you leave."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aapsleep",
+   "topic": "School and separation",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Separation Anxiety & Sleeping Trouble in Young Children",
+   "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/separation-anxiety-and-sleeping.aspx",
+   "match": "night|sleep|bed|alone|شب|خواب",
+   "points": [
+    "From about 6 months, being afraid to be apart from you can make a young child wake several times a night and cry for you. This is a normal stage and usually fades around age 2.",
+    "Until it passes, your child may need you to comfort them several times a night. A loving, steady response helps."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aaptalk",
+   "topic": "Understanding anxiety",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "How to Talk About Mental Health With Your Child and Their Pediatrician",
+   "url": "https://www.healthychildren.org/English/healthy-living/emotional-wellness/Pages/How-to-Talk-with-Your-Child-and-Their-Pediatrician-About-Mental-Health-Concerns.aspx",
+   "match": "doctor|pediatrician|when|appointment|talk|دکتر",
+   "points": [
+    "When it's hard to tell everyday stress from something more serious, talking with the child's pediatrician is a good place to start; many check mental health at well-child visits.",
+    "Signs that may need attention include panic or physical symptoms like headaches or stomach pains, avoiding activities out of fear, and changes in sleep.",
+    "As children get older, they should have the chance to talk privately with their pediatrician."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aapshy",
+   "topic": "Shyness and selective mutism",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Shyness in Children",
+   "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/Pages/Shyness-in-Children.aspx",
+   "match": "shy|stranger|friend|خجالت",
+   "points": [
+    "Childhood shyness is common; most shy children are born that way, though harsh experiences can play a part.",
+    "Shy children often won't make the first move with new peers and may give up a possible friendship rather than reach out."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aapshyhelp",
+   "topic": "Shyness and selective mutism",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "My daughter is extremely shy and anxious around strangers. How can I help her?",
+   "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/My-daughter-is-extremely-shy-and-anxious-around-strangers.aspx",
+   "match": "shy|stranger|friend|small step|خجالت",
+   "points": [
+    "Some shy children grow more social over time; others keep preferring familiar territory, and that's okay.",
+    "Model confident social behavior, encourage small social 'baby steps' such as saying hi to a neighbor, and look for activities that match the child's interests."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "coolkids",
+   "topic": "Shyness and selective mutism",
+   "level": "Research study",
+   "org": "Cool Little Kids trial (ACAMH Research Digest)",
+   "title": "Cool Little Kids translational trial to prevent internalising: two-year outcomes",
+   "url": "https://www.acamh.org/research-digest/cool-little-kids-helps-reduce-later-anxiety-symptoms-but-not-broader-internalising-problems/",
+   "match": "shy|prevent|preschool|early|protect|خجالت|پیشگیری",
+   "points": [
+    "Protecting a shy child too much, or being harsh about shyness, can make worries more likely later.",
+    "When parents of shy four-year-olds got support, the children had fewer signs of anxiety at age 6. Other emotional problems did not change."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "overpar",
+   "topic": "Day to day",
+   "level": "Research study",
+   "org": "Meta-analysis, 2025 (PMC12466707)",
+   "title": "Associations Between Overparenting and Offspring's Mental Health: A Meta-Analysis of Multiple Moderators",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466707/",
+   "match": "overprotect|control|my fault|cause|protect|تقصیر|محافظت",
+   "points": [
+    "Too much control and protection for a child's age is linked to more worry and sadness.",
+    "Let children try things that fit their age, make small mistakes and solve small problems, with you nearby."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bully",
+   "topic": "School and separation",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Why Bullying Hurts All Children—and What Parents Can Do About It",
+   "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Bullying-Its-Not-Ok.aspx",
+   "match": "bull|teas|قلدر",
+   "points": [
+    "Bullying harms children on both sides: bullies and their targets do worse in school and face more anxiety, depression and substance use later; it should never be tolerated or explained away.",
+    "Physical bullying includes hitting, kicking, tripping or pushing, and stealing, hiding or damaging a child's belongings."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "violence",
+   "topic": "Day to day",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Childhood Exposure to Violence",
+   "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Crime-Violence-and-Your-Child.aspx",
+   "match": "violence|news|war|shooting|scary|خشونت|جنگ",
+   "points": [
+    "If children have been exposed to violence, encourage them to talk about it and express what they feel, including fear, anxiety or anger, and listen as often as they need.",
+    "Notice whether family routines and interactions have changed; the pediatrician can help find an experienced mental health professional."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "drill",
+   "topic": "School and separation",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "School Safety During an Emergency or Crisis: What Parents Need to Know",
+   "url": "https://www.healthychildren.org/English/safety-prevention/all-around/Pages/actions-schools-are-taking-to-make-themselves-safer.aspx",
+   "match": "drill|lockdown|emergency plan|shooting|مانور",
+   "points": [
+    "Review your family emergency plan with your child, including how you'll reunite and communicate.",
+    "Tell the school if your child has special needs during a crisis or drill, such as help with mobility, communication or extra support for anxiety or past trauma."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "life988",
+   "topic": "Day to day",
+   "level": "Expert guidance",
+   "org": "988 Suicide & Crisis Lifeline",
+   "title": "988 Suicide & Crisis Lifeline",
+   "url": "https://988lifeline.org/",
+   "match": "suicid|self-harm|crisis|die|خودکشی",
+   "points": [
+    "The 988 Suicide & Crisis Lifeline can be reached 24/7 by call, text or chat, free and confidential.",
+    "It is for anyone needing emotional support, including mental health struggles, emotional distress, alcohol or drug concerns, or worry about a loved one."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nimhpanic",
+   "topic": "Panic and the body",
+   "level": "Expert guidance",
+   "org": "National Institute of Mental Health (NIMH)",
+   "title": "Panic Disorder: What You Need to Know",
+   "url": "https://www.nimh.nih.gov/health/publications/panic-disorder-when-fear-overwhelms",
+   "match": "panic|attack|heart|breath|dizzy|پانیک|حمله|قلب",
+   "points": [
+    "A panic attack is a sudden surge of intense fear with physical signs like a racing heart, sweating or dizziness; it usually passes within minutes and is not life-threatening.",
+    "Panic is treatable; cognitive behavioral therapy is the most-studied talk therapy, and a primary care doctor can refer you."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nimhgad",
+   "topic": "Understanding anxiety",
+   "level": "Expert guidance",
+   "org": "National Institute of Mental Health (NIMH)",
+   "title": "Generalized Anxiety Disorder: What You Need to Know",
+   "url": "https://www.nimh.nih.gov/health/publications/generalized-anxiety-disorder-gad",
+   "match": "generali[sz]ed|gad|worr|everything|نگران",
+   "points": [
+    "Worrying too much about everyday things and struggling to stop, with restlessness, poor sleep or muscle tension, is worth bringing to a professional.",
+    "Therapy such as CBT is the most-studied treatment; exercise, good sleep and less caffeine support it but don't replace it."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nhsbreath",
+   "topic": "Day to day",
+   "level": "Expert guidance",
+   "org": "NHS",
+   "title": "Breathing exercises for stress",
+   "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/",
+   "match": "breath|calm|relax|نفس|آروم|آرام",
+   "points": [
+    "Get comfortable and breathe gently into your belly, in through the nose and out through the mouth, counting slowly from 1 to 5 if it helps.",
+    "Keep going for at least 5 minutes, and practise it regularly as part of your day."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nhsanx",
+   "topic": "Day to day",
+   "level": "Expert guidance",
+   "org": "NHS Every Mind Matters",
+   "title": "Anxiety",
+   "url": "https://www.nhs.uk/every-mind-matters/mental-health-issues/anxiety/",
+   "match": "gradual|face|step|diary|mindful|breath|قدم",
+   "points": [
+    "Breathing, mindfulness and CBT self-help can calm anxiety; a diary of what you do and feel can show triggers.",
+    "Facing feared situations gradually may ease anxiety over time; if anxiety affects daily life, see a doctor."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "apa",
+   "topic": "Day to day",
+   "level": "Expert guidance",
+   "org": "American Psychological Association",
+   "title": "Talking with your children about stress",
+   "url": "https://www.apa.org/topics/stress/talking",
+   "match": "talk|divorce|illness|stress|family|tell|news|طلاق|بیماری",
+   "points": [
+    "Shielding children from serious stress, like a parent's marital problems or an illness in the family, can worsen their anxiety, because children often assume the worst; calm, honest words help.",
+    "Be available at the times children tend to talk, like bedtime or in the car, and listen."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aafp",
+   "topic": "Understanding anxiety",
+   "level": "Expert guidance",
+   "org": "American Family Physician, 2022 (Kowalchuk et al.)",
+   "title": "Anxiety Disorders in Children and Adolescents",
+   "url": "https://www.aafp.org/pubs/afp/issues/2022/1200/anxiety-disorders-children-adolescents.html",
+   "match": "sign|symptom|tantrum|cause|risk|runs in|gene|parent|panic|types?|social media|body|علت|ارث|نشانه|بدن",
+   "points": [
+    "Types are specific phobias, social anxiety, separation anxiety, agoraphobia, panic disorder and generalized anxiety; about 6.5% of children worldwide have an anxiety disorder.",
+    "Signs can be in the body (sweating, pounding heart, tight chest, nausea) and in behavior (avoiding, crying, tantrums, clinging); panic attacks can happen with any anxiety disorder.",
+    "Risk factors are heredity, temperament, a parent's anxiety, hardship, violence and trauma; fear of missing out and cyberbullying on social media are linked to more anxiety.",
+    "CBT comes first for mild to moderate anxiety, usually 12 to 20 weeks; medicine is considered when anxiety is moderate to severe, or when therapy is refused or hasn't helped enough."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cmi",
+   "topic": "Treatment",
+   "level": "Expert guidance",
+   "org": "Child Mind Institute (2024)",
+   "title": "Anxiety in Kids: Quick Facts",
+   "url": "https://childmind.org/wp-content/uploads/2024/07/CMI_Anxiety_Brochure_Clinical_Eng_2024.pdf",
+   "match": "avoid|reassur|what is cbt|therap|help|medic|mild|exposure|how can|اجتناب|اطمینان|درمان",
+   "points": [
+    "For mild to moderate anxiety the recommended treatment is CBT: in a safe setting the child faces feared things gradually, learns to tolerate anxiety instead of avoiding it, and the anxiety slowly shrinks.",
+    "Letting a child avoid what worries them strengthens the anxiety; listen without dismissing the fear or making it bigger, show confidence, and praise the child for facing it.",
+    "Signs include asking again and again for reassurance, headaches or stomachaches, clinginess, trouble concentrating, tantrums and being hard on themselves.",
+    "OCD means unwanted upsetting thoughts and repeated behaviors to ease them; children may hide them at school.",
+    "Social anxiety is strong self-consciousness and fear of embarrassment; generalized anxiety is worry about many everyday things, often with perfectionism."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "mayo",
+   "topic": "Day to day",
+   "level": "Expert guidance",
+   "org": "Mayo Clinic Health System",
+   "title": "9 tools for helping your child manage anxiety",
+   "url": "https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/9-tools-for-helping-your-child-manage-anxiety",
+   "match": "say|don't|tell|breath|sign|feeling|words|چی بگم|بگم",
+   "points": [
+    "Signs of significant anxiety include tiredness, sleep changes, irritability, trouble concentrating, often asking for reassurance, avoiding things and falling grades.",
+    "Helpful tools are finding triggers together, showing the child you understand, asking questions that lead to more realistic thoughts, slow belly breathing, small steps with rewards, role-play, and praising effort over results.",
+    "Don't label feelings as bad and don't brush the anxiety aside with dismissive phrases."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "upmc",
+   "topic": "Understanding anxiety",
+   "level": "Expert guidance",
+   "org": "UPMC Children's Hospital (HealthBeat)",
+   "title": "Children and Anxiety: What to Know",
+   "url": "https://www.upmc.com/healthbeat/pediatrics/child-anxiety-2",
+   "match": "when|how long|weeks|doctor|call|چند وقت|کی",
+   "points": [
+    "Call the child's doctor when anxiety lasts four weeks or longer or starts to get in the way of daily life."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "osi",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Lancet Psychiatry, 2024 (Creswell et al.)",
+   "title": "Digitally augmented, parent-led CBT versus treatment as usual for child anxiety problems",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/236802/1/1-s2.0-S2215036623004297-main.pdf",
+   "match": "online|app|parent-led|waiting|wait list|program|therapist|آنلاین",
+   "points": [
+    "In children aged 5 to 12 in 34 mental health services in England and Northern Ireland, an online program that parents led with therapist support worked no worse than the services' usual treatment."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "mycats",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Journal of Child Psychology and Psychiatry, 2026 (Reardon et al.)",
+   "title": "Parent-led CBT for young children at risk for anxiety disorders: a cluster randomised trial",
+   "url": "https://centaur.reading.ac.uk/128624/1/Child%20Psychology%20Psychiatry%20-%202026%20-%20Reardon%20-%20Parent%E2%80%90led%20CBT%20delivered%20via%20online%20and%20telephone%20support%20alongside%20usual.pdf",
+   "match": "prevent|early|risk|preschool|young|پیشگیری",
+   "points": [
+    "In children aged 4 to 7 at risk, 6.8% had an anxiety disorder a year after a parent-led program against 11.5% with usual school practice; the difference was not statistically significant."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "doyle",
+   "topic": "Shyness and selective mutism",
+   "level": "Research study",
+   "org": "Behaviour Research and Therapy, 2021 (Doyle et al.)",
+   "title": "Randomized trial of a program for behaviorally inhibited preschoolers",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34678709/",
+   "match": "prevent|inhibit|preschool|shy|early|پیشگیری",
+   "points": [
+    "In 86 very shy (behaviorally inhibited) preschoolers, the program did not do clearly better than a waiting list."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "smmeta",
+   "topic": "Shyness and selective mutism",
+   "level": "Research study",
+   "org": "JCPP Advances, 2023 (Hipolito et al.)",
+   "title": "Nonpharmacological interventions for children and adolescents with selective mutism: systematic review and meta-analysis",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10501694/",
+   "match": "mutism|doesn't speak|won't speak|won't talk|silent|not speaking|speak at school|لال|حرف نمی",
+   "points": [
+    "Selective mutism often starts between ages 2 and 5 and affects about 1 in 140 children under 8.",
+    "Three small trials (74 children) that combined work with home and school and behavioral steps improved speaking by a large amount compared with waiting (g = 1.06, 95% CI 0.57 to 1.56).",
+    "Against other active treatments the difference was not significant, and all six randomized trials together had only 276 children, so conclusions are tentative; they apply mainly to ages 3 to 9."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "sm2025",
+   "topic": "Shyness and selective mutism",
+   "level": "Research study",
+   "org": "Child and Adolescent Psychiatry and Mental Health, 2025 (Iimura et al.)",
+   "title": "Meta-analysis of behavioral treatments for selective mutism",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11969985/",
+   "match": "mutism|speak|behavio|treat|لال|حرف نمی",
+   "points": [
+    "Across 12 studies with 472 participants, behavioral treatment improved speaking."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "refusal",
+   "topic": "School and separation",
+   "level": "Expert guidance",
+   "org": "American Academy of Child and Adolescent Psychiatry",
+   "title": "School Refusal (Facts for Families No. 7)",
+   "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/School-Refusal-007.aspx",
+   "match": "school|refus|stomach|sick|attend|class|مدرسه|دل ?درد",
+   "points": [
+    "About 1% to 5% of school-age children refuse school at some point, most often around ages 5 to 7 and 11 to 14; anxiety is the most common reason, and it often starts after a holiday or illness.",
+    "Headaches, stomachaches or a sore throat before school often fade once the child stays home; a medical visit should still rule out physical causes.",
+    "CBT has the strongest support, with a step-by-step return to school; a plan may start with a shorter day and check-ins with a trusted adult at school.",
+    "Family, school and therapist should follow one plan, get help early, avoid repeated days at home, and deal with bullying or learning problems; a 504 Plan or IEP may help.",
+    "In older children or teens a first episode is more often linked to friendship problems, bullying, depression, an unrecognized learning difficulty, autism or ADHD."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "maynard",
+   "topic": "School and separation",
+   "level": "Research study",
+   "org": "Research on Social Work Practice, 2015 (Maynard et al.)",
+   "title": "Treatment for School Refusal Among Children and Adolescents: A Systematic Review and Meta-Analysis",
+   "url": "https://www.researchgate.net/publication/280927921_Treatment_for_School_Refusal_Among_Children_and_Adolescents_A_Systematic_Review_and_Meta-Analysis",
+   "match": "school|refus|attend|evidence|cbt|مدرسه",
+   "points": [
+    "Across eight studies with 435 participants, psychosocial treatment (mostly CBT) improved school attendance, but anxiety had not clearly dropped by the end of treatment."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "refparent",
+   "topic": "School and separation",
+   "level": "Research study",
+   "org": "Child Psychiatry and Human Development, 2022 (Chockalingam et al.)",
+   "title": "Modifiable Parent Factors Associated with Child and Adolescent School Refusal",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10435607/",
+   "match": "school|refus|truan|why|parent|مدرسه",
+   "points": [
+    "School refusal means emotional distress about attending although the parents try to get the child there; in truancy the child hides the absence from the parents.",
+    "Common reasons are trouble separating from parents, avoiding a stressor such as the bus ride, and anxiety about something at school such as speaking in class.",
+    "Most cases do not go away without treatment, and the longer it lasts, the harder the return.",
+    "Parents' own anxiety or depression, family functioning and overprotection were linked to school refusal, but most studies can't show which came first."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "wang",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "JAMA Pediatrics, 2017 (Wang et al.)",
+   "title": "Comparative Effectiveness and Safety of CBT and Pharmacotherapy for Childhood Anxiety Disorders: A Systematic Review and Meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5710373",
+   "match": "medic|ssri|snri|side effect|adverse|compare|safety|دارو|عوارض",
+   "points": [
+    "This review covered 115 studies with 7,719 patients: CBT and SSRIs reduced anxiety; SNRIs also appeared to work, with less consistent evidence.",
+    "Side effects were common with medicines but not with CBT, and were not severe; the studies were too small or too short to settle the question of suicidality with SSRIs or SNRIs.",
+    "Fewer children dropped out of CBT than of pill placebo or medicine."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "strawn",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Journal of the American Academy of Child and Adolescent Psychiatry, 2018 (Strawn et al.)",
+   "title": "The Impact of Antidepressant Dose and Class on Treatment Response in Pediatric Anxiety Disorders: A Meta-Analysis",
+   "url": "https://www.sciencedirect.com/science/article/abs/pii/S0890856718300534",
+   "match": "ssri|snri|how (?:long|fast|soon)|weeks|dose|medic|response|چند هفته|دارو",
+   "points": [
+    "SSRIs improved anxiety more than SNRIs from the second week, and the advantage lasted through week 12.",
+    "Higher SSRI doses brought improvement earlier, but dose did not change the overall course of response."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "tenyears",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Journal of Child Psychology and Psychiatry, 2020 (Strawn et al.)",
+   "title": "Pediatric Anxiety Disorders: What have we learnt in the last 10 years?",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7718323/",
+   "match": "ssri|how (?:long|fast|soon)|weeks|response|medic|stop|چند هفته|دارو",
+   "points": [
+    "About 70% of the improvement seen with SSRIs at week 8 had already come in the first 4 weeks.",
+    "SSRIs work faster and better than SNRIs in childhood anxiety, but carry a higher risk of stopping because of side effects, and of activation, sedation and insomnia.",
+    "About half of US youth continue SSRI treatment for at least 6 months."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "boxed",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Review of pediatric psychopharmacology for depression and anxiety (PMC10153505)",
+   "title": "Pediatric Psychopharmacology for Depressive and Anxiety Disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10153505",
+   "match": "suicid|boxed|black box|warning|safe|ssri|side effect|risk|خطر|دارو|خودکشی",
+   "points": [
+    "In the FDA's 2004 analysis of 24 trials with about 4,400 young people, suicidal thoughts or behavior were reported in about 4% on antidepressants and about 2% on placebo; this led to the boxed warning."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "dentalanx",
+   "topic": "Day to day",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2020 (International Association of Paediatric Dentistry journal)",
+   "title": "Prevalence of dental anxiety in children and adolescents: meta-analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33245591/",
+   "match": "dentist|dental|needle|shot|doctor visit|phobia|دندان|آمپول",
+   "points": [
+    "About 36.5% of preschoolers, 25.8% of schoolchildren and 13.3% of teens have dental anxiety."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "auwood",
+   "topic": "With autism or ADHD",
+   "level": "Research study",
+   "org": "JAMA Psychiatry, 2020 (Wood et al.)",
+   "title": "Cognitive Behavioral Treatments for Anxiety in Children With Autism: randomized trial",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6902190/",
+   "match": "autis|اوتیسم",
+   "points": [
+    "In 167 autistic children with interfering anxiety, CBT adapted for autism lowered anxiety more than standard CBT and usual care; both kinds of CBT beat usual care.",
+    "The children were 7 to 13 years old with an IQ of 70 or more."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aucbt",
+   "topic": "With autism or ADHD",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2021 (PMC8487131)",
+   "title": "Cognitive behavioural therapy for anxiety in young people on the autism spectrum: meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8487131/",
+   "match": "autis|اوتیسم",
+   "points": [
+    "CBT reduced anxiety with a large effect on clinician ratings (g = 0.88) and a smaller one on parent ratings (g = 0.40)."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "adcomorb",
+   "topic": "With autism or ADHD",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2025",
+   "title": "Psychiatric comorbidity in children and adolescents with ADHD",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40245462/",
+   "match": "adhd|attention|بیش ?فعال",
+   "points": [
+    "Anxiety disorders were found in 18.4% of children and teens with ADHD."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aafpdx",
+   "topic": "Medicines (for the doctor)",
+   "level": "Expert guidance",
+   "org": "American Family Physician, 2022: assessment and follow-up (Kowalchuk et al.)",
+   "title": "Anxiety Disorders in Children and Adolescents: differential diagnosis, screening tools and duration",
+   "url": "https://www.aafp.org/pubs/afp/issues/2022/1200/anxiety-disorders-children-adolescents.html#differential",
+   "match": "rule out|differential|medical|thyroid|asthma|caffeine|energy drink|blood|work-?up|scared|questionnaire|how long|stop|taper|duration|کافئین|تیروئید|قطع",
+   "points": [
+    "Conditions to rule out include asthma, heart rhythm problems, low blood sugar or diabetes, overactive thyroid, lead poisoning, migraine, pheochromocytoma and lupus, and also side effects of medicines.",
+    "Caffeine, nicotine, alcohol, opioids, sedatives and stimulants, or withdrawal from them, can look like anxiety.",
+    "SCARED is used from age 8; 25 or more on the 41-item form, or 3 or more on the 5-item form, may indicate an anxiety disorder. The Preschool Anxiety Scale is a parent report for ages 30 months to 6.5 years.",
+    "It cites AACAP advice to continue medicine for 6 to 12 months after symptoms resolve and then taper in a low-stress period; the FDA advises limiting duration because long-term effects are unknown."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aacap50",
+   "topic": "Panic and the body",
+   "level": "Expert guidance",
+   "org": "American Academy of Child and Adolescent Psychiatry",
+   "title": "Panic Disorder in Children and Adolescents (Facts for Families No. 50)",
+   "url": "https://www.aacap.org/aacap/families_and_youth/Facts_for_Families/FFF-Guide/Panic-Disorder-In-Children-And-Adolescents-50.aspx",
+   "match": "panic|attack|heart|breath|dizzy|faint|پانیک|حمله|قلب|نفس",
+   "points": [
+    "Panic disorder often begins in the teen years and can run in families; an attack brings intense fear with a racing heart, dizziness, shortness of breath, shaking, a sense of unreality, or fear of dying or losing control.",
+    "A pediatrician should check for physical causes first; if none is found, a child psychiatrist should do a full evaluation.",
+    "Avoiding places can follow, and some young people develop depression, suicidal behavior, or use alcohol or drugs to feel calmer.",
+    "It usually responds well to treatment; CBT, medicine and family support are used, and early treatment can prevent complications."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nice159",
+   "topic": "Shyness and selective mutism",
+   "level": "Clinical guideline",
+   "org": "NICE (UK), guideline CG159: information for the public",
+   "title": "Social anxiety disorder: treatment for children and young people",
+   "url": "https://www.nice.org.uk/guidance/cg159/ifp/chapter/treatment-for-children-and-young-people",
+   "match": "social|embarrass|present|speak|teen|medic|uk|خجالت|اجتماعی",
+   "points": [
+    "For social anxiety disorder children should be offered CBT, alone or in a group (8 to 12 sessions), and parents may take part.",
+    "Medication and St John's wort should not usually be offered to children for social anxiety disorder."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aspect",
+   "topic": "Day to day",
+   "level": "Research study",
+   "org": "Journal of Child Psychology and Psychiatry, 2022 (Wright et al., ASPECT trial)",
+   "title": "One session treatment versus multi-session CBT in children with specific phobias",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10087411/",
+   "match": "phobia|dog|needle|spider|afraid of|fear of|insect|vomit|height|فوبیا|سگ|سوزن|ترس از",
+   "points": [
+    "A specific phobia is a strong, lasting fear with distress and avoidance; about 5% to 10% of children and young people have one.",
+    "In 268 young people aged 7 to 16, one long session of gradual exposure (after an assessment session) worked about as well as several sessions of CBT."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ginsburg",
+   "topic": "Family and prevention",
+   "level": "Research study",
+   "org": "American Journal of Psychiatry, 2015 (Ginsburg et al.)",
+   "title": "Preventing Onset of Anxiety Disorders in Offspring of Anxious Parents: randomized trial",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6013063",
+   "match": "prevent|my own anxiety|i have anxiety|anxious (?:parent|mother|father|mom)|run in|inherit|pass|پیشگیری|خودم|ارث",
+   "points": [
+    "In 136 families with an anxious parent, 5% of children had an anxiety disorder a year after an eight-week family program, against 31% with written information or no program.",
+    "Children of anxious parents have a higher risk; showing a lot of fear in front of them and controlling too much add to it."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "exercise",
+   "topic": "Day to day",
+   "level": "Research study",
+   "org": "Journal of Affective Disorders, 2021 (Carter et al.)",
+   "title": "The effect of physical activity on anxiety in children and young people: meta-analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33618056/",
+   "match": "exercise|sport|active|move|physical activity|ورزش",
+   "points": [
+    "Physical activity may help anxiety symptoms, but most of the 22 trials were of low quality and more trials with children who have a disorder are needed."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bkrapee",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Ronald Rapee, Ann Wignall, Susan Spence, Vanessa Cobham and Heidi Lyneham",
+   "title": "Helping Your Anxious Child: A Step-by-Step Guide for Parents (3rd edition)",
+   "url": "https://www.hachette.co.uk/titles/ronald-m-rapee/helping-your-anxious-child/9781684039913",
+   "match": "book|read|step|exposure|کتاب",
+   "points": [
+    "A CBT-based guide for parents: \"detective thinking\" about worries, facing hard situations gently and gradually, and building social skills."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bklebow",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Eli R. Lebowitz",
+   "title": "Breaking Free of Child Anxiety and OCD: A Scientifically Proven Program for Parents",
+   "url": "https://adaa.org/node/6374",
+   "match": "book|read|space|accommodat|کتاب",
+   "points": [
+    "A program done entirely by parents, from the author of SPACE, about when to protect and when to encourage a child to face fears."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bkchansky",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Tamar E. Chansky",
+   "title": "Freeing Your Child from Anxiety",
+   "url": "https://american.edu/cas/childanxiety/books-for-parents.cfm",
+   "match": "book|read|کتاب",
+   "points": [
+    "Practical strategies for parents on fears, worries and phobias, from toddlers to teens."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bkcreswell",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Cathy Creswell and Lucy Willetts",
+   "title": "Helping Your Child with Fears and Worries: A self-help guide for parents (2nd edition)",
+   "url": "https://www.theportobellobookshop.com/9781472138613",
+   "match": "book|read|کتاب",
+   "points": [
+    "A self-help guide for parents, by the researchers who developed parent-led CBT for child anxiety."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bkkhanna",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Muniya S. Khanna and Philip C. Kendall",
+   "title": "The Resilience Recipe: A Parent's Guide to Raising Fearless Kids in the Age of Anxiety",
+   "url": "https://www.hachette.co.uk/titles/muniya-s-khanna/the-resilience-recipe/9781684036967/",
+   "match": "book|read|coping cat|کتاب",
+   "points": [
+    "A CBT-based plan for parents of children aged 5 to 12, built on the Coping Cat program."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bklyons",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Reid Wilson and Lynn Lyons",
+   "title": "Anxious Kids, Anxious Parents: 7 Ways to Stop the Worry Cycle",
+   "url": "https://www.simonandschuster.co.uk/books/Anxious-Kids-Anxious-Parents/Lynn-Lyons/Anxiety-Series/9780757317637",
+   "match": "book|read|کتاب",
+   "points": [
+    "Aims to break the cycle of worry between parents and children and to help children push through their fears."
+   ],
+   "checked_on": "2026-12-31"
+  }
+ ]
+}
