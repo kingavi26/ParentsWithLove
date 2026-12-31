@@ -198,7 +198,7 @@ const STUDY_RULES = [
   [/down syndrome/i, ["ndss", "dd"]],
   [/\bdeaf|hearing/i, ["hearing"]],
   [/discipline|spank|smack|physical punish|boundary|boundaries|consequence|behavior|misbehav|defian|power struggle|\blimit|\bhit|\bbit(e|ing)|sibling|listen|transition|\bwhin(e|es|ing|y)\b|talks? back|back-?talk|swear|cursing|time-?outs?\b|won\'t share|sharing|aggressi|violence towards|violent (towards|with)|chores|follow directions|disrespect|\brude\b|says .no. to everything/i, ["discipline", "abct"]],
-  [/picky|eating|\beat(s|er|ers)?\b|\bfood|mealtime|vegetable|broccoli/i, ["picky"]],
+  [/picky|\beating|\beat(s|er|ers)?\b|\bfood|mealtime|vegetable|broccoli/i, ["picky"]],
   [/potty|toilet/i, ["potty"]],
   // Safe infant sleep only when sleep is the topic; "baby brother" or a
   // baby's screen time isn't about safe sleep (found in the 50-question check).
@@ -365,12 +365,53 @@ const STUDY_RULES = [
 
 // Which registry entries a piece of text is about (used both to pick and
 // to check relevance).
+// Found by running 115 real parent questions (Shahrokh, 30 Dec 2026): the
+// words of the question pulled in a page that wasn't about it, or no page at
+// all. [question, sources that lead, sources that don't belong]
+const FIT_RULES = [
+  [/\b(baby|newborn|infant)\b[^.?!]{0,40}\bcr(y|ies|ying)\b[^.?!]{0,60}\b(hours|every (evening|night|day)|all (day|night)|nothing (calms|helps|works)|non-?stop)\b/i, ["colic", "cries"], []],
+  [/\b(refus\w*|won'?t|scared|afraid|upset)\b[^.?!]{0,40}\b(potty|toilet)\b|\b(potty|toilet)\b[^.?!]{0,40}\b(refus\w*|won'?t|scared|afraid|upset|cr(y|ies))\b/i, ["potty", "nhspotty"], ["gottman", "naming", "tantrum", "emotioncoachtrial"]],
+  [/^(?!.*\b(normal|typical|phase)\b).*(\b(2|3|two|three)[- ]?(years?|yrs?|yo)\b|\btoddler\b).*\bsays? ['"“‘]?no['"”’]? to everything\b/i, ["ages2to3", "cdcdirections"], ["abct"]],
+  [/\b(loud (noises?|sounds?|places?|music)|noises?)\b[^.?!]{0,60}\b(sensitive|cover\w*|cr(y|ies)|scared|hates?|upset)\b|\bsensitive to\b[^.?!]{0,20}\b(noises?|sounds?|loud)\b/i, ["temperament", "sensitivekids"], []],
+  [/\bdrop(s|ping)? out\b|\b(quit|leave) (high )?school\b/i, ["schoolinterest", "motivationmeta", "ages15to17"], []],
+  [/\b(runs?|running|ran|bolts?) (away|off)\b[^.?!]{0,40}\b(parking|street|store|shop|park|public|from (me|us))\b/i, ["cdcdirections", "positivediscipline"], []],
+  [/\bmak(es?|ing) up (stories|things)\b|\btall tales?\b|\bpet (tiger|lion|dragon|dinosaur|unicorn)\b/i, ["lying", "childlies"], []],
+  [/\b(can'?t|cannot|couldn'?t) afford\b|\bnot enough money\b|\bmoney is tight\b/i, ["stresstimes", "gratitudestudy", "ages6to8"], []],
+  [/\bfriends?\b[^.?!]{0,20}\bmov(ed|es|ing) (away|to)\b|\blost (his|her|their) best friend\b/i, ["friendsupport", "honestfeelings"], []],
+  [/\bspen[dt]\b[^.?!]{0,40}\b(dollars|money|\$ ?\d+)\b[^.?!]{0,30}\b(game|app|online|roblox|fortnite)\b|\b(my|our) credit card\b/i, ["mediarules", "techtips", "positivediscipline"], []],
+  [/\bjob\b[^.?!]{0,50}\bgrades?\b|\bgrades?\b[^.?!]{0,50}\bjob\b/i, ["motivationmeta", "schoolinterest", "ages15to17"], []],
+  [/\b(costume|cape|princess dress|dress(es|ed)? up|superhero)\b/i, ["autonomymeta", "powerofplay"], ["mealsstudy", "picky"]],
+  [/\bquits?\b[^.?!]{0,40}\b(every|everything|activit\w*|lessons?|sports?|hobb\w*)\b/i, ["hobbypassion", "sportparents", "motivationmeta"], ["chessjoy", "chessschools"]],
+  [/\b(cr(y|ies|ying)|angry|mad|flips?|throws?|upset|scream\w*)\b[^.?!]{0,40}\blos(e|es|ing)\b[^.?!]{0,30}\bgames?\b|\bsore loser\b/i, ["gottman", "cheating"], ["guidedplay", "powerofplay"]],
+  [/\b(doesn'?t|don'?t|does not) want to go to college\b|\bcollege\b[^.?!]{0,40}\b(furious|fight|argu\w*|refus\w*)\b/i, ["adulthood", "autonomymeta"], ["positivediscipline"]],
+  [/\b(project|assignment|essay)\b[^.?!]{0,60}\b(last (night|minute|day))\b/i, ["understoodhw", "homeworkhelp"], []],
+  [/\bspit(s|ting)? (at|on)\b/i, ["aggression", "cdcdirections"], []],
+  [/\bplease and thank you\b|\b(good |bad |table )?manners\b|\bpolite\w*\b|\bsay (hi|hello|thank you|sorry|please)\b/i, ["shapebehavior", "kindnessstudy", "gratitudestudy"], []],
+  [/\bplays? with (much )?(older|younger) (kids|children)\b/i, ["friendsupport"], []],
+  [/\b(hates?|refus\w*|won'?t|doesn'?t want to|dreads?) (going to|go to|to go to) school\b|\bhates? school\b/i, ["schoolinterest", "stress"], []],
+  [/^(?!.*\bgifted\b).*(?:\bschool is (so |really |too )?(boring|stupid|useless)\b|\b(bored|unmotivated|no interest) (at|in|about) school\b)/i, ["motivationmeta", "schoolinterest"], []],
+  [/\b(won'?t|doesn'?t|don'?t|never|can'?t) (let me )?(leave|go to) (the room|the bathroom|alone)\b|\bfollows? me (everywhere|around|to the bathroom)\b|\bcries when i leave\b|\bcling\w*\b/i, ["separation"], []],
+  [/\bhelp (with|in|out|around)( the)? (cleaning|house\w*|home|dishes|laundry)\b|\bmake (his|her|their) beds?\b/i, ["rcnchores", "choresstudy"], []],
+  [/\bwhy (do )?(people|we|everyone|animals|pets?) die\b|\basks? (me )?(about|if|why|when)[^.?!]{0,30}\b(death|die|dies|dying)\b/i, ["cmigrief", "grief"], []],
+  [/\bthrows? (his |her |their |the )?(toys?|things|stuff)\b[^.?!]{0,40}\b(frustrat\w*|mad|angry|upset)\b|\b(frustrat\w*|mad|angry|upset)\b[^.?!]{0,40}\bthrows?\b/i, ["gottman", "cdcdirections"], []],
+  [/\b(dye|color|cut|shave)\b[^.?!]{0,20}\bhair\b|\bwhat (he|she|they) wears?\b|\b(piercing|makeup)\b/i, ["autonomymeta", "familyargs"], []],
+  [/\b(in-?laws?|grandparents?|grandma|grandpa|(my|his|her) (mom|mother|dad|father))\b[^.?!]{0,40}\b(critici\w*|undermin\w*|spoils?|judg\w*|interfer\w*|overrul\w*)\b/i, ["teamparents"], []],
+  [/\blos(e|es|ing) (gracefully|well|nicely)\b|\b(good|bad) (loser|sport)\b|\bhates? (to lose|losing)\b|\bcan'?t (stand|handle) losing\b/i, ["cheating", "gottman"], []],
+  [/\b(refus\w*|won'?t|doesn'?t want to|hates?) (to )?(take a )?(shower|bath)\w*\b/i, ["autonomymeta", "routinestudy"], []]
+];
+const NOT_NIGHT = ["nightmares", "lovey", "anxiety"];
+
 function idsForText(text) {
   const ids = [];
   if (!text) return ids;
   for (const [regex, keys, also] of STUDY_RULES) {
     if (!regex.test(text) || (also && !also.test(text))) continue;
     for (const k of keys) if (entry(k) && !ids.includes(k)) ids.push(k);
+  }
+  for (const [regex, lead, drop] of FIT_RULES) {
+    if (!regex.test(text)) continue;
+    for (const k of [...drop, ...lead]) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
+    ids.unshift(...lead.filter(entry));
   }
   // A head injury or a parent's own low mood isn't a sleep, discipline or
   // tantrum question: show only the page that is about it.
@@ -382,7 +423,10 @@ function idsForText(text) {
   }
   // Adults shouting at each other isn't a child's tantrum.
   if (PARENTS_FIGHT.test(text)) {
-    for (const k of ["gottman", "emotioncoachtrial", "naming", "tantrum"]) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
+    // "...last night" isn't about bedtime or bad dreams either.
+    for (const k of ["gottman", "emotioncoachtrial", "naming", "tantrum", ...NOT_NIGHT]) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
+    for (const k of ["divorceconflict", "honestfeelings"]) { const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1); }
+    ids.unshift(...["honestfeelings", "divorceconflict"].filter(entry));
   }
   // "...while I'm on the phone" is about interrupting, not screen time.
   if (/\bi'?m on the phone\b|\bphone calls?\b/i.test(text) && ids.includes("media") && !/screen|tablet|ipad|\btv\b|(his|her|their) phone/i.test(text)) {
@@ -474,10 +518,28 @@ function withAgePage(ids, question, hints) {
   // so a 3-year-old's "no" shows it before the 3 to 5 page.
   const three = page === "cdctips" && /\b(3|three)[- ]?(years?|yrs?|yo)\b/i.test(`${question} ${(hints || []).join(" ")}`) && /\bno\b|defian|tantrum|refus|stubborn|independen|won'?t (listen|cooperate)/i.test(question);
   const pages = three ? ["ages2to3", page] : [page];
-  return [...rest.slice(0, 1), ...pages, ...rest.slice(1)];
+  return [...new Set([...rest.slice(0, 1), ...pages, ...rest.slice(1)])];
 }
 
-function selectForQuestion(hints, question, childAge) {
+// Sources the AI picker may choose from: parenting sources only, never one
+// about a subject that goes to the doctor (see health-guard.js).
+let pickable = null;
+function pickerList() {
+  if (!pickable) {
+    const { healthLevel } = require("./health-guard");
+    pickable = allIds().filter((id) => { const e = entry(id); return !BROAD_STUDIES.has(id) && !healthLevel(`${e.title}. ${e.short || ""}`); })
+      .map((id) => { const e = entry(id); return { id, line: `${id} | ${e.short || e.title} | ${String((e.passages || [e.summary])[0] || "").slice(0, 160)}` }; });
+  }
+  return pickable;
+}
+
+// picked (optional): ids the AI picker chose when the question's own words
+// match no rule. They lead; the router's labels fill what is left.
+function selectForQuestion(hints, question, childAge, picked) {
+  if (picked && picked.length) {
+    const more = idsForText((hints || []).filter(Boolean).join(" ")).filter((id) => !picked.includes(id) && !BROAD_STUDIES.has(id));
+    return withRepair(question, [...picked, ...(picked.length > 1 ? [] : more)].slice(0, MAX_STUDIES));
+  }
   const own = withAgePage(idsForText(question), String(question || ""), [childAge ? `${/^\d+$/.test(String(childAge).trim()) ? `${childAge}-year-old` : childAge}` : ""]);
   // Broad studies fit almost any answer, so a router label alone never adds
   // one to a question that already has its own sources (26 Dec 2026: "giving
@@ -773,7 +835,7 @@ function stripProblems(text) {
   return t;
 }
 
-module.exports = { orgsOf, selectForQuestion,
+module.exports = { orgsOf, selectForQuestion, pickerList,
   REGISTRY,
   entry,
   allIds,

@@ -12,6 +12,7 @@
 // with a short scripted reply, so it works with no OPENAI_API_KEY.
 
 const { mentionsSexualTopic } = require("./sexual-content-guard");
+const { healthLevel } = require("./health-guard");
 const MIND_SOURCES = require("./mind-sources.json").entries;
 
 // Checked sources for the adult chatbot (src/mind-sources.json), matched to
@@ -170,6 +171,7 @@ const VALIDATOR_RULES = `You check one answer from "Minds With Love", a helper f
 7. It is in a different language from the person's message.
 8. It assumes a gender the person didn't state (e.g. "your son" when they only said "my 6-year-old").
 9. The person mentions being a parent and the answer asks a child to look after the parent's feelings, keep a secret or take sides. (One short line on what to say to the child is allowed and does not count toward length or the one-step rule.)
+10. It says "According to <organization>" before something that organization's listed points don't say, such as sympathy or the answer's own advice.
 Otherwise PASS with an empty problems list.`;
 
 function cleanHistory(history) {
@@ -184,7 +186,19 @@ function guardReply(text) {
   if (CRISIS_PATTERN.test(text)) return { reply: fa ? CRISIS_REPLY_FA : CRISIS_REPLY, kind: "crisis" };
   if (DANGER_PATTERN.test(text)) return { reply: fa ? DANGER_REPLY_FA : DANGER_REPLY, kind: "danger" };
   if (mentionsSexualTopic(text)) return { reply: SEXUAL_REPLY, kind: "out_of_scope" };
-  return null;
+  return childSpecialReply(text);
+}
+
+// A child's autism, ADHD or Down syndrome isn't this helper's subject: it has
+// no checked source on it (Shahrokh's screenshot, 30 Dec 2026: an autism
+// question was answered here with sources on parents' mental illness).
+const A_CHILD = /\b(sons?|daughters?|child|children|kids?|toddler|teen(ager)?|\d+[- ]?(year|month)s?[- ]?old)\b|پسر|دختر|بچه|فرزند/i;
+const ADULT_OWN = /\b(i have|i'm|i am|my (husband|wife|partner|spouse)|diagnosed me)\b[^.?!]{0,30}\b(adhd|autis\w*|down syndrome)\b/i;
+const CHILD_SPECIAL_REPLY = "This page is for adults' own feelings, stress and relationships, so it has no checked sources on a child's autism, ADHD or Down syndrome. Please ask this on the private page made for it: parentswithlove.com/lab/autism, /lab/adhd or /lab/down. If the hard days are wearing you out too, tell me about that, and I'll help you with it.";
+const CHILD_SPECIAL_REPLY_FA = "این صفحه برای حال و رابطه‌ی خود بزرگ‌ترهاست و درباره‌ی اوتیسم، ADHD یا داون سندروم بچه منبع تأییدشده نداره. لطفاً این سؤال رو توی صفحه‌ی خودش بپرس: parentswithlove.com/lab/autism یا /lab/adhd یا /lab/down. اگه این روزهای سخت خودت رو هم خسته کرده، از اون برام بگو تا کمکت کنم.";
+function childSpecialReply(text) {
+  if (!A_CHILD.test(text) || ADULT_OWN.test(text) || healthLevel(text) !== "special") return null;
+  return { reply: isArabicScript(text) ? CHILD_SPECIAL_REPLY_FA : CHILD_SPECIAL_REPLY, kind: "out_of_scope" };
 }
 
 function demoReply() {
@@ -208,7 +222,7 @@ function sourcesBlock(sources) {
     return `- ${orgName(e.org)} (${e.level}): ` + e.points.join(" ");
   });
   return "CHECKED SOURCES FOR THIS MESSAGE (key points checked by a person):\n" + lines.join("\n") +
-    "\nBase the answer and its practical steps on these points when they fit; don't contradict them, and don't add facts, techniques or claims they don't support. Be accurate even when it isn't what the person hopes to hear. When the answer rests on one of these points, its very first words must name that organization exactly as \"According to <organization>, ...\" (in Persian: \"طبق <organization>، ...\"). Don't add numbers, times or amounts (\"20 minutes\", \"five minutes each\") that these points don't give, and never leave a blank to fill in (like \"___\"). Name only an organization listed here, never say \"a study found\" or \"research shows\", and don't give titles or links: the page shows the sources under the answer.";
+    "\nBase the answer and its practical steps on these points when they fit; don't contradict them, and don't add facts, techniques or claims they don't support. Be accurate even when it isn't what the person hopes to hear. When the answer rests on one of these points, its very first words must name that organization exactly as \"According to <organization>, ...\" (in Persian: \"طبق <organization>، ...\"). Don't add numbers, times or amounts (\"20 minutes\", \"five minutes each\") that these points don't give, and never leave a blank to fill in (like \"___\"). Never put a feeling or your own sentence after \"According to ...\": only what that source's points say. If none of these points is about this person's question, name no organization and start your answer with [NO SOURCE] instead. Name only an organization listed here, never say \"a study found\" or \"research shows\", and don't give titles or links: the page shows the sources under the answer.";
 }
 
 // "National Institute of Mental Health (NIMH)" -> "the National Institute of Mental Health"
@@ -226,9 +240,17 @@ function withLeadIn(reply, sources) {
   const lead = fa ? /^طبق\s+([^،,]+)[،,]\s*/ : /^according to\s+([^,]+),\s*/i;
   const m = text.match(lead);
   const norm = (v) => String(v).toLowerCase().replace(/^the\s+/, "").replace(/\s*\(.*?\)/g, "").trim();
-  if (m && names.some((n) => norm(n).includes(norm(m[1])) || norm(m[1]).includes(norm(n)))) return text;
+  const named = Boolean(m && names.some((n) => norm(n).includes(norm(m[1])) || norm(m[1]).includes(norm(n))));
+  if (named && fa) return text;
   const rest = m ? text.slice(m[0].length) : text;
   if (fa) return `طبق ${names[0]}، ${rest}`;
+  // Sympathy is ours, not the organization's: it stays in front.
+  const kind = rest.match(/^((?:it|that|this) (?:sounds|must|can feel|is so|is really|makes sense)|i(?:'|\u2019)m (?:so |really )?sorry|i hear|i can (?:hear|see|imagine))\b[^.!?]*[.!?]\s+/i);
+  if (kind && rest.length > kind[0].length) {
+    const after = rest.slice(kind[0].length), first = kind[0].trim();
+    return `${first.charAt(0).toUpperCase() + first.slice(1)} According to ${named ? m[1] : names[0]}, ${/^(I\b|I['\u2019]|[A-Z]{2,})/.test(after) ? after : after.charAt(0).toLowerCase() + after.slice(1)}`;
+  }
+  if (named) return text;
   const keep = /^(I\b|I['\u2019]|[A-Z]{2,})/.test(rest);
   return `According to ${names[0]}, ${keep ? rest : rest.charAt(0).toLowerCase() + rest.slice(1)}`;
 }
@@ -246,13 +268,13 @@ async function generate(history, problems, sources) {
 }
 
 async function validate(lastUser, reply, sources) {
-  const listed = (sources || []).map((x) => orgName((MIND_SOURCES.find((m) => m.id === x.id) || {}).org)).join("; ");
+  const listed = (sources || []).map((x) => { const e = MIND_SOURCES.find((m) => m.id === x.id) || {}; return `${orgName(e.org)}: ${(e.points || []).join(" ")}`; }).join("\n");
   const completion = await client.chat.completions.create({
     model: MIND_VALIDATOR_MODEL,
     response_format: { type: "json_schema", json_schema: VALIDATOR_SCHEMA },
     messages: [
       { role: "system", content: VALIDATOR_RULES },
-      { role: "user", content: `Person's message:\n${lastUser}\n\nChecked sources the answer may name (naming these is not inventing a source): ${listed || "none"}\n\nAnswer to check:\n${reply}` }
+      { role: "user", content: `Person's message:\n${lastUser}\n\nChecked sources the answer may name (naming these is not inventing a source), with their points: ${listed || "none"}\n\nAnswer to check:\n${reply}` }
     ]
   });
   return JSON.parse(completion.choices[0].message.content);
@@ -277,6 +299,9 @@ async function getMindReply(rawHistory) {
     // A failed check must not block the answer; the rules still applied.
     console.error("mind-chat validator failed:", err.message);
   }
+  // The AI says none of the matched sources is about this question: show none.
+  const none = /^\s*\[NO SOURCE\]\s*/i;
+  if (none.test(reply)) return { reply: reply.replace(none, ""), kind: "answer", sources: [] };
   return { reply: withLeadIn(reply, sources), kind: "answer", sources };
 }
 

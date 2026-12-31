@@ -109,3 +109,9 @@ test("special: hard questions find the right source even without the AI picker",
   };
   for (const [t, qs] of Object.entries(hard)) for (const [q, id] of Object.entries(qs)) assert.ok(au.keywordSources(q, t).some((s) => s.id === id), `${t}: ${q}`);
 });
+
+test("special: a failed AI call says what went wrong in plain words, without the raw error", () => {
+  assert.match(au.problemText({ status: 429 }), /busy/); assert.match(au.problemText({ status: 429, code: "insufficient_quota" }), /credit/);
+  assert.match(au.problemText({ name: "APIConnectionTimeoutError", message: "Request timed out." }), /too long/);
+  assert.doesNotMatch(au.problemText(new Error("secret sk-123")), /sk-123/);
+});
