@@ -694,7 +694,7 @@ test("the question's main topic picks the sources first, not where it happens", 
   assert.deepEqual(pick("My son and daughter argue over the iPad").slice(0, 2), ["rcnsiblings", "siblings"]); // 30 Dec 2026: another organization's sibling page leads
   assert.equal(pick("My son lies about how long he plays video games")[0], "lying");
   assert.equal(pick("My 7-year-old is on the tablet all day")[0], "media");
-  assert.equal(pick("My 14-year-old is on her phone until 2am")[0], "media");
+  assert.ok(["media", "rcnphones"].includes(pick("My 14-year-old is on her phone until 2am")[0]));
   assert.ok(!pick("My daughter fights with me about homework").includes("siblings"));
   assert.ok(!pick("How do I get my kids to do chores without a fight?").includes("siblings"));
   assert.ok(pick("بچه‌هام سر تلویزیون دعوا می‌کنند").length > 0, "the router's label stands in for other languages");
@@ -876,7 +876,8 @@ test("special needs are on hold until a doctor approves: fixed reply, no AI answ
 
 test("third set of studies, and a teen's phone shows phone sources (Shahrokh's screenshots, 26 Dec 2026)", () => {
   const pick = (t) => evidence.selectForQuestion([], t);
-  assert.equal(pick("My 13-year-old daughter is always on her phone and gets angry when I ask her to put it down. How do I talk to her?").slice(0, 2).join(), "media,mediarules");
+  // Dec 30: a phone page from another organization (Raising Children) may lead in place of the AAP media page.
+  assert.ok(["media,mediarules", "rcnphones,mediarules"].includes(pick("My 13-year-old daughter is always on her phone and gets angry when I ask her to put it down. How do I talk to her?").slice(0, 2).join()));
   for (const [q, id] of [
     ['My 8-year-old says "I hate you" when I say no to sweets. What should I say back?', "gottman"], ["I yelled at my daughter and feel awful. Should I apologize?", "apologystudy"],
     ["My daughter says I love her brother more", "fairnessstudy"], ["My 3-year-old is jealous of the new baby", "newsibling"], ["My husband died. How do I help my son?", "griefparenting"],
@@ -1206,4 +1207,17 @@ test("Dec 30: a child's sexual orientation or gender identity gets the fixed ide
   assert.strictEqual(h.healthLevel("(Please reply in Persian (Farsi).) پسرم میگه همجنس‌گراست"), "identity");
   assert.strictEqual(h.healthLevel("Bi-weekly allowance for my son?"), null);
   for (const lang of Object.keys(h.REPLIES)) assert.ok(h.REPLIES[lang].identity, lang);
+});
+
+test("Dec 30: more organizations for screens, phones, potty training, sharing, drop-off and pocket money", () => {
+  const ev = require("../src/evidence");
+  const pick = (q) => ev.selectForQuestion([], q, "");
+  assert.ok(pick("How much screen time is okay for my 18-month-old?").includes("whoscreen"));
+  assert.ok(!pick("How much screen time is okay for my 14-year-old?").includes("whoscreen"));
+  assert.ok(pick("Is My Child Ready for Social Media?").includes("sgsocialmedia"));
+  assert.ok(pick("How do I begin potty training my child?").includes("nhspotty"));
+  assert.ok(pick("How can I teach my kids to share more?").includes("rcnsharing"));
+  assert.ok(!pick("My two boys share a room and fight at bedtime").includes("rcnsharing"));
+  assert.ok(pick("My toddler cries and clings to me at daycare drop-off.").includes("rcnchildcare"));
+  assert.ok(pick("Should I give my child an allowance? How much?").includes("rcnpocket"));
 });
