@@ -128,3 +128,10 @@ test("Family Bridge sources: depression, arguing in front of kids and divorce ea
   assert.ok(ids("I feel guilty for not being a good enough parent.").length > 0);
   assert.deepEqual(ids("My partner and I keep fighting about chores"), ["gottman4", "rathgeber2019"]);
 });
+
+test("practice voice routes need the admin login", () => {
+  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/routes/mind-lab.js"), "utf8");
+  for (const r of ["/api/lab/mind-voice/status", "/api/lab/mind-voice/transcribe", "/api/lab/mind-voice/speak"]) {
+    assert.match(src, new RegExp(r.replace(/\//g, "\\/") + '", requireAdminAuth'), r);
+  }
+});

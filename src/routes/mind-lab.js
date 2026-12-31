@@ -8,6 +8,9 @@ const { requireAdminAuth, hasValidAdminSession, isAdminAvailable } = require("..
 const { rateLimit } = require("../rate-limit");
 const { getMindReply } = require("../mind-chat");
 const practice = require("../mind-practice");
+const voice = require("../voice");
+const rawAudio = express.raw({ type: () => true, limit: "4mb" });
+const VOICE_LANGS = ["en", "fa", "es", "ar", "fr", "pt", "zh", "hi", "ru", "tr"];
 
 const router = express.Router();
 const LAB_DIR = path.join(__dirname, "..", "..", "lab");
@@ -54,6 +57,39 @@ router.post("/api/lab/mind-practice", requireAdminAuth, mindLimiter, async (req,
     if (err.message === "Empty message" || err.message === "Unknown scenario") return res.status(400).json({ error: "Please pick a situation and type a message." });
     console.error("mind-practice error:", err.message);
     res.status(500).json({ error: "Something went wrong. Please try again." });
+  }
+});
+
+// Voice for Practice (admin only): speak instead of typing, and hear the
+// other person's reply in the approved read-aloud voice. Audio is only sent
+// to OpenAI to transcribe or speak; nothing is stored.
+router.get("/api/lab/mind-voice/status", requireAdminAuth, (req, res) => res.json({ available: Boolean(voice.isVoiceAvailable) }));
+
+router.post("/api/lab/mind-voice/transcribe", requireAdminAuth, mindLimiter, rawAudio, async (req, res) => {
+  if (!voice.isVoiceAvailable) return res.status(503).json({ error: "Voice isn't available right now. Please type." });
+  if (!Buffer.isBuffer(req.body) || !req.body.length) return res.status(400).json({ error: "No audio received." });
+  try {
+    const lang = VOICE_LANGS.includes(req.query.lang) ? req.query.lang : "en";
+    const text = await voice.transcribeAudio(req.body, req.headers["content-type"], lang);
+    res.json({ text: String(text || "").trim().slice(0, 1000) });
+  } catch (err) {
+    console.error("mind-voice transcribe failed:", err.message);
+    res.status(502).json({ error: "Couldn't hear that clearly. Please try again or type." });
+  }
+});
+
+router.post("/api/lab/mind-voice/speak", requireAdminAuth, mindLimiter, async (req, res) => {
+  if (!voice.isVoiceAvailable) return res.status(503).json({ error: "Read-aloud isn't available right now." });
+  const text = String((req.body && req.body.text) || "").replace(/[*_#>`]/g, "").trim().slice(0, 1500);
+  if (!text) return res.status(400).json({ error: "Nothing to read." });
+  try {
+    const audio = await voice.synthesizeSpeech(text);
+    res.set("Content-Type", "audio/mpeg");
+    res.set("Cache-Control", "no-store");
+    res.send(audio);
+  } catch (err) {
+    console.error("mind-voice speak failed:", err.message);
+    res.status(502).json({ error: "Couldn't read that aloud." });
   }
 });
 

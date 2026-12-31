@@ -166,6 +166,7 @@
       if (!x.ok) { history.pop(); msg("assistant", x.j.error || "Something went wrong.", "mind-kind-error"); return; }
       msg("assistant", x.j.reply, x.j.outOfRole ? "mind-kind-crisis" : "mind-role");
       history.push({ role: "assistant", content: x.j.reply });
+      if (window.mindSpeak && !x.j.outOfRole) window.mindSpeak(x.j.reply);
     }).catch(function () { w.remove(); history.pop(); msg("assistant", "Couldn't reach the server.", "mind-kind-error"); })
       .then(function () { send.disabled = false; input.focus(); });
   });
@@ -179,4 +180,53 @@
       .then(function () { fb.disabled = false; });
   });
   document.getElementById("pr-restart").addEventListener("click", function () { if (current) pick(current); });
+})();
+
+// Voice for Practice: record with the mic, transcribe, send; read replies aloud.
+(function () {
+  var mic = document.getElementById("pr-mic"), aloudWrap = document.getElementById("pr-aloud-wrap");
+  var aloud = document.getElementById("pr-aloud"), input = document.getElementById("pr-input"), form = document.getElementById("pr-form");
+  var canRecord = Boolean(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  var rec = null, chunks = [], player = null;
+  fetch("/api/lab/mind-voice/status", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.available) return;
+    aloudWrap.hidden = false;
+    if (canRecord) mic.hidden = false;
+  }).catch(function () {});
+  function lang() { return /[\u0600-\u06FF]/.test(input.value) ? "fa" : "en"; }
+  window.mindSpeak = function (text) {
+    if (aloudWrap.hidden || !aloud.checked) return;
+    fetch("/api/lab/mind-voice/speak", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ text: text }) })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.blob(); })
+      .then(function (b) {
+        if (player) { try { player.pause(); } catch (e) {} }
+        player = new Audio(URL.createObjectURL(b));
+        try { player.preservesPitch = true; player.playbackRate = 0.95; } catch (e) {}
+        player.play().catch(function () {});
+      }).catch(function () {});
+  };
+  function stopRec() { if (rec && rec.state === "recording") rec.stop(); }
+  mic.addEventListener("click", function () {
+    if (rec && rec.state === "recording") { stopRec(); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var type = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : (MediaRecorder.isTypeSupported("audio/mp4") ? "audio/mp4" : "");
+      rec = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream);
+      chunks = [];
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function () {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        mic.textContent = "Listening…"; mic.disabled = true;
+        var blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+        fetch("/api/lab/mind-voice/transcribe?lang=" + lang(), { method: "POST", headers: { "Content-Type": blob.type }, credentials: "same-origin", body: blob })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (x) {
+            if (x.ok && x.j.text) { input.value = x.j.text; form.requestSubmit(); }
+            else { input.placeholder = (x.j && x.j.error) || "Couldn't hear that. Please try again."; }
+          }).catch(function () { input.placeholder = "Couldn't reach the server."; })
+          .then(function () { mic.textContent = "Speak"; mic.disabled = false; mic.classList.remove("is-rec"); });
+      };
+      rec.start(); mic.textContent = "Stop"; mic.classList.add("is-rec");
+      setTimeout(stopRec, 60000);
+    }).catch(function () { input.placeholder = "Microphone not allowed. Please allow it in the browser, or type."; });
+  });
 })();
