@@ -35,11 +35,13 @@ function sourcesFor(text, kind) {
     return { e, i, score: hits.size * (e.weight || 1) + bonus };
   }).filter((x) => x.score > 0);
   scored.sort((a, b) => b.score - a.score || a.i - b.i);
-  const guide = scored.find((x) => x.e.level !== "Research study");
+  const guides = scored.filter((x) => x.e.level !== "Research study");
   const study = scored.find((x) => x.e.level === "Research study");
-  const picked = [guide, study].filter(Boolean);
+  // Up to two practical pages and one study (30 Dec 2026: a couples answer
+  // gave a 20-minute break that wasn't in the one page it was given).
+  const picked = [guides[0], guides[1], study].filter(Boolean);
   if (picked.length < 2) picked.push(...scored.filter((x) => !picked.includes(x)).slice(0, 2 - picked.length));
-  return picked.slice(0, 2).map((x) => show(x.e));
+  return picked.slice(0, 3).map((x) => show(x.e));
 }
 
 const hasRealKey = Boolean(process.env.OPENAI_API_KEY);
@@ -206,7 +208,7 @@ function sourcesBlock(sources) {
     return `- ${orgName(e.org)} (${e.level}): ` + e.points.join(" ");
   });
   return "CHECKED SOURCES FOR THIS MESSAGE (key points checked by a person):\n" + lines.join("\n") +
-    "\nBase the answer and its practical steps on these points when they fit; don't contradict them, and don't add facts, techniques or claims they don't support. Be accurate even when it isn't what the person hopes to hear. When the answer rests on one of these points, its very first words must name that organization exactly as \"According to <organization>, ...\" (in Persian: \"طبق <organization>، ...\"). Name only an organization listed here, never say \"a study found\" or \"research shows\", and don't give titles or links: the page shows the sources under the answer.";
+    "\nBase the answer and its practical steps on these points when they fit; don't contradict them, and don't add facts, techniques or claims they don't support. Be accurate even when it isn't what the person hopes to hear. When the answer rests on one of these points, its very first words must name that organization exactly as \"According to <organization>, ...\" (in Persian: \"طبق <organization>، ...\"). Don't add numbers, times or amounts (\"20 minutes\", \"five minutes each\") that these points don't give, and never leave a blank to fill in (like \"___\"). Name only an organization listed here, never say \"a study found\" or \"research shows\", and don't give titles or links: the page shows the sources under the answer.";
 }
 
 // "National Institute of Mental Health (NIMH)" -> "the National Institute of Mental Health"

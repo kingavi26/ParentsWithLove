@@ -275,6 +275,19 @@
    "level": "Expert guidance"
   },
   {
+   "id": "gottmanbreak",
+   "title": "How Stress Affects Relationships",
+   "org": "The Gottman Institute",
+   "url": "https://www.gottman.com/blog/how-stress-affects-relationships/",
+   "level": "Expert guidance",
+   "match": "argu|fight|fought|heated|blow(s|ing)? up|yell|shout|scream|flood|overwhelm|calm|blam|defensive|shut(s|ting)? down|stonewall|دعوا|بحث|عصبان|داد",
+   "points": [
+    "When someone is flooded in a conflict, it takes about 20 minutes away from the stressor, on average, for the body's stress response to settle.",
+    "When you or your partner feel flooded, take a break of at least 20 minutes, agree on a time to come back and talk, and do something calming in between."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
    "level": "Research study",
    "checked_on": "2026-12-30",
    "id": "cuijpers2023",
