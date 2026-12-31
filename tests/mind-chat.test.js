@@ -64,9 +64,9 @@ test("demo mode works with no key, and empty messages are refused", async () => 
   await assert.rejects(() => mind.getMindReply(u("   ")));
 });
 
-test("sources: matched by topic (max 2), crisis shows 988, referrals show none", () => {
+test("sources: matched by topic (max 3: two pages and a study), crisis shows 988, referrals show none", () => {
   const a = mind.sourcesFor("I get so anxious before meetings", "answer");
-  assert.ok(a.length >= 1 && a.length <= 2);
+  assert.ok(a.length >= 1 && a.length <= 3);
   assert.ok(a.every((s) => s.url.startsWith("https://") && s.point));
   assert.deepEqual(mind.sourcesFor("I want to die", "crisis").map((s) => s.id), ["lifeline988"]);
   assert.equal(mind.sourcesFor("my husband hits me", "danger").length, 0);
@@ -122,11 +122,16 @@ test("parent bridge: rules tell the child it's not their fault, never make the c
 
 test("Family Bridge sources: depression, arguing in front of kids and divorce each get their own checked source", () => {
   const ids = (t) => mind.sourcesFor(t, "answer").map((s) => s.id);
-  assert.deepEqual(ids("I'm a mom and I have been depressed. How do I tell my kids?"), ["childminddep", "goodman2011"]);
-  assert.deepEqual(ids("My husband and I fight in front of the kids. Is it hurting them?"), ["greatergoodfight", "vaneldik2020"]);
+  // 30 Dec 2026: up to two practical pages and one study.
+  const first = (t) => ids(t)[0];
+  assert.equal(first("I'm a mom and I have been depressed. How do I tell my kids?"), "childminddep");
+  assert.ok(ids("I'm a mom and I have been depressed. How do I tell my kids?").includes("goodman2011"));
+  assert.equal(first("My husband and I fight in front of the kids. Is it hurting them?"), "greatergoodfight");
+  assert.ok(ids("My husband and I fight in front of the kids. Is it hurting them?").includes("vaneldik2020"));
   assert.equal(ids("We are getting divorced. What do we tell our kids?")[0], "aapdivorce");
   assert.ok(ids("I feel guilty for not being a good enough parent.").length > 0);
-  assert.deepEqual(ids("My partner and I keep fighting about chores"), ["gottman4", "rathgeber2019"]);
+  const chores = ids("My partner and I keep fighting about chores");
+  assert.ok(chores.includes("gottman4") && chores.includes("rathgeber2019"), chores.join(","));
 });
 
 test("practice voice routes need the admin login", () => {
