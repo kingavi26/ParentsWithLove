@@ -315,6 +315,16 @@ const STUDY_RULES = [
   [/behavior (therapy|training)|parent training|adhd (treatment|medicine|medication)|treat(ing)? (his|her|my (son|daughter)'?s) adhd/i, ["adhdbt", "adhdtx"]],
   [/developmental[- ]behavioral pediatrician|developmental pediatrician/i, ["dbped"]],
   [/act early|developmental (delay|concern|screening)|behind (other|his|her) (kids|peers)|milestone/i, ["whyactearly", "actearly"]],
+  // Added 30 Dec 2026 so library questions that had no checked source get one.
+  [/repeat (a |the )?(\w+ )?grade|held back|keep (a child|him|her|them) back|grade retention/i, ["retention"]],
+  [/\bgifted\b|bored (at|in) (school|class)|too easy at school|ahead of (his|her) class/i, ["giftedaap", "giftedteen"]],
+  [/(prefers?|favou?rs?|closer to) (one parent|me|mom|dad|her mom|his mom|her dad|his dad)\b|less[- ]favou?red parent|treats (her|his) (dad|mom|father|mother) (as|like) a rival|(mean|rude) to (her|his) (dad|mom) when/i, ["preferparent"]],
+  [/\bcancer\b|chemo(therapy)?\b/i, ["cancertalk"]],
+  [/\bhospice\b|is dying\b|(grand(ma|pa|mother|father|parent)|parent|mom|dad) (is|are) (very )?(ill|sick) and (may|might|will|going to) die|terminal(ly)? ill/i, ["dyingprepare", "grief"]],
+  [/(biological|birth|real) (father|dad|mother|mom|parent)|(isn'?t|is not|not) (her|his|their) (biological|real) (father|dad|mother|mom)|donor[- ]conceived|sperm donor|egg donor/i, ["disclosureage", "adoptiontell"]],
+  [/(grand(son|daughter|child)|son|daughter|child)[^.?!]{0,30}(now )?living with (his|her) (dad|mom|father|mother)|(new|two) homes?\b|custody/i, ["divorceadjust", "divorce"]],
+  [/(help|get) (my |our )?(child|son|daughter|kid)[^.?!]{0,20}(read|reading) (well|better)|learn(ing)? to read|reading skills/i, ["lovereading", "readyread"]],
+  [/(teen\w*|\b1[3-9][- ]?(year|yo)\b|\b1[3-9]\b)[^.?!]{0,60}(always (thinks|says) (she|he)'?s? (is )?right|(terrible|rude|mean|awful|disrespectful) to (her|his|me|us)|get through to (her|him))|(granddaughter|grandson)[^.?!]{0,30}(terrible|rude|mean) to (her|his) (mother|father|mom|dad)/i, ["teenpositive", "teendisclosure", "yellteens"]],
 ];
 
 // Which registry entries a piece of text is about (used both to pick and
