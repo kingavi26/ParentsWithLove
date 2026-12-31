@@ -160,6 +160,20 @@ function initDb() {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
+    -- Answers of the private autism chatbot that a doctor marked correct or
+    -- in need of a change (Shahrokh, 30 Dec 2026). No user data.
+    CREATE TABLE IF NOT EXISTS autism_reviews (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      question TEXT NOT NULL,
+      answer TEXT NOT NULL,
+      mode TEXT NOT NULL DEFAULT 'parent',
+      sources TEXT NOT NULL DEFAULT '[]',
+      verdict TEXT NOT NULL,
+      reviewer TEXT NOT NULL,
+      note TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
     CREATE TABLE IF NOT EXISTS family_goals (
       user_id INTEGER PRIMARY KEY REFERENCES users(id),
       goal_text TEXT NOT NULL,

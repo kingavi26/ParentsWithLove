@@ -79,6 +79,13 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 - Read-the-source-first (Shahrokh, 30 Dec 2026): the matched sources' checked key points go to the AI before it writes (`sourcesBlock` in `src/mind-chat.js`), the validator is told which organizations it may name, and the answer leads with "According to <organization>" (Persian: "طبق ..."), added by `withLeadIn` if the AI leaves it out.
 - Crisis words get a fixed 988/911 reply (English and Persian) before any AI call. Violence at home gets the DV hotline. Sexual topics are referred. It never diagnoses and never advises on medication.
 
+## Autism chatbot (Shahrokh, 30 Dec 2026), private
+- `/lab/autism`: a separate chatbot about autism only, at specialist depth, for Shahrokh now and then for a doctor to check. Files: `src/autism-chat.js` (fixed safety replies, source picker, rules, checker), `src/autism-sources.json` (84 checked sources, books included), `src/routes/autism-lab.js`, `lab/autism.*`, tests in `tests/autism-chat.test.js`.
+- **Locked:** admin login only, not linked, noindex. The public chatbot still sends every autism question to the child's doctor (`SPECIAL_NEEDS_ON_HOLD`); don't open this one or connect it to the public site until a doctor has approved it and Shahrokh says so.
+- Two ways to answer: "A parent" (plain words, what to do) and "A doctor" (clinical detail, evidence and its limits; medicines as evidence only, never a dose). Statements from a checked source carry its number; anything else must be called general clinical knowledge.
+- Conversations aren't stored. A doctor's Correct / Needs a change, with name and note, is saved in `autism_reviews` (no user data).
+- The doctor must not be given the admin password (it opens users' accounts). A separate doctor login touches login: ask Avi first.
+
 ## Read-the-source-first answers (Shahrokh, 30 Dec 2026): on for everyone
 - Shahrokh asked (30 Dec 2026) that the whole site answer "according to the sources", nothing made up. Grounding is now on by default for every chat answer (`EVIDENCE_GROUNDING` defaults on; set it to `off` in Render to switch back). Answers lead with "According to <organization>", only supported sources are shown, and no source means it says it's general guidance.
 - Shahrokh's wishes for these answers: accurate even when it isn't what the parent hopes to hear; the exact words to say to the child follow the sources' approach, not invented techniques; tone of love, safety and unconditional love.
