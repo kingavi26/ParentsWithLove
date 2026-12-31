@@ -1126,3 +1126,12 @@ test("admin-only grounding: the evidence block is used only when grounding is as
   const genB = b.calls.find((c) => !c.response_format);
   assert.doesNotMatch(genB.messages[0].content, /CHECKED EVIDENCE|NO CHECKED SOURCE FITS/);
 });
+
+test("source-first answers keep 'According to <org>' only when that org's point was confirmed", () => {
+  const { checkLeadIn } = engine;
+  const r = "According to the American Academy of Pediatrics, naming the feeling helps. Say: 'You're upset.'";
+  assert.equal(checkLeadIn(r, ["American Academy of Pediatrics (HealthyChildren.org)"]), r);
+  assert.equal(checkLeadIn(r, ["CDC"]), "Naming the feeling helps. Say: 'You're upset.'");
+  assert.equal(checkLeadIn(r, []), "Naming the feeling helps. Say: 'You're upset.'");
+  assert.equal(checkLeadIn("Stay close and calm.", []), "Stay close and calm.");
+});

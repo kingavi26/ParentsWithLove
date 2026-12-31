@@ -469,7 +469,7 @@ function passagesFor(ids, text, { perSource = 5, max = 12 } = {}) {
     // Best word match first, then the source's other key points: "praise good
     // behavior" shares no word with "won't sit still", but it is the advice.
     const pick = [...mine, ...e.passages.map((_, i) => i).filter((i) => !mine.includes(i))].slice(0, perSource);
-    for (const n of pick) out.push({ pid: `${id}#${n}`, id, n, text: e.passages[n], level: levelOf(e) });
+    for (const n of pick) out.push({ pid: `${id}#${n}`, id, n, text: e.passages[n], level: levelOf(e), org: e.organization || "" });
   }
   return out.slice(0, max);
 }

@@ -60,14 +60,31 @@ const SUPPORT_SCHEMA = {
   }
 };
 
+// A lead-in like "According to the AAP, ..." stays only if that
+// organization is behind a point the support check confirmed; otherwise the
+// lead-in is removed, so the answer never credits a source wrongly.
+const LEAD_IN = /^(\s*)(According to|Based on|Guidance from|Research from) ([^,\n]{2,120}),\s*/i;
+function checkLeadIn(reply, supportedOrgs) {
+  const m = String(reply).match(LEAD_IN);
+  if (!m) return reply;
+  const named = m[3].toLowerCase().replace(/^the\s+/, "").replace(/\s*\(.*?\)\s*/g, " ").trim();
+  const ok = (supportedOrgs || []).some((o) => {
+    const org = String(o || "").toLowerCase();
+    return org && (org.includes(named) || named.includes(org.replace(/\s*\(.*?\)\s*/g, " ").trim()));
+  });
+  if (ok) return reply;
+  const rest = String(reply).slice(m[0].length);
+  return m[1] + rest.charAt(0).toUpperCase() + rest.slice(1);
+}
+
 function evidenceBlock(passages) {
   if (!passages || !passages.length) {
     // Library on, but nothing in it fits: stay simple and say so.
     return passages && passages.grounded ? `\n\nNO CHECKED SOURCE FITS THIS QUESTION: keep to simple, widely accepted parenting guidance, state no facts, numbers or causes you aren't sure of, and say in a few words that this is general guidance.` : "";
   }
   return `\n\nCHECKED EVIDENCE FOR THIS QUESTION (key points from trusted sources, checked by a person; use only the ones that are relevant):\n` +
-    passages.map((p) => `[${p.pid}] (${evidence.LEVEL_LABEL[p.level]}) ${p.text}`).join("\n") +
-    `\nBase the WHY and any factual statement (ages, amounts, safety rules, warning signs, when to call the doctor) on these points when they apply, and never contradict them. Take the advice itself from these points too, and don't add facts, causes or claims they don't support. If none of them fit this question, keep to one simple, widely accepted step, say in a few words that it is general guidance, and never suggest research backs it. Be accurate even when it isn't what the parent hopes to hear: don't soften or leave out a point from these notes just to reassure, and say plainly when something needs a doctor. The exact words to say to the child must follow the approach these notes recommend (for example naming the feeling, giving a choice, staying calm, praising the specific effort): build the sentence from that approach, use any example wording the notes give, and don't invent a technique the notes don't support. Keep the answer's usual shape from the rules above, so the parent always knows exactly what to say. Never mention these notes, their codes, sources or studies in the answer: the app shows the sources.`;
+    passages.map((p) => `[${p.pid}] (${evidence.LEVEL_LABEL[p.level]}${p.org ? "; " + p.org : ""}) ${p.text}`).join("\n") +
+    `\nBase the WHY and any factual statement (ages, amounts, safety rules, warning signs, when to call the doctor) on these points when they apply, and never contradict them. Take the advice itself from these points too, and don't add facts, causes or claims they don't support. If none of them fit this question, keep to one simple, widely accepted step, say in a few words that it is general guidance, and never suggest research backs it. Be accurate even when it isn't what the parent hopes to hear: don't soften or leave out a point from these notes just to reassure, and say plainly when something needs a doctor. The exact words to say to the child must follow the approach these notes recommend (for example naming the feeling, giving a choice, staying calm, praising the specific effort): build the sentence from that approach, use any example wording the notes give, and don't invent a technique the notes don't support. Keep the answer's usual shape from the rules above, so the parent always knows exactly what to say. When the answer rests on one of these points, start with ONE short lead-in that names its organization, e.g. "According to the American Academy of Pediatrics, ..." (or "Research suggests ..." for a research study). Name only an organization shown in these notes, and never mention codes, note numbers or study titles: the app shows the clickable sources under the answer.`;
 }
 
 async function checkSupport(reply, passages) {
@@ -576,6 +593,14 @@ async function realReply(history, familyState, opts = {}) {
       support = null;
     }
   }
+  // Keep "According to <organization>, ..." only when that organization is
+  // behind a confirmed point.
+  if (passages.grounded) {
+    const ok = support && support.supported.length
+      ? passages.filter((p) => support.supported.includes(p.pid)).map((p) => p.org)
+      : [];
+    reply = checkLeadIn(reply, ok);
+  }
 
   // Never show an answer that stops mid-sentence (24-26 Dec 2026: a long,
   // serious answer stopped at "...or self-harm talk" with no ending). One
@@ -840,4 +865,4 @@ function __setClientForTests(fake) {
   client = fake;
 }
 
-module.exports = { getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey, __setClientForTests, endsComplete, trimToLastSentence, __setGroundingForTests };
+module.exports = { checkLeadIn, getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey, __setClientForTests, endsComplete, trimToLastSentence, __setGroundingForTests };
