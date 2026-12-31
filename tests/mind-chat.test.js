@@ -141,3 +141,9 @@ test("practice feedback judges what was actually said, even if it's off the situ
   assert.match(src, /never tell them to switch to the situation's topic/);
   assert.match(src, /go along with what they raised/);
 });
+
+test("library preview: admin-only page and route, uses grounding", () => {
+  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/routes/mind-lab.js"), "utf8");
+  assert.match(src, /"\/api\/lab\/library-grounded", requireAdminAuth/);
+  assert.match(src, /grounding: true/);
+});
