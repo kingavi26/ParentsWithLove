@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Chatbot test (private)</title>
+  <link rel="stylesheet" href="/lab/test/mind.css">
+</head>
+<body>
+  <main class="mind-wrap">
+    <div class="mind-badge">Private · admin login only</div>
+    <h1>Chatbot test</h1>
+    <p class="mind-sub">Asks the real chatbots our test questions and shows every answer. Nothing is saved: closing the page clears the results. It uses OpenAI credit.</p>
+    <p><button type="button" data-set="main">50 parenting questions</button> <button type="button" data-set="hard">15 hard parenting questions</button> <button type="button" data-set="special">24 special-needs questions</button> <button type="button" id="t-stop" class="mind-ghost" hidden>Stop</button></p>
+    <p id="t-status" aria-live="polite"></p>
+    <div id="t-out"></div>
+  </main>
+  <script src="/lab/test/test.js"></script>
+</body>
+</html>

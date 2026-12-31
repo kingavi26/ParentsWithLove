@@ -134,6 +134,7 @@ app.get("/question-library.json", (req, res) => {
 app.use(mindLabRoutes);
 // Admin-only autism, ADHD and Down syndrome chatbots, for a reviewing doctor.
 app.use(require("./src/routes/special-lab"));
+app.use(require("./src/routes/test-lab"));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/api", authRoutes);

@@ -95,6 +95,10 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 
 - Fuller everyday answers (Shahrokh, 31 Dec 2026): up to 130 words, two or three real examples that fit the child's age, and for everyday matters (boredom, toys, manners) the closing line invites the parent back without naming the doctor. The doctor is still named whenever it could matter, or when unsure. The fixed health, sleep and safety replies don't change.
 
+## Test page and legal pages (31 Dec 2026)
+- `/lab/test` (admin login only, stores nothing) asks the real chatbots the test questions: `tests/eval-questions.json` (50), `eval-hard-questions.json` (15), `eval-special.json` (24). Run it after any change to prompts, checker or sources, and read the answers.
+- The privacy page must match what the site stores: questions on the public chat page ARE saved (`other_issue_submissions`, no account attached); logged-in chats are not saved as transcripts. If storage changes, change `public/privacy.html` in the same pull request. Shahrokh will show the site to a real lawyer.
+
 ## Environment variables (names only; values live in Render)
 `SESSION_SECRET`, `OPENAI_API_KEY`, `APP_BASE_URL`, `DB_PATH`, `NODE_ENV`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`. Optional: `INSTAGRAM_ACCESS_TOKEN`, model, voice and `TWILIO_*` settings. See `.env.example`.
 
