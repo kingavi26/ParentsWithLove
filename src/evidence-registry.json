@@ -4836,6 +4836,118 @@
         "Expensive toys aren't needed. The parent's voice and attention matter most."
       ],
       "passages_checked_on": "2026-12-27"
+    },
+    "retention": {
+      "title": "Position Statement: Student Grade Retention and Social Promotion",
+      "short": "National Association of School Psychologists: repeating a grade (position statement)",
+      "organization": "National Association of School Psychologists",
+      "published": "2003",
+      "type": "guidance",
+      "url": "https://www.readingrockets.org/article/position-statement-student-grade-retention-and-social-promotion",
+      "summary": "Neither holding a child back nor simply passing them on works well; targeted help for the child's specific difficulties does.",
+      "passages": [
+        "Neither repeating a grade nor simply moving a struggling child up is an effective way to help them succeed at school.",
+        "Gains in the repeated year tend to fade within 2 to 3 years, and children who repeat a grade are more likely to have behavior problems and to drop out of school later.",
+        "Repeating a grade may help a few children whose problems came from missed teaching (for example long absences) rather than ability, if those problems are solved and the child would be no more than a year older than classmates; no one can reliably predict who will benefit.",
+        "Instead of holding a child back, ask for help aimed at the child's specific difficulties, such as reading support, tutoring, summer programs and regular progress checks, and stay in close contact with the teacher and help with homework."
+      ],
+      "verified_on": "2026-12-30",
+      "passages_checked_on": "2026-12-30"
+    },
+    "giftedaap": {
+      "title": "Academically Gifted Children",
+      "short": "American Academy of Pediatrics: academically gifted children (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics",
+      "type": "guidance",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/Academically-Gifted-Children.aspx",
+      "summary": "Gifted children need challenge in their strengths, a faster pace and more depth, and friends with similar interests.",
+      "passages": [
+        "Gifted children need stimulation and challenge in their areas of strength, with a faster pace and more breadth and depth.",
+        "Options include independent study, advanced classes and resources outside school; if the school offers little, parents may need to find activities outside school.",
+        "Some gifted children do best spending time with similarly talented peers so they have a social group, and some need help with social skills."
+      ],
+      "verified_on": "2026-12-30",
+      "passages_checked_on": "2026-12-30"
+    },
+    "giftedteen": {
+      "title": "Gifted Students",
+      "short": "American Academy of Pediatrics: gifted students (HealthyChildren.org)",
+      "organization": "American Academy of Pediatrics",
+      "type": "guidance",
+      "url": "https://healthychildren.org/English/ages-stages/teen/school/Pages/Gifted-Students.aspx",
+      "summary": "Gifted students may underperform when bored; parents can ask about testing, advanced classes and enrichment.",
+      "passages": [
+        "Gifted children sometimes do poorly at school because they are bored and their curiosity is untapped, or because they hide their ability to fit in.",
+        "Parents can ask the school district to test for giftedness and ask about advanced classes, and look for after-school or weekend enrichment programs or a chance to tutor younger children.",
+        "Gifted young people still need friends and to feel accepted by their peers."
+      ],
+      "verified_on": "2026-12-30",
+      "passages_checked_on": "2026-12-30"
+    },
+    "preferparent": {
+      "title": "Ask an Expert: My daughter treats her dad as a rival",
+      "short": "Child Mind Institute: when a child treats one parent as a rival",
+      "organization": "Child Mind Institute",
+      "authors": "Carothers K, PhD",
+      "type": "guidance",
+      "url": "https://childmind.org/ask-an-expert-qa/daughter-treats-dad-rival/",
+      "summary": "Feeling closer to one parent is common; help the child see the other parent's feelings, praise kindness and give that parent daily special time.",
+      "passages": [
+        "It is not uncommon for children to feel closer to one parent than the other, often because of time spent together or personality.",
+        "Tell the child it's okay to feel closer to one parent, that both parents love them, and that we still treat people the way we want to be treated; help them see the other parent has feelings too.",
+        "The less-preferred parent can ignore small unkind comments that aren't aggressive and give lots of specific praise when the child is kind.",
+        "A few minutes of special time every day with the less-preferred parent, letting the child lead play while the parent praises, helps the relationship; ask a professional if defiance grows."
+      ],
+      "verified_on": "2026-12-30",
+      "passages_checked_on": "2026-12-30"
+    },
+    "cancertalk": {
+      "title": "Helping Children When a Family Member Has Cancer: Talking to Kids",
+      "short": "American Cancer Society: talking to children when a family member has cancer",
+      "organization": "American Cancer Society",
+      "type": "guidance",
+      "url": "https://www.cancer.org/cancer/caregivers/helping-children-when-a-family-member-has-cancer/dealing-with-treatment/talking-to-kids.html",
+      "summary": "Tell children the truth in small, age-suited amounts, reassure them it isn't their fault or catching, and that they'll always be cared for.",
+      "passages": [
+        "Tell children the truth, in small amounts suited to their age, and check what they understood; it lowers the chance they hear partial or false information from someone else.",
+        "Most children need to know the kind of cancer, where it is, what treatment involves, how the person may look or feel, and how their own routines may change.",
+        "Tell children clearly that they did not cause the cancer, and reassure younger children that they can't catch it.",
+        "Assure children that no matter what happens someone will always take care of them, encourage their questions and set aside time each day, such as bedtime, to talk."
+      ],
+      "verified_on": "2026-12-30",
+      "passages_checked_on": "2026-12-30"
+    },
+    "dyingprepare": {
+      "title": "How to Prepare a Child or Teen for the Death of a Parent or Loved One",
+      "short": "American Cancer Society: preparing a child for the death of a loved one",
+      "organization": "American Cancer Society",
+      "type": "guidance",
+      "url": "https://www.cancer.org/cancer/caregivers/helping-children-when-a-family-member-has-cancer/dealing-with-parents-terminal-illness/how-to-explain-to-child.html",
+      "summary": "Use the words die and death, explain by age, prepare children for visits, keep routines and reassure them they'll be cared for.",
+      "passages": [
+        "Use the words 'die' and 'death'; phrases like 'went to sleep' or 'went away' confuse children and can frighten them.",
+        "Young children may need the same talk many times; children 4 to 6 may think the person will come back, so be clear, for example 'Soon their body will stop working.'",
+        "Prepare children for what they will see before a visit, let them spend time with the person and say goodbye, and decide with the family whether older children want to be there.",
+        "Keep routines as regular as possible, make sure daily needs are met, and tell children they will be looked after and that nothing they did caused this."
+      ],
+      "verified_on": "2026-12-30",
+      "passages_checked_on": "2026-12-30"
+    },
+    "disclosureage": {
+      "title": "The role of age of disclosure of biological origins in the psychological wellbeing of adolescents conceived by reproductive donation: a longitudinal study from age 1 to age 14",
+      "short": "Telling children about their biological origins early: families followed to age 14 (Ilioi, Blake, Jadva, Roman & Golombok, 2017)",
+      "organization": "Journal of Child Psychology and Psychiatry",
+      "authors": "Ilioi E, Blake L, Jadva V, Roman G, Golombok S.",
+      "published": "2017",
+      "publication": "Journal of Child Psychology and Psychiatry, 58(3), 315-324",
+      "type": "research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27911012/",
+      "summary": "Teens who were told about their biological origins before age 7 had better family relationships and wellbeing than those told later.",
+      "passages": [
+        "Children who were told about their biological origins before age 7 had better family relationships and higher wellbeing as teenagers than those told later."
+      ],
+      "verified_on": "2026-12-30",
+      "passages_checked_on": "2026-12-30"
     }
   }
 }
