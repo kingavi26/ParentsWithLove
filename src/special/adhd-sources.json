@@ -189,7 +189,9 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11807863/",
    "match": "tic|tourette|تیک",
    "points": [
-    "ADHD with tics has its own trial evidence, so medicine choices there deserve a specialist's review."
+    "Eight double-blind trials with 575 children: clonidine and guanfacine as a group, stimulants, and the two together all lowered ADHD symptoms more than placebo.",
+    "Stimulants alone didn't worsen tics (SMD -0.22, 95% CI -0.49 to 0.05); alpha-2 agonists, alone or with a stimulant, made tics milder.",
+    "Certainty is low to very low, and most of the trials are from before 2002."
    ],
    "checked_on": "2026-12-30"
   },
@@ -1078,6 +1080,33 @@
     "Response to methylphenidate seems lower with autism: about 50 to 60%, against 75% with ADHD alone."
    ],
    "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ticrisk",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Journal of the American Academy of Child and Adolescent Psychiatry, 2015 (Cohen et al.)",
+   "title": "Meta-Analysis: Risk of Tics Associated With Psychostimulant Use in Randomized, Placebo-Controlled Trials",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4747127/",
+   "match": "\\btics?\\b|tourette|تیک",
+   "points": [
+    "In 22 placebo-controlled trials with 2,385 children, new or worse tics were about as common on stimulants (5.7%) as on placebo (6.5%)."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ticcoch",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Cochrane review, 2018 (Osland et al.)",
+   "title": "Pharmacological treatment for ADHD in children with comorbid tic disorders",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29944175/",
+   "match": "\\btics?\\b|tourette|تیک",
+   "points": [
+    "In eight trials with 510 children, methylphenidate, clonidine, guanfacine, desipramine and atomoxetine appeared to lower ADHD symptoms, and methylphenidate, clonidine and guanfacine also went with milder tics; the evidence is low to very low quality.",
+    "High-dose dextroamphetamine seemed to worsen tics in one short study, and alpha agonists or atomoxetine are options if a stimulant worsens tics in one child."
+   ],
+   "checked_on": "2026-12-31"
   }
  ]
 }

@@ -1192,6 +1192,7 @@ test("Dec 30: three kids fighting over the TV remote get the sibling sources, no
 test("Dec 30: a source-backed answer always starts with According to <organization>", () => {
   const { addLeadIn } = require("../src/reply-engine");
   assert.strictEqual(addLeadIn("Make adult-set turns.", "American Academy of Pediatrics"), "According to the American Academy of Pediatrics, make adult-set turns.");
+  assert.strictEqual(addLeadIn("That really hurts. Give him time.", "Child Mind Institute"), "That really hurts. According to the Child Mind Institute, give him time.");
   assert.strictEqual(addLeadIn("According to the AAP, stay calm.", "American Academy of Pediatrics"), "According to the AAP, stay calm.");
 });
 

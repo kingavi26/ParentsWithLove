@@ -51,7 +51,7 @@ test("autism: only cited, listed sources are shown, renumbered; a failed check g
 });
 
 test("special: each topic has its own complete source library, rules and answered questions", () => {
-  const least = { autism: [103, 74], adhd: [81, 59], down: [81, 58] };
+  const least = { autism: [103, 74], adhd: [83, 59], down: [83, 58] };
   assert.deepEqual(Object.keys(au.TOPICS), Object.keys(least));
   for (const [id, T] of Object.entries(au.TOPICS)) {
     const s = T.sources;
@@ -120,4 +120,13 @@ test("special: a failed AI call says what went wrong in plain words, without the
 
 test("special: single stars around a word don't show on the page; bold stays", () => {
   assert.equal(au.citedOnly('Do you mean *ball* or *bike*? **Use signs.**', []).reply, "Do you mean ball or bike? **Use signs.**");
+});
+
+test("special: hard doctor questions have a source, and the page is told what the checker found", async () => {
+  assert.ok(au.keywordSources("routine neck X-ray for atlantoaxial instability", "down").some((s) => s.id === "aai"));
+  assert.ok(au.keywordSources("ADHD and motor tics, can a stimulant be used?", "adhd").some((s) => s.id === "ticrisk"));
+  au.__setClientForTests({ chat: { completions: { create: async (r) => { const n = r.response_format && r.response_format.json_schema.name;
+    return { choices: [{ message: { content: n === "special_pick" ? '{"crisis_now":false,"emergency_now":false,"ids":["ticrisk"]}' : n ? '{"verdict":"FAIL","problems":["says it is proven"]}' : "According to Cohen, yes [1]." } }] }; } } } });
+  try { const out = await au.getSpecialReply("adhd", [{ role: "user", content: "Tics and stimulants?" }], "doctor"); assert.equal(out.checked, false); assert.deepEqual(out.problems, ["says it is proven"]); }
+  finally { au.__setClientForTests(null); }
 });

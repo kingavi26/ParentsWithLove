@@ -8,11 +8,15 @@
    "org": "American Academy of Pediatrics (clinical report, 2022)",
    "title": "Health Supervision for Children and Adolescents With Down Syndrome",
    "url": "https://publications.aap.org/pediatrics/article/149/5/e2022057010/186778/Health-Supervision-for-Children-and-Adolescents",
-   "match": "health|check|doctor|heart|thyroid|celiac|hearing|vision|eye|behavio|sleep|reflux|constipat|سلامت|دکتر|قلب|تیروئید|چشم",
+   "match": "health|check|doctor|heart|thyroid|celiac|hearing|vision|eye|behavio|sleep|reflux|constipat|سلامت|دکتر|قلب|تیروئید|چشم|neck|spine|x-?ray|atlanto|cervical|sport|gymnast|trampoline|anesthe|گردن|ورزش",
    "points": [
     "Congenital heart defects occur in about 50%, and eye conditions needing glasses in 36 to 80%, so regular checks matter from birth on.",
     "When behavior changes, look for thyroid problems, celiac disease, sleep-disordered breathing, reflux and constipation.",
-    "The report gives age-by-age guidance from before birth to early adulthood."
+    "The report gives age-by-age guidance from before birth to early adulthood.",
+    "Neck (atlantoaxial instability): routine X-rays aren't recommended for a child with no symptoms, because plain films don't reliably predict who will have problems, and under age 3 the bones are too immature for accurate films.",
+    "Neck pain, a change in walking or in using the arms or hands, weakness, stiffness or new bowel or bladder trouble need a neutral-position neck X-ray; if it is abnormal, urgent referral to a pediatric neurosurgeon or orthopedic surgeon.",
+    "Football, soccer and gymnastics can put the spinal cord at risk, trampolines only in a structured, supervised program, and the neck is kept neutral during anesthesia, surgery and X-rays.",
+    "Main checks: thyroid (TSH) at 6 and 12 months and then yearly; hearing rescreened at 6 months, then every 6 months until normal and yearly after; an eye specialist within the first 6 months; a sleep study between ages 3 and 4 even without symptoms; a yearly blood count with iron tests from age 1."
    ],
    "checked_on": "2026-12-30"
   },
@@ -1062,6 +1066,33 @@
     "Mothers of children with Down syndrome reported less distress than mothers of children with other intellectual disabilities, but much of that difference went with family circumstances such as poverty."
    ],
    "checked_on": "2026-12-30"
+  },
+  {
+   "id": "aai",
+   "topic": "Neck",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org, 2023)",
+   "title": "Atlantoaxial Instability in Children with Down Syndrome",
+   "url": "https://www.healthychildren.org/English/health-issues/conditions/developmental-disabilities/Pages/Atlantoaxial-Instability-in-Children-with-Down-Syndrome.aspx",
+   "match": "neck|spine|x-?ray|atlanto|cervical|sport|گردن",
+   "points": [
+    "No test or X-ray can tell which child is at risk, and symptoms can start at any time.",
+    "Call the doctor right away for a change in walking, in using the arms or hands, or in bowel or bladder control, neck pain or stiffness, a tilted head, new weakness or getting tired more easily."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aaijapan",
+   "topic": "Neck",
+   "level": "Research study",
+   "org": "Journal of Pediatric Orthopaedics, 2024 (Machida et al., level IV evidence)",
+   "title": "The Change of Asymptomatic Atlantoaxial Instability With Down Syndrome From Infant to Adolescent",
+   "url": "https://dukespace.lib.duke.edu/server/api/core/bitstreams/92357c4a-608d-4c32-8065-c284445ae8bf/content",
+   "match": "neck|spine|x-?ray|atlanto|cervical|گردن",
+   "points": [
+    "This small Japanese follow-up study disagrees with US guidance: its authors recommend X-ray screening in infancy and adolescence. It is weak (level IV) evidence."
+   ],
+   "checked_on": "2026-12-31"
   }
  ]
 }
