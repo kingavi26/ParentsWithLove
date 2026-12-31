@@ -3,18 +3,19 @@
 // doctor to check. Same lock as /lab/mind: needs the admin login, not
 // linked from the site, noindex. Conversations are not stored; only an
 // answer someone marks Correct / Needs a change is saved (autism_reviews,
-// for all six topics; no user data).
+// for all topics; no user data). /lab/adults and /lab/children (31 Dec 2026)
+// are the tools for doctors only.
 const express = require("express");
 const path = require("path");
 const { requireAdminAuth, hasValidAdminSession, isAdminAvailable } = require("../admin-auth");
 const { rateLimit } = require("../rate-limit");
 const { db } = require("../db");
-const { TOPICS, getSpecialReply, problemText } = require("../special-chat");
+const { TOPICS, getSpecialReply, translateText, problemText } = require("../special-chat");
 
 const router = express.Router();
 const LAB_DIR = path.join(__dirname, "..", "..", "lab");
 const PATHS = Object.keys(TOPICS).join("|");
-const fileFor = (topic, name) => ({ "": "special/special.html", "special.js": "special/special.js", "special.css": "special/special.css", "mind.css": "mind.css", "lang.js": "lang.js", "library.json": `special/${topic}-library.json`, "daily.json": `special/${topic}-daily.json` })[name];
+const fileFor = (topic, name) => ({ "": TOPICS[topic].clinic ? "special/clinic.html" : "special/special.html", "special.js": "special/special.js", "special.css": "special/special.css", "mind.css": "mind.css", "lang.js": "lang.js", "library.json": `special/${topic}-library.json`, "daily.json": TOPICS[topic].clinic ? undefined : `special/${topic}-daily.json` })[name];
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 40, keyFn: (req) => req.ip, message: "Too many messages in a short time. Please wait a few minutes." });
 
 router.get([`/lab/:topic(${PATHS})`, `/lab/:topic(${PATHS})/:file`], (req, res) => {
@@ -29,7 +30,7 @@ router.get([`/lab/:topic(${PATHS})`, `/lab/:topic(${PATHS})/:file`], (req, res) 
 router.get(`/api/lab/special/:topic(${PATHS})/sources`, requireAdminAuth, (req, res) => {
   res.set("Cache-Control", "no-store");
   const T = TOPICS[req.params.topic];
-  res.json({ title: T.title, entries: T.sources.map(({ match, ...s }) => s) });
+  res.json({ title: T.title, clinic: Boolean(T.clinic), entries: T.sources.map(({ match, ...s }) => s) });
 });
 
 router.post(`/api/lab/special/:topic(${PATHS})/chat`, requireAdminAuth, limiter, async (req, res) => {
@@ -38,6 +39,20 @@ router.post(`/api/lab/special/:topic(${PATHS})/chat`, requireAdminAuth, limiter,
   } catch (err) {
     if (err.message === "Empty message") return res.status(400).json({ error: "Please type a question." });
     console.error("special-lab error:", err.status || "", err.code || "", err.message);
+    res.status(500).json({ error: problemText(err) });
+  }
+});
+
+// The Translate button of every private page (Shahrokh, 31 Dec 2026).
+const trLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 60, keyFn: (req) => "tr:" + req.ip, message: "Too many translations in a short time. Please wait a few minutes." });
+router.post("/api/lab/translate", requireAdminAuth, trLimiter, async (req, res) => {
+  try {
+    res.json({ text: await translateText(req.body && req.body.text, req.body && req.body.lang) });
+  } catch (err) {
+    if (err.message === "Bad request") return res.status(400).json({ error: "This text can't be translated." });
+    if (err.message === "No key") return res.status(503).json({ error: "Translation works only on the live site." });
+    if (err.message === "Incomplete translation") return res.status(502).json({ error: "The translation came back incomplete. Please try again." });
+    console.error("translate error:", err.status || "", err.code || "", err.message);
     res.status(500).json({ error: problemText(err) });
   }
 });

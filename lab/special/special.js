@@ -2,7 +2,11 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var L = window.LAB_LANG; // lang.js
-  var topic = (location.pathname.match(/^\/lab\/(autism|adhd|down|anxiety|dyslexia|speech)/) || [])[1] || "autism", API = "/api/lab/special/" + topic + "/";
+  var topic = (location.pathname.match(/^\/lab\/(autism|adhd|down|anxiety|dyslexia|speech|adults|children)/) || [])[1] || "autism", API = "/api/lab/special/" + topic + "/";
+  // clinic.html serves both doctor tools.
+  document.querySelectorAll("[data-only]").forEach(function (n) { if (n.getAttribute("data-only") !== topic) n.remove(); });
+  document.querySelectorAll("[data-page]").forEach(function (n) { if (n.getAttribute("data-page") === (topic === "adults" ? "2" : "3")) n.setAttribute("aria-current", "true"); });
+  var clinic = topic === "adults" || topic === "children";
   var allSources = null, reviews = {};
   document.querySelectorAll(".au-switch a").forEach(function (a) { if (a.getAttribute("href") === "/lab/" + topic) a.setAttribute("aria-current", "page"); });
   $("au-csv").href = API + "reviews?format=csv";
@@ -11,7 +15,7 @@
   try { reviewer = localStorage.getItem("pwl-special-reviewer") || ""; } catch (e) {}
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-  function mode() { return document.querySelector('input[name="mode"]:checked').value; }
+  function mode() { var r = document.querySelector('input[name="mode"]:checked'); return r ? r.value : "doctor"; }
   function getJson(url, body) {
     return fetch(url, body ? { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) } : { credentials: "same-origin" })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); });
@@ -25,12 +29,13 @@
     });
   }
   function bubble(role, text, kind) {
-    var d = el("div", "mind-msg mind-" + role + (kind ? " mind-kind-" + kind : ""));
-    d.dir = "auto"; rich(d, text); log.appendChild(d);
+    var d = el("div", "mind-msg mind-" + role + (kind ? " mind-kind-" + kind : "")), words = el("div");
+    d.dir = words.dir = "auto"; rich(words, text); d.appendChild(words); log.appendChild(d); d.words = words;
     d.scrollIntoView({ block: "nearest", behavior: "smooth" });
     return d;
   }
 
+  function repaint(box) { return function (t) { box.textContent = ""; box.dir = "auto"; rich(box, t); }; }
   function sourceBox(list, title) {
     var box = el("div", "mind-sources"); box.dir = "ltr"; box.appendChild(el("div", "au-from", title));
     list.forEach(function (s, i) {
@@ -60,13 +65,14 @@
     ok.addEventListener("click", function () { save("correct"); });
     ch.addEventListener("click", function () { save("change"); });
     row.appendChild(ok); row.appendChild(ch); row.appendChild(msg);
+    if (clinic) box.appendChild(el("span", "mind-point", "Marking an answer saves this question and answer, so make sure it doesn't identify a patient."));
     box.appendChild(name); box.appendChild(note); box.appendChild(row);
     return box;
   }
 
   function ask(text) {
     if (send.disabled) return;
-    var m = mode(), mine = round;
+    var m = mode(), mine = round, asked = L.code();
     bubble("user", text); history.push({ role: "user", content: L.prefix() + text });
     send.disabled = true;
     var wait = bubble("assistant", L.t("reading", "Reading the sources…"));
@@ -79,7 +85,7 @@
       if (x.j.sources.length) {
         b.appendChild(sourceBox(x.j.sources, x.j.kind === "demo" ? "It would read these sources first:" : L.t("from", "I took this answer from:")));
       } else if (x.j.kind === "answer") b.appendChild(el("div", "mind-sources", L.t("noSource", "No checked source was used: this is general knowledge from the AI.")));
-      if (x.j.kind === "answer") b.appendChild(reviewBox(text, m, x.j));
+      if (x.j.kind === "answer") { b.appendChild(L.translate(x.j.reply, asked, repaint(b.words))); b.appendChild(reviewBox(text, m, x.j)); }
       history.push({ role: "assistant", content: x.j.reply });
     }).catch(function () {
       if (mine !== round) return;
@@ -94,7 +100,7 @@
   var loaded = {};
   function view(v) {
     document.querySelectorAll(".mind-tab").forEach(function (t) { t.classList.toggle("is-on", t.dataset.view === v); });
-    ["chat", "questions", "daily", "sources", "reviews"].forEach(function (x) { $("v-" + x).hidden = x !== v; });
+    ["chat", "questions", "daily", "sources", "reviews"].forEach(function (x) { if ($("v-" + x)) $("v-" + x).hidden = x !== v; });
     if (v === "questions" && !loaded.q) { loaded.q = true; loadQuestions(); }
     if (v === "daily" && !loaded.d) { loaded.d = true; loadDaily(); }
     if (v === "reviews") loadReviews();
@@ -103,7 +109,7 @@
 
   var ready = getJson(API + "sources").then(function (x) {
     allSources = x.j.entries;
-    document.title = x.j.title + " · Special Needs Chatbot (private)";
+    document.title = x.j.title + (x.j.clinic ? " (private)" : " · Special Needs Chatbot (private)");
     document.querySelectorAll(".au-title").forEach(function (n) { n.textContent = x.j.title; });
     return x.j.entries;
   });
@@ -118,7 +124,7 @@
         var q = "Five minutes a day: " + d.title, a = d.do + "\nSay: \u201c" + d.say + "\u201d\nEasier: " + d.easier;
         function mark() { var v = marks[q + "\n" + a]; tag.className = v ? "au-tag is-" + v : ""; tag.textContent = v ? (v === "correct" ? "Correct" : "Needs a change") : ""; }
         mark(); sm.appendChild(tag); sm.appendChild(document.createTextNode("Day " + (n + 1) + ": " + d.title)); box.appendChild(sm);
-        box.appendChild(el("p", "au-pre", a));
+        var words = el("p", "au-pre", a); box.appendChild(words); box.appendChild(L.translate(a, "en", repaint(words)));
         box.appendChild(sourceBox([d.source], "The idea comes from:"));
         box.appendChild(el("p", "mind-point", d.source.point));
         box.appendChild(reviewBox(q, "parent", { reply: a, sources: [d.source] }, function (v) { marks[q + "\n" + a] = v; mark(); }));
@@ -149,10 +155,10 @@
           function mark() { var v = verdict(i); tag.className = v ? "au-tag is-" + v : ""; tag.textContent = v ? (v === "correct" ? "Correct" : "Needs a change") : ""; }
           sm.appendChild(el("span", "au-tag" + (i.mode === "doctor" ? " is-doctor" : ""), i.mode === "doctor" ? "Doctor" : "Parent"));
           sm.appendChild(tag); mark(); sm.appendChild(document.createTextNode(i.q)); d.appendChild(sm);
-          var a = el("p", "au-pre"); rich(a, i.a); d.appendChild(a);
+          var a = el("p", "au-pre"); rich(a, i.a); d.appendChild(a); d.appendChild(L.translate(i.q + "\n\n" + i.a, "en", repaint(a)));
           d.appendChild(sourceBox(src, "I took this answer from:"));
           var live = el("button", "mind-ghost au-live", "Ask the chatbot this question"); live.type = "button";
-          live.addEventListener("click", function () { reset(); document.querySelector('input[name="mode"][value="' + i.mode + '"]').checked = true; view("chat"); ask(i.q); });
+          live.addEventListener("click", function () { reset(); var r = document.querySelector('input[name="mode"][value="' + i.mode + '"]'); if (r) r.checked = true; view("chat"); ask(i.q); });
           d.appendChild(reviewBox(i.q, i.mode, { reply: i.a, sources: src }, function (v) { reviews[i.q + "\n" + i.a] = v; mark(); progress(); }));
           d.appendChild(live); box.appendChild(d);
         });

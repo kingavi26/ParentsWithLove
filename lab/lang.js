@@ -7,7 +7,7 @@
   "use strict";
   var LANGS = [["en", "English"], ["fa", "\u0641\u0627\u0631\u0633\u06cc"], ["es", "Espa\u00f1ol"], ["ar", "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"], ["fr", "Fran\u00e7ais"], ["pt", "Portugu\u00eas"], ["zh", "\u4e2d\u6587"], ["hi", "\u0939\u093f\u0928\u094d\u0926\u0940"], ["ru", "\u0420\u0443\u0441\u0441\u043a\u0438\u0439"], ["tr", "T\u00fcrk\u00e7e"]];
   var NAMES = { fa: "Persian (Farsi)", es: "Spanish", ar: "Arabic", fr: "French", pt: "Portuguese", zh: "Simplified Chinese", hi: "Hindi", ru: "Russian", tr: "Turkish" };
-  var KEY = "pwl-landing-lang", current = "en", originals = [];
+  var KEY = "pwl-landing-lang", current = "en", originals = [], relabel = [];
   var T = {
  "fa": {
   "badge": "خصوصی · فقط با ورود مدیر · هنوز دکتر بررسی نکرده",
@@ -57,7 +57,24 @@
   "warn": "بررسی خودکار این جواب را کامل تأیید نکرد. لطفاً با دقت بیشتری بخوانید.",
   "ai": "قدم‌های عملی را هوش مصنوعی ما با کمک منابعی مثل این‌ها نوشته است.",
   "error": "ارتباط برقرار نشد. لطفاً دوباره امتحان کنید.",
-  "langLabel": "زبان"
+  "langLabel": "زبان",
+  "trBtn": "ترجمه",
+  "trBack": "متن اصلی را نشان بده",
+  "trWait": "در حال ترجمه…",
+  "trNote": "ترجمهٔ هوش مصنوعی. متن بررسی‌شده همان متن اصلی است.",
+  "trPick": "اول از بالای صفحه یک زبان انتخاب کنید.",
+  "pg1": "۱. Parents With Love: تربیت بچه",
+  "pg2": "۲. Minds With Love: بزرگسال‌ها",
+  "pg3": "۳. بچه‌ها: نیازهای ویژه و سلامت روان",
+  "t_adults": "سلامت روان بزرگسال‌ها، مخصوص دکتر",
+  "t_children": "سلامت روان بچه‌ها، مخصوص دکتر",
+  "h1C": "ابزار سلامت روان برای دکترها",
+  "leadA": "بزرگسال‌ها: نشانه‌ها به چه چیزی می‌توانند ربط داشته باشند",
+  "leadK": "کودکان و نوجوانان: نشانه‌ها به چه چیزی می‌توانند ربط داشته باشند",
+  "subC": "نشانه‌ها را بنویسید. ابزار در منابع بررسی‌شدهٔ ما می‌گردد و می‌گوید به چه چیزهایی می‌تواند بخورد، چه چیزی موافق و چه چیزی مخالف هر کدام است، چه چیزی اول باید رد شود و قدم بعدی چیست. تشخیص نمی‌دهد؛ تشخیص با دکتر است.",
+  "onlyC": "فقط برای دکتر و روان‌شناس دارای مجوز. گفت‌وگوها ذخیره نمی‌شوند، ولی متن برای نوشتن جواب به سرویس هوش مصنوعی فرستاده می‌شود. اسم، تاریخ تولد یا هیچ مشخصهٔ دیگری از بیمار ننویسید.",
+  "phC": "سن، نشانه‌ها، از کی شروع شده، سابقه و داروها را بنویسید. بدون اسم.",
+  "footC": "این اطلاعات را هوش مصنوعی برای پزشک دارای مجوز نوشته است. تشخیص نیست و جای معاینه و قضاوت پزشک را نمی‌گیرد. در اورژانس به ۹۱۱ زنگ بزنید. برای فکر خودکشی، در آمریکا هر ساعتی به ۹۸۸ زنگ یا پیام بزنید."
  },
  "es": {
   "badge": "Privado · solo con acceso de administrador · aún no revisado por un médico",
@@ -107,7 +124,24 @@
   "warn": "La revisión automática no aprobó del todo esta respuesta. Léala con más cuidado.",
   "ai": "Los pasos prácticos los escribió nuestra IA, guiada por fuentes como estas.",
   "error": "No se pudo conectar. Inténtelo de nuevo.",
-  "langLabel": "Idioma"
+  "langLabel": "Idioma",
+  "trBtn": "Traducir",
+  "trBack": "Mostrar el original",
+  "trWait": "Traduciendo…",
+  "trNote": "Traducción de IA. El texto revisado es el original.",
+  "trPick": "Primero elija un idioma en la parte de arriba.",
+  "pg1": "1. Parents With Love: crianza",
+  "pg2": "2. Minds With Love: adultos",
+  "pg3": "3. Niños: necesidades especiales y salud mental",
+  "t_adults": "Salud mental de adultos, para médicos",
+  "t_children": "Salud mental infantil, para médicos",
+  "h1C": "Herramienta de salud mental para médicos",
+  "leadA": "Adultos: con qué podrían encajar los signos",
+  "leadK": "Niños y adolescentes: con qué podrían encajar los signos",
+  "subC": "Describa los signos. La herramienta busca en nuestras fuentes verificadas y muestra con qué podrían encajar, qué habla a favor y en contra de cada posibilidad, qué descartar primero y qué hacer después. No da un diagnóstico: eso le corresponde al médico.",
+  "onlyC": "Solo para médicos y psicólogos con licencia. Las conversaciones no se guardan, pero el texto se envía al servicio de IA para escribir la respuesta. No escriba nombres, fechas de nacimiento ni otros datos que identifiquen al paciente.",
+  "phC": "Edad, signos, desde cuándo, antecedentes y medicamentos. Sin nombres.",
+  "footC": "Información generada por IA para profesionales con licencia. No es un diagnóstico y no sustituye la exploración ni el juicio clínico. En una emergencia, llame al 911. Por pensamientos suicidas, en EE. UU., llame o escriba al 988 a cualquier hora."
  },
  "ar": {
   "badge": "خاص · بدخول المدير فقط · لم يراجعه طبيب بعد",
@@ -157,7 +191,24 @@
   "warn": "لم تجتز هذه الإجابة المراجعة الآلية بالكامل. اقرأها بعناية أكبر.",
   "ai": "كتب الذكاء الاصطناعي لدينا الخطوات العملية مسترشدًا بمصادر كهذه.",
   "error": "تعذّر الاتصال. حاول مرة أخرى.",
-  "langLabel": "اللغة"
+  "langLabel": "اللغة",
+  "trBtn": "ترجمة",
+  "trBack": "عرض النص الأصلي",
+  "trWait": "جارٍ الترجمة…",
+  "trNote": "ترجمة بالذكاء الاصطناعي. النص الذي تمت مراجعته هو الأصل.",
+  "trPick": "اختر أولًا لغة من أعلى الصفحة.",
+  "pg1": "1. Parents With Love: التربية",
+  "pg2": "2. Minds With Love: البالغون",
+  "pg3": "3. الأطفال: الاحتياجات الخاصة والصحة النفسية",
+  "t_adults": "الصحة النفسية للبالغين، للأطباء",
+  "t_children": "الصحة النفسية للأطفال، للأطباء",
+  "h1C": "أداة الصحة النفسية للأطباء",
+  "leadA": "البالغون: ما الذي قد تتوافق معه العلامات",
+  "leadK": "الأطفال والمراهقون: ما الذي قد تتوافق معه العلامات",
+  "subC": "صف العلامات. تبحث الأداة في مصادرنا المراجعة وتعرض ما قد تتوافق معه، وما يؤيد كل احتمال وما يعارضه، وما يجب استبعاده أولًا، والخطوة التالية. لا تعطي تشخيصًا؛ فالتشخيص للطبيب.",
+  "onlyC": "للأطباء والأخصائيين النفسيين المرخصين فقط. لا تُحفظ المحادثات، لكن النص يُرسل إلى خدمة الذكاء الاصطناعي لكتابة الجواب. لا تكتب اسم المريض أو تاريخ ميلاده أو أي بيانات تدل عليه.",
+  "phC": "العمر، والعلامات، ومتى بدأت، والتاريخ المرضي، والأدوية. بلا أسماء.",
+  "footC": "معلومات كتبها الذكاء الاصطناعي للمختصين المرخصين. ليست تشخيصًا ولا تحل محل الفحص والحكم السريري. في الطوارئ اتصل بالرقم 911. عند وجود أفكار انتحارية في الولايات المتحدة، اتصل بالرقم 988 أو أرسل إليه رسالة نصية في أي وقت."
  },
  "fr": {
   "badge": "Privé · accès administrateur seulement · pas encore relu par un médecin",
@@ -207,7 +258,24 @@
   "warn": "Le contrôle automatique n'a pas entièrement validé cette réponse. Lisez-la avec plus d'attention.",
   "ai": "Les étapes pratiques ont été rédigées par notre IA, guidée par des sources comme celles-ci.",
   "error": "Connexion impossible. Veuillez réessayer.",
-  "langLabel": "Langue"
+  "langLabel": "Langue",
+  "trBtn": "Traduire",
+  "trBack": "Afficher l'original",
+  "trWait": "Traduction en cours…",
+  "trNote": "Traduction par IA. Le texte vérifié est l'original.",
+  "trPick": "Choisissez d'abord une langue en haut de la page.",
+  "pg1": "1. Parents With Love : éducation",
+  "pg2": "2. Minds With Love : adultes",
+  "pg3": "3. Enfants : besoins particuliers et santé mentale",
+  "t_adults": "Santé mentale des adultes, pour médecins",
+  "t_children": "Santé mentale des enfants, pour médecins",
+  "h1C": "Outil de santé mentale pour médecins",
+  "leadA": "Adultes : à quoi les signes pourraient correspondre",
+  "leadK": "Enfants et adolescents : à quoi les signes pourraient correspondre",
+  "subC": "Décrivez les signes. L'outil cherche dans nos sources vérifiées et montre à quoi ils pourraient correspondre, ce qui plaide pour et contre chaque possibilité, ce qu'il faut d'abord écarter et l'étape suivante. Il ne pose pas de diagnostic : cela revient au médecin.",
+  "onlyC": "Réservé aux médecins et psychologues autorisés à exercer. Les conversations ne sont pas enregistrées, mais le texte est envoyé au service d'IA pour rédiger la réponse. N'écrivez ni nom, ni date de naissance, ni autre donnée identifiant le patient.",
+  "phC": "Âge, signes, depuis quand, antécédents et médicaments. Sans nom.",
+  "footC": "Informations générées par une IA pour des professionnels autorisés. Ce n'est pas un diagnostic et cela ne remplace ni l'examen ni le jugement clinique. En cas d'urgence, appelez le 911. En cas de pensées suicidaires, aux États-Unis, appelez le 988 ou envoyez-y un SMS à toute heure."
  },
  "pt": {
   "badge": "Privado · só com acesso de administrador · ainda não revisado por um médico",
@@ -257,7 +325,24 @@
   "warn": "A verificação automática não aprovou totalmente esta resposta. Leia com mais cuidado.",
   "ai": "Os passos práticos foram escritos pela nossa IA, guiada por fontes como estas.",
   "error": "Não foi possível conectar. Tente de novo.",
-  "langLabel": "Idioma"
+  "langLabel": "Idioma",
+  "trBtn": "Traduzir",
+  "trBack": "Mostrar o original",
+  "trWait": "Traduzindo…",
+  "trNote": "Tradução por IA. O texto verificado é o original.",
+  "trPick": "Primeiro escolha um idioma no topo da página.",
+  "pg1": "1. Parents With Love: criação dos filhos",
+  "pg2": "2. Minds With Love: adultos",
+  "pg3": "3. Crianças: necessidades especiais e saúde mental",
+  "t_adults": "Saúde mental de adultos, para médicos",
+  "t_children": "Saúde mental infantil, para médicos",
+  "h1C": "Ferramenta de saúde mental para médicos",
+  "leadA": "Adultos: com o que os sinais podem combinar",
+  "leadK": "Crianças e adolescentes: com o que os sinais podem combinar",
+  "subC": "Descreva os sinais. A ferramenta busca em nossas fontes verificadas e mostra com o que eles podem combinar, o que fala a favor e contra cada possibilidade, o que descartar primeiro e o próximo passo. Ela não dá diagnóstico: isso cabe ao médico.",
+  "onlyC": "Somente para médicos e psicólogos licenciados. As conversas não são salvas, mas o texto é enviado ao serviço de IA para escrever a resposta. Não escreva nome, data de nascimento nem outro dado que identifique o paciente.",
+  "phC": "Idade, sinais, desde quando, histórico e medicamentos. Sem nomes.",
+  "footC": "Informação gerada por IA para profissionais licenciados. Não é um diagnóstico e não substitui o exame nem o julgamento clínico. Em emergência, ligue para o 911. Para pensamentos suicidas, nos EUA, ligue ou mande mensagem para o 988 a qualquer hora."
  },
  "zh": {
   "badge": "私密 · 仅限管理员登录 · 尚未经医生审阅",
@@ -307,7 +392,24 @@
   "warn": "自动检查没有完全通过这个回答，请更仔细地阅读。",
   "ai": "具体步骤由我们的人工智能参考这类资料写成。",
   "error": "无法连接，请再试一次。",
-  "langLabel": "语言"
+  "langLabel": "语言",
+  "trBtn": "翻译",
+  "trBack": "显示原文",
+  "trWait": "正在翻译…",
+  "trNote": "人工智能翻译。经过核对的是原文。",
+  "trPick": "请先在页面顶部选择语言。",
+  "pg1": "1. Parents With Love：育儿",
+  "pg2": "2. Minds With Love：成人",
+  "pg3": "3. 儿童：特殊需要与心理健康",
+  "t_adults": "成人心理健康（医生专用）",
+  "t_children": "儿童心理健康（医生专用）",
+  "h1C": "医生专用心理健康工具",
+  "leadA": "成人：这些表现可能符合什么",
+  "leadK": "儿童和青少年：这些表现可能符合什么",
+  "subC": "请描述表现。工具会查找我们核对过的来源，说明可能符合哪些情况、各自的支持和反对依据、应先排除什么，以及下一步怎么做。它不作诊断，诊断由医生决定。",
+  "onlyC": "仅供有执照的医生和心理学家使用。对话不会保存，但文字会发送给人工智能服务来撰写回答。请不要写患者的姓名、出生日期或其他可识别身份的信息。",
+  "phC": "请写年龄、表现、开始时间、病史和用药。不要写姓名。",
+  "footC": "本信息由人工智能为有执照的专业人员生成，不是诊断，也不能代替检查和临床判断。紧急情况请拨打911。在美国如有自杀念头，可随时拨打或发短信到988。"
  },
  "hi": {
   "badge": "निजी · केवल एडमिन लॉगिन · अभी डॉक्टर ने नहीं जाँचा",
@@ -357,7 +459,24 @@
   "warn": "स्वचालित जाँच ने इस जवाब को पूरी तरह पास नहीं किया। कृपया ज़्यादा ध्यान से पढ़ें।",
   "ai": "व्यावहारिक कदम हमारे AI ने ऐसे स्रोतों की मदद से लिखे हैं।",
   "error": "संपर्क नहीं हो सका। कृपया फिर से कोशिश करें।",
-  "langLabel": "भाषा"
+  "langLabel": "भाषा",
+  "trBtn": "अनुवाद करें",
+  "trBack": "मूल पाठ दिखाएँ",
+  "trWait": "अनुवाद हो रहा है…",
+  "trNote": "AI अनुवाद। जाँचा हुआ पाठ मूल पाठ है।",
+  "trPick": "पहले पन्ने के ऊपर से एक भाषा चुनें।",
+  "pg1": "1. Parents With Love: परवरिश",
+  "pg2": "2. Minds With Love: वयस्क",
+  "pg3": "3. बच्चे: विशेष ज़रूरतें और मानसिक स्वास्थ्य",
+  "t_adults": "वयस्कों का मानसिक स्वास्थ्य, डॉक्टरों के लिए",
+  "t_children": "बच्चों का मानसिक स्वास्थ्य, डॉक्टरों के लिए",
+  "h1C": "डॉक्टरों के लिए मानसिक स्वास्थ्य उपकरण",
+  "leadA": "वयस्क: ये लक्षण किससे मेल खा सकते हैं",
+  "leadK": "बच्चे और किशोर: ये लक्षण किससे मेल खा सकते हैं",
+  "subC": "लक्षण लिखें। यह उपकरण हमारे जाँचे हुए स्रोतों में खोजता है और बताता है कि वे किससे मेल खा सकते हैं, हर संभावना के पक्ष और विपक्ष में क्या है, पहले क्या ख़ारिज करना है और अगला कदम क्या है। यह निदान नहीं देता; निदान डॉक्टर का काम है।",
+  "onlyC": "केवल लाइसेंस प्राप्त डॉक्टरों और मनोवैज्ञानिकों के लिए। बातचीत सहेजी नहीं जाती, लेकिन जवाब लिखने के लिए पाठ AI सेवा को भेजा जाता है। मरीज़ का नाम, जन्मतिथि या पहचान बताने वाली कोई और जानकारी न लिखें।",
+  "phC": "उम्र, लक्षण, कब से, पुराना इतिहास और दवाएँ लिखें। नाम न लिखें।",
+  "footC": "लाइसेंस प्राप्त पेशेवरों के लिए AI द्वारा बनाई गई जानकारी। यह निदान नहीं है और जाँच या चिकित्सकीय निर्णय की जगह नहीं लेती। आपात स्थिति में 911 पर कॉल करें। आत्महत्या के विचार हों तो अमेरिका में किसी भी समय 988 पर कॉल या मैसेज करें।"
  },
  "ru": {
   "badge": "Закрытая страница · только вход администратора · врач ещё не проверял",
@@ -407,7 +526,24 @@
   "warn": "Автоматическая проверка не полностью одобрила этот ответ. Прочитайте его особенно внимательно.",
   "ai": "Практические шаги написал наш ИИ, опираясь на такие источники.",
   "error": "Нет связи. Попробуйте ещё раз.",
-  "langLabel": "Язык"
+  "langLabel": "Язык",
+  "trBtn": "Перевести",
+  "trBack": "Показать оригинал",
+  "trWait": "Перевожу…",
+  "trNote": "Перевод ИИ. Проверен текст оригинала.",
+  "trPick": "Сначала выберите язык вверху страницы.",
+  "pg1": "1. Parents With Love: воспитание",
+  "pg2": "2. Minds With Love: взрослые",
+  "pg3": "3. Дети: особые потребности и психическое здоровье",
+  "t_adults": "Психическое здоровье взрослых, для врачей",
+  "t_children": "Психическое здоровье детей, для врачей",
+  "h1C": "Инструмент для врачей: психическое здоровье",
+  "leadA": "Взрослые: чему могут соответствовать признаки",
+  "leadK": "Дети и подростки: чему могут соответствовать признаки",
+  "subC": "Опишите признаки. Инструмент ищет в наших проверенных источниках и показывает, чему они могут соответствовать, что говорит за и против каждого варианта, что исключить в первую очередь и каков следующий шаг. Он не ставит диагноз: это дело врача.",
+  "onlyC": "Только для лицензированных врачей и психологов. Разговоры не сохраняются, но текст отправляется в сервис ИИ, чтобы написать ответ. Не пишите имя, дату рождения и другие данные, по которым можно узнать пациента.",
+  "phC": "Возраст, признаки, когда началось, анамнез и лекарства. Без имён.",
+  "footC": "Информация создана ИИ для лицензированных специалистов. Это не диагноз, и она не заменяет осмотр и клиническое решение. В экстренном случае звоните 911. При мыслях о самоубийстве в США в любое время звоните или пишите на 988."
  },
  "tr": {
   "badge": "Özel · yalnızca yönetici girişi · henüz bir doktor incelemedi",
@@ -457,7 +593,24 @@
   "warn": "Otomatik denetim bu cevabı tam olarak onaylamadı. Lütfen daha dikkatli okuyun.",
   "ai": "Pratik adımları, bunlar gibi kaynakların rehberliğinde yapay zekâmız yazdı.",
   "error": "Bağlanılamadı. Lütfen yeniden deneyin.",
-  "langLabel": "Dil"
+  "langLabel": "Dil",
+  "trBtn": "Çevir",
+  "trBack": "Aslını göster",
+  "trWait": "Çevriliyor…",
+  "trNote": "Yapay zekâ çevirisi. Kontrol edilen metin asıl metindir.",
+  "trPick": "Önce sayfanın üstünden bir dil seçin.",
+  "pg1": "1. Parents With Love: çocuk yetiştirme",
+  "pg2": "2. Minds With Love: yetişkinler",
+  "pg3": "3. Çocuklar: özel gereksinimler ve ruh sağlığı",
+  "t_adults": "Yetişkin ruh sağlığı, doktorlar için",
+  "t_children": "Çocuk ruh sağlığı, doktorlar için",
+  "h1C": "Doktorlar için ruh sağlığı aracı",
+  "leadA": "Yetişkinler: belirtiler neye uyabilir",
+  "leadK": "Çocuklar ve ergenler: belirtiler neye uyabilir",
+  "subC": "Belirtileri yazın. Araç, kontrol edilmiş kaynaklarımızda arar ve bunların neye uyabileceğini, her olasılığın lehinde ve aleyhinde ne olduğunu, önce neyin dışlanması gerektiğini ve sonraki adımı gösterir. Tanı koymaz; tanı doktora aittir.",
+  "onlyC": "Yalnızca lisanslı doktorlar ve psikologlar içindir. Konuşmalar kaydedilmez, ancak cevabı yazmak için metin yapay zekâ hizmetine gönderilir. Hastanın adını, doğum tarihini veya kimliğini belli eden başka bir bilgiyi yazmayın.",
+  "phC": "Yaş, belirtiler, ne zamandan beri, öykü ve ilaçlar. İsim yazmayın.",
+  "footC": "Lisanslı uzmanlar için yapay zekâ tarafından üretilmiş bilgidir. Tanı değildir; muayenenin ve klinik kararın yerini tutmaz. Acil durumda 911'i arayın. İntihar düşüncesi varsa ABD'de günün her saati 988'i arayın veya mesaj atın."
  }
 };
   var rtl = function (l) { return l === "fa" || l === "ar"; };
@@ -465,7 +618,29 @@
   window.LAB_LANG = {
     code: function () { return current; },
     prefix: function () { return current === "en" ? "" : "(Please reply in " + NAMES[current] + ".) "; },
-    t: function (key, english) { return (T[current] || {})[key] || english; }
+    t: function (key, english) { return (T[current] || {})[key] || english; },
+    // The Translate button under an answer. `text` is the original in language
+    // `from`; paint(text) shows a text in the answer's place.
+    translate: function (text, from, paint) {
+      var L = window.LAB_LANG, box = document.createElement("div"), b = document.createElement("button"), note = document.createElement("span"), shown = false, done = {};
+      box.className = "lab-tr"; b.type = "button"; b.className = "mind-ghost"; note.className = "mind-point"; note.setAttribute("role", "status");
+      function label() { b.textContent = shown ? L.t("trBack", "Show the original") : L.t("trBtn", "Translate"); }
+      function put(t) { shown = true; paint(t); note.textContent = L.t("trNote", "AI translation. The checked text is the original."); label(); }
+      b.addEventListener("click", function () {
+        var to = current;
+        if (shown) { shown = false; paint(text); note.textContent = ""; label(); return; }
+        if (to === from) { note.textContent = L.t("trPick", "First choose a language at the top of the page."); return; }
+        if (done[to]) { put(done[to]); return; }
+        b.disabled = true; note.textContent = L.t("trWait", "Translating\u2026");
+        fetch("/api/lab/translate", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ text: text, lang: to }) })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (x) { if (x.ok) { done[to] = x.j.text; put(x.j.text); } else note.textContent = x.j.error || L.t("error", "Couldn't reach the server. Please try again."); })
+          .catch(function () { note.textContent = L.t("error", "Couldn't reach the server. Please try again."); })
+          .then(function () { b.disabled = false; });
+      });
+      label(); relabel.push(function () { label(); if (!shown && !b.disabled) note.textContent = ""; });
+      box.appendChild(b); box.appendChild(note); return box;
+    }
   };
 
   function apply(lang) {
@@ -482,6 +657,7 @@
     document.querySelectorAll("[data-tr-only]").forEach(function (n) { n.hidden = !d; });
     document.querySelector("main").dir = rtl(current) ? "rtl" : "ltr";
     document.getElementById("lab-lang").value = current;
+    relabel.forEach(function (f) { f(); });
     try { localStorage.setItem(KEY, current); } catch (e) { /* storage blocked */ }
   }
   document.querySelectorAll("[data-t]").forEach(function (n) { originals.push({ el: n, key: n.getAttribute("data-t"), text: n.textContent }); });

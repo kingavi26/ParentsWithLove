@@ -1,0 +1,253 @@
+{
+ "items": [
+  {
+   "id": "K001",
+   "topic": "Depression",
+   "mode": "doctor",
+   "q": "How does depression look different in a child or teenager?",
+   "a": "The lasting mood may be irritable instead of sad, for at least two weeks [1]. A teenager may not name low mood at all: insomnia, weight loss or family conflict may be what brings them in [2]. In a growing child, failure to gain weight counts as a weight change [3]. Evidence: guideline-level, with expert consensus behind much of it.",
+   "refs": [
+    "aacapdep",
+    "gladafp",
+    "cmajdep"
+   ]
+  },
+  {
+   "id": "K002",
+   "topic": "Depression",
+   "mode": "doctor",
+   "q": "Who should be screened for depression, and with what?",
+   "a": "The GLAD-PC guideline, endorsed by the American Academy of Pediatrics, advises screening youth 12 and over at health visits, looking for those at high risk, and assessing with reliable scales plus interviews of the young person and the caregivers [1]. Questionnaires help but don't replace the interview [2]. See the teenager alone for part of the visit, and ask about suicidal thoughts directly (general clinical practice). Evidence: guideline-level.",
+   "refs": [
+    "gladpc",
+    "gladafp"
+   ]
+  },
+  {
+   "id": "K003",
+   "topic": "Bipolar disorder and irritability",
+   "mode": "doctor",
+   "q": "Is this irritable child bipolar?",
+   "a": "Only distinct episodes make that likely. Look for a clear change in mood together with changes in thinking and behavior; without episodes, bipolar disorder should not be diagnosed [1]. Chronic irritability predicts later anxiety and depression, and occurs in anxiety, depression, ADHD, oppositional defiant disorder and conduct disorder [2]. DMDD describes chronic, severe irritability with a low risk of later bipolar disorder [3]. Evidence: moderate, after years of real disagreement.",
+   "refs": [
+    "bpchild",
+    "irrit",
+    "dmdd5"
+   ]
+  },
+  {
+   "id": "K004",
+   "topic": "Bipolar disorder and irritability",
+   "mode": "doctor",
+   "q": "How do I separate ADHD from mania?",
+   "a": "Compare with the child's own baseline. Distractibility and agitation count toward mania only when they are clearly above the usual level at the same time as a distinct mood change [1]. ADHD is steady from early childhood; mania comes in episodes, often with less need for sleep (general clinical knowledge). Children with ADHD and severe irritability were often labeled bipolar in the past because the signs overlap [2]. Evidence: moderate.",
+   "refs": [
+    "bpchild",
+    "dmdd"
+   ]
+  },
+  {
+   "id": "K005",
+   "topic": "Psychosis",
+   "mode": "doctor",
+   "q": "A 9-year-old hears a voice. Is it psychosis?",
+   "a": "Usually not. Tell true hallucinations from dreams and imaginary friends; psychotic symptoms were found in 6% of 11-year-olds, and isolated voices without loss of function should not be confused with a psychotic disorder [1]. Reporting hallucinations is not enough: weigh the history and visible changes in mental state and behavior [2]. Ask about trauma, sleep, fever, medicines and what the voice says. A command to hurt themselves or others, or a fast decline, is urgent (general clinical practice). Evidence: strong that isolated voices are common.",
+   "refs": [
+    "cg155",
+    "eosjcpp"
+   ]
+  },
+  {
+   "id": "K006",
+   "topic": "Psychosis",
+   "mode": "doctor",
+   "q": "What medical work-up fits a first psychosis in a young person?",
+   "a": "A thorough history and examination first, then laboratory tests, EEG and imaging chosen from them. In a hospital study of 68 young people most tests found no medical cause, but autoimmune encephalitis and multiple sclerosis were found in selected cases [1]. Autoimmune encephalitis is rare but possible [2]. Fever, seizures, abnormal movements, confusion or a rapid decline should raise suspicion (general clinical knowledge). Evidence: weak to moderate.",
+   "refs": [
+    "psyped",
+    "eosjcpp"
+   ]
+  },
+  {
+   "id": "K007",
+   "topic": "Trauma",
+   "mode": "doctor",
+   "q": "Could it be trauma and not ADHD?",
+   "a": "It can be either, or both. Impulsive behavior and poor concentration in a child can be labeled ADHD when they come from PTSD [1]. Children with early interpersonal trauma are often classified with ADHD, conduct disorder or bipolar disorder [2]. Ask child and caregiver routinely about traumatic events, even when that isn't the reason for the visit [3]. Timing helps: ADHD signs are there from early childhood, while trauma signs follow the event and its reminders (general clinical knowledge). Evidence: moderate.",
+   "refs": [
+    "traumamis",
+    "devtrauma",
+    "traumadd"
+   ]
+  },
+  {
+   "id": "K008",
+   "topic": "Trauma",
+   "mode": "doctor",
+   "q": "How do I assess PTSD in a young child?",
+   "a": "Use words that fit the age and more than one informant: the caregiver's report clearly improves accuracy in younger children, and from about 7 or 8 many can describe their own symptoms [1]. The 10-item Child Trauma Screening Questionnaire is quick and efficient [2]. PTSD affects about 4% of US children and teens and is often missed [3]. If you suspect ongoing abuse, safety and mandated reporting come first. Evidence: moderate.",
+   "refs": [
+    "traumadd",
+    "ptsdjcpp",
+    "pir"
+   ]
+  },
+  {
+   "id": "K009",
+   "topic": "OCD, tics and sudden onset",
+   "mode": "doctor",
+   "q": "OCD started overnight. Is it PANS?",
+   "a": "A dramatic, sudden start of OCD or severe food restriction that peaks quickly is what marks PANS, but begin with a broad differential that includes ordinary acute OCD, other anxiety disorders and tics [1]. The recommended blood tests did not separate 51 children with PANS from 58 with ordinary OCD or tics [2]. It remains a diagnosis of exclusion, and strep can coincide by chance [3]. Look for encephalitis if there is fever, seizure, confusion or abnormal movement (general clinical knowledge). Evidence: weak to moderate, and disputed.",
+   "refs": [
+    "pans",
+    "panslab",
+    "pansrev"
+   ]
+  },
+  {
+   "id": "K010",
+   "topic": "OCD, tics and sudden onset",
+   "mode": "doctor",
+   "q": "Is it a tic or a compulsion?",
+   "a": "Ask what comes before it. A tic usually follows a physical urge; a compulsion follows a fear or a rule (general clinical knowledge). They overlap: obsessive-compulsive behaviors occur in about half of children with Tourette syndrome, though full OCD may be less common [1]. The difference matters, because treatment aimed at only one may not work [1]. Evidence: moderate.",
+   "refs": [
+    "tourette"
+   ]
+  },
+  {
+   "id": "K011",
+   "topic": "Anxiety",
+   "mode": "doctor",
+   "q": "What should I rule out before I call it an anxiety disorder?",
+   "a": "Start with the American Family Physician review of differential diagnosis and screening tools in children [1], and AACAP's guideline for the assessment itself [2]. Think of thyroid disease, asthma, arrhythmia, caffeine and medicines, and of bullying, trauma, a learning problem or autism behind the fear (general clinical knowledge). New chest pain, fainting or trouble breathing needs a medical check first. Evidence: guideline-level for the assessment.",
+   "refs": [
+    "aafpdx",
+    "aacapcpg"
+   ]
+  },
+  {
+   "id": "K012",
+   "topic": "Anxiety",
+   "mode": "doctor",
+   "q": "A child talks at home but never at school. What could it be?",
+   "a": "Selective mutism is the first thought, and it is treatable: a meta-analysis supports non-drug, mainly behavioral treatment [1]. Before settling on it, check hearing, language, a new second language, autism and trauma (general clinical knowledge). A child who has stopped speaking everywhere, or who lost speech, is a different and more urgent problem: consider catatonia [2] and neurological causes. Evidence: moderate, from small trials.",
+   "refs": [
+    "smmeta",
+    "bapcat"
+   ]
+  },
+  {
+   "id": "K013",
+   "topic": "Eating disorders",
+   "mode": "doctor",
+   "q": "Can a teenager of normal weight have a dangerous eating disorder?",
+   "a": "Yes. Atypical anorexia and ARFID can be as medically serious as anorexia nervosa, and boys are underdiagnosed [1]. About 10% of hospitalized young people with a restrictive disorder had a prolonged QTc interval [2]. Compare with the child's own growth curve, and check pulse, standing blood pressure, electrolytes and an ECG (general clinical practice). Evidence: guideline-level.",
+   "refs": [
+    "sahm",
+    "aapeat"
+   ]
+  },
+  {
+   "id": "K014",
+   "topic": "Eating disorders",
+   "mode": "doctor",
+   "q": "When does a young person with an eating disorder need the hospital?",
+   "a": "Listed reasons include dehydration, electrolyte or ECG changes, severe slow heart rate, low blood pressure or temperature, drops on standing, poor growth and failed outpatient care [1]. Atypical anorexia counts just as much [2]. Suicide accounts for nearly half of deaths in eating disorders, so ask about it every time [1]. Evidence: guideline and expert level.",
+   "refs": [
+    "edcards",
+    "sahm"
+   ]
+  },
+  {
+   "id": "K015",
+   "topic": "Behavior problems",
+   "mode": "doctor",
+   "q": "What hides behind oppositional behavior?",
+   "a": "Often something treatable. Oppositional defiant disorder commonly comes with ADHD, conduct disorder and mood disorders, including anxiety and depression [1]. Irritability itself belongs to several conditions [2]. Ask about trauma and safety at home, sleep, hearing, language and learning (general clinical knowledge). Problems in more than one setting suggest a more severe disorder [1]. Evidence: moderate.",
+   "refs": [
+    "oddafp",
+    "irrit"
+   ]
+  },
+  {
+   "id": "K016",
+   "topic": "Behavior problems",
+   "mode": "doctor",
+   "q": "What should an assessment of conduct disorder include?",
+   "a": "The developmental history, reports from caregivers and school, a check for ADHD, trauma, mood and substance use, and the risk of harm [1]. In one meta-analysis the odds of ADHD were about 10.7 times higher, of depression 6.6 times and of anxiety 3.1 times [2]. Limited prosocial emotions mark a subgroup with more persistent problems and a poorer response to standard treatment [1]. It is a description of behavior, not a verdict on a child. Evidence: moderate.",
+   "refs": [
+    "cdstat",
+    "cdcomorb"
+   ]
+  },
+  {
+   "id": "K017",
+   "topic": "ADHD",
+   "mode": "doctor",
+   "q": "What does the ADHD guideline ask for before a diagnosis?",
+   "a": "The American Academy of Pediatrics guideline sets out the evaluation, including looking for conditions that occur with ADHD or look like it [1]. Other psychiatric conditions are common in children with ADHD [2]. Being among the youngest in the class is linked with a higher chance of the diagnosis, so compare with age, not only with classmates [3]. Use reports from home and school. Evidence: strong for the guideline, moderate for the age effect.",
+   "refs": [
+    "aap2019",
+    "comorb",
+    "relage"
+   ]
+  },
+  {
+   "id": "K018",
+   "topic": "Autism",
+   "mode": "doctor",
+   "q": "Which conditions are often missed in autistic children, or mistaken for autism?",
+   "a": "Other mental health conditions are common in autism, as a large meta-analysis shows [1], and the American Academy of Pediatrics report covers their assessment [2]. In girls, autism itself may be recognized late, sometimes under another label [3]. When an autistic child changes suddenly, look for pain, illness, trauma, depression and catatonia before calling it \"just autism\" (general clinical knowledge). Evidence: strong for how common they are, weaker for the girls' question.",
+   "refs": [
+    "lai2019",
+    "aap2020",
+    "bpdmis"
+   ]
+  },
+  {
+   "id": "K019",
+   "topic": "Catatonia",
+   "mode": "doctor",
+   "q": "A teenager has slowed down, freezes and barely speaks. What do I consider?",
+   "a": "Catatonia, as an urgent question. It occurs with depression, mania, schizophrenia, autism, autoimmune encephalitis, lupus, thyroid disease, epilepsy, and starting or stopping some medicines [1]. A lorazepam challenge with ratings before and after can help when it is unclear [1]. Fever, rigidity, not eating or drinking, or a seizure means the hospital now (general clinical practice). Autoimmune encephalitis is a rare but possible cause of psychosis at this age as well [2]. Evidence: guideline-level, few trials.",
+   "refs": [
+    "bapcat",
+    "eosjcpp"
+   ]
+  },
+  {
+   "id": "K020",
+   "topic": "Suicide risk",
+   "mode": "doctor",
+   "q": "How do I screen a young person for suicide risk?",
+   "a": "The ASQ is four questions in about 20 seconds; in an NIMH study a yes to one or more identified 97% of those at risk aged 10 to 21 [1]. Ideally ask without the parents in the room, then do a brief safety assessment of about 10 minutes if it is positive, and a full evaluation if that shows it is needed [2]. Scales don't predict who will attempt suicide [3]. Evidence: strong for finding risk, not for prediction.",
+   "refs": [
+    "asq",
+    "nimhpath",
+    "suistat"
+   ]
+  },
+  {
+   "id": "K021",
+   "topic": "Suicide risk",
+   "mode": "doctor",
+   "q": "What do families need after a positive screen that is not an emergency?",
+   "a": "A safety plan and a clear talk about making lethal means hard to reach still belong in the visit [1]. Prevention in young people includes limiting access to means and training the adults around them [2]. Give the family 988, name the signs that mean the emergency department, and set a near follow-up (general clinical practice). Evidence: guideline and expert level.",
+   "refs": [
+    "nimhpath",
+    "suiyouth"
+   ]
+  },
+  {
+   "id": "K022",
+   "topic": "Depression",
+   "mode": "doctor",
+   "q": "What has to be said when an antidepressant is considered for a young person?",
+   "a": "The FDA boxed warning: more suicidal thoughts and behavior in young people taking antidepressants, with close monitoring [1]. Before that, look for past mania, because the picture may be bipolar: distinct episodes with a clear change in mood, thinking and behavior [2]. The decision, the medicine and the dose belong to the treating clinician and the label. Evidence: strong for the warning.",
+   "refs": [
+    "boxed",
+    "bpchild"
+   ]
+  }
+ ]
+}

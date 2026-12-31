@@ -1,0 +1,774 @@
+{
+ "_about": "Checked sources of the private children's mental health tool for doctors (31 Dec 2026). Most were read as abstracts or excerpts, not full papers; some come from the anxiety, ADHD and autism lists.",
+ "entries": [
+  {
+   "id": "gladpc",
+   "topic": "Depression",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics (GLAD-PC, 2018; reaffirmed 2025)",
+   "title": "Guidelines for Adolescent Depression in Primary Care: Part I. Identification, Assessment, and Initial Management",
+   "url": "https://publications.aap.org/pediatrics/article/141/3/e20174081/37626/Guidelines-for-Adolescent-Depression-in-Primary",
+   "match": "depress|sad|teen|irritab|withdraw|screen|mood|افسرد|نوجوان|غمگین",
+   "points": [
+    "For ages 10 to 21: screen youth 12 and over at health visits, look for those at high risk, and assess with reliable depression scales plus interviews of the young person and the caregivers.",
+    "Look for any depressive disorder, not only major depression."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aacapdep",
+   "topic": "Depression",
+   "level": "Clinical guideline",
+   "org": "American Academy of Child and Adolescent Psychiatry (practice parameter, 2007)",
+   "title": "Assessment and Treatment of Children and Adolescents With Depressive Disorders",
+   "url": "https://www.aacap.org/App_Themes/AACAP/docs/practice_parameters/depressive_disorders_practice_parameter.pdf",
+   "match": "depress|irritab|child|mood|sad|افسرد|غمگین",
+   "points": [
+    "In a child the lasting change of mood, for at least two weeks, may be irritability and not sadness.",
+    "Every psychiatric assessment of a child should include screening questions about depression."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cmajdep",
+   "topic": "Depression",
+   "level": "Research study",
+   "org": "Canadian Medical Association Journal, 2023 (PMC10228578)",
+   "title": "Diagnosis and management of depression in adolescents",
+   "url": "https://ncbi.nlm.nih.gov/pmc/articles/PMC10228578",
+   "match": "depress|teen|irritab|sleep|weight|افسرد|نوجوان",
+   "points": [
+    "Two weeks or more of depressed or irritable mood, or loss of interest, together with changes in sleep, weight or appetite, energy, movement, guilt, concentration or thoughts of death suggest major depression in a young person.",
+    "In a growing child, failure to gain weight counts as a weight change."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "gladafp",
+   "topic": "Depression",
+   "level": "Expert guidance",
+   "org": "American Family Physician (summary of GLAD-PC)",
+   "title": "GLAD-PC Steering Group Releases Guidelines for the Management of Adolescent Depression",
+   "url": "https://aafp.org/afp/2008/0901/p652.html",
+   "match": "depress|teen|insomnia|family conflict|questionnaire|افسرد|نوجوان",
+   "points": [
+    "A depressed teenager may not name low mood; insomnia, weight loss or family conflict may be what brings them in.",
+    "Questionnaires can help but should not replace a direct interview."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "boxed",
+   "topic": "Depression",
+   "level": "Research study",
+   "org": "Review of pediatric psychopharmacology for depression and anxiety (PMC10153505)",
+   "title": "Pediatric Psychopharmacology for Depressive and Anxiety Disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10153505",
+   "match": "suicid|boxed|black box|warning|safe|ssri|side effect|risk|خطر|دارو|خودکشی",
+   "points": [
+    "In the FDA's 2004 analysis of 24 trials with about 4,400 young people, suicidal thoughts or behavior were reported in about 4% on antidepressants and about 2% on placebo; this led to the boxed warning."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bpchild",
+   "topic": "Bipolar disorder and irritability",
+   "level": "Research study",
+   "org": "Practitioner review (PMC2786990)",
+   "title": "The assessment of bipolar disorder in children and adolescents",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2786990/",
+   "match": "bipolar|mania|manic|episode|irritab|rage|mood|دوقطبی|عصبانی",
+   "points": [
+    "For mania in youth, look for distinct episodes with a clear change in mood together with changes in thinking and behavior; without such episodes bipolar disorder should not be diagnosed.",
+    "In a child with ADHD, distractibility or agitation counts toward mania only if it is clearly above the usual level at the same time as the mood change."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "irrit",
+   "topic": "Bipolar disorder and irritability",
+   "level": "Research study",
+   "org": "World Psychiatry, 2017 (Leibenluft)",
+   "title": "Irritability in children: what we know and what we need to learn",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5269491/",
+   "match": "irritab|anger|rage|outburst|tantrum|dmdd|bipolar|عصبانی|خشم",
+   "points": [
+    "Irritability is part of many conditions in youth: anxiety, depression, oppositional defiant disorder, ADHD, bipolar disorder and conduct disorder.",
+    "Bipolar disorder should be kept for young people with distinct manic episodes, not for chronic irritability; irritability predicts later anxiety and depression."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "dmdd",
+   "topic": "Bipolar disorder and irritability",
+   "level": "Research study",
+   "org": "Focus (American Psychiatric Association), 2016 (PMC6524443)",
+   "title": "Disruptive Mood Dysregulation Disorder Among Children and Adolescents",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524443/",
+   "match": "dmdd|irritab|outburst|tantrum|bipolar|adhd|rage|عصبانی|خشم",
+   "points": [
+    "Children with ADHD and severe irritability were often labeled bipolar in the past, because hyperactivity, impulsivity and distractibility are also signs of mania."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "dmdd5",
+   "topic": "Bipolar disorder and irritability",
+   "level": "Research study",
+   "org": "Review of the new diagnosis, 2014 (PMC4254488)",
+   "title": "DSM-5: Disruptive Mood Dysregulation Disorder",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4254488/",
+   "match": "dmdd|irritab|outburst|bipolar|chronic|عصبانی|خشم",
+   "points": [
+    "The diagnosis appears to separate out young people with chronic irritability who have a low risk of later bipolar disorder."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "eosjcpp",
+   "topic": "Psychosis",
+   "level": "Research study",
+   "org": "Journal of Child Psychology and Psychiatry, 2023 (practitioner review)",
+   "title": "Psychosis in Children and Adolescents",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501332/",
+   "match": "psychos|voice|hallucinat|delusion|schizo|imaginary|paranoi|توهم|صدا|هذیان",
+   "points": [
+    "Reporting hallucinations is not enough to diagnose psychosis: weigh the presentation, the history and visible changes in mental state and behavior.",
+    "Separate psychotic-like experiences, psychotic symptoms and true psychotic disorders; autoimmune encephalitis is a rare but possible cause."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cg155",
+   "topic": "Psychosis",
+   "level": "Clinical guideline",
+   "org": "National Institute for Health and Care Excellence (NICE CG155 full guideline, UK)",
+   "title": "Psychosis and schizophrenia in children and young people",
+   "url": "https://www.nice.org.uk/guidance/cg155/evidence/full-guideline-pdf-6785647416",
+   "match": "psychos|voice|hallucinat|imaginary friend|schizo|توهم|صدا|دوست خیالی",
+   "points": [
+    "Tell true hallucinations from dreams or imaginary friends. Isolated voices without loss of function are common (psychotic symptoms were found in 6% of 11-year-olds) and should not be confused with a psychotic disorder.",
+    "Schizophrenia is very rare before puberty; worsening function along with persistent symptoms is essential for the diagnosis."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "psyped",
+   "topic": "Psychosis",
+   "level": "Research study",
+   "org": "Hospital study of 68 children and teenagers, 2026 (PMC13121259)",
+   "title": "Medical evaluation of first presentation of psychotic symptoms in children and adolescents",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13121259/",
+   "match": "psychos|hallucinat|workup|work-up|mri|eeg|lab|encephalit|توهم|آزمایش",
+   "points": [
+    "Most tests found no medical cause, but selected cases such as autoimmune encephalitis and multiple sclerosis show why testing matters when there is a specific suspicion.",
+    "Evaluation includes a thorough history and examination, with laboratory tests, EEG and imaging decided from them."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cosrev",
+   "topic": "Psychosis",
+   "level": "Research study",
+   "org": "Review (PMC3771646)",
+   "title": "Childhood Onset Schizophrenia and Early Onset Schizophrenia spectrum disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3771646/",
+   "match": "schizo|hallucinat|psychos|توهم",
+   "points": [
+    "Hallucinations are not uncommon in healthy children and in children with other psychiatric conditions, so the diagnosis should not rest on them alone; childhood-onset schizophrenia is extraordinarily rare."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "traumadd",
+   "topic": "Trauma",
+   "level": "Research study",
+   "org": "Focus (American Psychiatric Association), 2016 (PMC6524445)",
+   "title": "Trauma- and Stressor-Related Disorders Among Children and Adolescents",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524445/",
+   "match": "trauma|ptsd|abuse|nightmare|violence|accident|تروما|کابوس|خشونت",
+   "points": [
+    "Ask children and caregivers routinely about common traumatic events, even when trauma is not the reason for the visit.",
+    "Use words that fit the age and ask more than one informant: adding the caregiver's report clearly improves accuracy in younger children. From about 7 or 8, many children can report their own symptoms."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "traumamis",
+   "topic": "Trauma",
+   "level": "Expert guidance",
+   "org": "SAMHSA, Treatment Improvement Protocol 57 (NCBI Bookshelf)",
+   "title": "Trauma-Informed Care in Behavioral Health Services: Screening and Assessment",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK207188/",
+   "match": "trauma|ptsd|adhd|impulsiv|concentrat|misdiagnos|تروما|تمرکز",
+   "points": [
+    "In children, impulsive behavior and poor concentration can be labeled ADHD when they come from PTSD."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "devtrauma",
+   "topic": "Trauma",
+   "level": "Research study",
+   "org": "Frontiers in Psychiatry, 2022 (PMC9352895)",
+   "title": "Developmental trauma: Conceptual framework, associated risks and comorbidities, and evaluation and treatment",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9352895/",
+   "match": "trauma|neglect|abuse|aggress|adhd|foster|تروما|غفلت",
+   "points": [
+    "Children with early interpersonal trauma who look distractible, impulsive or aggressive are likely to be classified with ADHD, conduct disorder or bipolar disorder, and often get incomplete diagnoses later.",
+    "Developmental trauma disorder is a proposed concept, not a listed DSM diagnosis."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ptsdjcpp",
+   "topic": "Trauma",
+   "level": "Research study",
+   "org": "Journal of Child Psychology and Psychiatry, 2018 (practitioner review)",
+   "title": "Posttraumatic stress disorder and its treatment in children and adolescents",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6711754/",
+   "match": "ptsd|trauma|screen|questionnaire|تروما|کابوس",
+   "points": [
+    "The 10-item Child Trauma Screening Questionnaire is quick and efficient in identifying PTSD cases."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "pir",
+   "topic": "Trauma",
+   "level": "Expert guidance",
+   "org": "Pediatrics in Review, 2018 (American Academy of Pediatrics)",
+   "title": "Recognizing and Referring Children with Posttraumatic Stress Disorder: Guidelines for Pediatric Providers",
+   "url": "https://publications.aap.org/pediatricsinreview/article-abstract/39/2/68/35121/Recognizing-and-Referring-Children-with?redirectedFrom=fulltext",
+   "match": "ptsd|trauma|refer|تروما",
+   "points": [
+    "PTSD affects about 4% of US children and teens; young people are often misdiagnosed and miss trauma-focused treatment."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "pans",
+   "topic": "OCD, tics and sudden onset",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics (clinical report, 2025)",
+   "title": "Pediatric Acute-Onset Neuropsychiatric Syndrome (PANS)",
+   "url": "https://publications.aap.org/pediatrics/article/155/3/e2024070334/200384/Pediatric-Acute-Onset-Neuropsychiatric-Syndrome",
+   "match": "pans|pandas|sudden|overnight|abrupt|strep|ocd|tic|وسواس|تیک|ناگهان",
+   "points": [
+    "What marks PANS is a dramatic, sudden start of OCD or severe food restriction that peaks quickly, with other neuropsychiatric signs.",
+    "Start with a broad differential, including ordinary acute OCD, other anxiety disorders and tic disorders."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "panslab",
+   "topic": "OCD, tics and sudden onset",
+   "level": "Research study",
+   "org": "AAP Grand Rounds, 2026 (109 children)",
+   "title": "Tests Do Not Differentiate Acute-Onset Neuropsychiatric Syndrome",
+   "url": "https://publications.aap.org/aapgrandrounds/article-abstract/56/2/23/208367/Tests-Do-Not-Differentiate-Acute-Onset?redirectedFrom=fulltext",
+   "match": "pans|pandas|lab|strep|antibod|blood|آزمایش|ناگهان",
+   "points": [
+    "The recommended laboratory tests did not tell 51 children with PANS from 58 with ordinary OCD or tic disorders."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "pansrev",
+   "topic": "OCD, tics and sudden onset",
+   "level": "Research study",
+   "org": "Narrative review, 2026 (PMC13208071)",
+   "title": "PANDAS Syndrome: A Narrative Review of the Diagnostic Conundrum in Children with Acute Neuropsychiatric Symptoms",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13208071/",
+   "match": "pandas|pans|strep|antibod|tic|ocd|تیک|وسواس",
+   "points": [
+    "PANDAS and PANS remain diagnoses of exclusion: blinded follow-up studies found no consistent link in the population between strep infection and flares of tics or OCD.",
+    "Strep and these disorders are both common at the same ages, so they can coincide by chance."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "tourette",
+   "topic": "OCD, tics and sudden onset",
+   "level": "Research study",
+   "org": "Pediatrics in Review, 2024 (American Academy of Pediatrics)",
+   "title": "Tourette Syndrome and Tic Disorders",
+   "url": "https://publications.aap.org/pediatricsinreview/article/45/2/85/196473/Tourette-Syndrome-and-Tic-Disorders",
+   "match": "tic|tourette|blink|throat|ocd|compuls|تیک|وسواس",
+   "points": [
+    "Obsessive-compulsive behaviors occur in about half of children with Tourette syndrome, though full OCD may be less common.",
+    "Tics and compulsions can be hard to tell apart, and it matters because treatment aimed at only one may not work."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ocdjama",
+   "topic": "OCD, tics and sudden onset",
+   "level": "Research study",
+   "org": "JAMA review, 2017 (Hirschtritt et al.; evidence in adults)",
+   "title": "Obsessive-Compulsive Disorder: Advances in Diagnosis and Treatment",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28384832/",
+   "match": "ocd|obsess|compuls|wash|check|وسواس",
+   "points": [
+    "OCD is often missed in primary care and undertreated; lifetime prevalence is 1% to 3%."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aapeat",
+   "topic": "Eating disorders",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics (clinical report, 2021)",
+   "title": "Identification and Management of Eating Disorders in Children and Adolescents",
+   "url": "https://publications.aap.org/pediatrics/article/147/1/e2020040279/33504/Identification-and-Management-of-Eating-Disorders",
+   "match": "eating|anorex|bulimi|arfid|weight|food|vomit|purg|لاغر|غذا|استفراغ",
+   "points": [
+    "The report sets out the history, examination, differential diagnosis and medical complications to look for in a young person with a suspected eating disorder.",
+    "About 10% of hospitalized adolescents and young adults with a restrictive disorder had a prolonged QTc interval on ECG."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "sahm",
+   "topic": "Eating disorders",
+   "level": "Clinical guideline",
+   "org": "Society for Adolescent Health and Medicine, 2022",
+   "title": "Medical Management of Restrictive Eating Disorders in Adolescents and Young Adults",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10864000/",
+   "match": "eating|anorex|arfid|atypical|boy|male|weight|hospital|لاغر|غذا",
+   "points": [
+    "Avoidant/restrictive food intake disorder and atypical anorexia (without low weight) can be as medically serious as anorexia nervosa.",
+    "Boys and men with restrictive eating disorders are underdiagnosed."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "edcards",
+   "topic": "Eating disorders",
+   "level": "Research study",
+   "org": "Narrative review, 2022 (PMC9075577)",
+   "title": "Cardiac complications of malnutrition in adolescent patients",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9075577/",
+   "match": "eating|anorex|heart|bradycard|faint|hospital|ecg|ekg|لاغر|غش",
+   "points": [
+    "Listed reasons for hospital care include dehydration, electrolyte or ECG changes, severe slow heart rate, low blood pressure or temperature, drops on standing, poor growth and failed outpatient care.",
+    "Suicide accounts for nearly half of deaths in eating disorders; most of the rest are cardiac arrest."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "oddafp",
+   "topic": "Behavior problems",
+   "level": "Expert guidance",
+   "org": "American Family Physician, 2016",
+   "title": "Oppositional Defiant Disorder",
+   "url": "https://www.aafp.org/pubs/afp/issues/2016/0401/p586.pdf",
+   "match": "odd|defian|opposition|aggress|conduct|argu|anger|لجباز|پرخاش",
+   "points": [
+    "It often comes with ADHD, conduct disorder and mood disorders, including anxiety and depression, so look for those too.",
+    "Problems in more than one setting suggest a more severe disorder; behavioral therapy for the child and family is the main treatment."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cdstat",
+   "topic": "Behavior problems",
+   "level": "Expert guidance",
+   "org": "StatPearls, NCBI Bookshelf (updated 2026)",
+   "title": "Conduct Disorder",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK470238/",
+   "match": "conduct|aggress|steal|lying|fire|cruel|callous|پرخاش|دزدی|دروغ",
+   "points": [
+    "Assessment draws on the developmental history, reports from caregivers and school, and a check for other conditions (ADHD, trauma, mood, substance use) and for risk of harm.",
+    "Limited prosocial emotions (callous-unemotional traits) mark a subgroup with more persistent and severe problems and a poorer response to standard treatment."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cdcomorb",
+   "topic": "Behavior problems",
+   "level": "Expert guidance",
+   "org": "National Academies (NCBI Bookshelf), 2015",
+   "title": "Clinical Characteristics of Oppositional Defiant Disorder and Conduct Disorder",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK332890/",
+   "match": "conduct|odd|comorbid|adhd|depress|anxi|پرخاش|لجباز",
+   "points": [
+    "In one meta-analysis the odds of ADHD with conduct disorder were about 10.7 times higher, of depression 6.6 times and of an anxiety disorder 3.1 times."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aacapcpg",
+   "topic": "Anxiety",
+   "level": "Clinical guideline",
+   "org": "American Academy of Child and Adolescent Psychiatry (clinical practice guideline, 2020)",
+   "title": "Clinical Practice Guideline for the Assessment and Treatment of Children and Adolescents With Anxiety Disorders",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32439401/",
+   "match": "guideline|treat|therap|cbt|ssri|medic|first|best|long-term|درمان|دارو",
+   "points": [
+    "Cognitive behavioral therapy (CBT) and SSRI medicines both have considerable support as safe and effective short-term treatments for anxiety in children and teens; SNRI medicines have some support as an additional option.",
+    "At any given time nearly 7% of young people worldwide have an anxiety disorder.",
+    "Long-term effects of SSRIs and SNRIs in young people still need more research."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "uspstf",
+   "topic": "Anxiety",
+   "level": "Clinical guideline",
+   "org": "US Preventive Services Task Force, 2022",
+   "title": "Screening for Anxiety in Children and Adolescents",
+   "url": "https://uspstf.ahrq.gov/uspstf/recommendation/screening-anxiety-children-adolescents",
+   "match": "screen|questionnaire|scared|check|common|how many|under 8|young|test|تست|شایع",
+   "points": [
+    "Recommends screening for anxiety from age 8 to 18 (grade B); under 8 the evidence is not enough to say.",
+    "The questionnaires used most are the SCARED and the Social Phobia Inventory; a positive result is not a diagnosis and needs a full assessment.",
+    "In 2018-2019 about 7.8% of US children aged 3 to 17 had an anxiety disorder.",
+    "CBT was linked to better response and remission; medicines did better than placebo on clinicians' ratings, with mixed results for daily functioning.",
+    "Duloxetine is the only medicine the FDA has approved for generalized anxiety in children, from age 7."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aafpdx",
+   "topic": "Anxiety",
+   "level": "Expert guidance",
+   "org": "American Family Physician, 2022: assessment and follow-up (Kowalchuk et al.)",
+   "title": "Anxiety Disorders in Children and Adolescents: differential diagnosis, screening tools and duration",
+   "url": "https://www.aafp.org/pubs/afp/issues/2022/1200/anxiety-disorders-children-adolescents.html#differential",
+   "match": "rule out|differential|medical|thyroid|asthma|caffeine|energy drink|blood|work-?up|scared|questionnaire|how long|stop|taper|duration|کافئین|تیروئید|قطع",
+   "points": [
+    "Conditions to rule out include asthma, heart rhythm problems, low blood sugar or diabetes, overactive thyroid, lead poisoning, migraine, pheochromocytoma and lupus, and also side effects of medicines.",
+    "Caffeine, nicotine, alcohol, opioids, sedatives and stimulants, or withdrawal from them, can look like anxiety.",
+    "SCARED is used from age 8; 25 or more on the 41-item form, or 3 or more on the 5-item form, may indicate an anxiety disorder. The Preschool Anxiety Scale is a parent report for ages 30 months to 6.5 years.",
+    "It cites AACAP advice to continue medicine for 6 to 12 months after symptoms resolve and then taper in a low-stress period; the FDA advises limiting duration because long-term effects are unknown."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "refusal",
+   "topic": "Anxiety",
+   "level": "Expert guidance",
+   "org": "American Academy of Child and Adolescent Psychiatry",
+   "title": "School Refusal (Facts for Families No. 7)",
+   "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/School-Refusal-007.aspx",
+   "match": "school|refus|stomach|sick|attend|class|مدرسه|دل ?درد",
+   "points": [
+    "About 1% to 5% of school-age children refuse school at some point, most often around ages 5 to 7 and 11 to 14; anxiety is the most common reason, and it often starts after a holiday or illness.",
+    "Headaches, stomachaches or a sore throat before school often fade once the child stays home; a medical visit should still rule out physical causes.",
+    "CBT has the strongest support, with a step-by-step return to school; a plan may start with a shorter day and check-ins with a trusted adult at school.",
+    "Family, school and therapist should follow one plan, get help early, avoid repeated days at home, and deal with bullying or learning problems; a 504 Plan or IEP may help.",
+    "In older children or teens a first episode is more often linked to friendship problems, bullying, depression, an unrecognized learning difficulty, autism or ADHD."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "smmeta",
+   "topic": "Anxiety",
+   "level": "Research study",
+   "org": "JCPP Advances, 2023 (Hipolito et al.)",
+   "title": "Nonpharmacological interventions for children and adolescents with selective mutism: systematic review and meta-analysis",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10501694/",
+   "match": "mutism|doesn't speak|won't speak|won't talk|silent|not speaking|speak at school|لال|حرف نمی",
+   "points": [
+    "Selective mutism often starts between ages 2 and 5 and affects about 1 in 140 children under 8.",
+    "Three small trials (74 children) that combined work with home and school and behavioral steps improved speaking by a large amount compared with waiting (g = 1.06, 95% CI 0.57 to 1.56).",
+    "Against other active treatments the difference was not significant, and all six randomized trials together had only 276 children, so conclusions are tentative; they apply mainly to ages 3 to 9."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aacap50",
+   "topic": "Anxiety",
+   "level": "Expert guidance",
+   "org": "American Academy of Child and Adolescent Psychiatry",
+   "title": "Panic Disorder in Children and Adolescents (Facts for Families No. 50)",
+   "url": "https://www.aacap.org/aacap/families_and_youth/Facts_for_Families/FFF-Guide/Panic-Disorder-In-Children-And-Adolescents-50.aspx",
+   "match": "panic|attack|heart|breath|dizzy|faint|پانیک|حمله|قلب|نفس",
+   "points": [
+    "Panic disorder often begins in the teen years and can run in families; an attack brings intense fear with a racing heart, dizziness, shortness of breath, shaking, a sense of unreality, or fear of dying or losing control.",
+    "A pediatrician should check for physical causes first; if none is found, a child psychiatrist should do a full evaluation.",
+    "Avoiding places can follow, and some young people develop depression, suicidal behavior, or use alcohol or drugs to feel calmer.",
+    "It usually responds well to treatment; CBT, medicine and family support are used, and early treatment can prevent complications."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cochrane",
+   "topic": "Anxiety",
+   "level": "Research study",
+   "org": "Cochrane review, 2020 (James et al.)",
+   "title": "Cognitive behavioural therapy for anxiety disorders in children and adolescents",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8092480",
+   "match": "cbt|cognitive|therap|treat|work|group|online|long|lasting|درمان",
+   "points": [
+    "Across 87 trials with 5,964 children and teens, 49.4% no longer had their main anxiety disorder after CBT, against 17.8% on a waiting list or with no treatment; certainty is moderate for this comparison and low for comparisons with other care.",
+    "There is no clear evidence that CBT beats other active treatments, or that one format beats another.",
+    "A small number of studies found the gains continued six months later; no harms were reported, but few studies looked for them.",
+    "Primary-school children commonly worry about injury and natural events; older children and teens more about school performance, social competence and health."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aap2019",
+   "topic": "ADHD",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics (clinical practice guideline, 2019)",
+   "title": "Clinical Practice Guideline for the Diagnosis, Evaluation, and Treatment of ADHD in Children and Adolescents",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7067282/",
+   "match": "diagnos|evaluat|sign|treat|medic|preschool|teacher|تشخیص|درمان|دارو",
+   "points": [
+    "A clinician should evaluate for ADHD any child or teen aged 4 to 18 who has school or behavior problems along with inattention, hyperactivity or impulsivity.",
+    "The diagnosis needs DSM-5 criteria with symptoms and real difficulty in more than one main setting, using reports from parents, teachers and others.",
+    "From age 4 to the sixth birthday, parent training in behavior management and/or behavioral classroom support comes first.",
+    "From age 6 to 12, FDA-approved medicine together with parent training and/or behavioral classroom support is recommended, preferably both kinds of support, plus school support."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "comorb",
+   "topic": "ADHD",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2025",
+   "title": "Psychiatric comorbidity in children and adolescents with ADHD",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40245462/",
+   "match": "anxi|odd|defian|depress|bedwet|also|conduct|اضطراب|لجباز|همراه",
+   "points": [
+    "The most common co-occurring conditions were oppositional defiant disorder (34.7%), anxiety disorders (18.4%), bedwetting (10.8%) and conduct disorder (10.7%)."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "girls",
+   "topic": "ADHD",
+   "level": "Research study",
+   "org": "Literature review, 2025 (PMC12222223)",
+   "title": "Sex differences in children and adolescents with ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12222223/",
+   "match": "girl|daughter|quiet|daydream|inattent|دختر|خیال",
+   "points": [
+    "Girls with ADHD symptoms are significantly more likely than boys to go undiagnosed."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "suicmeta",
+   "topic": "ADHD",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2025 (PMC12177204)",
+   "title": "Longitudinal Suicide Risk in Children and Adolescents With ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12177204/",
+   "match": "suicid|self-harm|depress|risk",
+   "points": [
+    "Young people with ADHD have a raised long-term risk of suicidal behavior, and it differs a lot by sex, age, other conditions and social problems."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "relage",
+   "topic": "ADHD",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2026 (PMC13799979)",
+   "title": "Younger Among Peers, Higher at Risk? The Relative Age Effect on ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13799979/",
+   "match": "youngest|age|grade|immature|kindergarten|diagnos|کوچک|کلاس",
+   "points": [
+    "Across 28 studies, the youngest children in a school grade were more likely to be diagnosed with ADHD and, to a lesser extent, treated, than older classmates."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "emodys",
+   "topic": "ADHD",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2026 (PMC13695614)",
+   "title": "Emotion dysregulation in children and adolescents with externalizing disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13695614",
+   "match": "emotion|anger|outburst|meltdown|cry|mood|احساس|عصبان|گریه",
+   "points": [
+    "Across 75 studies with 11,913 children, trouble regulating emotions went moderately together with ADHD and behavior symptoms (r = 0.35)."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "aap2020",
+   "topic": "Autism",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics (clinical report, 2020)",
+   "title": "Identification, Evaluation, and Management of Children With Autism Spectrum Disorder",
+   "url": "https://publications.aap.org/pediatrics/article/145/1/e20193447/36917",
+   "match": "diagnos|evaluat|screen|sign|first step|what should|manage|تشخیص|علائم|چی کار",
+   "points": [
+    "Autism affects two areas: social communication and interaction, and restricted, repetitive patterns of behavior.",
+    "Clinicians should look for co-occurring conditions such as sleep and feeding disorders, gastrointestinal symptoms, obesity, seizures, ADHD, anxiety and wandering, because they affect function and quality of life.",
+    "Families should be partners in the evaluation and in choosing interventions.",
+    "Children and youth with autism can need behavioral, educational, health, leisure and family support services."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "lai2019",
+   "topic": "Autism",
+   "level": "Research study",
+   "org": "Lancet Psychiatry, 2019 (Lai et al.)",
+   "title": "Prevalence of co-occurring mental health diagnoses in the autism population: meta-analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31447415/",
+   "match": "co-?occur|comorbid|adhd|anxiety|also has|other condition|depress|همراه|بیش ?فعال|اضطراب",
+   "points": [
+    "Pooled estimates in autistic people: ADHD 28%, anxiety disorders 20%, sleep-wake disorders 13%, disruptive behavior disorders 12%."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "catat",
+   "topic": "Autism",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2022 (PMC8792870)",
+   "title": "Catatonia in autism spectrum disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8792870/",
+   "match": "cataton|frozen|slow|stuck|regress|lost skills|mute|کند|قفل",
+   "points": [
+    "About 10.4% of autistic people in the studies had catatonia (95% CI 5.8 to 18.0); most studies weren't in children."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "girlsbias",
+   "topic": "Autism",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2024 (PMC11965184)",
+   "title": "Is There a Bias Towards Males in the Diagnosis of Autism?",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11965184/",
+   "match": "girl|daughter|female|woman|women|late diagnos|missed|دختر|زن",
+   "points": [
+    "Females are more likely to be missed or misdiagnosed; on standard measures males showed more social difficulties, while females showed more cognitive and behavioral ones."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bpdmis",
+   "topic": "Autism",
+   "level": "Research study",
+   "org": "Conceptual analysis, 2024 (PMC11861065)",
+   "title": "Borderline Personality as a Factor in Late, Missed, and Mis-Diagnosis in Autistic Girls and Women",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11861065/",
+   "match": "misdiagnos|borderline|bpd|girl|woman|late",
+   "points": [
+    "Autistic girls and women may be at risk of being misdiagnosed with borderline personality disorder."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bapcat",
+   "topic": "Catatonia",
+   "level": "Clinical guideline",
+   "org": "British Association for Psychopharmacology (summary of the 2023 guideline)",
+   "title": "The diagnosis and treatment of catatonia",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11046566/",
+   "match": "catatoni|mute|freez|postur|rigid|stupor|stopped talking|کاتاتونی|حرف نمی",
+   "points": [
+    "Catatonia occurs with depression, mania, schizophrenia, autism, autoimmune encephalitis (above all NMDA-receptor), lupus, thyroid disease, epilepsy, and starting or stopping some medicines.",
+    "When it is unclear, a lorazepam challenge with a rating of signs before and after can help."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "vasui",
+   "topic": "Suicide risk",
+   "level": "Clinical guideline",
+   "org": "US Departments of Veterans Affairs and Defense (VA/DoD), 2024",
+   "title": "Clinical Practice Guideline for Assessment and Management of Patients at Risk for Suicide",
+   "url": "https://www.healthquality.va.gov/guidelines/MH/srb/VADoD-CPG-Suicide-Risk-Full-CPG-2024_Final_508.pdf",
+   "match": "suicid|self-harm|kill|risk|safety|خودکشی",
+   "points": [
+    "When choosing a screening tool, the guideline suggests a validated one; for the general population it lists the Columbia scale screener (C-SSRS), the Suicide Cognition Scale-Revised and the PHQ-9.",
+    "There is not enough evidence to recommend for or against suicide risk screening programs as a way to reduce suicide or attempts."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "suistat",
+   "topic": "Suicide risk",
+   "level": "Expert guidance",
+   "org": "StatPearls, NCBI Bookshelf (updated 2026)",
+   "title": "Suicide: Assessment and Management",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK617057/",
+   "match": "suicid|self-harm|predict|risk|kill|خودکشی",
+   "points": [
+    "Screening tools such as the C-SSRS, ASQ and PHQ-9 help identify people at risk but do not replace full clinical judgment, collateral information and record review.",
+    "Assessment aims at foreseeable risk, not prediction: predicting suicide for one person is beyond current clinical ability."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "suied",
+   "topic": "Suicide risk",
+   "level": "Research study",
+   "org": "Review of suicide risk in the emergency setting, 2023 (PMC10172543)",
+   "title": "Suicide Risk Assessment, Management, and Mitigation in the Emergency Setting",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10172543/",
+   "match": "suicid|emergency|firearm|gun|access|intoxicat|self-harm|خودکشی",
+   "points": [
+    "Some risk factors can change, such as social isolation or access to firearms, and some cannot, such as age and chronic illness; suicidal thoughts may also follow intoxication or an argument.",
+    "No evidence-based screening or assessment tool takes all of this complexity into account."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "asq",
+   "topic": "Suicide risk",
+   "level": "Expert guidance",
+   "org": "National Institute of Mental Health (NIMH)",
+   "title": "Ask Suicide-Screening Questions (ASQ) Toolkit",
+   "url": "https://www.nimh.nih.gov/research/research-conducted-at-nimh/asq-toolkit-materials",
+   "match": "suicid|screen|asq|self-harm|teen|خودکشی",
+   "points": [
+    "The ASQ is a set of four questions that takes about 20 seconds; in an NIMH study a yes to one or more identified 97% of youth aged 10 to 21 at risk for suicide.",
+    "A multisite study found it is also valid for adult medical patients, and the Joint Commission approves it for all ages."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "suiyouth",
+   "topic": "Suicide risk",
+   "level": "Research study",
+   "org": "Review of youth suicide, 2023 (PMC11741005)",
+   "title": "Suicide in young people: screening, risk assessment, and intervention",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11741005/",
+   "match": "suicid|self-harm|teen|means|خودکشی|نوجوان",
+   "points": [
+    "The Joint Commission supports paired tools, such as the Columbia scale with SAFE-T, or the ASQ with its Brief Suicide Safety Assessment.",
+    "Prevention includes making lethal means harder to reach and training adults who work with young people."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nimhpath",
+   "topic": "Suicide risk",
+   "level": "Expert guidance",
+   "org": "National Institute of Mental Health (NIMH)",
+   "title": "Suicide Risk Screening Clinical Pathway for pediatric emergency departments",
+   "url": "https://www.nimh.nih.gov/sites/default/files/documents/suicide_risk_screening_clinical_pathway_ed_final_with_supplement.pdf",
+   "match": "suicid|emergency|asq|parent|self-harm|خودکشی",
+   "points": [
+    "Screen ideally without the parents in the room. Three steps: the ASQ (about 20 seconds), a brief safety assessment (about 10 minutes) if positive, and a full evaluation if that shows it is needed.",
+    "A non-acute positive screen still gets a safety plan and a talk about making lethal means hard to reach."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "life988",
+   "topic": "Suicide risk",
+   "level": "Expert guidance",
+   "org": "988 Suicide & Crisis Lifeline",
+   "title": "988 Suicide & Crisis Lifeline",
+   "url": "https://988lifeline.org/",
+   "match": "suicid|self-harm|crisis|die|خودکشی",
+   "points": [
+    "The 988 Suicide & Crisis Lifeline can be reached 24/7 by call, text or chat, free and confidential.",
+    "It is for anyone needing emotional support, including mental health struggles, emotional distress, alcohol or drug concerns, or worry about a loved one."
+   ],
+   "checked_on": "2026-12-31"
+  }
+ ]
+}
