@@ -33,3 +33,4 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
 .au-switch a { border: 1px solid #1f8a84; border-radius: 10px; padding: 8px 16px; background: #fff; text-decoration: none; }
 .au-switch a[aria-current] { background: #1f8a84; color: #fff; border-bottom: 1px solid #1f8a84; }
 h2.au-now { font-size: 22px; margin: 18px 0 4px; }
+.au-lead { text-transform: uppercase; font-weight: 800; font-size: 19px; line-height: 1.35; letter-spacing: .02em; color: #23302f; margin: 6px 0 8px; }
