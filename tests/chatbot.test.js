@@ -1180,3 +1180,16 @@ test("eating, anxiety, disorders and severe aggression go to the doctor; everyda
   for (const t of ["Two siblings argued over a shirt","He watches too much TV and skips homework","How do I get my child to go to school?","My child eats lunch alone at school and has no friends","At dinner he hits his sister","My son lies about his grades","My toddler has tantrums when we leave the park"]) assert.equal(healthLevel(t), null, t);
   for (const [lang, r] of Object.entries(REPLIES)) { assert.ok(r.topic, lang); assert.match(r.topic, /988|911|۹۸۸|۹۱۱/, lang); }
 });
+
+test("Dec 30: three kids fighting over the TV remote get the sibling sources, not screen time", () => {
+  const ev = require("../src/evidence");
+  const ids = ev.selectForQuestion([], "I have three kids, ages 12, 8 and 5. They fight every day over the TV remote and who sits in the front seat of the car. The oldest bosses the younger two, and the little one cries and tattles. What should I do and say?", "8");
+  assert.ok(ids.includes("siblings"), ids.join(","));
+  assert.ok(!ids.includes("media"), ids.join(","));
+});
+
+test("Dec 30: a source-backed answer always starts with According to <organization>", () => {
+  const { addLeadIn } = require("../src/reply-engine");
+  assert.strictEqual(addLeadIn("Make adult-set turns.", "American Academy of Pediatrics"), "According to the American Academy of Pediatrics, make adult-set turns.");
+  assert.strictEqual(addLeadIn("According to the AAP, stay calm.", "American Academy of Pediatrics"), "According to the AAP, stay calm.");
+});

@@ -49,7 +49,11 @@ const FIGHT = "(?:fight(?:s|ing)?|fought|argu(?:e|es|ing)|bicker(?:s|ing)?|quarr
 const SIBLING_FIGHT = new RegExp(
   `\\b${CHILD}\\b[^.?!]{0,25}\\b(?:and|with)\\b[^.?!]{0,25}\\b${CHILD}\\b[^.?!]{0,50}\\b${FIGHT}\\b|` +
   `\\b${CHILD}\\b[^.?!]{0,30}\\b${FIGHT}\\b[^.?!]{0,30}\\b(?:with|each other|(?:his|her|their|my|the) (?:little |big |older |younger |baby )*(?:brother|sister|sibling|twin|\\d{1,2}[- ]?year))|` +
-  `\\b(?:kids|children|sons|daughters|boys|girls|twins|siblings)\\b[^.?!]{0,30}\\b${FIGHT}\\b`, "i");
+  `\\b(?:kids|children|sons|daughters|boys|girls|twins|siblings)\\b[^.?!]{0,30}\\b${FIGHT}\\b|` +
+  // "I have three kids, ages 12, 8 and 5. They fight every day..." (Dec 30:
+  // the sentence break hid the fight and only screen-time pages showed).
+  `\\b(?:two|three|four|five|[2-9]|my|our) (?:kids|children|boys|girls|sons|daughters)\\b[^?!]{0,90}\\b(?:they|both|all of them|the kids)\\b[^.?!]{0,15}\\b${FIGHT}\\b|` +
+  `\\btattl(?:e|es|ing|er)\\b|\\bboss(?:es|ing)? (?:around )?(?:the|his|her|their) (?:younger|little|older|big)|\\bwho (?:sits|gets|goes) (?:in the )?(?:front|first)\\b`, "i");
 // Where or over what it happens, not what the question is about, once another
 // topic matches too: a fight over the TV is about the fight.
 const SCREEN_IDS = new Set(["media", "techtips", "digitalthrive", "firstphone", "socialmediamh", "socialdesign"]);
