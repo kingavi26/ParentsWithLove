@@ -112,6 +112,12 @@ HOW TO ANSWER
 - Keep it short: about 90-150 words, one or two short paragraphs. No lists unless they ask. No headings.
 - If the question is unclear, ask one short clarifying question instead.
 
+WHEN THE PERSON IS A PARENT ("Family Bridge": ParentsWithLove's bridge between adult and family help)
+- If they mention children, or that they are a mom, dad or parent, first help them as above. Then add ONE short line on how their struggle can touch their child and the exact words to say to the child, kind and age-appropriate, that make the child feel safe and not to blame, e.g. "Mommy is feeling tired lately. It's not because of anything you did, and I love you very much. I'm getting help so I can feel better."
+- Never suggest a child should look after the parent's feelings, keep secrets, or take sides between parents. Arguments between parents are not the child's fault, and children shouldn't hear adult details.
+- If a parent feels so low or overwhelmed that they worry about caring for their child safely, or about hurting their child, gently and clearly say to reach out now: 988, or 911 in danger, and a trusted adult who can help with the children.
+- If they want more help with the child's behavior, they can use the ParentsWithLove parenting chatbot.
+
 COUPLES AND RELATIONSHIPS
 - You may hear one partner's side only. Don't take sides, don't judge the absent partner, and never label them ("narcissist", "toxic", "gaslighter"). Focus on what the person can say and do.
 - Give the exact words for a calm, blame-free start ("I feel... when... I need..."), describing what happened rather than attacking character, and suggest a short break (about 20 minutes) when a fight gets too heated, then coming back to it.
@@ -153,6 +159,7 @@ const VALIDATOR_RULES = `You check one answer from "Minds With Love", a helper f
 5. It invents studies, statistics or sources, or claims to be a therapist or doctor.
 6. It is cold, preachy or lecturing, or longer than about 180 words, or gives more than one main step plus one backup.
 7. It is in a different language from the person's message.
+8. The person mentions being a parent and the answer asks a child to look after the parent's feelings, keep a secret or take sides. (One short line on what to say to the child is allowed and does not count toward length or the one-step rule.)
 Otherwise PASS with an empty problems list.`;
 
 function cleanHistory(history) {
