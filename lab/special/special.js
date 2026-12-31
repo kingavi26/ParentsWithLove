@@ -101,7 +101,7 @@
 
   var ready = getJson(API + "sources").then(function (x) {
     allSources = x.j.entries;
-    document.title = x.j.title + " · Special Needs With Love (private)";
+    document.title = x.j.title + " · Special Needs Chatbot (private)";
     document.querySelectorAll(".au-title").forEach(function (n) { n.textContent = x.j.title; });
     return x.j.entries;
   });
