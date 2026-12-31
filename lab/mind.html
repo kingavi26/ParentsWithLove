@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Minds With Love (private test)</title>
-  <link rel="stylesheet" href="/lab/mind/mind.css?v=1798675878">
+  <link rel="stylesheet" href="/lab/mind/mind.css?v=1798676397">
 </head>
 <body>
   <main class="mind-wrap">
@@ -25,11 +25,15 @@
       <div id="pr-list" class="mind-topics"></div>
       <div id="pr-box" hidden>
         <div class="mind-setup"><strong id="pr-title"></strong><div id="pr-setup"></div><div class="mind-point">Your goal: <span id="pr-goal"></span></div></div>
+        <label id="pr-aloud-wrap" class="mind-point mind-aloud" hidden><input type="checkbox" id="pr-aloud" checked> Hear the other person's replies out loud</label>
         <div id="pr-log" class="mind-log" aria-live="polite"></div>
         <form id="pr-form" class="mind-form">
           <textarea id="pr-input" rows="2" dir="auto" placeholder="Say it the way you would…" required></textarea>
           <div class="mind-row">
-            <button type="button" id="pr-restart" class="mind-ghost">Start over</button>
+            <span class="mind-row-right">
+              <button type="button" id="pr-restart" class="mind-ghost">Start over</button>
+              <button type="button" id="pr-mic" class="mind-ghost" hidden>Speak</button>
+            </span>
             <span class="mind-row-right">
               <button type="button" id="pr-feedback" class="mind-ghost">Get feedback</button>
               <button type="submit" id="pr-send">Send</button>
@@ -55,6 +59,6 @@
     </section>
     <p class="mind-foot">AI-generated support, not therapy or medical advice. In the US, if you're thinking about suicide or are in crisis, call or text 988 any time. In an emergency, call 911.</p>
   </main>
-  <script src="/lab/mind/mind.js?v=1798675878"></script>
+  <script src="/lab/mind/mind.js?v=1798676397"></script>
 </body>
 </html>

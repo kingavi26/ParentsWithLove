@@ -37,3 +37,5 @@ h1 { margin: 10px 0 4px; font-size: 28px; color: #1f6f6b; }
 #pr-send { background: #1f8a84; color: #fff; }
 #pr-feedback:disabled, #pr-send:disabled { opacity: .6; }
 #mind-practice .mind-chip { text-align: left; }
+.mind-aloud { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+#pr-mic.is-rec { background: #c0392b; color: #fff; border-color: #c0392b !important; }
