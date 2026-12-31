@@ -176,7 +176,9 @@ function citedOnly(reply, sources) {
     if (!s) return "";
     if (!order.includes(s)) order.push(s);
     return `[${order.indexOf(s) + 1}]`;
-  }).join("")).replace(/[ \t]+([.,;:!?؟،])/g, "$1");
+  }).join("")).replace(/[ \t]+([.,;:!?؟،])/g, "$1")
+    // the page shows **bold** but not *italics*
+    .replace(/(^|[^*\w])\*([^*\s](?:[^*\n]*[^*\s])?)\*(?![*\w])/g, "$1$2");
   return { reply: text, sources: order };
 }
 const show = (s) => ({ id: s.id, title: s.title, org: s.org, url: s.url, level: s.level, points: s.points });
@@ -227,7 +229,7 @@ function __setClientForTests(fake) { client = fake; }
 // Admin-only page: say what went wrong in plain words, never the raw error.
 function problemText(err) {
   const st = err && err.status, code = String((err && err.code) || "");
-  if (code === "insufficient_quota") return "Your token is out. The OpenAI account has no credit left. Avi can add more.";
+  if (code === "insufficient_quota" || (err && err.type === "insufficient_quota") || /current quota|billing|no credits?|credit balance|hard limit/i.test(String(err && err.message))) return "Your token is out. The OpenAI account has no credit left. Avi can add more.";
   if (st === 429 && /per day|\b(RPD|TPD)\b/i.test(String(err.message))) return "Your token is out for today. The OpenAI account reached its daily limit. Avi can raise it, or try again tomorrow.";
   if (st === 429) return "The AI service is busy right now (code 429). Please wait a minute and press Send again.";
   if (st === 401 || st === 403) return `The AI service refused the site's key (code ${st}). Avi can check it.`;

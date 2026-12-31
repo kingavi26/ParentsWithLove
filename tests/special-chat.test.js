@@ -112,7 +112,12 @@ test("special: hard questions find the right source even without the AI picker",
 
 test("special: a failed AI call says what went wrong in plain words, without the raw error", () => {
   assert.match(au.problemText({ status: 429 }), /busy/); assert.match(au.problemText({ status: 429, code: "insufficient_quota" }), /^Your token is out\. .*credit/);
+  assert.match(au.problemText({ status: 429, message: "You exceeded your current quota, please check your plan and billing details." }), /^Your token is out\./);
   assert.match(au.problemText({ status: 429, message: "Rate limit reached: requests per day (RPD)" }), /^Your token is out for today/);
   assert.match(au.problemText({ name: "APIConnectionTimeoutError", message: "Request timed out." }), /too long/);
   assert.doesNotMatch(au.problemText(new Error("secret sk-123")), /sk-123/);
+});
+
+test("special: single stars around a word don't show on the page; bold stays", () => {
+  assert.equal(au.citedOnly('Do you mean *ball* or *bike*? **Use signs.**', []).reply, "Do you mean ball or bike? **Use signs.**");
 });
