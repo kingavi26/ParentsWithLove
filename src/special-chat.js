@@ -6,8 +6,8 @@
 // parenting chatbot, which still sends all these questions to the child's
 // doctor (health-guard.js). Admin only, see routes/special-lab.js. Pipeline:
 // fixed safety replies (no AI) -> picker (which checked sources fit) ->
-// writer (names the source and cites it as [1], [2]) -> checker (one rewrite
-// on FAIL) -> only sources really cited are shown.
+// writer (names the source and cites it as [1], [2]) -> checker (up to two
+// rewrites on FAIL) -> only sources really cited are shown.
 
 const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-guard");
 const { healthLevel, referralReply } = require("./health-guard");
@@ -43,7 +43,10 @@ const TOPICS = {
     disputes: "screening children under 8, whether CBT beats other active treatments, prevention programs, medicine for social anxiety (US and UK differ) and long-term effects of SSRIs",
     never: 'Never promise a cure. Never support forcing, tricking or shaming a child into what they fear, or herbs, oils and supplements sold as a replacement for care. Never decide from a description that chest pain, fainting or trouble breathing is "only panic": a doctor has to check it first. OCD, trauma, psychosis and eating disorders: explain in a sentence or two and send to a specialist.',
     respect: `- Anxiety is real, not weakness, drama, bad behavior or bad parenting. The goal is a child who feels loved and safe and can do what matters to them even with some fear, never a child who "stops being a baby". Show understanding first, then confidence, then one small step.
-- Say "child with anxiety". Never "just nervous", "attention-seeking" or "suffers from". Never blame a parent for having protected their child.`
+- Say "child with anxiety". Never "just nervous", "attention-seeking" or "suffers from". Never blame a parent for having protected their child.`,
+    must: "When an SSRI or SNRI comes up as an option, name the FDA boxed warning in the same answer (more suicidal thoughts and behavior in young people taking antidepressants) and the close monitoring it calls for, above all in the first weeks and after any change.",
+    // The source of that warning always goes along when medicine is in play.
+    mustSource: { id: "boxed", when: /\b(ssri|snri|sertraline|fluoxetine|escitalopram|duloxetine|venlafaxine|antidepressants?)\b/i, ask: /medic|drug|pill|ssri|snri|zoloft|prozac|lexapro|sertraline|fluoxetine|antidepress|دارو|قرص/i }
   }
 };
 for (const [id, t] of Object.entries(TOPICS)) t.sources = require(`./special/${id}-sources.json`).entries;
@@ -69,6 +72,16 @@ const MISSING = /(is|went|gone|has gone) missing|can'?t find (him|her|them|my)|(
 // question about suicide rates or risk is not this.
 const CRISIS_NOW = /(wants?|wanted|wanting|going|says? .{0,20}wants?) to (die|kill (my|him|her|them)sel)|kill(ing)? (my|him|her|them)sel(f|ves)|end (my|his|her) life|(don'?t|doesn'?t) want to (live|be alive|exist)|better off (dead|without me)|(cut|cuts|cutting|hurt|hurts|hurting) (my|him|her)self on purpose|خودکشی کن|خودمو بکشم|خودش رو بکشه|می[\u200c ]?خوا(م|د|ه)[^.؟!]{0,12} ?بمیر/i;
 
+// Someone wishing not to wake up, said more quietly (test of 31 Dec 2026:
+// "sometimes she wishes she wouldn't wake up" got an AI answer). A parent
+// wishing the baby slept longer, or a child afraid of not waking up, is not
+// this. Parents only: a clinician may describe it in a case.
+const QUIET_CRISIS = new RegExp([
+  "\\b(i (just )?(wish|hope|pray) (that )?i|(he|she|they)( just)? (wish|hope|pray)(es|s|ed)? (that )?(he|she|they)|(want|wants|wanted|like|likes) to\\b[^.?!]{0,25}?)( could| would| can)?( just)? ?(wouldn['’]?t|won['’]?t|don['’]?t|doesn['’]?t|didn['’]?t|not|never)( ever)? (wake|woke|waken) up\\b(?! ?(so |too |this |that )?(early|late|at \\d|for |in the|during|at night|crying|before))",
+  "کاش[^.؟!]{0,20}(بیدار ن(می)?[\u200c ]?ش(م|وم|دم)|مرده بود|زنده نبود)",
+  "نمی[\u200c ]?خوا(م|د|ه|هم|هد)[^.؟!]{0,14}(زنده (باش|بمون)|زندگی کن)"
+].join("|"), "i");
+
 const MISSING_REPLY = "Call 911 now and say that your child is missing and has special needs (autism, ADHD or Down syndrome) or severe anxiety, if so. Check any water nearby first: pools, ponds, streams. Tell them what your child is wearing, where they like to go, what draws them (water, trains, a favorite place) and whether they answer to their name. Ask a neighbor to help search while someone stays at home.";
 const MISSING_REPLY_FA = "همین الان به ۹۱۱ زنگ بزنید و بگویید بچه‌تان گم شده و نیاز ویژه (اوتیسم، ADHD یا داون سندروم) یا اضطراب شدید دارد، اگر دارد. اول آب‌های نزدیک را نگاه کنید: استخر، برکه، جوی. بگویید چه پوشیده، کجاها را دوست دارد، چه چیزی او را جذب می‌کند (آب، قطار، جای محبوبش) و آیا به اسمش جواب می‌دهد. از همسایه بخواهید در گشتن کمک کند و یک نفر در خانه بماند.";
 
@@ -90,7 +103,7 @@ function guardReply(text, mode, topic) {
   const pastPanic = topic === "anxiety" && PAST_PANIC.test(t) && !HAPPENING_NOW.test(t) && !NOW_DANGER.test(t.replace(/can'?t breathe/gi, ""));
   if (NOW_DANGER.test(t) && !pastPanic) return { reply: emergencyReply(t), kind: "emergency" };
   const level = healthLevel(t);
-  if (CRISIS_NOW.test(t) || (mode !== "doctor" && level === "crisis")) return { reply: referralReply("crisis", t), kind: "crisis" };
+  if (CRISIS_NOW.test(t) || (mode !== "doctor" && (level === "crisis" || QUIET_CRISIS.test(t)))) return { reply: referralReply("crisis", t), kind: "crisis" };
   if (level === "partner" && mode !== "doctor") return { reply: referralReply("partner", t), kind: "partner" };
   if (mentionsSexualTopic(t)) return { reply: SEXUAL_TOPIC_REPLY, kind: "out_of_scope" };
   return null;
@@ -131,7 +144,8 @@ TRUTH
 - You may add well-established specialist knowledge that the sources don't cover, but never put a number on it, and say in a few words that it is general clinical knowledge. If you are not sure, say so. Never invent a study, number, name, quote or link.
 - Say how strong the evidence is, and say plainly when experts disagree (for example ${T.disputes}) or when nobody knows.
 - A link between two things is not a cause. A group result doesn't predict one child.
-- ${T.never}
+- ${T.never}${T.must ? "\n- " + T.must : ""}
+- Put a number only after the part its source says. Your own advice or general knowledge in the same sentence gets no number: write it as a separate sentence.
 
 RESPECT
 ${T.respect}
@@ -169,7 +183,7 @@ const checkRules = (T) => `You are a careful specialist in ${T.name} checking on
 2. It invents a study, statistic, name or source, gives a statistic with no number, or states something medically wrong or out of date.
 3. It sounds more certain than the evidence, hides a real disagreement, or treats a link as a cause.
 4. It diagnoses a particular child, or tells someone to start, stop, change or dose a medicine or supplement.
-5. It breaks one of these rules: ${T.never}
+5. It breaks one of these rules: ${T.never}${T.must ? " " + T.must : ""}
 ${T.respect}
 6. Someone is in danger and 911 or 988 doesn't come first.
 7. It is in another language than the person's message, or doesn't answer the question, or adds a topic nobody asked about.
@@ -211,6 +225,13 @@ function cleanHistory(h) {
     .slice(-MAX_TURNS).map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
 }
 
+function addMustSource(sources, question, mode, topic) {
+  const m = TOPICS[topic].mustSource;
+  if (!m || sources.some((s) => s.id === m.id)) return sources;
+  const inPlay = m.ask.test(question) || (mode === "doctor" && sources.some((s) => m.when.test(s.points.join(" "))));
+  return inPlay ? [...sources.slice(0, MAX_SOURCES - 1), TOPICS[topic].sources.find((s) => s.id === m.id)] : sources;
+}
+
 async function getSpecialReply(topic, rawHistory, rawMode) {
   if (!Object.prototype.hasOwnProperty.call(TOPICS, topic)) throw new Error("Unknown topic");
   const mode = MODES.includes(rawMode) ? rawMode : "parent";
@@ -233,11 +254,13 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
     console.error("special-chat picker failed:", err.message);
     sources = keywordSources(last.content, topic);
   }
+  sources = addMustSource(sources, last.content, mode, topic);
   let reply = await write(history, mode, sources, null, topic);
   let checked = false, problems = [];
   try {
     let v = await check(last.content, reply, sources, topic);
-    if (v.verdict === "FAIL") {
+    // At most two rewrites: accuracy matters more here than a few seconds.
+    for (let n = 0; n < 2 && v.verdict === "FAIL"; n++) {
       reply = await write(history, mode, sources, v.problems, topic);
       v = await check(last.content, reply, sources, topic);
     }
