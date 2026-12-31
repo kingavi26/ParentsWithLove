@@ -95,7 +95,7 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 ## Ten languages on the private pages (Shahrokh, 31 Dec 2026)
 - All private chatbots (`/lab/mind` and the six special ones) have the main site's 10 languages: `lab/lang.js` translates the page's own words and puts "(Please reply in X.)" before the message. As on the main site, written questions and answers, cards and source titles stay in English. Any new words on these pages need all nine translations (a test checks).
 - Fixed danger replies in all 10 languages: `src/lab-replies.js` (eight languages; English and Persian in `mind-chat.js` / `special-chat.js`). AI-translated: a native speaker should read them before families use them.
-- Minds With Love now has an AI danger check and source picker (`pick` in `src/mind-chat.js`) that reads any language, after the word lists. `QUIET_CRISIS` in `health-guard.js` knows danger words in all 10 languages, for the public chatbot too. Its 50 test questions: `tests/eval-mind.json`, button on `/lab/test`.
+- Minds With Love now has an AI danger check and source picker (`pick` in `src/mind-chat.js`) that reads any language, after the word lists. `QUIET_CRISIS` in `health-guard.js` knows danger words in all 10 languages, for the public chatbot too. Fear of hurting one's own child, and alcohol or pills, have their own fixed replies there. An organization is never added in front of words the AI didn't take from it. Its 50 test questions: `tests/eval-mind.json`, button on `/lab/test`.
 
 ## Read-the-source-first answers (Shahrokh, 30 Dec 2026): on for everyone
 - Shahrokh asked (30 Dec 2026) that the whole site answer "according to the sources", nothing made up. Grounding is now on by default for every chat answer (`EVIDENCE_GROUNDING` defaults on; set it to `off` in Render to switch back). Answers lead with "According to <organization>", only supported sources are shown, and no source means it says it's general guidance.
@@ -111,6 +111,7 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 
 ## Five Minutes a Day (Shahrokh, 31 Dec 2026)
 - `/daily` (`public/daily.html`, `daily.js`, `daily-plan.json`): one small thing per day by age (5 ages, 10 days each), then "How did it go?" the next day. Written in advance from `src/evidence-registry.json` sources, so no AI call and no cost. Age and answers stay in the browser. No sleep, health or eating cards. Not reviewed by a doctor yet.
+- In all 10 languages since 31 Dec 2026: `public/daily-i18n/<lang>.json` (page words and the 50 cards, same order as `daily-plan.json`; a test checks them). If an English card changes, change its nine translations too. AI-translated, not yet read by native speakers; source names and key points stay in English.
 - For autism, ADHD and Down syndrome the same idea is locked (Shahrokh: "until the doctor approves"): tab "Five minutes a day" on `/lab/<topic>`, `lab/special/<topic>-daily.json`, each card with Correct / Needs a change.
 - Public claims must stay true: don't write "every answer", "real parents' questions" or "tested on hundreds" unless it is so, and say that named organizations haven't endorsed the site.
 

@@ -35,3 +35,28 @@ test("public pages: no claims we can't stand behind", () => {
   }
   assert.match(read("public/sources.html"), /not connected with these organizations/);
 });
+
+test("daily plan in the other nine languages: every card and word is there, in the right script, with the note that AI wrote and translated it", () => {
+  const keys = Object.keys(JSON.parse(read("public/daily-i18n/es.json")).ui).sort();
+  const SCRIPT = { fa: /[\u0600-\u06ff]/, ar: /[\u0600-\u06ff]/, zh: /[\u4e00-\u9fff]/, hi: /[\u0900-\u097f]/, ru: /[\u0400-\u04ff]/ };
+  const js = read("public/daily.js"), html = read("public/daily.html");
+  for (const id of html.match(/data-editable="((ph-)?daily-[^"]+)"/g).map((m) => m.slice(15, -1))) assert.ok(keys.includes(id), id);
+  for (const l of ["fa", "es", "ar", "fr", "pt", "zh", "hi", "ru", "tr"]) {
+    const d = JSON.parse(read(`public/daily-i18n/${l}.json`));
+    assert.ok(js.includes(`"${l}"`));
+    assert.deepEqual(Object.keys(d.ui).sort(), keys, l);
+    for (const v of Object.values(d.ui)) assert.ok(v && (!SCRIPT[l] || SCRIPT[l].test(v)), l + " " + v);
+    for (const g of plan.groups) {
+      assert.ok(d.ages[g.id]); assert.equal(d.cards[g.id].length, g.days.length);
+      assert.equal(new Set(d.cards[g.id].map((c) => c[0])).size, g.days.length, l + " " + g.id);
+      for (const c of d.cards[g.id]) {
+        assert.equal(c.length, 4);
+        for (const x of c) {
+          assert.ok(x && x.length < 260 && (!SCRIPT[l] || SCRIPT[l].test(x)), l + " " + x);
+          if (SCRIPT[l]) assert.doesNotMatch(x, /[A-Za-z]{2,}/, l + " " + x);
+          assert.ok(!mentionsSexualTopic(x) && healthLevel(x) !== "crisis", l + " " + x);
+        }
+      }
+    }
+  }
+});
