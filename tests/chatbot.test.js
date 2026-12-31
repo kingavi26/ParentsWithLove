@@ -1162,3 +1162,13 @@ test("lead-in check understands short names like AAP and CDC", () => {
   assert.equal(checkLeadIn(r, ["American Academy of Pediatrics (HealthyChildren.org)"]), r);
   assert.equal(checkLeadIn("According to the CDC, routines help.", ["U.S. Centers for Disease Control and Prevention"]), "According to the CDC, routines help.");
 });
+
+test("source-first answers: words to say carry unconditional love and safety", async () => {
+  engine.__setGroundingForTests(false);
+  const a = ragClient({ router: routerResult(), answers: ["According to the American Academy of Pediatrics, stay calm. If it doesn't help, tell me what happened and we'll try something else."], support: [] });
+  engine.__setClientForTests(a);
+  await engine.getReply({ history: [user("My 7-year-old screams when I take the tablet")], familyState: EMPTY, grounding: true });
+  const gen = a.calls.find((c) => !c.response_format);
+  assert.match(gen.messages[0].content, /unconditional love and safety/);
+  assert.match(gen.messages[0].content, /not a bad kid/);
+});
