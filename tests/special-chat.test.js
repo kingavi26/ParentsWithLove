@@ -51,7 +51,7 @@ test("autism: only cited, listed sources are shown, renumbered; a failed check g
 });
 
 test("special: each topic has its own complete source library, rules and answered questions", () => {
-  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63] };
+  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63], dyslexia: [32, 46] };
   assert.deepEqual(Object.keys(au.TOPICS), Object.keys(least));
   for (const [id, T] of Object.entries(au.TOPICS)) {
     const s = T.sources;
@@ -97,7 +97,7 @@ test("autism: locked to the admin and separate from the public chatbot", () => {
   for (const m of src.matchAll(/router\.(get|post)\(`(\/api[^`]+)`, (\w+)/g)) assert.equal(m[3], "requireAdminAuth", m[2]);
   assert.equal([...src.matchAll(/router\.(get|post)\([`"]\/api/g)].length, 4);
   assert.match(src, /hasValidAdminSession/);
-  for (const f of fs.readdirSync(path.join(__dirname, "../public"))) if (/\.(html|js)$/.test(f)) assert.ok(!fs.readFileSync(path.join(__dirname, "../public", f), "utf8").match(/lab\/(autism|adhd|down|anxiety)/), f);
+  for (const f of fs.readdirSync(path.join(__dirname, "../public"))) if (/\.(html|js)$/.test(f)) assert.ok(!fs.readFileSync(path.join(__dirname, "../public", f), "utf8").match(/lab\/(autism|adhd|down|anxiety|dyslexia)/), f);
   assert.equal(healthLevel("My son is autistic and hates loud noise"), "special");
 });
 
@@ -105,6 +105,7 @@ test("special: hard questions find the right source even without the AI picker",
   const hard = {
     adhd: { "Does ADHD medicine damage the heart?": "cvd", "teen driving crash risk": "crash", "youngest in the class diagnosis": "relage", "suicide risk in adolescents": "suicmeta", "he can't sleep at bedtime": "sleeprct", "appetite loss on methylphenidate": "mphcoch" },
     down: { "ear fluid and hearing": "ome", "signs of leukemia": "leuk", "heart surgery risk": "heartsurg", "potty training": "toiletds", "jerking, maybe seizures": "toddlermed", "depression in a teenager": "psych15" },
+    dyslexia: { "do colored glasses help?": "jointvision", "the school refuses an evaluation": "rti", "is Orton-Gillingham worth it?": "og21", "are audiobooks cheating?": "tts", "I have dyslexia, will my child inherit it?": "famrisk", "special font": "font26", "he says he is stupid": "selfconcept" },
     anxiety: { "she won't speak at school": "smmeta", "he refuses to go to school": "refusal", "panic attack, heart racing": "aacap50", "is an SSRI safe, suicide warning?": "boxed", "I have anxiety, will I pass it on?": "ginsburg", "afraid of dogs, a phobia": "aspect", "thyroid or caffeine to rule out": "aafpdx", "he refuses therapy, parents only": "space" },
     autism: { "constipation": "gimeta", "school refusal": "refusal", "is he being bullied?": "victim", "catatonia": "catat", "ADHD and autism, stimulant": "mphirrit" }
   };
@@ -148,7 +149,7 @@ test("special: an emergency gets a fitting reply; prevention and doctor's cases 
 });
 
 test("special: the locked five-minutes-a-day cards are complete, from checked sources, and stay behind the login", () => {
-  for (const topic of ["autism", "adhd", "down", "anxiety"]) {
+  for (const topic of ["autism", "adhd", "down", "anxiety", "dyslexia"]) {
     const { days } = require(`../lab/special/${topic}-daily.json`);
     assert.equal(days.length, 10);
     const src = new Map(au.TOPICS[topic].sources.map((s) => [s.id, s]));
@@ -159,7 +160,7 @@ test("special: the locked five-minutes-a-day cards are complete, from checked so
       assert.doesNotMatch([d.do, d.say, d.easier].join(" "), /\\b(dose|medicine|cure|sleep|vitamin)/i);
     }
   }
-  assert.ok(!fs.readdirSync(path.join(__dirname, "..", "public")).some((f) => /(autism|adhd|down|anxiety)-daily/.test(f)));
+  assert.ok(!fs.readdirSync(path.join(__dirname, "..", "public")).some((f) => /(autism|adhd|down|anxiety|dyslexia)-daily/.test(f)));
 });
 
 test("anxiety: panic attacks that have passed get an answer, breathing trouble now gets 911, and it stays hidden", () => {
@@ -186,7 +187,7 @@ test("public chatbot: a quiet wish not to wake up counts as a crisis, not as a s
 });
 
 test("anxiety: the FDA boxed warning goes along whenever medicine is in play, and an answer gets at most two rewrites", async () => {
-  assert.match(au.sharedRules(au.TOPICS.anxiety), /boxed warning/); assert.match(au.checkRules(au.TOPICS.anxiety), /boxed warning/);
+  assert.match(au.sharedRules(au.TOPICS.anxiety), /boxed warning/); assert.match(au.checkRules(au.TOPICS.anxiety), /boxed warning/); assert.match(au.checkRules(au.TOPICS.adhd), /strong, moderate, weak/);
   assert.doesNotMatch(au.sharedRules(au.TOPICS.adhd), /boxed warning|undefined/);
   const run = async (ids, q, mode) => { const f = fake({ picks: { ids }, answers: ["a [1]."] }); au.__setClientForTests(f); await au.getSpecialReply("anxiety", u(q), mode); return f.calls[1].messages[0].content; };
   assert.match(await run(["cams"], "Partial response to CBT, what next?", "doctor"), /FDA's 2004 analysis/);

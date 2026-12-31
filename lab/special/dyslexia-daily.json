@@ -1,0 +1,145 @@
+{
+ "note": "Five minutes a day (Shahrokh, 31 Dec 2026). Locked until a doctor approves.",
+ "days": [
+  {
+   "title": "Rhyme game",
+   "do": "Say a word and take turns finding words that rhyme with it. Silly words count.",
+   "say": "Cat, hat, zat! Your turn.",
+   "easier": "You say two words, and your child says if they rhyme.",
+   "source": {
+    "id": "aapreview",
+    "org": "Pediatrics, 2020 (Sanfilippo et al.)",
+    "title": "Reintroducing Dyslexia: Early Identification and Implications for Pediatric Practice",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7329249",
+    "level": "Expert guidance",
+    "point": "Warning signs are visible before school: trouble with rhymes, with repeating made-up words, or with knowing the sound of a letter."
+   }
+  },
+  {
+   "title": "Clap the parts",
+   "do": "Clap the parts of words you hear today: names, foods, toys.",
+   "say": "Ba-na-na. How many claps?",
+   "easier": "Clap your child's own name together.",
+   "source": {
+    "id": "ncil",
+    "org": "National Center on Improving Literacy",
+    "title": "Understanding Dyslexia: Signs to Watch for by Age",
+    "url": "https://improvingliteracy.org/resource/understanding-dyslexia-signs-to-watch-for-by-age/",
+    "level": "Expert guidance",
+    "point": "Ages 5 to 7: not linking letters to sounds, reading mistakes that don't match the letters, trouble breaking words into sounds, and frustration."
+   }
+  },
+  {
+   "title": "Read to your child",
+   "do": "Read aloud something your child loves. Your child only listens and looks.",
+   "say": "I read, you relax. Which page is your favorite?",
+   "easier": "Read one page.",
+   "source": {
+    "id": "jointvision",
+    "org": "American Academy of Pediatrics and American Academy of Ophthalmology (joint statement)",
+    "title": "Learning Disabilities, Dyslexia, and Vision",
+    "url": "https://www.aao.org/clinical-statement/joint-statement-learning-disabilities-dyslexia-vis",
+    "level": "Clinical guideline",
+    "point": "Parents should read to young children daily, have them read aloud, ask the school for a formal evaluation, and learn their rights under IDEA and Section 504."
+   }
+  },
+  {
+   "title": "Take turns",
+   "do": "Read a short, easy text together, one sentence each. Help quickly when a word is stuck.",
+   "say": "I'll take this one, you take the next.",
+   "easier": "Read the sentence together at the same time.",
+   "source": {
+    "id": "nemours",
+    "org": "Nemours KidsHealth",
+    "title": "Dyslexia (for parents)",
+    "url": "https://www.nemours.org/kidshealth/parents/articles/dyslexia.html",
+    "level": "Expert guidance",
+    "point": "At home, encourage and help with reading, and build confidence through sports, hobbies, music, art or drama."
+   }
+  },
+  {
+   "title": "Letter and sound",
+   "do": "Pick one letter and find three things at home that start with its sound.",
+   "say": "Mmm. Milk, mirror... what else?",
+   "easier": "You find two, your child finds one.",
+   "source": {
+    "id": "jointhelp",
+    "org": "American Academy of Pediatrics and American Academy of Ophthalmology (joint statement): teaching",
+    "title": "Learning Disabilities, Dyslexia, and Vision: early intervention and instruction",
+    "url": "https://www.aao.org/clinical-statement/joint-statement-learning-disabilities-dyslexia-vis#instruction",
+    "level": "Clinical guideline",
+    "point": "Effective teaching is structured, intensive and individual, with systematic phonics; it covers the sounds in words, decoding, fluency, vocabulary and understanding."
+   }
+  },
+  {
+   "title": "Listen to a book",
+   "do": "Play a recorded book while your child follows the page or just listens.",
+   "say": "Listening to books counts too.",
+   "easier": "Five minutes in the car.",
+   "source": {
+    "id": "tts",
+    "org": "Journal of Learning Disabilities, 2018 (Wood et al.)",
+    "title": "Does Use of Text-to-Speech and Related Read-Aloud Tools Improve Reading Comprehension? A meta-analysis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5494021",
+    "level": "Research study",
+    "point": "Text-to-speech and other read-aloud tools improved understanding for students with reading disabilities (d = 0.35); the authors call for more studies on when they work best."
+   }
+  },
+  {
+   "title": "Praise the work",
+   "do": "Notice one moment of effort with words and say exactly what you saw.",
+   "say": "You went back and tried that word again. That took patience.",
+   "easier": "Say it with a hug at bedtime.",
+   "source": {
+    "id": "nemours",
+    "org": "Nemours KidsHealth",
+    "title": "Dyslexia (for parents)",
+    "url": "https://www.nemours.org/kidshealth/parents/articles/dyslexia.html",
+    "level": "Expert guidance",
+    "point": "People with dyslexia are not stupid or lazy and often work very hard; it can be mistaken for lack of effort."
+   }
+  },
+  {
+   "title": "The thing you're good at",
+   "do": "Give time to something your child does well, with no reading in it.",
+   "say": "Show me how you built that. I want to learn from you.",
+   "easier": "Ask one question about it.",
+   "source": {
+    "id": "nemours",
+    "org": "Nemours KidsHealth",
+    "title": "Dyslexia (for parents)",
+    "url": "https://www.nemours.org/kidshealth/parents/articles/dyslexia.html",
+    "level": "Expert guidance",
+    "point": "At home, encourage and help with reading, and build confidence through sports, hobbies, music, art or drama."
+   }
+  },
+  {
+   "title": "Build a word",
+   "do": "Write a short word on paper pieces, mix them and build it again. Then change one letter.",
+   "say": "This says sat. What if s becomes m?",
+   "easier": "Use a word with only two letters.",
+   "source": {
+    "id": "guideline",
+    "org": "German clinical practice guideline, 2016 (Galuschka and Schulte-Körne)",
+    "title": "The Diagnosis and Treatment of Reading and/or Spelling Disorders in Children and Adolescents",
+    "url": "https://epub.ub.uni-muenchen.de/43896",
+    "level": "Clinical guideline",
+    "point": "Recommended (grade A): systematic teaching of letter-sound and sound-letter links and of putting syllables and word parts together; for spelling, training in spelling rules."
+   }
+  },
+  {
+   "title": "Tell the truth about it",
+   "do": "Explain in simple words why reading is hard, and that it isn't about being smart.",
+   "say": "Your brain learns reading in its own way. You're smart, and we'll get the right help.",
+   "easier": "Just say: it's not your fault.",
+   "source": {
+    "id": "ida25",
+    "org": "International Dyslexia Association, 2025",
+    "title": "2025 Definition of Dyslexia",
+    "url": "https://dyslexiaida.org/2025-dyslexia-definition-project/",
+    "level": "Expert guidance",
+    "point": "The 2025 definition dropped the comparison with other thinking abilities: word-reading trouble occurs at every level of intelligence, and IQ doesn't predict who will respond to teaching."
+   }
+  }
+ ]
+}

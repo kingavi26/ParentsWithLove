@@ -1,0 +1,495 @@
+{
+ "items": [
+  {
+   "id": "D001",
+   "topic": "Understanding dyslexia",
+   "mode": "parent",
+   "q": "What is dyslexia, in simple words?",
+   "a": "It means that reading words, spelling them, or both is much harder than it is for other children, even with good teaching. According to the International Dyslexia Association, it ranges from mild to severe, and it happens at every level of intelligence [1]. So it says nothing about how smart your child is. You can say, \"Your brain learns reading in its own way. We'll find the way that works for you.\"",
+   "refs": [
+    "ida25"
+   ]
+  },
+  {
+   "id": "D002",
+   "topic": "Understanding dyslexia",
+   "mode": "parent",
+   "q": "How common is dyslexia?",
+   "a": "Common. In an analysis of studies from around the world, about 7 in 100 primary-school children had it [1]. That is one or two children in a typical class. Your child isn't the only one, and teachers have met this before.",
+   "refs": [
+    "prev22"
+   ]
+  },
+  {
+   "id": "D003",
+   "topic": "Understanding dyslexia",
+   "mode": "parent",
+   "q": "Did I cause my child's dyslexia? I didn't read to him enough.",
+   "a": "Please put that guilt down. According to the International Dyslexia Association, there is no single cause: genes, the brain and the environment act together [1]. A large review found no strong evidence that homes of children at risk are very different from other homes [2]. Reading together tonight still helps him, because it's warm and it brings him words. It's a gift, not a repair of something you broke.",
+   "refs": [
+    "ida25",
+    "famrisk"
+   ]
+  },
+  {
+   "id": "D004",
+   "topic": "Understanding dyslexia",
+   "mode": "parent",
+   "q": "I have dyslexia. Will my children have it too?",
+   "a": "Maybe, and it's good to know early. According to a review of many studies, about 45% of children with a parent or sibling with reading problems had dyslexia, against about 12% in other families [1]. So more than half did not. Tell the doctor and the kindergarten teacher about your history now, and watch rhymes and letter sounds. You also know from the inside how it feels. Your child has you on their side.",
+   "refs": [
+    "famrisk"
+   ]
+  },
+  {
+   "id": "D005",
+   "topic": "Understanding dyslexia",
+   "mode": "parent",
+   "q": "Will my child outgrow it?",
+   "a": "No, but children can learn to read well enough for a full life. According to the MSD Manual, dyslexia is lifelong, and with early identification and the right support many children develop functional reading; some never read well [1]. So don't wait for it to pass. The right teaching now makes the difference, and it's worth starting at any age [2].",
+   "refs": [
+    "msd",
+    "ida25"
+   ]
+  },
+  {
+   "id": "D006",
+   "topic": "Understanding dyslexia",
+   "mode": "parent",
+   "q": "Does my child see letters backwards?",
+   "a": "Probably not. According to the American Academy of Pediatrics and eye doctors, reversed letters are a common misunderstanding and aren't part of what dyslexia is [1]. Many young children write b and d the wrong way while learning. The harder part in dyslexia is usually linking letters to the sounds in words. Do have her eyes and hearing checked, because problems there can also get in the way of learning [1].",
+   "refs": [
+    "jointvision"
+   ]
+  },
+  {
+   "id": "D007",
+   "topic": "Understanding dyslexia",
+   "mode": "parent",
+   "q": "Is dyslexia a gift? I read that dyslexic people are more creative.",
+   "a": "Some authors think so. \"The Dyslexic Advantage\" argues that dyslexic minds have particular strengths, but that is the authors' view, not a settled finding [1]. Your child doesn't need a hidden superpower to be wonderful. Look at what he truly loves and does well, and give it time. Nemours KidsHealth suggests building confidence through sports, music, art or hobbies [2]. And still get him help with reading.",
+   "refs": [
+    "bkeide",
+    "nemours"
+   ]
+  },
+  {
+   "id": "D008",
+   "topic": "Signs and evaluation",
+   "mode": "parent",
+   "q": "What are the early signs before school?",
+   "a": "According to the National Center on Improving Literacy, at ages 3 to 5 watch for trouble with nursery rhymes and letter names, and baby talk that goes on [1]. Mayo Clinic adds late talking and mixing up words that sound alike [2]. One sign alone means little. Several signs, or dyslexia in the family, are a good reason to ask the doctor about a speech and language check now, not later.",
+   "refs": [
+    "ncil",
+    "mayo"
+   ]
+  },
+  {
+   "id": "D009",
+   "topic": "Signs and evaluation",
+   "mode": "parent",
+   "q": "My first grader still can't read. Is it too early to worry?",
+   "a": "It isn't too early to act. According to a review in Pediatrics, many children are only identified at the end of second or the start of third grade, after the years when help works best [1]. Ask the teacher this week: does she know the letter sounds, and can she break a word into sounds? Ask in writing for an evaluation [2]. You can tell her, \"Reading is hard right now. It's our job to find the right help.\"",
+   "refs": [
+    "aapreview",
+    "osers"
+   ]
+  },
+  {
+   "id": "D010",
+   "topic": "Signs and evaluation",
+   "mode": "parent",
+   "q": "The teacher says to wait and see. What should I do?",
+   "a": "You can be polite and still not wait. The International Dyslexia Association doesn't support waiting for a child to fail [1]. In a review, when at-risk beginning readers got intensive early help, 56% to 92% reached average reading [2]. Say, \"Thank you. I'd like the help to start now, and I'm asking for an evaluation in writing.\" Keep a copy of the letter.",
+   "refs": [
+    "ida25",
+    "aapreview"
+   ]
+  },
+  {
+   "id": "D011",
+   "topic": "Signs and evaluation",
+   "mode": "parent",
+   "q": "What signs should I look for in a 9-year-old?",
+   "a": "According to the National Center on Improving Literacy, from age 7 look for slow reading or guessing at words, mixing up similar words, avoiding reading aloud, and lasting trouble with spelling [1]. Mayo Clinic adds trouble sounding out new words and taking very long with reading and writing [2]. Listen to him read a page he hasn't seen before. If you hear these signs, ask the school for an evaluation and tell the doctor.",
+   "refs": [
+    "ncil",
+    "mayo"
+   ]
+  },
+  {
+   "id": "D012",
+   "topic": "Signs and evaluation",
+   "mode": "parent",
+   "q": "Could my smart teenager have dyslexia that nobody noticed?",
+   "a": "Yes. According to Nemours KidsHealth, it sometimes shows only when reading gets longer and harder, and this can happen with a bright teen [1]. Mayo Clinic lists slow reading, poor spelling, trouble summing up a story and a hard time with foreign languages [2]. Say, \"I think you've been working twice as hard as others. Let's find out why.\" An evaluation can also bring extra time on tests.",
+   "refs": [
+    "nemours",
+    "mayo"
+   ]
+  },
+  {
+   "id": "D013",
+   "topic": "Signs and evaluation",
+   "mode": "parent",
+   "q": "Who can diagnose dyslexia, and what happens in the evaluation?",
+   "a": "According to Nemours KidsHealth, a reading specialist or psychologist does a full evaluation, at school or outside [1]. They ask about your child's development, health, schooling and family [2], and look at how he reads, spells and works with sounds. There's no blood test or brain scan for it. Your doctor's part is to check hearing, vision and other causes first [3]. Tell your child, \"They want to find out how you learn. You can't fail this.\"",
+   "refs": [
+    "nemours",
+    "transped",
+    "jointvision"
+   ]
+  },
+  {
+   "id": "D014",
+   "topic": "Signs and evaluation",
+   "mode": "parent",
+   "q": "My child speaks two languages. Is that why reading is hard?",
+   "a": "Two languages don't cause dyslexia. That is general clinical knowledge, and research finds dyslexia in every kind of writing system [1]. It can take longer to notice, because people blame the second language. Tell the evaluator which languages he hears and since when, and ask that both be looked at. If he also has trouble with rhymes or sounds in his first language, or reading problems run in the family, say so. Keep speaking your language with him.",
+   "refs": [
+    "prev22"
+   ]
+  },
+  {
+   "id": "D015",
+   "topic": "Teaching that works",
+   "mode": "parent",
+   "q": "What kind of help really works?",
+   "a": "Teaching that shows clearly, step by step, how letters and sounds go together, called phonics. In an analysis of 22 randomized trials, it was the only method with a confirmed effect on both reading and spelling [1]. The American Academy of Pediatrics and eye doctors say it should be structured, intensive and fitted to the child [2]. The gains are real but usually modest, so think in months and years. Ask the school, \"Which phonics program do you use, and how often will she get it?\"",
+   "refs": [
+    "phonics14",
+    "jointhelp"
+   ]
+  },
+  {
+   "id": "D016",
+   "topic": "Teaching that works",
+   "mode": "parent",
+   "q": "How many hours of help does my child need?",
+   "a": "There is no exact number that fits every child. In an analysis of 53 studies with elementary students, more hours went with better results [1]. So regular help several times a week is a sensible aim, and a short burst is less likely to be enough. Ask the school to measure progress every few weeks and show you. If the line stays flat, ask for more time or a smaller group.",
+   "refs": [
+    "hall23"
+   ]
+  },
+  {
+   "id": "D017",
+   "topic": "Teaching that works",
+   "mode": "parent",
+   "q": "Is Orton-Gillingham the best program? It's very expensive.",
+   "a": "It's popular, but the proof is weaker than people think. In an analysis of 16 studies, its effects were positive but not statistically significant [1]. That means not proven, not useless. Other programs that teach letters and sounds step by step also help children with dyslexia [2]. So you don't need to feel you failed him if you can't pay for a famous name. Ask any tutor, \"Is it structured phonics, and how will we measure progress?\"",
+   "refs": [
+    "og21",
+    "hall23"
+   ]
+  },
+  {
+   "id": "D018",
+   "topic": "Teaching that works",
+   "mode": "parent",
+   "q": "Are audiobooks cheating?",
+   "a": "No. They let your child reach stories and ideas that her reading can't reach yet. According to an analysis of studies, read-aloud tools improved understanding for students with reading disabilities [1]. They don't replace learning to read, so keep both: reading lessons for the skill, and listening for the joy and the knowledge. Say, \"Ears can read too.\"",
+   "refs": [
+    "tts"
+   ]
+  },
+  {
+   "id": "D019",
+   "topic": "Teaching that works",
+   "mode": "parent",
+   "q": "His spelling is terrible. Does practice help?",
+   "a": "The right practice does. In an analysis of studies, spelling improved with phonics, with learning word parts such as \"un-\" and \"-ful\", and with learning spelling patterns and rules [1]. Copying a word twenty times is tiring and teaches little. Pick three words that share a pattern, like light, night and right. A spell checker is fine for homework: it lets him show what he thinks [2].",
+   "refs": [
+    "spell20",
+    "jointhelp"
+   ]
+  },
+  {
+   "id": "D020",
+   "topic": "Teaching that works",
+   "mode": "parent",
+   "q": "How can I help with reading at home without a fight?",
+   "a": "Keep it short, easy and warm. Ten minutes is plenty. Take turns: you read a page, she reads a sentence. When she is stuck, tell her the word and go on. Read to her every day too; the American Academy of Pediatrics recommends both [1]. Stop while it's still nice. You are her mom, not her reading test. Say, \"I love reading with you.\" Leave the hard lessons to the teacher or tutor.",
+   "refs": [
+    "jointvision"
+   ]
+  },
+  {
+   "id": "D021",
+   "topic": "Teaching that works",
+   "mode": "parent",
+   "q": "Is it too late to help my 13-year-old?",
+   "a": "No. According to the International Dyslexia Association, finding it and targeted teaching matter at any age [1]. It takes more work than at six, so ask for two things together: real reading and spelling lessons, and tools for today, such as extra time, audiobooks and a spell checker [2]. Let him choose what to start with. \"You decide the first step. I'll make the phone calls.\"",
+   "refs": [
+    "ida25",
+    "jointhelp"
+   ]
+  },
+  {
+   "id": "D022",
+   "topic": "What doesn't work",
+   "mode": "parent",
+   "q": "An eye doctor offered vision therapy for my daughter's dyslexia. Should we do it?",
+   "a": "Not for dyslexia. The American Academy of Pediatrics and the American Academy of Ophthalmology say that eye exercises, vision therapy and tinted lenses shouldn't be recommended for it, because vision problems don't cause it [1]. If she has a separate eye problem, that should be treated, and reading may then feel more comfortable. Put the money and hours into structured reading lessons.",
+   "refs": [
+    "jointvision"
+   ]
+  },
+  {
+   "id": "D023",
+   "topic": "What doesn't work",
+   "mode": "parent",
+   "q": "Do colored glasses or overlays help?",
+   "a": "The evidence doesn't support them. A clinical guideline recommends against Irlen lenses [1], and in an analysis of trials colored lenses had no confirmed effect [2]. If your child already has one and likes it, there's no need for a fight about it. Just make sure it doesn't take the place of reading lessons.",
+   "refs": [
+    "guideline",
+    "phonics14"
+   ]
+  },
+  {
+   "id": "D024",
+   "topic": "What doesn't work",
+   "mode": "parent",
+   "q": "Should I use a special dyslexia font?",
+   "a": "You can skip it. A 2026 analysis found no consistent effect on speed or accuracy [1], and in a study with 170 children, most liked plain Arial better [2]. If your child enjoys the special font, it does no harm. Bigger letters, a calm page and an adult nearby are worth trying too, as everyday help.",
+   "refs": [
+    "font26",
+    "font17"
+   ]
+  },
+  {
+   "id": "D025",
+   "topic": "What doesn't work",
+   "mode": "parent",
+   "q": "Is there a medicine, vitamin or diet for dyslexia?",
+   "a": "No. According to a medical review, there is no specific medicine or supplement for dyslexia [1]. If a site promises a quick cure, keep your money. If your child also has ADHD, that is a separate matter with its own treatment, and the doctor can help with it. Talk with the doctor before giving any supplement.",
+   "refs": [
+    "transped"
+   ]
+  },
+  {
+   "id": "D026",
+   "topic": "Feelings and everyday life",
+   "mode": "parent",
+   "q": "My son says he's stupid because he can't read. What do I tell him?",
+   "a": "That hurts to hear. Sit close and say, \"You are not stupid. Reading is hard for your brain, and that's not your fault. You work harder than anyone I know.\" He isn't alone: in studies, poor readers thought less of themselves, most of all about reading [1]. Show him proof: name one thing he figured out this week that had nothing to do with reading. Then tell him the plan for help. If he stays sad for more than two weeks, talk with his doctor.",
+   "refs": [
+    "selfconcept"
+   ]
+  },
+  {
+   "id": "D027",
+   "topic": "Feelings and everyday life",
+   "mode": "parent",
+   "q": "Is my child just lazy? She avoids reading all the time.",
+   "a": "Most likely she's protecting herself. According to Nemours KidsHealth, dyslexia is often mistaken for lack of effort, though these children often work very hard, and they avoid reading because it's hard [1]. Try, \"I don't think you're lazy. I think this is really hard, and I want to help.\" Then make the first step tiny: one line together. And ask the school for an evaluation.",
+   "refs": [
+    "nemours"
+   ]
+  },
+  {
+   "id": "D028",
+   "topic": "Feelings and everyday life",
+   "mode": "parent",
+   "q": "Homework takes three hours and ends in tears. What can I do?",
+   "a": "Stop at a fair time. Set a limit with the teacher, for example 40 minutes, and write a note when time is up. Read the instructions aloud to him, let him answer by speaking, and let him use audiobooks; read-aloud tools helped understanding in studies [1]. Ask for this in his school plan. Say, \"Homework is over for today. You worked hard. Now we're just us.\" Your evening together matters more than the last page.",
+   "refs": [
+    "tts"
+   ]
+  },
+  {
+   "id": "D029",
+   "topic": "Feelings and everyday life",
+   "mode": "parent",
+   "q": "How do I explain dyslexia to my child?",
+   "a": "Use the real word, calmly, and early. \"You have dyslexia. It means your brain needs a different way to learn reading. It isn't about being smart. Lots of people have it. We're getting you the right teacher.\" According to the International Dyslexia Association, it occurs at every level of intelligence [1]. Ask, \"What's the hardest part at school?\" and listen. Let him decide whom else to tell.",
+   "refs": [
+    "ida25"
+   ]
+  },
+  {
+   "id": "D030",
+   "topic": "Feelings and everyday life",
+   "mode": "parent",
+   "q": "Children laugh at her when she reads aloud. What should I do?",
+   "a": "Ask the teacher today that she not be called on to read aloud without warning. She can offer to read a part she has practiced. Laughing at a child is hurtful, and the school has to stop it. In interviews with children with reading difficulties, parents' support, friends and feeling part of the school stood out as important [1]. Tell her, \"What they did was wrong. Your reading isn't something to laugh at.\" If she begins to refuse school, tell the doctor too.",
+   "refs": [
+    "voices"
+   ]
+  },
+  {
+   "id": "D031",
+   "topic": "Feelings and everyday life",
+   "mode": "parent",
+   "q": "Can dyslexia make my child anxious or sad?",
+   "a": "It can go along with it. In one study, parents' questionnaires pointed to anxiety in about 1 in 5 and depression in about 1 in 4 children with a learning disorder [1]. That doesn't mean it will happen to yours. Watch for stomachaches before school, tears, or \"I hate myself\". Get help with reading and with the feelings at the same time. If she talks about not wanting to live, call or text 988 right away.",
+   "refs": [
+    "mental"
+   ]
+  },
+  {
+   "id": "D032",
+   "topic": "Feelings and everyday life",
+   "mode": "parent",
+   "q": "My other child reads easily, and my son feels terrible. How do I handle it?",
+   "a": "Don't compare, even kindly. Let each child have something of their own that you notice. To him: \"Your sister reads fast. You fix things nobody else can fix.\" To her: \"Reading is hard for him, and we don't tease about hard things.\" Nemours KidsHealth suggests building confidence through sports, music, art or hobbies [1]. Read aloud to both of them together, so stories belong to the whole family.",
+   "refs": [
+    "nemours"
+   ]
+  },
+  {
+   "id": "D033",
+   "topic": "School and rights",
+   "mode": "parent",
+   "q": "How do I ask the school for an evaluation?",
+   "a": "In writing. A short email is enough: \"I am asking for a full evaluation of my child for a specific learning disability, including dyslexia.\" According to the US Department of Education, a parent may ask at any time [1]. Write the date, keep a copy, and add examples of what you see. Time limits differ by state, so ask, \"By what date will I hear from you?\"",
+   "refs": [
+    "osers"
+   ]
+  },
+  {
+   "id": "D034",
+   "topic": "School and rights",
+   "mode": "parent",
+   "q": "The school says it must first try extra help before testing. Is that right?",
+   "a": "Extra help is good, but it can't be used to hold up the evaluation. According to the US Department of Education, step-by-step support can't delay or deny an evaluation of a child who may have a disability [1]. Say, \"Please start the help and the evaluation together.\" If they refuse, ask for the reason in writing. Your state's parent training center can guide you. This is general information, not legal advice.",
+   "refs": [
+    "rti"
+   ]
+  },
+  {
+   "id": "D035",
+   "topic": "School and rights",
+   "mode": "parent",
+   "q": "The school won't say the word dyslexia. Does it matter?",
+   "a": "Schools usually say \"specific learning disability\" [1]. But the US Department of Education says that nothing in the law stops them from writing dyslexia in an evaluation or an IEP [2]. The word can help teachers know what kind of teaching he needs. You can ask kindly, \"Could we write both terms?\" What matters most is what stands under it: structured reading lessons, how often, and how progress is measured.",
+   "refs": [
+    "ufli",
+    "osers"
+   ]
+  },
+  {
+   "id": "D036",
+   "topic": "School and rights",
+   "mode": "parent",
+   "q": "What should be in my child's school plan?",
+   "a": "Two parts. First, teaching: structured phonics lessons, how many times a week, in how small a group, and how progress is measured. The American Academy of Pediatrics says that good teaching is structured, intensive and individual [1]. Second, tools: extra time for tests and reading [2], audiobooks, a spell checker, instructions read aloud, and no surprise reading in front of the class. Ask to meet again in a few months to look at the numbers.",
+   "refs": [
+    "jointhelp",
+    "transped"
+   ]
+  },
+  {
+   "id": "D037",
+   "topic": "School and rights",
+   "mode": "parent",
+   "q": "Which books should I read first?",
+   "a": "\"Overcoming Dyslexia\" by Sally and Jonathan Shaywitz is a detailed guide for each age [1]. If you want something short, there's \"Dyslexia: A Very Short Introduction\" by the researcher Margaret Snowling [2]. For dealing with a US public school, \"Dyslexia Advocate!\" by Kelli Sandman-Hurley is practical [3]. Each is the author's own view, so use them together with the advice of your child's evaluator.",
+   "refs": [
+    "bkshay",
+    "bksnow",
+    "bksand"
+   ]
+  },
+  {
+   "id": "D038",
+   "topic": "With ADHD or math trouble",
+   "mode": "parent",
+   "q": "My son has ADHD and reads badly. Is it the ADHD or dyslexia?",
+   "a": "It can be both. According to a medical review, about 20% to 40% of children with dyslexia also have ADHD [1]. A clue: does he read words wrong even when he's calm and trying, and mix up sounds in spelling? Then ask for a reading evaluation as well. Each one needs its own help: ADHD care doesn't teach letter sounds, and reading lessons don't treat ADHD.",
+   "refs": [
+    "transped"
+   ]
+  },
+  {
+   "id": "D039",
+   "topic": "With ADHD or math trouble",
+   "mode": "parent",
+   "q": "She has dyslexia and now math is hard too. Is that connected?",
+   "a": "It can be. In a study that followed about 2,000 children, those with one learning difficulty were more than four times as likely to have another [1]. Sometimes the numbers are the problem, and sometimes the word problems are, because they have to be read. Read a math problem aloud to her. If she can solve it then, reading is in the way. Tell the school what you found and ask that math be evaluated too.",
+   "refs": [
+    "adhdlong"
+   ]
+  },
+  {
+   "id": "D040",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How is dyslexia defined now, and what changed in 2025?",
+   "a": "The International Dyslexia Association's 2025 definition describes a specific learning disability in word reading and/or spelling, in accuracy, speed or both, on a continuum with no cut-off [1]. It dropped the comparison with other cognitive abilities, which had fed IQ-discrepancy models: word-level difficulty occurs across cognitive levels, and IQ doesn't predict response to teaching [1]. Causes are described as multifactorial, and imaging can't diagnose it [1]. This is expert consensus, not trial evidence. In practice, don't use average or low IQ to rule it out.",
+   "refs": [
+    "ida25"
+   ]
+  },
+  {
+   "id": "D041",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What should a pediatrician do when dyslexia is suspected?",
+   "a": "Take a developmental, educational and family history; about 45% of children with an affected first-degree relative had dyslexia, against about 12% of controls (strong, meta-analysis) [1]. Check hearing, vision and medical causes, and refer rather than diagnose the learning disability yourself [2]. In young children, ask about rhyme, nonword repetition and letter sounds, use validated screeners rather than general developmental checklists, and refer positive screens to speech-language pathology or neuropsychology [3]. Ask about ADHD, anxiety and low mood. Support the parents' written request for a school evaluation.",
+   "refs": [
+    "famrisk",
+    "jointvision",
+    "aapreview"
+   ]
+  },
+  {
+   "id": "D042",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What is the evidence for treatment, with effect sizes?",
+   "a": "Phonics is best supported (moderate to strong). In 22 RCTs, phonics gave g = 0.32 (95% CI 0.18 to 0.47) for reading and 0.34 (0.06 to 0.61) for spelling, but the reading effect fell to 0.20 after correction for publication bias; no other approach was statistically confirmed [1]. In 53 studies with 6,053 elementary students, g = 0.33 on norm-referenced tests, larger with more hours [2]. A German guideline gives grade A to systematic letter-sound teaching [3]. Limits: small trials, varied control groups and few long follow-ups (general clinical knowledge).",
+   "refs": [
+    "phonics14",
+    "hall23",
+    "guideline"
+   ]
+  },
+  {
+   "id": "D043",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How good is the evidence for Orton-Gillingham?",
+   "a": "Weak and inconclusive. In a 2021 meta-analysis of 16 studies, effects on foundational skills (0.22) and on vocabulary and comprehension (0.14) were positive but not significant; the authors ask for larger, better trials [1]. That isn't evidence of no effect. Explicit, structured programs of other kinds do improve reading in children with or at risk for dyslexia [2]. It's reasonable to advise families on structure, hours and progress monitoring instead of a brand.",
+   "refs": [
+    "og21",
+    "hall23"
+   ]
+  },
+  {
+   "id": "D044",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "Which treatments should I advise against?",
+   "a": "Vision therapy, eye exercises and tinted lenses or overlays for dyslexia (joint AAP and ophthalmology statement) [1]. The German guideline recommends against Irlen lenses, visual or auditory perception training, hemispheric stimulation, piracetam and prism glasses, grade A [2]. A review also lists chiropractic, and finds no specific medicine or supplement [3]. Special fonts showed no reliable effect in a 2026 meta-analysis [4]. The strength differs: guideline consensus for most, trial data for some. A true convergence insufficiency should be treated in its own right.",
+   "refs": [
+    "jointvision",
+    "guideline",
+    "transped",
+    "font26"
+   ]
+  },
+  {
+   "id": "D045",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "Which co-occurring conditions should be looked for?",
+   "a": "ADHD in about 20% to 40%, a math learning disability in about 40% and autism in about 30%, by one review [1]; such figures vary with definitions and clinic samples. A language disorder is frequent: about half of children with either condition have the other [2]. In one sample, parent questionnaires pointed to anxiety disorder in 21% and depression in 28% [3], which are screening-level figures, not diagnoses. In a Finnish cohort of about 2,000, having one learning difficulty raised the likelihood of another more than fourfold, and that of ADHD 1.1 to 1.8 times [4]. Evidence: moderate for co-occurrence, weak for cause.",
+   "refs": [
+    "transped",
+    "aapreview",
+    "mental",
+    "adhdlong"
+   ]
+  },
+  {
+   "id": "D046",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How early can risk be identified, and does early help change outcomes?",
+   "a": "Risk shows before school in rhyme, nonword repetition and letter-sound knowledge, and in family history [1]. The \"dyslexia paradox\" is that diagnosis usually comes at the end of second or start of third grade [1]. The same review reports that 56% to 92% of at-risk beginning readers reached average ability with intensive early help [1]; the range reflects different programs and outcome measures, and some of these children would have done well anyway (general clinical knowledge). Screening gives risk, not a diagnosis. Evidence: moderate.",
+   "refs": [
+    "aapreview"
+   ]
+  }
+ ]
+}

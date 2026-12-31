@@ -1,0 +1,461 @@
+{
+ "_about": "Checked sources of the private dyslexia chatbot (Shahrokh, 31 Dec 2026). Read as abstracts, summaries or official pages, not full papers. Not reviewed by a doctor yet.",
+ "entries": [
+  {
+   "id": "ida25",
+   "topic": "Understanding dyslexia",
+   "level": "Expert guidance",
+   "org": "International Dyslexia Association, 2025",
+   "title": "2025 Definition of Dyslexia",
+   "url": "https://dyslexiaida.org/2025-dyslexia-definition-project/",
+   "match": "what is|definition|iq|smart|intelligen|cause|environment|mild|severe|چیه|چیست|باهوش|علت",
+   "points": [
+    "Dyslexia is a specific learning disability with difficulty in word reading, spelling or both, in accuracy, speed or both; it ranges from mild to severe with no fixed cut-off, and shows differently in different languages.",
+    "It has no single cause: genes, the brain and the environment act together over time; brain scans can't diagnose it.",
+    "The 2025 definition dropped the comparison with other thinking abilities: word-reading trouble occurs at every level of intelligence, and IQ doesn't predict who will respond to teaching.",
+    "Possible later effects are weaker comprehension and vocabulary, less reading, anxiety and low self-esteem, but not in everyone.",
+    "Identification and targeted teaching matter at any age, and early language and literacy support works especially well; it does not support waiting for a child to fail."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aapreview",
+   "topic": "Signs and evaluation",
+   "level": "Expert guidance",
+   "org": "Pediatrics, 2020 (Sanfilippo et al.)",
+   "title": "Reintroducing Dyslexia: Early Identification and Implications for Pediatric Practice",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7329249",
+   "match": "early|screen|sign|wait|preschool|kindergarten|when|age|family history|زود|نشانه|پیش ?دبستان",
+   "points": [
+    "Warning signs are visible before school: trouble with rhymes, with repeating made-up words, or with knowing the sound of a letter.",
+    "Early identification should start with family history, because dyslexia is strongly inherited; children with a positive screen should see a speech-language pathologist or neuropsychologist.",
+    "The \"dyslexia paradox\": most children are diagnosed at the end of second or start of third grade, after the kindergarten and first-grade years when help works best.",
+    "When beginning readers at risk get intensive early help, 56% to 92% reach average reading ability.",
+    "Late diagnosis can lead to low self-esteem, anxiety and depression; about 20% to 40% also have ADHD, and about half of children with dyslexia or a language disorder have the other one too."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "transped",
+   "topic": "Signs and evaluation",
+   "level": "Expert guidance",
+   "org": "Translational Pediatrics, 2020 (PMC7082242)",
+   "title": "Dyslexia: neurobiology, clinical features, evaluation and management",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082242",
+   "match": "diagnos|evaluat|test|medicine|supplement|adhd|math|autis|accommodat|chiropract|تشخیص|دارو|مکمل|ریاضی",
+   "points": [
+    "Evaluation starts with a full history: development, medical, school, and reading problems in the family; the diagnosis is clinical, with no single test or biological marker.",
+    "Structured, phonics-based reading programs are among the most effective treatments: first the sounds in words, then phonics, then fluency.",
+    "ADHD occurs together with it in about 20% to 40%, a math learning disability in about 40% and autism in about 30%.",
+    "Extra time for tests and reading is a key accommodation.",
+    "Vision therapy and chiropractic don't treat dyslexia, and there is no specific medicine or dietary supplement for it."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "jointvision",
+   "topic": "What doesn't work",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics and American Academy of Ophthalmology (joint statement)",
+   "title": "Learning Disabilities, Dyslexia, and Vision",
+   "url": "https://www.aao.org/clinical-statement/joint-statement-learning-disabilities-dyslexia-vis",
+   "match": "eye|vision|lens|glasses|colou?red|overlay|irlen|backward|revers|tracking|هزینه|چشم|عینک|برعکس|رنگی",
+   "points": [
+    "Vision problems don't cause dyslexia; eye exercises, vision therapy, and tinted lenses or overlays are not endorsed and should not be recommended for it.",
+    "Writing letters backwards is a common misconception and is not part of the definition of dyslexia.",
+    "Early signs are late speech, trouble learning rhymes, and trouble recognizing letters and their sounds; about 40% of siblings, children or parents of an affected person also have dyslexia.",
+    "A child with a suspected learning difficulty should have hearing and vision checked and medical causes looked at first.",
+    "Parents should read to young children daily, have them read aloud, ask the school for a formal evaluation, and learn their rights under IDEA and Section 504."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "jointhelp",
+   "topic": "Teaching that works",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics and American Academy of Ophthalmology (joint statement): teaching",
+   "title": "Learning Disabilities, Dyslexia, and Vision: early intervention and instruction",
+   "url": "https://www.aao.org/clinical-statement/joint-statement-learning-disabilities-dyslexia-vis#instruction",
+   "match": "teach|early|interven|program|tutor|phonics|help|spell ?check|audio|کمک|آموزش|معلم",
+   "points": [
+    "Help works better in the early years, so a prompt evaluation matters.",
+    "Effective teaching is structured, intensive and individual, with systematic phonics; it covers the sounds in words, decoding, fluency, vocabulary and understanding.",
+    "Extra test time, spell checkers and recorded books can support a student through life."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "guideline",
+   "topic": "Teaching that works",
+   "level": "Clinical guideline",
+   "org": "German clinical practice guideline, 2016 (Galuschka and Schulte-Körne)",
+   "title": "The Diagnosis and Treatment of Reading and/or Spelling Disorders in Children and Adolescents",
+   "url": "https://epub.ub.uni-muenchen.de/43896",
+   "match": "guideline|treat|lens|irlen|prism|piracetam|auditory|spelling|anxiety|adhd|درمان|املا",
+   "points": [
+    "About 3% to 11% of children and teens have a reading or spelling disorder; the evaluation should also look for ADHD, an anxiety disorder and a math disorder.",
+    "Recommended (grade A): systematic teaching of letter-sound and sound-letter links and of putting syllables and word parts together; for spelling, training in spelling rules.",
+    "Not recommended (grade A): Irlen lenses, visual or auditory perception training, hemispheric stimulation, piracetam and prism glasses."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "phonics14",
+   "topic": "Teaching that works",
+   "level": "Research study",
+   "org": "PLoS ONE, 2014 (Galuschka et al.)",
+   "title": "Effectiveness of Treatment Approaches for Children and Adolescents with Reading Disabilities: meta-analysis of randomized trials",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3935956/",
+   "match": "phonics|trial|evidence|effect|auditory|fluency|lens|which|works|روش|موثر",
+   "points": [
+    "In 22 randomized trials, phonics teaching was the only approach with a confirmed effect: reading g = 0.32 (95% CI 0.18 to 0.47) and spelling g = 0.34 (0.06 to 0.61).",
+    "Corrected for likely publication bias, the reading effect was smaller (g = 0.20).",
+    "Fluency training, sound-awareness training alone, comprehension training, auditory training, piracetam and colored lenses did not reach a statistically significant effect."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "hall23",
+   "topic": "Teaching that works",
+   "level": "Research study",
+   "org": "Reading Research Quarterly, 2023 (Hall et al.)",
+   "title": "Forty Years of Reading Intervention Research for Elementary Students with or at Risk for Dyslexia: meta-analysis",
+   "url": "https://bridgeslab.gse.harvard.edu/publication/forty-years-reading-intervention-research-elementary-students-or-risk-dyslexia",
+   "match": "how much|hours|intensive|effect|multisensory|interven|elementary|evidence|چقدر|چند ساعت",
+   "points": [
+    "In 53 studies with 6,053 elementary students, reading programs improved standard reading tests (g = 0.33).",
+    "More hours of teaching went with larger effects; effects on understanding were smaller than on word reading and spelling."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "og21",
+   "topic": "Teaching that works",
+   "level": "Research study",
+   "org": "Exceptional Children, 2021 (Stevens et al.)",
+   "title": "Current State of the Evidence: Examining the Effects of Orton-Gillingham Reading Interventions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8497161",
+   "match": "orton|gillingham|barton|wilson|multisensory|expensive|private",
+   "points": [
+    "Across 16 studies in the meta-analysis, Orton-Gillingham programs had positive but not statistically significant effects on basic reading skills (0.22) and on vocabulary and understanding (0.14).",
+    "The authors ask for larger, better studies, so this means not proven, not proven useless."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "spell20",
+   "topic": "Teaching that works",
+   "level": "Research study",
+   "org": "Educational Psychologist, 2020 (Galuschka et al.)",
+   "title": "Effectiveness of Spelling Interventions for Learners With Dyslexia: meta-analysis",
+   "url": "https://apps.asha.org/EvidenceMaps/Articles/ArticleSummary/441c03c4-321e-43d6-9bb7-c0e2b6bbfd10",
+   "match": "spell|writ|morpholog|املا|نوشتن",
+   "points": [
+    "Spelling improved with phonics (0.68), with teaching word parts such as prefixes and roots (0.80) and with spelling patterns and rules (0.67).",
+    "Learners who got spelling teaching did better in both reading and spelling than those with usual teaching or none."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "tts",
+   "topic": "Teaching that works",
+   "level": "Research study",
+   "org": "Journal of Learning Disabilities, 2018 (Wood et al.)",
+   "title": "Does Use of Text-to-Speech and Related Read-Aloud Tools Improve Reading Comprehension? A meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5494021",
+   "match": "audio|listen|text-to-speech|read ?aloud|technology|app|tool|cheat|computer|صوتی|گوش|فناوری",
+   "points": [
+    "Text-to-speech and other read-aloud tools improved understanding for students with reading disabilities (d = 0.35); the authors call for more studies on when they work best."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "prev22",
+   "topic": "Understanding dyslexia",
+   "level": "Research study",
+   "org": "Brain Sciences, 2022 (Yang et al.)",
+   "title": "Prevalence of Developmental Dyslexia in Primary School Children: meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8870220/",
+   "match": "common|how many|prevalen|boys|girls|شایع|چند نفر|پسر|دختر",
+   "points": [
+    "About 7.1% of primary-school children worldwide have dyslexia (95% CI 6.3% to 8.0%).",
+    "It was found more often in boys than in girls, and not clearly more in one writing system than another; the studies used different definitions."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "famrisk",
+   "topic": "Understanding dyslexia",
+   "level": "Research study",
+   "org": "Psychological Bulletin, 2016 (Snowling and Melby-Lervåg)",
+   "title": "Oral Language Deficits in Familial Dyslexia: A Meta-Analysis and Review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4824243",
+   "match": "family|inherit|gene|sibling|parent|run in|i have dyslexia|brother|sister|ارث|خانواده|خودم|خواهر|برادر",
+   "points": [
+    "About 45% of children with a parent or sibling with reading problems had dyslexia (95% CI 39% to 51%), against about 12% in families without it.",
+    "Children at family risk often have slower language development as toddlers and preschoolers.",
+    "There was no strong evidence that the home environment of these children is very different."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "mayo",
+   "topic": "Signs and evaluation",
+   "level": "Expert guidance",
+   "org": "Mayo Clinic",
+   "title": "Dyslexia: Symptoms and causes",
+   "url": "https://www.mayoclinic.org/diseases-conditions/dyslexia/symptoms-causes/syc-20353552",
+   "match": "sign|symptom|age|teen|doctor|foreign|adhd|نشانه|نوجوان|دکتر|زبان دوم",
+   "points": [
+    "Before school, signs can be late talking, slow learning of new words, mixing up similar-sounding words, trouble naming letters, numbers and colors, and trouble with nursery rhymes.",
+    "At school age: reading well below the expected level, trouble sounding out new words, trouble finding words or remembering sequences, slow reading and writing, and avoiding reading.",
+    "Teens may read slowly, spell poorly, find it hard to sum up a story and struggle with a foreign language.",
+    "Talk with the doctor if reading is below what is expected for the age; without help, trouble with self-esteem, behavior and anxiety can follow."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ncil",
+   "topic": "Signs and evaluation",
+   "level": "Expert guidance",
+   "org": "National Center on Improving Literacy",
+   "title": "Understanding Dyslexia: Signs to Watch for by Age",
+   "url": "https://improvingliteracy.org/resource/understanding-dyslexia-signs-to-watch-for-by-age/",
+   "match": "sign|age|kindergarten|first grade|second grade|guess|preschool|نشانه|کلاس اول|سن",
+   "points": [
+    "Ages 3 to 5: trouble with nursery rhymes and letter names, and baby talk that goes on.",
+    "Ages 5 to 7: not linking letters to sounds, reading mistakes that don't match the letters, trouble breaking words into sounds, and frustration.",
+    "Age 7 and up: slow reading or guessing at words, confusing similar-sounding words, avoiding reading aloud, and lasting trouble with spelling."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nemours",
+   "topic": "Feelings and everyday life",
+   "level": "Expert guidance",
+   "org": "Nemours KidsHealth",
+   "title": "Dyslexia (for parents)",
+   "url": "https://www.nemours.org/kidshealth/parents/articles/dyslexia.html",
+   "match": "home|lazy|confiden|smart|motivat|teen|strength|hobby|extra time|diagnos|خونه|خانه|تنبل|اعتماد",
+   "points": [
+    "A diagnosis needs a full evaluation by a reading specialist or psychologist, at school or outside; pediatricians can recognize the signs and guide the family.",
+    "People with dyslexia are not stupid or lazy and often work very hard; it can be mistaken for lack of effort.",
+    "Children often avoid reading because it is hard, so they practice less and fall further behind.",
+    "At home, encourage and help with reading, and build confidence through sports, hobbies, music, art or drama.",
+    "At school, help can be special reading teaching, extra time and help with notes; most children can stay in the regular class."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "selfconcept",
+   "topic": "Feelings and everyday life",
+   "level": "Research study",
+   "org": "PeerJ, 2020 (McArthur et al.)",
+   "title": "Self-concept in poor readers: a systematic review and meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7081778",
+   "match": "self-?esteem|stupid|dumb|feel|confiden|hate|sad|احمق|خنگ|اعتماد|ناراحت",
+   "points": [
+    "In 13 studies with 3,348 participants, poor readers thought less of themselves on average (0.57 standard deviations lower), most of all about reading and writing (1.03).",
+    "How they saw their friendships was not clearly different; the evidence for single areas was of low quality."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "mental",
+   "topic": "Feelings and everyday life",
+   "level": "Research study",
+   "org": "Frontiers in Psychiatry (PMC7198840)",
+   "title": "Psychiatric comorbidity in children with reading and/or spelling disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7198840",
+   "match": "anxi|depress|adhd|behavio|sad|mental|worry|اضطراب|افسرد|بیش ?فعال",
+   "points": [
+    "In children with a specific learning disorder, parents' questionnaires pointed to high rates of anxiety disorder (21%), depression (28%), ADHD (28%) and conduct disorder (22%).",
+    "These figures come from questionnaires filled in by parents, not from full diagnoses."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "scoping",
+   "topic": "Feelings and everyday life",
+   "level": "Research study",
+   "org": "Scoping review, 2023 (PMC9864451)",
+   "title": "Understanding Mental Health in Developmental Dyslexia",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9864451",
+   "match": "anxi|mental|self-?esteem|behavio|friend|اضطراب",
+   "points": [
+    "Dyslexia is associated with lower academic self-concept and more anxiety and behavior trouble in childhood; self-esteem is one factor that can be worked on."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "voices",
+   "topic": "Feelings and everyday life",
+   "level": "Research study",
+   "org": "Interview study with children and mothers (PMC10946500)",
+   "title": "Dyslexia, mental health and what protects children",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10946500",
+   "match": "friend|parent support|bull|belong|feel|protect|دوست",
+   "points": [
+    "In interviews with 17 children aged 9 to 14 with reading difficulties and their mothers, parents' support, friendships and feeling part of the school stood out as important for well-being."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "font26",
+   "topic": "What doesn't work",
+   "level": "Research study",
+   "org": "Annals of Dyslexia, 2026 (Azzarello et al.)",
+   "title": "Does font improve reading in dyslexic children? A meta-analysis",
+   "url": "https://strathprints.strath.ac.uk/97732/",
+   "match": "font|opendyslexic|dyslexie|typeface|letters|فونت",
+   "points": [
+    "Special dyslexia fonts had no consistent or reliable effect on reading speed or accuracy."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "font17",
+   "topic": "What doesn't work",
+   "level": "Research study",
+   "org": "Annals of Dyslexia, 2017 (Kuster et al.)",
+   "title": "Dyslexie font does not benefit reading in children with or without dyslexia",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5934461",
+   "match": "font|opendyslexic|dyslexie|typeface|فونت",
+   "points": [
+    "170 children with dyslexia did not read faster or more accurately in the Dyslexie font than in Arial, and most preferred Arial."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "osers",
+   "topic": "School and rights",
+   "level": "Clinical guideline",
+   "org": "US Department of Education, 2015",
+   "title": "Dear Colleague letter on dyslexia, dyscalculia and dysgraphia",
+   "url": "https://www.wrightslaw.com/law/osep/2015.1023.guidance-on-dyslexia.pdf",
+   "match": "school|iep|504|law|right|word dyslexia|evaluat|request|refus|مدرسه|حق|قانون",
+   "points": [
+    "Nothing in the special-education law (IDEA) stops a school from using the word dyslexia in an evaluation or an IEP.",
+    "A parent may ask for a first evaluation at any time."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "rti",
+   "topic": "School and rights",
+   "level": "Clinical guideline",
+   "org": "US Department of Education, OSEP Memo 11-07",
+   "title": "A Response to Intervention process cannot be used to delay or deny an evaluation",
+   "url": "https://sites.ed.gov/idea/idea-files/osep-memo-11-07-response-to-intervention-rti-memo/",
+   "match": "school|wait|delay|deny|rti|tier|evaluat|refus|مدرسه|صبر",
+   "points": [
+    "A school can't use step-by-step help (Response to Intervention) to delay or deny an evaluation of a child suspected of having a disability."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ufli",
+   "topic": "School and rights",
+   "level": "Expert guidance",
+   "org": "University of Florida Literacy Institute",
+   "title": "Dyslexia Resource Hub: policy",
+   "url": "https://ufli.education.ufl.edu/resources/dyslexia/policy/",
+   "match": "school|iep|policy|specific learning|label|term|مدرسه",
+   "points": [
+    "Schools use the term specific learning disability; writing dyslexia in the plan is allowed and can tell teachers what the child needs."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "adhdlong",
+   "topic": "With ADHD or math trouble",
+   "level": "Research study",
+   "org": "Finnish longitudinal study, 2026 (Journal of Child Psychology and Psychiatry)",
+   "title": "Co-occurrence of ADHD, dyslexia, dyscalculia and reading comprehension difficulties",
+   "url": "https://ifp.nyu.edu/2026/journal-article-abstracts/jcpp-70244-2/",
+   "match": "adhd|math|dyscalcul|attention|both|بیش ?فعال|ریاضی|تمرکز",
+   "points": [
+    "Among about 2,000 children followed from grade 1 to 9, a child with one learning difficulty was more than 4 times as likely to have another one, and somewhat more likely (1.1 to 1.8 times) to have ADHD."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "msd",
+   "topic": "Signs and evaluation",
+   "level": "Expert guidance",
+   "org": "MSD Manual, professional version",
+   "title": "Dyslexia",
+   "url": "https://www.msdmanuals.com/professional/pediatrics/learning-and-developmental-disorders/dyslexia",
+   "match": "outgrow|lifelong|cure|future|adult|grow out|خوب می|آینده|درمان می",
+   "points": [
+    "Dyslexia is lifelong, but with early identification and the right support many children develop functional reading; some never reach adequate literacy."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bkshay",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Sally Shaywitz and Jonathan Shaywitz",
+   "title": "Overcoming Dyslexia (2nd edition, 2020)",
+   "url": "https://dyslexia.yale.edu/research-science/overcoming-dyslexia/",
+   "match": "book|read|کتاب",
+   "points": [
+    "A detailed guide for parents to finding, understanding and overcoming reading problems at each age."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bksnow",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Margaret J. Snowling",
+   "title": "Dyslexia: A Very Short Introduction",
+   "url": "https://denverlibrary.org/node/642238",
+   "match": "book|read|کتاب",
+   "points": [
+    "A short overview by a leading researcher: how reading develops, causes, genes, what works and its limits."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bksand",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Kelli Sandman-Hurley",
+   "title": "Dyslexia Advocate! How to Advocate for a Child with Dyslexia within the Public Education System",
+   "url": "https://cadl.org/download_file/view/3519/1846",
+   "match": "book|school|iep|advocate|کتاب|مدرسه",
+   "points": [
+    "A practical guide to getting help for a child in US public schools."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bkeide",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Brock L. Eide and Fernette F. Eide",
+   "title": "The Dyslexic Advantage (revised and updated)",
+   "url": "https://bookshop.org/lists/books-about-literacy-for-parents-guardians-teachers",
+   "match": "book|strength|gift|advantage|کتاب|استعداد",
+   "points": [
+    "Argues that dyslexic minds have particular strengths; this is the authors' view, not a settled finding."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bkmoats",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Louisa C. Moats and Karen E. Dakin",
+   "title": "Basic Facts about Dyslexia and Other Reading Problems",
+   "url": "https://decodingdyslexiaca.org/suggested-books-for-adults/",
+   "match": "book|read|کتاب",
+   "points": [
+    "A plain introduction to dyslexia and other reading problems, from the International Dyslexia Association."
+   ],
+   "checked_on": "2026-12-31"
+  }
+ ]
+}

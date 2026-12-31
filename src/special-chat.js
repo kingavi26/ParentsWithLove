@@ -1,5 +1,5 @@
-// Four private specialist chatbots (Shahrokh): autism, ADHD and Down syndrome
-// (30 Dec 2026) and childhood anxiety disorders (31 Dec 2026). Each knows one subject only, as deep as a specialist would
+// Five private specialist chatbots (Shahrokh): autism, ADHD and Down syndrome
+// (30 Dec 2026), childhood anxiety disorders and dyslexia (31 Dec 2026). Each knows one subject only, as deep as a specialist would
 // expect, for him and then for a doctor to check; families don't get them
 // until a doctor has approved them and Shahrokh says so. Built like Minds
 // With Love (src/mind-chat.js): no prompt or memory shared with the public
@@ -47,6 +47,14 @@ const TOPICS = {
     must: "When an SSRI or SNRI comes up as an option, name the FDA boxed warning in the same answer (more suicidal thoughts and behavior in young people taking antidepressants) and the close monitoring it calls for, above all in the first weeks and after any change.",
     // The source of that warning always goes along when medicine is in play.
     mustSource: { id: "boxed", when: /\b(ssri|snri|sertraline|fluoxetine|escitalopram|duloxetine|venlafaxine|antidepressants?)\b/i, ask: /medic|drug|pill|ssri|snri|zoloft|prozac|lexapro|sertraline|fluoxetine|antidepress|دارو|قرص/i }
+  },
+  dyslexia: {
+    name: "dyslexia", title: "Dyslexia",
+    covers: "what it is and the 2025 definition, early signs and signs by age, family risk and causes, evaluation and who does it, teaching that works (structured phonics, spelling, hours of help), programs and how strong their evidence is, help at home, audiobooks and other tools, treatments that don't work (vision therapy, colored lenses, special fonts), feelings, self-esteem and bullying, siblings, school rights (evaluation, IEP, 504 plan), teens, two languages, and dyslexia together with ADHD, math trouble or a language disorder",
+    disputes: "where to draw the line for a diagnosis, whether branded programs such as Orton-Gillingham do better than other structured teaching, and claims of special strengths",
+    never: "Never support a cure, vision therapy, colored lenses, special diets, supplements or brain-training as treatment for dyslexia. Never tell a family to wait and see. School-law information is general and about the US: say that rules differ by state and that this isn't legal advice.",
+    respect: `- Dyslexia is not low intelligence, laziness or bad parenting. The goal is a child who feels loved and capable and gets the right teaching. Never suggest punishment, shaming, reading aloud in front of others as practice, or taking away joy because of reading.
+- "Child with dyslexia" and "dyslexic child" are both fine; follow the person's words. Never "slow", "suffers from" or "word blind".`
   }
 };
 for (const [id, t] of Object.entries(TOPICS)) t.sources = require(`./special/${id}-sources.json`).entries;
@@ -178,7 +186,7 @@ ${T.respect}
 6. Someone is in danger and 911 or 988 doesn't come first.
 7. It is in another language than the person's message, or doesn't answer the question, or adds a topic nobody asked about.
 8. It rests on a listed source but never names one in words ("According to ...").
-Only fail it for a real mistake that could mislead a parent or a doctor. These are fine and are not problems: well-known clinical facts without a number when the answer says they are general clinical knowledge (saying it once for a section is enough), leaving something out, wording or length, everyday practical steps and words to say, a short warm sentence at the start, and safety advice that fits the question. Quote the exact words that are wrong.
+Only fail it for a real mistake that could mislead a parent or a doctor. These are fine and are not problems: saying how strong the evidence is (strong, moderate, weak) and why, which every doctor answer must do, as long as it fits the listed sources; naming one or more sources in words and citing the others by number only; well-known clinical facts without a number when the answer says they are general clinical knowledge (saying it once for a section is enough), leaving something out, wording or length, everyday practical steps and words to say, a short warm sentence at the start, and safety advice that fits the question. Quote the exact words that are wrong.
 Otherwise PASS with an empty list.`;
 
 async function write(history, mode, sources, problems, topic) {
