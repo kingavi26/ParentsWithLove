@@ -605,6 +605,463 @@
     "A psychologist's method: understand how the child's brain works, plan ahead, and respond calmly instead of reacting."
    ],
    "checked_on": "2026-12-30"
+  },
+  {
+   "id": "sleepprof",
+   "topic": "Sleep",
+   "level": "Research study",
+   "org": "Study of 108 children (PMC4515186)",
+   "title": "Sleep Profiles in Children with Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4515186/",
+   "match": "sleep|bedtime|night|wake|خواب|شب",
+   "points": [
+    "Parents reported sleep problems in 76% of children with Down syndrome, often starting early and lasting or coming back.",
+    "Behavioral help may be needed, but it has hardly been studied in Down syndrome."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "sleepneuro",
+   "topic": "Sleep",
+   "level": "Research study",
+   "org": "Narrative review, 2026 (PMC13246903)",
+   "title": "Behavioral Sleep Interventions for Neurodivergent Youth",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13246903/",
+   "match": "sleep|bedtime|night|routine|خواب|شب",
+   "points": [
+    "Predictability helps: picture schedules and sleep steps built into routines the child already knows."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "sleeptoddler",
+   "topic": "Sleep",
+   "level": "Research study",
+   "org": "Descriptive study, 2026 (PMC13173275)",
+   "title": "Multidimensional Sleep Health of Toddlers With Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13173275/",
+   "match": "sleep|toddler|bedtime|خواب",
+   "points": [
+    "Half of the toddlers had difficulties in several areas of sleep, even though at least 80% had steady bedtimes and routines."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "celiacds",
+   "topic": "Health checks",
+   "level": "Research study",
+   "org": "Systematic review of guidelines, 2026 (PMC13446601)",
+   "title": "Celiac disease recommendations for children with Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13446601/",
+   "match": "celiac|gluten|diarrhea|stomach|سلیاک|گلوتن",
+   "points": [
+    "Celiac disease is more common with Down syndrome, and its signs overlap with other features of the syndrome, which makes it easy to miss."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "autoimm",
+   "topic": "Health checks",
+   "level": "Research study",
+   "org": "Review, 2024 (PMC11422465)",
+   "title": "Down Syndrome and Autoimmune Disease",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11422465/",
+   "match": "autoimmune|thyroid|diabetes|celiac|تیروئید|دیابت",
+   "points": [
+    "Autoimmune thyroid disease, type 1 diabetes and celiac disease are about four to six times as common as in other people."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "endo",
+   "topic": "Health checks",
+   "level": "Research study",
+   "org": "Review, 2024 (PMC11036865)",
+   "title": "Endocrine, auxological and metabolic profile in children and adolescents with Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11036865/",
+   "match": "thyroid|TSH|hormone|growth|weight|تیروئید|رشد",
+   "points": [
+    "Suggested thyroid (TSH) checks: at 6 and 12 months and every year after that."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "leuk",
+   "topic": "Blood",
+   "level": "Research study",
+   "org": "Review, 2024 (PMC11268035)",
+   "title": "Down syndrome-associated leukaemias: current evidence and challenges",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11268035/",
+   "match": "leuk|cancer|blood|bruis|pale|سرطان|خون",
+   "points": [
+    "Children with Down syndrome have a higher risk of leukemia, including about 20 times the usual risk of acute lymphoblastic leukemia."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "hemato",
+   "topic": "Blood",
+   "level": "Research study",
+   "org": "Review, 2022 (PubMed 35184659)",
+   "title": "Hematological disorders in children with Down syndrome",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35184659/",
+   "match": "leuk|blood|newborn|TAM|myelopoiesis|خون|نوزاد",
+   "points": [
+    "About 10% of newborns with Down syndrome have transient abnormal myelopoiesis; about 80% of those clear by themselves within 3 to 6 months, and some later develop myeloid leukemia."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "mlds",
+   "topic": "Blood",
+   "level": "Research study",
+   "org": "Review, 2021 (PMC8639661)",
+   "title": "Clinical and Biological Aspects of Myeloid Leukemia in Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8639661/",
+   "match": "leuk|cancer|chemo|AML|سرطان",
+   "points": [
+    "Myeloid leukemia of Down syndrome is treated with lower-intensity chemotherapy, with excellent outcomes."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "toddlermed",
+   "topic": "Health checks",
+   "level": "Research study",
+   "org": "Study of toddlers, 2026 (PMC13744771)",
+   "title": "Medical Conditions and Early Development in Toddlers With Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13744771/",
+   "match": "seizure|epilep|spasm|vision|hearing|develop|تشنج|بینایی|شنوایی",
+   "points": [
+    "Infantile spasms are the most common epilepsy syndrome in young children with Down syndrome and are known to harm development.",
+    "Vision conditions and seizures went together with lower developmental scores; reported hearing loss ranges from 38.7 to 75%."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "rsv2026",
+   "topic": "Infections",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2026 (PubMed 43207211)",
+   "title": "Risk and prevention of respiratory infections in children and adolescents with Down syndrome",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43207211/",
+   "match": "cold|cough|RSV|pneumonia|infection|vaccin|sick|سرما|عفونت|واکسن",
+   "points": [
+    "Children with Down syndrome were more likely to need hospital care for RSV than other children (pooled odds ratio 3.90)."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "airway",
+   "topic": "Infections",
+   "level": "Research study",
+   "org": "Review, 2025 (PMC11966059)",
+   "title": "Respiratory and airway disorders in children with Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11966059/",
+   "match": "breath|lung|cold|pneumonia|infection|hospital|تنفس|عفونت",
+   "points": [
+    "Lower respiratory infections are the most common reason for an urgent hospital stay and for intensive care in children with Down syndrome."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ome",
+   "topic": "Hearing",
+   "level": "Research study",
+   "org": "Study of 107 children (PubMed 24816633)",
+   "title": "A cross-sectional analysis of otitis media with effusion in children with Down syndrome",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24816633/",
+   "match": "ear|hear|fluid|tube|speech|گوش|شنوایی",
+   "points": [
+    "Fluid behind the eardrum was found in 66.7% at age 1 and 60% at 6 to 7 years, less often from age 8; when both ears had it, there was mild to moderate hearing loss."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "entpath",
+   "topic": "Hearing",
+   "level": "Research study",
+   "org": "Review of 45 studies, 2025 (PMC12155926)",
+   "title": "Rethinking Otorhinolaryngologic Care Pathways in Children with Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12155926/",
+   "match": "ear|hear|nose|throat|speech|گوش|شنوایی",
+   "points": [
+    "Hearing loss is reported in up to 77%, mostly from lasting fluid in the middle ear, and it can hold back speech and language."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "weightds",
+   "topic": "Food and weight",
+   "level": "Research study",
+   "org": "Systematic review, 2025 (PMC11937868)",
+   "title": "Weight-loss interventions for adolescents with Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11937868/",
+   "match": "weight|obes|eat|food|diet|وزن|غذا",
+   "points": [
+    "Overweight and obesity are common in young people with Down syndrome. The review found 24 studies in all and gaps in what is known about the best help."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "aerobic",
+   "topic": "Movement",
+   "level": "Research study",
+   "org": "Meta-analysis of 15 randomized trials (PMC13116952)",
+   "title": "Aerobic Training for Obesity Management in Individuals with Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13116952/",
+   "match": "exercise|weight|sport|fitness|ورزش|وزن",
+   "points": [
+    "Aerobic training lowered fat mass and waist size a little (SMD about -0.4), with little change in weight or BMI."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "activeds",
+   "topic": "Movement",
+   "level": "Research study",
+   "org": "Systematic review, 2026 (PMC13565851)",
+   "title": "Effects of Physical Activity on Motor Development, Balance, and Psychosocial Well-Being",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13565851/",
+   "match": "sport|exercise|dance|football|activity|balance|ورزش|رقص",
+   "points": [
+    "Five small studies of activities such as adapted football, dance, Pilates and treadmill reported better motor skills, balance and social well-being."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "psych15",
+   "topic": "Mental health",
+   "level": "Research study",
+   "org": "Study of adolescents and young adults, 2015 (PMC4373108)",
+   "title": "Psychiatric disorders in adolescents and young adults with Down syndrome and other intellectual disabilities",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4373108/",
+   "match": "depress|psych|mental|slow|mood|anxi|افسرد|روان",
+   "points": [
+    "In a psychiatric clinic, depression with psychotic features or psychosis was found in 43% of patients with Down syndrome, against 13% with other intellectual disabilities; 17% had marked slowing of movement or speech."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "psychrev",
+   "topic": "Mental health",
+   "level": "Research study",
+   "org": "Review (PubMed 17910080)",
+   "title": "Psychiatric and behavioral disorders in persons with Down syndrome",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17910080/",
+   "match": "depress|psych|mental|behav|mood|افسرد|رفتار",
+   "points": [
+    "Severe behavior and emotional problems are relatively uncommon in children with Down syndrome; depression and Alzheimer's disease are well-documented risks in older adults."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "exec",
+   "topic": "Learning",
+   "level": "Research study",
+   "org": "Study, 2021 (PMC9299024)",
+   "title": "Executive functions and adaptive behaviour in individuals with Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9299024/",
+   "match": "memory|attention|plan|learn|remember|instruction|حافظه|یاد",
+   "points": [
+    "Emotional control was a relative strength and working memory a weakness; school-age children also found switching and planning harder."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "wmadapt",
+   "topic": "Learning",
+   "level": "Research study",
+   "org": "Systematic review, 2026 (PMC12914088)",
+   "title": "Cognitive Predictors of Adaptive Behaviour in Children With Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12914088/",
+   "match": "memory|daily|skill|independ|learn|حافظه|مهارت",
+   "points": [
+    "Trouble with working memory consistently predicted harder daily living skills."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "selftalk",
+   "topic": "Behavior",
+   "level": "Research study",
+   "org": "Caregiver survey, 2025 (PMC13284730)",
+   "title": "Bothersome and Impactful Health Conditions in Children and Adolescents with Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13284730/",
+   "match": "talks? to (him|her|them)|self-?talk|imaginary|himself|herself|با خودش",
+   "points": [
+    "74% talk to themselves, and it mostly helps: it calms them and helps them go over the day."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "rubids",
+   "topic": "Behavior",
+   "level": "Research study",
+   "org": "Pilot study, 2026 (PMC13023858)",
+   "title": "Adapting a Behavioral Intervention for Caregivers of Children with Down Syndrome or Fragile X (RUBI-DD)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023858/",
+   "match": "behav|parent training|hit|refus|throw|رفتار|می‌زنه",
+   "points": [
+    "An adapted parent training program was workable and parents reported less challenging behavior, but only 9 families took part, 4 of them with Down syndrome."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "efbehav",
+   "topic": "Behavior",
+   "level": "Research study",
+   "org": "Study of 94 young people, 2025 (PMC12070328)",
+   "title": "Longitudinally predicting behavioral challenges from executive functioning in youth with Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12070328/",
+   "match": "behav|impuls|aggress|attention|hit|رفتار",
+   "points": [
+    "Trouble with holding back and with emotional control predicted aggressive behavior six months later, and weak working memory predicted inattention."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "toiletds",
+   "topic": "Daily skills",
+   "level": "Research study",
+   "org": "Study of children and teens, 2022 (PubMed 35026787)",
+   "title": "Toilet Training in Children and Adolescents with Down Syndrome",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35026787/",
+   "match": "toilet|potty|diaper|pee|دستشویی|پوشک",
+   "points": [
+    "On average toilet training began at 3.4 years, daytime diapers ended around 5 years and training was complete at 6.6 years."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "constipds",
+   "topic": "Daily skills",
+   "level": "Research study",
+   "org": "Study, 2025 (PMC12838695)",
+   "title": "Prevalence of Functional Constipation in Children with Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12838695/",
+   "match": "constipat|poop|stool|toilet|یبوست",
+   "points": [
+    "Constipation was very common; most children gained bowel control when training started after 30 months of age."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "devcohort",
+   "topic": "Learning",
+   "level": "Research study",
+   "org": "Clinical cohort, 2024 (PMC11542095)",
+   "title": "Development, education, and services in children with Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11542095/",
+   "match": "read|school|dress|count|skill|when will|خواندن|مدرسه|مهارت",
+   "points": [
+    "Of children aged 7 to 10 in one clinic, 70% were toilet trained and 49% dressed themselves; by 14 years 62% could read at least 10 words."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "heartsurg",
+   "topic": "Heart",
+   "level": "Research study",
+   "org": "Review, 2021 (PMC8056195)",
+   "title": "Down syndrome and congenital heart disease: perioperative planning and management",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8056195/",
+   "match": "heart|surgery|operation|قلب|عمل",
+   "points": [
+    "The risk of dying from heart surgery is no higher than for other children, except with single-ventricle heart defects."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "heartdev",
+   "topic": "Heart",
+   "level": "Research study",
+   "org": "Study, 2016 (PubMed 26914309)",
+   "title": "Does Congenital Heart Disease Affect Neurodevelopmental Outcomes in Children with Down Syndrome?",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26914309/",
+   "match": "heart|surgery|develop|قلب|عمل",
+   "points": [
+    "Children who had heart surgery in the first year scored lower as toddlers, but at school age did as well as children with Down syndrome without heart disease."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "sec2025",
+   "topic": "School",
+   "level": "Research study",
+   "org": "Systematic review, 2025 (PMC13160392)",
+   "title": "Mainstream or special secondary school for adolescents with Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13160392/",
+   "match": "school|class|inclus|mainstream|teen|مدرسه|کلاس",
+   "points": [
+    "Only three studies with 246 teens compare the two; two found better learning in regular school, but all this evidence is at risk of bias."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "inclusion",
+   "topic": "School",
+   "level": "Research study",
+   "org": "Campbell review, 2022 (PMC9727566)",
+   "title": "The effects of inclusion on children with special educational needs",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9727566/",
+   "match": "school|class|inclus|special ed|مدرسه|کلاس",
+   "points": [
+    "Averaged over many kinds of special needs, inclusion had no sizeable effect, good or bad, on learning or adjustment; single studies differed widely."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "mainteen",
+   "topic": "School",
+   "level": "Research study",
+   "org": "Comparison study, 2006 (PubMed 16869376)",
+   "title": "A comparison of mainstream and special education for teenagers with Down syndrome",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16869376/",
+   "match": "school|class|inclus|speech|read|مدرسه|کلاس",
+   "points": [
+    "Teens taught in regular classes had large gains in spoken language and literacy, with no difference in daily living skills."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "jobsds",
+   "topic": "Adult life",
+   "level": "Research study",
+   "org": "US national survey, 2016 (PubMed 25847188)",
+   "title": "Employment in Adults with Down Syndrome in the United States",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25847188/",
+   "match": "job|work|employ|adult|شغل|کار",
+   "points": [
+    "Unemployment was high, and most jobs were in food, janitorial work, landscaping and offices."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "qolds",
+   "topic": "Adult life",
+   "level": "Research study",
+   "org": "Systematic review, 2023 (PMC10150991)",
+   "title": "Quality of life in adults with Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150991/",
+   "match": "job|work|adult|life|future|شغل|آینده",
+   "points": [
+    "Adults with Down syndrome were employed more often than other disability groups, though for fewer hours; interest, ability and building skill were main reasons for working."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "momwell",
+   "topic": "Family",
+   "level": "Research study",
+   "org": "Study, 2021 (PMC8049030)",
+   "title": "Failure to replicate a robust Down syndrome advantage for maternal well-being",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8049030/",
+   "match": "stress|parent|mother|cope|money|family|مادر|استرس|خانواده",
+   "points": [
+    "Mothers of children with Down syndrome reported less distress than mothers of children with other intellectual disabilities, but much of that difference went with family circumstances such as poverty."
+   ],
+   "checked_on": "2026-12-30"
   }
  ]
 }

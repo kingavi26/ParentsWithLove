@@ -51,7 +51,7 @@ test("autism: only cited, listed sources are shown, renumbered; a failed check g
 });
 
 test("special: each topic has its own complete source library, rules and answered questions", () => {
-  const least = { autism: [90, 60], adhd: [40, 35], down: [40, 35] };
+  const least = { autism: [103, 74], adhd: [81, 59], down: [81, 58] };
   assert.deepEqual(Object.keys(au.TOPICS), Object.keys(least));
   for (const [id, T] of Object.entries(au.TOPICS)) {
     const s = T.sources;
@@ -99,4 +99,13 @@ test("autism: locked to the admin and separate from the public chatbot", () => {
   assert.match(src, /hasValidAdminSession/);
   for (const f of fs.readdirSync(path.join(__dirname, "../public"))) if (/\.(html|js)$/.test(f)) assert.ok(!fs.readFileSync(path.join(__dirname, "../public", f), "utf8").match(/lab\/(autism|adhd|down)/), f);
   assert.equal(healthLevel("My son is autistic and hates loud noise"), "special");
+});
+
+test("special: hard questions find the right source even without the AI picker", () => {
+  const hard = {
+    adhd: { "Does ADHD medicine damage the heart?": "cvd", "teen driving crash risk": "crash", "youngest in the class diagnosis": "relage", "suicide risk in adolescents": "suicmeta", "he can't sleep at bedtime": "sleeprct", "appetite loss on methylphenidate": "mphcoch" },
+    down: { "ear fluid and hearing": "ome", "signs of leukemia": "leuk", "heart surgery risk": "heartsurg", "potty training": "toiletds", "jerking, maybe seizures": "toddlermed", "depression in a teenager": "psych15" },
+    autism: { "constipation": "gimeta", "school refusal": "refusal", "is he being bullied?": "victim", "catatonia": "catat", "ADHD and autism, stimulant": "mphirrit" }
+  };
+  for (const [t, qs] of Object.entries(hard)) for (const [q, id] of Object.entries(qs)) assert.ok(au.keywordSources(q, t).some((s) => s.id === id), `${t}: ${q}`);
 });

@@ -693,6 +693,112 @@
     "lancetcom",
     "profcritic"
    ]
+  },
+  {
+   "id": "A065",
+   "topic": "Health and pain",
+   "mode": "parent",
+   "q": "My autistic child is often constipated. Is that part of autism?",
+   "a": "It's very common, and it can be treated. According to a meta-analysis, autistic children have constipation, diarrhea and belly pain more often than other children [1]. A child who can't say \"my tummy hurts\" may show it by pressing the belly, waking at night, refusing food or getting upset. Write down stools and behavior for a week and take it to the doctor. Offer a picture for \"hurt,\" and say: \"Show me where. I believe you.\"",
+   "refs": [
+    "gimeta"
+   ]
+  },
+  {
+   "id": "A066",
+   "topic": "Health and pain",
+   "mode": "doctor",
+   "q": "What gastrointestinal and seizure burden should I look for in autism?",
+   "a": "GI: odds ratios versus controls were 3.86 for constipation, 3.63 for diarrhea and 2.45 for abdominal pain [1]; an integrative review gives a median constipation prevalence of 22% [2]. Epilepsy: the median prevalence was 12.1% in a synthesis for clinical guidelines [3], rising with age and intellectual disability. Estimates vary widely with method. Pain and GI disease can present only as irritability, sleep loss or self-injury. EEG isn't routine; order it for suspected seizures or regression. The last two points are general clinical knowledge.",
+   "refs": [
+    "gimeta",
+    "gimed",
+    "somaticguide"
+   ]
+  },
+  {
+   "id": "A067",
+   "topic": "Health and pain",
+   "mode": "doctor",
+   "q": "A 16-year-old autistic patient has slowed down, freezes and stopped talking over two months. What do you consider?",
+   "a": "Catatonia until shown otherwise. A meta-analysis puts it at about 10.4% of autistic people studied [1], and it can be mistaken for worsening autism; the key is change from the person's own baseline [2]. Use a structured scale (for example Bush-Francis) and look for depression, psychosis, trauma, seizures, autoimmune encephalitis, and drug causes, especially antipsychotics. Refusal of food or fluids, fever, rigidity or autonomic instability is an emergency. Benzodiazepine challenge and ECT are the usual specialist treatments. The work-up and treatment points are general clinical knowledge.",
+   "refs": [
+    "catat",
+    "catatmis"
+   ]
+  },
+  {
+   "id": "A068",
+   "topic": "School and friends, more",
+   "mode": "parent",
+   "q": "I think my autistic son is being bullied. What should I do?",
+   "a": "Trust that feeling. According to a meta-analysis, about 47% of autistic people had been bullied [1], and bullying goes together with anxiety and depression [2]. He may not have the words, so look for torn things, stomach aches, or fear of one place. Ask simply, or with drawings: \"Who is kind to you? Who is not?\" Then: \"It's not your fault. I'll help.\" Write to the school, and ask for one safe adult, watched places and a date to check. If he talks about dying, call or text 988.",
+   "refs": [
+    "victim",
+    "bullymh"
+   ]
+  },
+  {
+   "id": "A069",
+   "topic": "School and friends, more",
+   "mode": "parent",
+   "q": "My autistic daughter refuses to go to school. Is she being difficult?",
+   "a": "Much more likely, something there is too hard for her. According to a Norwegian study, about 43% of autistic students showed school refusal within 20 days, against 7% of other students [1]. Look for the reason together: noise, one person, a change, bullying, tiredness. Use a feelings scale or pictures. Say: \"Your body says no. Let's find out why.\" Ask the school for a quiet arrival, a break card or shorter days for a while. See the doctor too, for pain, sleep and anxiety.",
+   "refs": [
+    "refusal"
+   ]
+  },
+  {
+   "id": "A070",
+   "topic": "School and friends, more",
+   "mode": "parent",
+   "q": "Is there a program that helps autistic teens make friends?",
+   "a": "Yes, if your teen wants it. According to a meta-analysis, a program called PEERS, in which parents take part too, helped teens clearly in knowing how friendship works, and less in how often they really met friends [1]. So practice in real life matters: one shared interest, one person, one short visit. Being alone sometimes can also be rest. Ask: \"Do you want more friends, or more time for what you love?\" and respect the answer.",
+   "refs": [
+    "peers"
+   ]
+  },
+  {
+   "id": "A071",
+   "topic": "School and friends, more",
+   "mode": "doctor",
+   "q": "How strong is the evidence for PEERS and for sensory integration?",
+   "a": "PEERS: a meta-analysis of nine trials found moderate to large pooled effects across informants, largest for social knowledge and smallest for the frequency of get-togethers [1]. So knowledge outpaces real social contact, and unblinded raters limit confidence. Ayres Sensory Integration: widely used, but a systematic review describes a lack of consensus on its evidence base [2]. If it is tried, define one or two functional goals, set a time limit and measure. The practice advice is general clinical knowledge.",
+   "refs": [
+    "peers",
+    "asi"
+   ]
+  },
+  {
+   "id": "A072",
+   "topic": "ADHD and sleep together with autism",
+   "mode": "parent",
+   "q": "Can my child have autism and ADHD at the same time?",
+   "a": "Yes, and it's common. Both can share restlessness, big feelings and trouble switching. According to a review, ADHD treatment can help children who have both, though medicine works for fewer of them than with ADHD alone [1]. At home, combine what helps each: a predictable day in pictures, plus short tasks and lots of movement. \"First three sums, then the trampoline.\" Ask the doctor for an evaluation that looks at both.",
+   "refs": [
+    "asdadhd"
+   ]
+  },
+  {
+   "id": "A073",
+   "topic": "ADHD and sleep together with autism",
+   "mode": "doctor",
+   "q": "How does ADHD medication perform in autistic children?",
+   "a": "It works, with smaller and less predictable benefit. Methylphenidate and atomoxetine reduced core ADHD symptoms versus placebo; response to methylphenidate is about 50 to 60%, versus 75% in ADHD alone [1]. Tolerability is the limit: irritability can worsen, and 18% withdrew from the RUPP trial [2]. Titrate slowly from a low starting point, collect school and home ratings, watch irritability, sleep, appetite and tics, and consider an alpha-2 agonist or atomoxetine if stimulants fail. The titration advice is general clinical knowledge.",
+   "refs": [
+    "asdadhd",
+    "mphirrit"
+   ]
+  },
+  {
+   "id": "A074",
+   "topic": "ADHD and sleep together with autism",
+   "mode": "parent",
+   "q": "Bedtime is a battle with my autistic child. How do I make it easier?",
+   "a": "Evenings are full of changes, and changes are hard. According to a review of sleep programs, predictability helps: picture schedules, and sleep steps placed inside a routine the child already knows [1]. Make four pictures: pajamas, teeth, story, light. Let your child move each one to \"done.\" Use few words: \"Story done. Light off. I love you.\" Keep the room dark and the fabric soft. If sleep stays poor for weeks, or your child snores, see the doctor.",
+   "refs": [
+    "sleepneuro"
+   ]
   }
  ]
 }
