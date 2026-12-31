@@ -101,6 +101,7 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 
 ## Five Minutes a Day (Shahrokh, 31 Dec 2026)
 - `/daily` (`public/daily.html`, `daily.js`, `daily-plan.json`): one small thing per day by age (5 ages, 10 days each), then "How did it go?" the next day. Written in advance from `src/evidence-registry.json` sources, so no AI call and no cost. Age and answers stay in the browser. No sleep, health or eating cards. Not reviewed by a doctor yet.
+- For autism, ADHD and Down syndrome the same idea is locked (Shahrokh: "until the doctor approves"): tab "Five minutes a day" on `/lab/<topic>`, `lab/special/<topic>-daily.json`, each card with Correct / Needs a change.
 - Public claims must stay true: don't write "every answer", "real parents' questions" or "tested on hundreds" unless it is so, and say that named organizations haven't endorsed the site.
 
 ## Environment variables (names only; values live in Render)

@@ -145,3 +145,18 @@ test("special: an emergency gets a fitting reply; prevention and doctor's cases 
   assert.match((await au.getSpecialReply("autism", u("He drank bleach"), "parent")).reply, /1-800-222-1222/);
   assert.match((await au.getSpecialReply("autism", u("پسرم بیهوش شده"), "parent")).reply, /۹۱۱/);
 });
+
+test("special: the locked five-minutes-a-day cards are complete, from checked sources, and stay behind the login", () => {
+  for (const topic of ["autism", "adhd", "down"]) {
+    const { days } = require(`../lab/special/${topic}-daily.json`);
+    assert.equal(days.length, 10);
+    const src = new Map(au.TOPICS[topic].sources.map((s) => [s.id, s]));
+    for (const d of days) {
+      for (const k of ["title", "do", "say", "easier"]) assert.ok(d[k], topic + d.title + k);
+      assert.ok(src.get(d.source.id).points.includes(d.source.point));
+      assert.equal(d.source.url, src.get(d.source.id).url);
+      assert.doesNotMatch([d.do, d.say, d.easier].join(" "), /\\b(dose|medicine|cure|sleep|vitamin)/i);
+    }
+  }
+  assert.ok(!fs.readdirSync(path.join(__dirname, "..", "public")).some((f) => /(autism|adhd|down)-daily/.test(f)));
+});

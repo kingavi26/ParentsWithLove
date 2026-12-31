@@ -1,0 +1,145 @@
+{
+ "note": "Five minutes a day (Shahrokh, 31 Dec 2026). Locked until a doctor approves.",
+ "days": [
+  {
+   "title": "Follow, then add one word",
+   "do": "Let your child choose the toy. Name what they do, and add one word.",
+   "say": "Ball. Big ball!",
+   "easier": "Only repeat the word your child says or tries to say.",
+   "source": {
+    "id": "signpilot",
+    "org": "Pilot study, 2026 (PMC13022060)",
+    "title": "Parent-Child Interaction Therapy with key word signing for Children With Down Syndrome",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13022060/",
+    "level": "Research study",
+    "point": "In a small pilot with four families, coaching parents to follow the child, model words and use key word signs went with more communication for most children; an earlier study found more spoken words."
+   }
+  },
+  {
+   "title": "Say it with your hands",
+   "do": "Choose one word you use every day. Say it and sign or gesture it together each time.",
+   "say": "More? You want more!",
+   "easier": "Use a simple gesture of your own, always the same one.",
+   "source": {
+    "id": "signpilot",
+    "org": "Pilot study, 2026 (PMC13022060)",
+    "title": "Parent-Child Interaction Therapy with key word signing for Children With Down Syndrome",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13022060/",
+    "level": "Research study",
+    "point": "In a small pilot with four families, coaching parents to follow the child, model words and use key word signs went with more communication for most children; an earlier study found more spoken words."
+   }
+  },
+  {
+   "title": "Three words, one minute",
+   "do": "Write three words your child cares about, like names of the family. Read them together with photos.",
+   "say": "This says Grandma. Read it with me.",
+   "easier": "Use one word and one photo.",
+   "source": {
+    "id": "readrct",
+    "org": "Journal of Child Psychology and Psychiatry, 2012 (Burgoyne et al.)",
+    "title": "Efficacy of a reading and language intervention for children with Down syndrome: randomized controlled trial",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3470928/",
+    "level": "Research study",
+    "point": "After 20 weeks of daily reading and language teaching, children gained more than the waiting group in reading words, letter sounds, blending sounds and the words they were taught."
+   }
+  },
+  {
+   "title": "Reach a little further",
+   "do": "Put a favorite toy just out of reach during floor play, so your child moves to get it. Stay close.",
+   "say": "You're reaching. Almost! You got it.",
+   "easier": "Move the toy closer. Getting it is the point.",
+   "source": {
+    "id": "ndsspt",
+    "org": "National Down Syndrome Society",
+    "title": "Physical Therapy, Occupational Therapy, Speech and Down Syndrome",
+    "url": "https://ndss.org/resources/pt-ot-down-syndrome",
+    "level": "Expert guidance",
+    "point": "In infancy, physical therapy works on rolling, sitting, crawling, standing and walking, the skills a child needs to explore."
+   }
+  },
+  {
+   "title": "One step of the job",
+   "do": "Choose one step of dressing, like pulling up the socks, and let your child finish it.",
+   "say": "I'll start. You do the last bit.",
+   "easier": "Do it together, your hand helping, if your child likes that.",
+   "source": {
+    "id": "bk_bruni",
+    "org": "Maryanne Bruni",
+    "title": "Fine Motor Skills for Children with Down Syndrome (2nd edition)",
+    "url": "https://www.nads.org/?p=7733",
+    "level": "Book",
+    "point": "An occupational therapist's guide to hand skills and to learning daily tasks such as dressing and eating."
+   }
+  },
+  {
+   "title": "Short and shown",
+   "do": "Give one short instruction and show it at the same time. Wait longer than feels natural.",
+   "say": "Cup in the sink. Like this.",
+   "easier": "Make it a song with the same words every time.",
+   "source": {
+    "id": "exec",
+    "org": "Study, 2021 (PMC9299024)",
+    "title": "Executive functions and adaptive behaviour in individuals with Down syndrome",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9299024/",
+    "level": "Research study",
+    "point": "Emotional control was a relative strength and working memory a weakness; school-age children also found switching and planning harder."
+   }
+  },
+  {
+   "title": "Dance",
+   "do": "Put on one song and dance together. Copy each other's moves.",
+   "say": "Your turn! I'll do what you do.",
+   "easier": "Dance sitting down, with just your arms.",
+   "source": {
+    "id": "activeds",
+    "org": "Systematic review, 2026 (PMC13565851)",
+    "title": "Effects of Physical Activity on Motor Development, Balance, and Psychosocial Well-Being",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13565851/",
+    "level": "Research study",
+    "point": "Five small studies of activities such as adapted football, dance, Pilates and treadmill reported better motor skills, balance and social well-being."
+   }
+  },
+  {
+   "title": "Let them choose",
+   "do": "Offer a real choice your child can see, and respect the answer.",
+   "say": "Blue cup or red cup? Blue. Good choice.",
+   "easier": "Offer it by holding up both, and accept a look as an answer.",
+   "source": {
+    "id": "adultwants",
+    "org": "Review (PMC11371124)",
+    "title": "Quality of life in adults with Down syndrome (review section)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11371124/",
+    "level": "Research study",
+    "point": "In a systematic review, most adults with Down syndrome wanted more independence, relationships and a part in their community."
+   }
+  },
+  {
+   "title": "Brothers and sisters",
+   "do": "Give a brother or sister five minutes of just you. Ask what's good and what's hard.",
+   "say": "You can tell me anything about it. Even the hard parts.",
+   "easier": "Have a hot chocolate together, with no questions.",
+   "source": {
+    "id": "parentsay",
+    "org": "American Journal of Medical Genetics, 2011 (Skotko et al.)",
+    "title": "Having a Son or Daughter with Down Syndrome: Perspectives from Mothers and Fathers",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3353148/",
+    "level": "Research study",
+    "point": "Parents said 95% of brothers and sisters had a good relationship with their sibling with Down syndrome."
+   }
+  },
+  {
+   "title": "Something good today",
+   "do": "Name one good moment with your child today, and tell someone about it.",
+   "say": "You laughed so hard at breakfast. I love that laugh.",
+   "easier": "Write three words about it.",
+   "source": {
+    "id": "balanced",
+    "org": "Parent study (PMC3706329)",
+    "title": "What is a 'balanced' description? Insight from parents of individuals with Down syndrome",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3706329/",
+    "level": "Research study",
+    "point": "One of parents' main wishes at diagnosis is balanced information: the challenges and the good parts."
+   }
+  }
+ ]
+}

@@ -93,8 +93,9 @@
   var loaded = {};
   function view(v) {
     document.querySelectorAll(".mind-tab").forEach(function (t) { t.classList.toggle("is-on", t.dataset.view === v); });
-    ["chat", "questions", "sources", "reviews"].forEach(function (x) { $("v-" + x).hidden = x !== v; });
+    ["chat", "questions", "daily", "sources", "reviews"].forEach(function (x) { $("v-" + x).hidden = x !== v; });
     if (v === "questions" && !loaded.q) { loaded.q = true; loadQuestions(); }
+    if (v === "daily" && !loaded.d) { loaded.d = true; loadDaily(); }
     if (v === "reviews") loadReviews();
   }
   document.querySelectorAll(".mind-tab").forEach(function (t) { t.addEventListener("click", function () { view(t.dataset.view); }); });
@@ -105,6 +106,25 @@
     document.querySelectorAll(".au-title").forEach(function (n) { n.textContent = x.j.title; });
     return x.j.entries;
   });
+
+  // Five minutes a day: ten small things, each with its source and a doctor's check.
+  function loadDaily() {
+    Promise.all([getJson("/lab/" + topic + "/daily.json"), getJson(API + "reviews")]).then(function (res) {
+      var marks = {};
+      res[1].j.reviews.slice().reverse().forEach(function (r) { marks[r.question + "\n" + r.answer] = r.verdict; });
+      res[0].j.days.forEach(function (d, n) {
+        var box = el("details", "mind-q"), sm = el("summary"), tag = el("span");
+        var q = "Five minutes a day: " + d.title, a = d.do + "\nSay: \u201c" + d.say + "\u201d\nEasier: " + d.easier;
+        function mark() { var v = marks[q + "\n" + a]; tag.className = v ? "au-tag is-" + v : ""; tag.textContent = v ? (v === "correct" ? "Correct" : "Needs a change") : ""; }
+        mark(); sm.appendChild(tag); sm.appendChild(document.createTextNode("Day " + (n + 1) + ": " + d.title)); box.appendChild(sm);
+        box.appendChild(el("p", "au-pre", a));
+        box.appendChild(sourceBox([d.source], "The idea comes from:"));
+        box.appendChild(el("p", "mind-point", d.source.point));
+        box.appendChild(reviewBox(q, "parent", { reply: a, sources: [d.source] }, function (v) { marks[q + "\n" + a] = v; mark(); }));
+        $("au-daily").appendChild(box);
+      });
+    }).catch(function () { loaded.d = false; $("au-daily").textContent = "Couldn't load. Please try again."; });
+  }
 
   // The written questions and answers, one subject at a time, each with its
   // sources and a doctor's check. The newest check of a question counts.
