@@ -900,7 +900,7 @@
         }
         var upd = document.createElement("p");
         upd.className = "library-updated";
-        upd.textContent = "Last updated: " + LIBRARY_UPDATED + (o.reviewed ? "" : " · Not yet reviewed by a doctor");
+        upd.textContent = "Last updated: " + LIBRARY_UPDATED + (o.reviewed ? (o.reviewedBy ? " · Reviewed by " + o.reviewedBy : "") : " · Not yet reviewed by a doctor");
         box.appendChild(upd);
         box.appendChild(feedbackRow("library", o.id));
         box.appendChild(shareButton(o.q, o.a, location.origin + "/?q=" + encodeURIComponent(o.id) + "#library"));

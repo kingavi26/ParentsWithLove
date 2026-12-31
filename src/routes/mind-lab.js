@@ -113,6 +113,15 @@ router.post("/api/lab/library-rewrite-all", requireAdminAuth, (req, res) => {
   if (isParentDemo) return res.status(503).json({ error: "This needs the real AI (OpenAI key), so it only works on the live site." });
   res.json(libraryGrounded.rewriteAll({ getReply: getParentReply, force: Boolean(req.body && req.body.force) }));
 });
+router.get("/api/lab/library-review-list", requireAdminAuth, (req, res) => res.json(libraryGrounded.mergedLibrary({ admin: true })));
+router.post("/api/lab/library-review", requireAdminAuth, (req, res) => {
+  const b = req.body || {};
+  const id = String(b.id || "");
+  if (!/^Q\d{3}$/.test(id) || !["approved", "rejected"].includes(b.status)) return res.status(400).json({ error: "Bad request." });
+  if (b.status === "approved" && !String(b.reviewer || "").trim()) return res.status(400).json({ error: "Write the reviewing doctor's name first." });
+  if (!libraryGrounded.setReview(id, b.status, b.reviewer, b.note)) return res.status(404).json({ error: "This answer hasn't been rewritten from the sources yet." });
+  res.json({ ok: true });
+});
 router.get("/api/lab/library-rewrite-status", requireAdminAuth, (req, res) => res.json(libraryGrounded.status()));
 router.post("/api/lab/library-use-old", requireAdminAuth, (req, res) => {
   const id = String((req.body && req.body.id) || "");

@@ -12,19 +12,35 @@ const LIB_PATH = path.join(__dirname, "..", "public", "question-library.json");
 function libraryItems() { return JSON.parse(fs.readFileSync(LIB_PATH, "utf8")); }
 
 function savedRows() {
-  try { return db.prepare("SELECT id, answer, studies FROM library_grounded").all(); } catch (e) { return []; }
+  try { return db.prepare("SELECT id, answer, studies, review_status, reviewer, review_note, reviewed_at FROM library_grounded").all(); } catch (e) { return []; }
 }
 
 // The public library: old answers, with the saved source-first ones in place.
-function mergedLibrary() {
+// A rejected answer comes off the site at once (the old answer shows) and the
+// automatic rewrite leaves it alone. An approved one shows who reviewed it.
+// With admin, every row's review details come along, rejected ones included.
+function mergedLibrary({ admin = false } = {}) {
   const rows = new Map(savedRows().map((r) => [r.id, r]));
   return libraryItems().map((item) => {
     const r = rows.get(item.id);
     if (!r) return item;
     let studies = [];
     try { studies = JSON.parse(r.studies) || []; } catch (e) {}
-    return { ...item, a: r.answer, refs: studies.map((s) => s.id), refList: studies.map((s) => [s.title, s.url, s.levelLabel || ""]), grounded: true };
+    const review = { status: r.review_status || "published", reviewer: r.reviewer || "", note: r.review_note || "", at: r.reviewed_at || "", answer: r.answer, refList: studies.map((s) => [s.title, s.url, s.levelLabel || ""]) };
+    if (review.status === "rejected") return admin ? { ...item, review } : item;
+    const out = { ...item, a: r.answer, refs: studies.map((s) => s.id), refList: review.refList, grounded: true };
+    if (review.status === "approved") { out.reviewed = true; out.reviewedBy = review.reviewer; }
+    else out.reviewed = false;
+    if (admin) out.review = review;
+    return out;
   });
+}
+
+function setReview(id, status, reviewer, note) {
+  if (!["approved", "rejected", "published"].includes(status)) throw new Error("bad status");
+  const r = db.prepare("UPDATE library_grounded SET review_status = ?, reviewer = ?, review_note = ?, reviewed_at = datetime('now') WHERE id = ?")
+    .run(status, String(reviewer || "").slice(0, 120), String(note || "").slice(0, 2000), String(id));
+  return r.changes > 0;
 }
 
 const job = { running: false, done: 0, total: 0, saved: 0, kept: 0, failed: 0, startedAt: null, finishedAt: null };
@@ -35,7 +51,7 @@ async function rewriteAll({ getReply, force }) {
   const have = new Set(savedRows().map((r) => r.id));
   const todo = items.filter((i) => force || !have.has(i.id));
   Object.assign(job, { running: true, done: 0, total: todo.length, saved: 0, kept: 0, failed: 0, startedAt: new Date().toISOString(), finishedAt: null });
-  const save = db.prepare("INSERT INTO library_grounded (id, answer, studies) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET answer = excluded.answer, studies = excluded.studies, created_at = datetime('now')");
+  const save = db.prepare("INSERT INTO library_grounded (id, answer, studies) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET answer = excluded.answer, studies = excluded.studies, review_status = 'published', reviewer = NULL, review_note = NULL, reviewed_at = NULL, created_at = datetime('now')");
   (async () => {
     for (const item of todo) {
       try {
@@ -56,6 +72,10 @@ async function rewriteAll({ getReply, force }) {
 }
 
 function useOld(id) { db.prepare("DELETE FROM library_grounded WHERE id = ?").run(String(id)); }
-function status() { return { ...job, savedTotal: savedRows().length, libraryTotal: libraryItems().length }; }
+function status() {
+  const rows = savedRows();
+  const count = (st) => rows.filter((r) => (r.review_status || "published") === st).length;
+  return { ...job, savedTotal: rows.length - count("rejected"), approved: count("approved"), rejected: count("rejected"), libraryTotal: libraryItems().length };
+}
 
-module.exports = { mergedLibrary, rewriteAll, useOld, status };
+module.exports = { mergedLibrary, rewriteAll, useOld, setReview, status };
