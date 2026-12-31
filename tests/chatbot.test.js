@@ -1193,3 +1193,9 @@ test("Dec 30: a source-backed answer always starts with According to <organizati
   assert.strictEqual(addLeadIn("Make adult-set turns.", "American Academy of Pediatrics"), "According to the American Academy of Pediatrics, make adult-set turns.");
   assert.strictEqual(addLeadIn("According to the AAP, stay calm.", "American Academy of Pediatrics"), "According to the AAP, stay calm.");
 });
+
+test("Dec 30: taking a sibling's things and toy cleanup find the right sources", () => {
+  const ev = require("../src/evidence");
+  assert.ok(ev.selectForQuestion([], "My 7-year-old keeps going into his 4-year-old sister's room and taking her things, and she screams and hits him.", "").includes("siblings"));
+  assert.ok(ev.selectForQuestion([], "My 6-year-old refuses to clean up his toys. Every night I end up doing it myself.", "").includes("choresstudy"));
+});
