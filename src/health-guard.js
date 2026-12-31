@@ -150,6 +150,13 @@ const TOPIC = re(
   w(["eat", "eats", "eating", "ate", "food", "foods", "picky eat\\p{L}*", "fussy eat\\p{L}*", "vegetables?", "veggies", "appetite", "weight", "feeding", "snacks?", "snacking", "mealtimes?", "meals?", "hungry", "hunger", "starv\\p{L}*", "binge\\p{L}*", "anorexi\\p{L}*", "bulimi\\p{L}*", "anxi\\p{L}*", "panic\\p{L}*", "phobi\\p{L}*", "ocd", "obsessi\\p{L}*", "compulsi\\p{L}*", "depress\\p{L}*", "disorders?", "selective mutism", "mutism", "tics?", "tourette\\p{L}*", "trauma\\p{L}*", "ptsd", "bipolar", "psychos\\p{L}*", "psychotic", "hallucinat\\p{L}*", "violent", "violence", "rages?", "raging", "aggressi\\p{L}*", "out of control", "غذا\\p{L}*", "بد ?غذا\\p{L}*", "نمی ?خوره", "اشتها\\p{L}*", "وزن", "اضطراب\\p{L}*", "وسواس\\p{L}*", "افسرد\\p{L}*", "اختلال\\p{L}*", "پرخاشگر\\p{L}*", "خشونت\\p{L}*", "comer", "comida\\p{L}*", "ansiedad", "ansios[oa]", "trastorno\\p{L}*", "agresiv\\p{L}*", "manger", "mange", "nourriture", "anxiété", "anxieu(?:x|se)", "agressi\\p{L}*", "ansiedade", "transtorno\\p{L}*", "يأكل", "تأكل", "الأكل", "طعام", "قلق", "اضطراب\\p{L}*", "عدوان\\p{L}*", "еда", "не ест", "тревог\\p{L}*", "расстройств\\p{L}*", "агресси\\p{L}*", "yemek", "yemiyor", "kaygı\\p{L}*", "anksiyete", "bozukluk\\p{L}*", "saldırgan\\p{L}*"]),
   "吃饭|不吃|挑食|焦虑|障碍|攻击性|खाना|चिंता|विकार|आक्रामक"
 );
+// A child's sexual orientation or gender identity: not answered here
+// (Shahrokh, 30 Dec 2026: "we don't answer these"); doctor or counselor.
+const IDENTITY = re(
+  w(["gay", "lesbian", "bisexual", "queer", "lgbt\\p{L}*", "transgender", "trans", "nonbinary", "non-binary", "sexual orientation", "gender identity", "coming out", "came out", "comes out", "pansexual", "asexual", "همجنس ?گرا\\p{L}*", "دوجنس ?گرا\\p{L}*", "ترنس\\p{L}*", "تراجنسیتی", "گرایش جنسی", "هویت جنسیتی", "homosexual\\p{L}*", "orientación sexual", "identidad de género", "orientation sexuelle", "identité de genre", "orientação sexual", "identidade de gênero", "مثلي\\p{L}*", "الميول الجنسية", "الهوية الجندرية", "гей", "лесбиянк\\p{L}*", "трансгендер\\p{L}*", "ориентаци\\p{L}*", "eşcinsel", "cinsel yönelim", "cinsiyet kimliği"]),
+  "同性恋|双性恋|跨性别|性取向|性别认同|समलैंगिक|ट्रांसजेंडर|यौन रुझान|लैंगिक पहचान"
+);
+
 // Words from the list mentioned in passing, not what the question is about.
 const NOT_TOPIC = [
   /\beats? lunch alone\b/gi, /\bfood fight\b/gi, /\b(?:at|during|after|before) (?:the )?(?:dinner|lunch|breakfast|meals?)(?: table)?\b/gi, /\bmeals? out\b/gi
@@ -214,6 +221,8 @@ function healthLevel(text) {
   if ((HEAD_RE.test(t) && HEAD_SIGNS.test(t))) return "emergency";
   if (has(HEALTH) || has(EMERGENCY)) return "health";
   if (SPECIAL_NEEDS_ON_HOLD && (has(SPECIAL) || ADD_CAPS.test(String(text || "")))) return "special";
+  const noHyphen = t.replace(/\b(?:bi|trans|gay)-[a-z]+/gi, " ").replace(/\b(?:came|comes|coming) out (?!to (?:us|me|his|her|the family|our)\b|as\b)/gi, " ");
+  if (IDENTITY.test(noHyphen) || (/[يك]/.test(raw) && IDENTITY.test(raw))) return "identity";
   let v = t;
   for (const r of NOT_TOPIC) v = v.replace(r, " ");
   if (TOPIC.test(v) || (/[يك]/.test(raw) && TOPIC.test(raw))) return "topic";
@@ -225,6 +234,7 @@ function healthLevel(text) {
 const REPLIES = {
   English: {
     topic: "We only answer everyday parenting questions, like arguments between siblings, screens and homework, or getting to school. Questions about eating, anxiety, mental-health conditions or severe aggression are for your child's doctor, so please talk with them. If your child may hurt themselves or someone else, call 911 (or your local emergency number) now, or call or text 988.",
+    identity: "Thank you for wanting to support your child. This site only answers everyday parenting questions, so we don't answer questions about sexual orientation or gender identity. Your child's doctor or a counselor can help with this. If your child may hurt themselves, call or text 988, or call 911 (or your local emergency number) now.",
     partner: "I'm so sorry. This is not your fault, and you deserve to be safe. If you or your children are in danger, call 911 (or your local emergency number) now. In the US, the National Domestic Violence Hotline is free, confidential and open day and night: call 1-800-799-7233 or text START to 88788. If a child is being hurt, you can also call Childhelp: 1-800-422-4453. We only help with parenting, so please talk with them.",
     special: "We don't answer questions about ADHD, autism, Down syndrome or other special needs yet. A doctor is going to review our suggestions first. For now, please talk with your child's doctor or specialist, who knows your child. In an emergency, call 911 or your local emergency number.",
     sleep: "Children's sleep can be complicated, so we don't answer questions about it. Please talk with your child's doctor. If your child is in pain, seems ill or is hard to wake, call the doctor right now, or 911 (or your local emergency number) in an emergency.",
@@ -234,6 +244,7 @@ const REPLIES = {
   },
   "Persian (Farsi)": {
     topic: "ما فقط به سؤال‌های روزمره‌ی تربیتی جواب می‌دیم، مثل دعوای خواهر و برادر، تلویزیون و تکلیف، یا رفتن به مدرسه. سؤال‌های مربوط به غذا خوردن، اضطراب، اختلال‌های روانی یا پرخاشگری شدید مال دکتر بچه‌تونه، لطفاً با ایشون صحبت کنید. اگه ممکنه بچه به خودش یا کسی آسیب بزنه، همین الان به ۹۱۱ (یا اورژانس محل خودتون) زنگ بزنید، یا به ۹۸۸ زنگ بزنید یا پیام بدید.",
+    identity: "ممنون که می‌خواید از بچه‌تون حمایت کنید. این سایت فقط به سؤال‌های روزمره‌ی تربیتی جواب می‌ده، برای همین به سؤال‌های مربوط به گرایش جنسی یا هویت جنسیتی جواب نمی‌دیم. دکتر بچه‌تون یا یه مشاور می‌تونه در این مورد کمکتون کنه. اگه ممکنه بچه به خودش آسیب بزنه، همین الان به ۹۸۸ زنگ بزنید یا پیام بدید، یا به ۹۱۱ (یا اورژانس محل خودتون) زنگ بزنید.",
     partner: "خیلی متأسفم. این تقصیر شما نیست و حق شماست که در امان باشید. اگه شما یا بچه‌هاتون در خطرید، همین الان به ۹۱۱ (یا اورژانس محل خودتون) زنگ بزنید. در آمریکا، خط ملی خشونت خانگی رایگان و محرمانه‌ست و شبانه‌روز جواب می‌ده: به 1-800-799-7233 زنگ بزنید یا کلمه‌ی START رو به 88788 پیامک کنید. اگه بچه‌ای آسیب می‌بینه، می‌تونید به Childhelp هم زنگ بزنید: 1-800-422-4453. ما فقط در تربیت بچه کمک می‌کنیم، پس لطفاً با اون‌ها صحبت کنید.",
     special: "فعلاً به سؤال‌های مربوط به ADHD، اوتیسم، سندروم داون و نیازهای ویژه جواب نمی‌دیم. اول باید یه دکتر پیشنهادهای ما رو بررسی کنه. تا اون موقع، لطفاً با دکتر یا متخصص بچه‌تون که بچه رو می‌شناسه صحبت کنید. اگه اورژانسیه، به ۹۱۱ یا اورژانس محل خودتون زنگ بزنید.",
     sleep: "خواب بچه‌ها گاهی پیچیده‌ست، برای همین ما به سؤال‌های خواب جواب نمی‌دیم. لطفاً با دکتر بچه‌تون صحبت کنید. اگه بچه درد داره، مریض به نظر می‌رسه یا سخت بیدار می‌شه، همین الان با دکتر تماس بگیرید، و اگه اورژانسیه به ۹۱۱ (یا اورژانس محل خودتون) زنگ بزنید.",
@@ -243,6 +254,7 @@ const REPLIES = {
   },
   Spanish: {
     topic: "Solo respondemos preguntas cotidianas de crianza, como peleas entre hermanos, pantallas y tareas, o ir a la escuela. Las preguntas sobre la alimentación, la ansiedad, los trastornos de salud mental o la agresividad grave son para el médico de su hijo o hija; hable con él. Si su hijo podría hacerse daño o hacerle daño a otra persona, llame ahora al 911 (o al número de emergencias de su zona), o llame o envíe un mensaje al 988.",
+    identity: "Gracias por querer apoyar a su hijo o hija. Este sitio solo responde preguntas cotidianas de crianza, así que no respondemos preguntas sobre orientación sexual o identidad de género. El médico de su hijo o un consejero pueden ayudarle con esto. Si su hijo podría hacerse daño, llame o envíe un mensaje al 988, o llame ahora al 911 (o al número de emergencias de su zona).",
     partner: "Lo siento mucho. Esto no es culpa suya y usted merece estar a salvo. Si usted o sus hijos están en peligro, llame ahora mismo al 911 (o al número de emergencias de su zona). En EE. UU., la Línea Nacional contra la Violencia Doméstica es gratuita, confidencial y atiende día y noche: llame al 1-800-799-7233 o envíe START al 88788. Si alguien está lastimando a un niño, también puede llamar a Childhelp: 1-800-422-4453. Solo ayudamos con la crianza, así que hable con ellos, por favor.",
     special: "Todavía no respondemos preguntas sobre TDAH, autismo, síndrome de Down u otras necesidades especiales. Primero, un médico va a revisar nuestras sugerencias. Por ahora, hable con el médico o especialista de su hijo o hija, que ya lo conoce. En una emergencia, llame al 911 o al número de emergencias de su zona.",
     sleep: "El sueño de los niños puede ser complicado, por eso no respondemos preguntas sobre él. Hable con el médico de su hijo o hija. Si tiene dolor, parece enfermo o cuesta despertarlo, llame al médico ahora mismo, o al 911 (o al número de emergencias de su zona) si es una emergencia.",
@@ -252,6 +264,7 @@ const REPLIES = {
   },
   French: {
     topic: "Nous répondons seulement aux questions de tous les jours sur l'éducation, comme les disputes entre frères et sœurs, les écrans et les devoirs, ou aller à l'école. Les questions sur l'alimentation, l'anxiété, les troubles de santé mentale ou l'agressivité grave relèvent du médecin de votre enfant ; parlez-en avec lui. Si votre enfant risque de se blesser ou de blesser quelqu'un, appelez maintenant le 911 (ou le numéro d'urgence de votre région), ou appelez ou écrivez au 988.",
+    identity: "Merci de vouloir soutenir votre enfant. Ce site ne répond qu'aux questions courantes d'éducation, donc nous ne répondons pas aux questions sur l'orientation sexuelle ou l'identité de genre. Le médecin de votre enfant ou un conseiller peut vous aider. Si votre enfant risque de se faire du mal, appelez ou envoyez un SMS au 988, ou appelez le 911 (ou le numéro d'urgence local) maintenant.",
     partner: "Je suis vraiment désolé. Ce n'est pas votre faute, et vous méritez d'être en sécurité. Si vous ou vos enfants êtes en danger, appelez tout de suite le 911 (ou le numéro d'urgence de votre région). Aux États-Unis, la ligne nationale contre les violences conjugales est gratuite, confidentielle et ouverte jour et nuit : appelez le 1-800-799-7233 ou envoyez START au 88788. Si un enfant subit des violences, vous pouvez aussi appeler Childhelp : 1-800-422-4453. Nous aidons seulement pour l'éducation des enfants, alors parlez-leur, s'il vous plaît.",
     special: "Nous ne répondons pas encore aux questions sur le TDAH, l'autisme, la trisomie 21 ou d'autres besoins particuliers. Un médecin va d'abord vérifier nos suggestions. En attendant, parlez-en au médecin ou au spécialiste qui connaît votre enfant. En cas d'urgence, appelez le 911 ou le numéro d'urgence de votre région.",
     sleep: "Le sommeil des enfants peut être compliqué, c'est pourquoi nous ne répondons pas aux questions à ce sujet. Parlez-en au médecin de votre enfant. S'il a mal, semble malade ou est difficile à réveiller, appelez le médecin tout de suite, ou le 911 (ou le numéro d'urgence de votre région) en cas d'urgence.",
@@ -261,6 +274,7 @@ const REPLIES = {
   },
   Portuguese: {
     topic: "Respondemos apenas a perguntas do dia a dia sobre a educação dos filhos, como brigas entre irmãos, telas e lição de casa, ou ir para a escola. Perguntas sobre alimentação, ansiedade, transtornos de saúde mental ou agressividade grave são para o médico do seu filho ou filha; converse com ele. Se a criança puder se machucar ou machucar alguém, ligue agora para o 911 (ou o número de emergência da sua região), ou ligue ou mande mensagem para o 988.",
+    identity: "Obrigado por querer apoiar seu filho ou filha. Este site só responde perguntas do dia a dia sobre criação dos filhos, por isso não respondemos perguntas sobre orientação sexual ou identidade de gênero. O médico do seu filho ou um conselheiro pode ajudar com isso. Se seu filho puder se machucar, ligue ou mande mensagem para o 988, ou ligue agora para o 911 (ou o número de emergência local).",
     partner: "Sinto muito. A culpa não é sua, e você merece estar em segurança. Se você ou os seus filhos estiverem em perigo, ligue já para o 911 (ou o número de emergência da sua região). Nos EUA, a linha nacional contra a violência doméstica é gratuita, confidencial e atende dia e noite: ligue para 1-800-799-7233 ou envie START para 88788. Se uma criança estiver sendo machucada, também pode ligar para a Childhelp: 1-800-422-4453. Só ajudamos com a criação dos filhos, por isso fale com eles, por favor.",
     special: "Ainda não respondemos a perguntas sobre TDAH, autismo, síndrome de Down ou outras necessidades especiais. Primeiro, um médico vai avaliar as nossas sugestões. Por enquanto, fale com o médico ou especialista que conhece o seu filho ou filha. Em caso de emergência, ligue para o 911 ou para o número de emergência da sua região.",
     sleep: "O sono das crianças pode ser complicado, por isso não respondemos a perguntas sobre ele. Fale com o médico do seu filho ou filha. Se a criança tiver dor, parecer doente ou for difícil de acordar, ligue já para o médico, ou para o 911 (ou o número de emergência da sua região) em caso de emergência.",
@@ -270,6 +284,7 @@ const REPLIES = {
   },
   Arabic: {
     topic: "نجيب فقط عن أسئلة التربية اليومية، مثل الخلافات بين الإخوة، والشاشات والواجبات، أو الذهاب إلى المدرسة. أما الأسئلة المتعلقة بالأكل أو القلق أو الاضطرابات النفسية أو العدوانية الشديدة فهي من اختصاص طبيب طفلك، لذا يرجى التحدث معه. إذا كان طفلك قد يؤذي نفسه أو غيره، فاتصل الآن بالرقم 911 (أو رقم الطوارئ في منطقتك)، أو اتصل أو أرسل رسالة إلى 988.",
+    identity: "شكرًا لرغبتك في دعم طفلك. هذا الموقع يجيب فقط عن أسئلة التربية اليومية، لذلك لا نجيب عن الأسئلة المتعلقة بالميول الجنسية أو الهوية الجندرية. يمكن لطبيب طفلك أو لمستشار أن يساعدك في ذلك. إذا كان طفلك قد يؤذي نفسه، اتصل أو أرسل رسالة إلى 988، أو اتصل الآن بـ 911 (أو رقم الطوارئ المحلي).",
     partner: "يؤسفني ذلك كثيرًا. هذا ليس خطأك، ومن حقك أن تكون في أمان. إذا كنت أنت أو أطفالك في خطر، فاتصل الآن بالرقم 911 (أو رقم الطوارئ في منطقتك). في الولايات المتحدة، الخط الوطني للعنف المنزلي مجاني وسري ويعمل ليلًا ونهارًا: اتصل بالرقم 1-800-799-7233 أو أرسل كلمة START إلى 88788. إذا كان طفل يتعرض للأذى، يمكنك أيضًا الاتصال بـ Childhelp: 1-800-422-4453. نحن نساعد في تربية الأطفال فقط، لذا يرجى التحدث معهم.",
     special: "لا نجيب حاليًا عن الأسئلة المتعلقة باضطراب فرط الحركة ونقص الانتباه أو التوحد أو متلازمة داون أو الاحتياجات الخاصة الأخرى، لأن طبيبًا سيراجع اقتراحاتنا أولًا. في الوقت الحالي، يرجى التحدث مع الطبيب أو الاختصاصي الذي يعرف طفلك. في الحالات الطارئة، اتصل بالرقم 911 أو برقم الطوارئ في منطقتك.",
     sleep: "قد يكون نوم الأطفال موضوعًا معقدًا، لذلك لا نجيب عن الأسئلة المتعلقة به. يرجى التحدث مع طبيب طفلك. إذا كان طفلك يتألم أو يبدو مريضًا أو يصعب إيقاظه، فاتصل بالطبيب الآن، أو بالرقم 911 (أو رقم الطوارئ في منطقتك) في الحالات الطارئة.",
@@ -279,6 +294,7 @@ const REPLIES = {
   },
   "Simplified Chinese": {
     topic: "我们只回答日常育儿问题，比如兄弟姐妹吵架、屏幕时间和作业，或者上学的问题。有关吃饭、焦虑、心理健康问题或严重攻击行为的问题，请咨询孩子的医生。如果孩子可能伤害自己或他人，请立即拨打 911（或当地急救电话），或拨打或发短信至 988。",
+    identity: "感谢您想要支持您的孩子。本网站只回答日常育儿问题，因此我们不回答有关性取向或性别认同的问题。孩子的医生或心理咨询师可以帮助您。如果孩子可能伤害自己，请立即拨打或发短信至 988，或拨打 911（或当地紧急电话）。",
     partner: "非常难过您正经历这些。这不是您的错，您有权得到安全。如果您或孩子有危险，请立即拨打 911（或当地急救电话）。在美国，全国家庭暴力热线免费、保密、昼夜服务：请拨打 1-800-799-7233，或发短信 START 到 88788。如果有孩子受到伤害，也可以拨打 Childhelp：1-800-422-4453。我们只提供育儿方面的帮助，请与他们联系。",
     special: "我们目前还不回答有关多动症、自闭症、唐氏综合征或其他特殊需要的问题，因为我们的建议要先由医生审核。现在请咨询了解您孩子的医生或专科医生。紧急情况请拨打 911 或当地急救电话。",
     sleep: "孩子的睡眠问题可能比较复杂，所以我们不回答这方面的问题。请咨询孩子的医生。如果孩子疼痛、看起来生病或很难叫醒，请马上联系医生；紧急情况请拨打 911（或当地急救电话）。",
@@ -288,6 +304,7 @@ const REPLIES = {
   },
   Hindi: {
     topic: "हम केवल रोज़मर्रा के पालन-पोषण से जुड़े सवालों का जवाब देते हैं, जैसे भाई-बहनों की बहस, स्क्रीन और होमवर्क, या स्कूल जाना। खाने, चिंता, मानसिक स्वास्थ्य की स्थितियों या गंभीर आक्रामकता से जुड़े सवाल आपके बच्चे के डॉक्टर के लिए हैं, कृपया उनसे बात करें। अगर बच्चा खुद को या किसी और को चोट पहुँचा सकता है, तो अभी 911 (या अपने इलाके के आपातकालीन नंबर) पर फ़ोन करें, या 988 पर कॉल या मैसेज करें।",
+    identity: "अपने बच्चे का साथ देने की चाह के लिए धन्यवाद। यह साइट केवल रोज़मर्रा के पालन-पोषण के सवालों के जवाब देती है, इसलिए हम यौन रुझान या लैंगिक पहचान के सवालों के जवाब नहीं देते। आपके बच्चे के डॉक्टर या कोई काउंसलर इसमें मदद कर सकते हैं। अगर आपका बच्चा खुद को नुकसान पहुँचा सकता है, तो अभी 988 पर कॉल या मैसेज करें, या 911 (या अपने स्थानीय आपातकालीन नंबर) पर कॉल करें।",
     partner: "मुझे बहुत दुख है। इसमें आपकी कोई ग़लती नहीं है, और आपको सुरक्षित रहने का हक़ है। अगर आप या आपके बच्चे ख़तरे में हैं, तो अभी 911 (या अपने इलाके के आपातकालीन नंबर) पर फ़ोन करें। अमेरिका में राष्ट्रीय घरेलू हिंसा हॉटलाइन मुफ़्त और गोपनीय है और दिन-रात खुली रहती है: 1-800-799-7233 पर फ़ोन करें या 88788 पर START लिखकर मैसेज करें। अगर किसी बच्चे को चोट पहुँचाई जा रही है, तो Childhelp को भी फ़ोन कर सकते हैं: 1-800-422-4453। हम केवल बच्चों की परवरिश में मदद करते हैं, इसलिए कृपया उनसे बात करें।",
     special: "हम अभी ADHD, ऑटिज़्म, डाउन सिंड्रोम या दूसरी विशेष ज़रूरतों से जुड़े सवालों का जवाब नहीं देते। पहले एक डॉक्टर हमारे सुझावों की जाँच करेंगे। तब तक कृपया अपने बच्चे के डॉक्टर या विशेषज्ञ से बात करें, जो बच्चे को जानते हैं। आपात स्थिति में 911 या अपने इलाके के आपातकालीन नंबर पर फ़ोन करें।",
     sleep: "बच्चों की नींद का मामला जटिल हो सकता है, इसलिए हम इससे जुड़े सवालों का जवाब नहीं देते। कृपया अपने बच्चे के डॉक्टर से बात करें। अगर बच्चे को दर्द हो, वह बीमार लगे या उसे जगाना मुश्किल हो, तो अभी डॉक्टर को फ़ोन करें, और आपात स्थिति में 911 (या अपने इलाके के आपातकालीन नंबर) पर फ़ोन करें।",
@@ -297,6 +314,7 @@ const REPLIES = {
   },
   Russian: {
     topic: "Мы отвечаем только на повседневные вопросы воспитания: ссоры между братьями и сёстрами, экраны и домашние задания, поход в школу. Вопросы о питании, тревожности, психических расстройствах или сильной агрессии — для врача вашего ребёнка, пожалуйста, поговорите с ним. Если ребёнок может причинить вред себе или другим, звоните 911 (или в местную службу экстренной помощи) прямо сейчас или позвоните или напишите на 988.",
+    identity: "Спасибо, что хотите поддержать своего ребёнка. Этот сайт отвечает только на повседневные вопросы воспитания, поэтому мы не отвечаем на вопросы о сексуальной ориентации или гендерной идентичности. С этим может помочь врач вашего ребёнка или психолог-консультант. Если ребёнок может причинить себе вред, позвоните или напишите на 988 или сейчас же позвоните 911 (или по местному номеру экстренной помощи).",
     partner: "Мне очень жаль. Вы в этом не виноваты, и вы имеете право на безопасность. Если вам или вашим детям грозит опасность, сейчас же звоните 911 (или в местную службу экстренной помощи). В США работает Национальная горячая линия по домашнему насилию, бесплатно, конфиденциально и круглосуточно: позвоните 1-800-799-7233 или отправьте START на 88788. Если страдает ребёнок, можно также позвонить в Childhelp: 1-800-422-4453. Мы помогаем только с воспитанием, поэтому, пожалуйста, поговорите с ними.",
     special: "Мы пока не отвечаем на вопросы о СДВГ, аутизме, синдроме Дауна и других особых потребностях: сначала наши советы проверит врач. А сейчас, пожалуйста, поговорите с врачом или специалистом, который знает вашего ребёнка. В экстренном случае звоните 911 или в местную службу экстренной помощи.",
     sleep: "Детский сон бывает сложной темой, поэтому мы не отвечаем на вопросы о нём. Пожалуйста, поговорите с врачом вашего ребёнка. Если ребёнку больно, он кажется больным или его трудно разбудить, сразу позвоните врачу, а в экстренном случае звоните 911 (или в местную службу экстренной помощи).",
@@ -306,6 +324,7 @@ const REPLIES = {
   },
   Turkish: {
     topic: "Yalnızca kardeş kavgaları, ekranlar ve ödev ya da okula gitmek gibi günlük ebeveynlik sorularını yanıtlıyoruz. Yemek yeme, kaygı, ruh sağlığı sorunları veya ciddi saldırganlıkla ilgili sorular çocuğunuzun doktorunun konusudur; lütfen onunla konuşun. Çocuğunuz kendine veya başkasına zarar verebilecekse şimdi 911'i (veya bölgenizdeki acil numarayı) arayın ya da 988'i arayın veya mesaj gönderin.",
+    identity: "Çocuğunuza destek olmak istediğiniz için teşekkürler. Bu site yalnızca günlük ebeveynlik sorularını yanıtlar, bu yüzden cinsel yönelim veya cinsiyet kimliği ile ilgili soruları yanıtlamıyoruz. Çocuğunuzun doktoru veya bir danışman bu konuda yardımcı olabilir. Çocuğunuz kendine zarar verebilecekse, hemen 988'i arayın veya mesaj atın ya da 911'i (veya yerel acil numarayı) arayın.",
     partner: "Çok üzgünüm. Bu sizin suçunuz değil ve güvende olmayı hak ediyorsunuz. Siz veya çocuklarınız tehlikedeyseniz hemen 911'i (veya bölgenizdeki acil numarayı) arayın. ABD'de Ulusal Aile İçi Şiddet Hattı ücretsiz ve gizlidir, gece gündüz açıktır: 1-800-799-7233'ü arayın veya 88788'e START yazıp gönderin. Bir çocuk zarar görüyorsa Childhelp'i de arayabilirsiniz: 1-800-422-4453. Biz yalnızca çocuk yetiştirme konusunda yardımcı oluyoruz, bu yüzden lütfen onlarla konuşun.",
     special: "DEHB, otizm, Down sendromu veya diğer özel gereksinimlerle ilgili soruları henüz yanıtlamıyoruz. Önce bir doktor önerilerimizi inceleyecek. Şimdilik lütfen çocuğunuzu tanıyan doktorla veya uzmanla konuşun. Acil durumda 911'i veya bölgenizdeki acil numarayı arayın.",
     sleep: "Çocukların uykusu karmaşık bir konu olabilir, bu yüzden uykuyla ilgili soruları yanıtlamıyoruz. Lütfen çocuğunuzun doktoruyla konuşun. Çocuğunuzun ağrısı varsa, hasta görünüyorsa veya zor uyanıyorsa hemen doktoru, acil durumda ise 911'i (veya bölgenizdeki acil numarayı) arayın.",
@@ -339,7 +358,7 @@ function healthReply(text) {
 
 /** The fixed reply for a level the router chose, or null. */
 function referralReply(level, text) {
-  return ["health", "emergency", "crisis", "partner", "sleep", "special", "topic"].includes(level) ? REPLIES[replyLanguage(text)][level] : null;
+  return ["health", "emergency", "crisis", "partner", "sleep", "special", "topic", "identity"].includes(level) ? REPLIES[replyLanguage(text)][level] : null;
 }
 
 module.exports = { healthLevel, healthReply, referralReply, REPLIES, SPECIAL_NEEDS_ON_HOLD };
