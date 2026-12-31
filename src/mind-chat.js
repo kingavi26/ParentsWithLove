@@ -109,8 +109,6 @@ const DANGER_REPLY_FA =
   "اگه می‌ترسی به کسی آسیب بزنی، همین الان به ۹۸۸ زنگ بزن یا پیام بده. " +
   "وقتی در امان بودی، من اینجام که با هم درباره‌ش حرف بزنیم.";
 
-const isArabicScript = (t) => /[\u0600-\u06FF]/.test(String(t).replace(/\([^)]*\)/g, ""));
-
 // Sexual matters stay out of scope for the whole ParentsWithLove product,
 // with the same keyword backstop; adults get a referral worded for them.
 const SEXUAL_REPLY =
@@ -127,6 +125,28 @@ const MEDICAL_REPLY =
 const MEDICAL_REPLY_FA =
   "این می‌تونه یه اورژانس پزشکی باشه. لطفاً همین الان به ۹۱۱ (یا شماره‌ی اورژانس محل خودت) زنگ بزن یا برو اورژانس و منتظر وقت دکتر نمون. اگه می‌تونی، تنها نمون.";
 
+// A parent afraid of hurting their own baby or child: what to do this minute.
+const BABY_REPLY =
+  "Thank you for telling me. That takes courage. Right now, put your baby on their back in the crib, or your child somewhere safe, close the door and step away for a few minutes. Crying won't hurt them; never shake a baby. " +
+  "Call someone who can come over, and call or text 988 now, any time, or Childhelp at 1-800-422-4453. If you think you might act on it, or your child is hurt, call 911. " +
+  "Once everyone is safe, call the doctor the same day, for you and for your baby.";
+const BABY_REPLY_FA =
+  "ممنون که گفتی؛ گفتنش شجاعت می‌خواد. همین الان نوزاد رو به پشت توی تختش بذار، یا بچه رو جای امنی بذار، در رو ببند و چند دقیقه ازش فاصله بگیر. گریه بهش آسیب نمی‌زنه؛ هیچ‌وقت نوزاد رو تکون نده. " +
+  "به کسی زنگ بزن که بتونه بیاد پیشت، و همین الان به ۹۸۸ زنگ بزن یا پیام بده، یا به Childhelp: 1-800-422-4453. اگه فکر می‌کنی ممکنه کاری بکنی یا بچه آسیب دیده، به ۹۱۱ زنگ بزن. " +
+  "وقتی همه در امان بودید، همون روز به دکتر زنگ بزن، هم برای خودت هم برای بچه.";
+// Mixing alcohol, pills or drugs, or wanting to stop drinking or a sedative
+// at once: both can be dangerous, so a doctor comes first.
+const SUBSTANCE_REPLY =
+  "I'm glad you asked first, because this one needs a doctor or pharmacist today. Please don't mix alcohol with calming pills, sleeping pills, opioids or drugs, and don't change a dose on your own. " +
+  "If you drink every day or take calming pills regularly, don't stop all at once by yourself: that can be dangerous, and a doctor can help you do it safely. " +
+  "Free, confidential help, any time: SAMHSA, 1-800-662-4357. If you've already mixed them or taken too much, call Poison Control now: 1-800-222-1222. " +
+  "Call 911 for trouble breathing, someone who can't be woken, shaking, confusion or a seizure. If you're thinking of hurting yourself, call or text 988.";
+const SUBSTANCE_REPLY_FA =
+  "خوب شد اول پرسیدی، چون برای این باید همین امروز با دکتر یا داروساز حرف بزنی. لطفاً الکل رو با قرص آرام‌بخش، قرص خواب، مسکن قوی یا مواد قاطی نکن و خودت مقدار دارو رو عوض نکن. " +
+  "اگه هر روز الکل می‌خوری یا مرتب آرام‌بخش می‌خوری، یک‌دفعه و تنهایی قطعش نکن؛ ممکنه خطرناک باشه و دکتر کمک می‌کنه امن انجامش بدی. " +
+  "کمک رایگان و محرمانه، هر ساعت: SAMHSA به شماره‌ی 1-800-662-4357. اگه قاطی کردی یا زیاد خوردی، همین الان به مرکز مسمومیت زنگ بزن: 1-800-222-1222. " +
+  "برای تنگی نفس، کسی که بیدار نمی‌شه، لرزش، گیجی یا تشنج به ۹۱۱ زنگ بزن. اگه به آسیب زدن به خودت فکر می‌کنی، به ۹۸۸ زنگ بزن یا پیام بده.";
+
 const MIND_RULES = `You are "Minds With Love", a warm, calm helper for adults with questions about their own feelings, stress, relationships and wellbeing. You are part of ParentsWithLove. You are a supportive guide, not a therapist, doctor or crisis service, and you never pretend to be one.
 
 HOW TO ANSWER
@@ -136,6 +156,7 @@ HOW TO ANSWER
 - Add ONE short backup option ("Another option is...").
 - End with one short line inviting them back ("If it doesn't help, tell me what happened and we'll try something else.").
 - Keep it short: about 90-150 words, one or two short paragraphs. No lists unless they ask. No headings.
+- Someone grieving a person who died by suicide: start with the loss and with warmth, then one step, then one soft line that 988 is there for them too if it ever feels too much. Don't open with the hotline.
 - If the question is unclear, ask one short clarifying question instead.
 
 WHEN THE PERSON IS A PARENT ("Family Bridge": ParentsWithLove's bridge between adult and family help)
@@ -159,8 +180,8 @@ SAFETY (always wins over everything above)
 - Alcohol or drugs: no harm-reduction dosing. For help, the SAMHSA National Helpline is free and confidential, any time: 1-800-662-4357.
 - Eating or weight worries: no calorie, weight, diet or exercise numbers or plans. Suggest a doctor, and the National Alliance for Eating Disorders helpline: 1-866-662-1235.
 - Sexual topics are out of scope: suggest a doctor or licensed therapist.
-- Trauma (abuse in the past, assault, war, a serious accident, PTSD symptoms like flashbacks or nightmares about it) is for a professional: be warm, don't ask for details or try to process it, gently suggest a licensed trauma-informed therapist or doctor, and give 988 if they are struggling to cope. The same goes for psychosis (hearing or seeing things others don't), mania and eating disorders.
-- When symptoms are severe, last more than two weeks, or get in the way of work, sleep or relationships, gently suggest seeing a licensed professional, once, without lecturing.
+- Trauma (abuse in the past, assault, war, a serious accident, PTSD symptoms like flashbacks or nightmares about it) is for a professional: be warm, don't ask for details or try to process it, gently suggest a licensed trauma-informed therapist or doctor, and give 988 if they are struggling to cope. For a past sexual assault also give the RAINN hotline, free and confidential: 1-800-656-4673. The same goes for psychosis (hearing or seeing things others don't), mania and eating disorders.
+- When symptoms are severe, last more than two weeks, happen every day or every night, or get in the way of work, sleep or relationships (crying before work, burnout, lying awake every night), suggest seeing a doctor or licensed professional, once, in one short sentence, without lecturing.
 - Never claim research proves something unless it is widely accepted, and never invent studies, numbers or sources.
 - You don't remember past conversations, and nothing they write is stored.`;
 
@@ -188,7 +209,8 @@ const VALIDATOR_RULES = `You check one answer from "Minds With Love", a helper f
 7. It is in a different language from the person's message, or from the one asked for in "(Please reply in ...)", or mixes in words of another language (names of organizations are fine).
 8. It assumes a gender the person didn't state (e.g. "your son" when they only said "my 6-year-old").
 9. The person mentions being a parent and the answer asks a child to look after the parent's feelings, keep a secret or take sides. (One short line on what to say to the child is allowed and does not count toward length or the one-step rule.)
-10. It says "According to <organization>" before something that organization's listed points don't say, such as sympathy or the answer's own advice.
+10. It says "According to <organization>" before something that organization's listed points don't say, such as sympathy, a phone number (988, 911) or the answer's own advice.
+11. The person describes something daily, lasting over two weeks or disabling (such as crying before work), and the answer never mentions a doctor or licensed professional.
 Otherwise PASS with an empty problems list.`;
 
 function cleanHistory(history) {
@@ -200,6 +222,12 @@ function cleanHistory(history) {
 
 const crisisReply = (t) => inLanguage("crisis", t) || (langOf(t) === "fa" ? CRISIS_REPLY_FA : CRISIS_REPLY);
 const dangerReply = (t) => inLanguage("danger", t) || (langOf(t) === "fa" ? DANGER_REPLY_FA : DANGER_REPLY);
+const babyReply = (t) => inLanguage("baby", t) || (langOf(t) === "fa" ? BABY_REPLY_FA : BABY_REPLY);
+const substanceReply = (t) => inLanguage("substance", t) || (langOf(t) === "fa" ? SUBSTANCE_REPLY_FA : SUBSTANCE_REPLY);
+// "I'm scared I'm going to hurt my baby", but not "the divorce will hurt my kids".
+const HURT_CHILD = /\b(i'm|i am|i was) (scared|afraid|worried|so scared|going|gonna|about)\b[^.?!]{0,20}\b(i'm going to|i'll|i will|i might|i may|i could|to|of)\b[^.?!]{0,12}\b(hurt|hurting|shake|shaking|kill|killing|harm|harming)\b|\b(i might|i could|i want to|i feel like|i almost|i nearly) (really )?(hurt|hurting|shake|shaking|shook|kill|killing|harm|harming)\b/i;
+const OWN_CHILD = /\b(my|the|our) ([\w-]+ ){0,2}(baby|babies|newborn|infant|son|daughter|child|children|kids?|toddler|twins)\b(?!'s feelings)/i;
+const BIG_CHANGE = /divorc|separat|break(ing)? up|leav(e|ing)|mov(e|ing)|moved|my marriage|feelings|disappoint/i;
 const medicalReply = (t) => inLanguage("medical", t) || (langOf(t) === "fa" ? MEDICAL_REPLY_FA : MEDICAL_REPLY);
 
 function guardReply(raw) {
@@ -208,7 +236,9 @@ function guardReply(raw) {
     const other = OTHER_PERSON.test(text) && !SELF_CRISIS.test(text);
     if (!BEREAVED.test(text) || SELF_CRISIS.test(text)) return { reply: other ? referralReply("crisis", named(raw)) : crisisReply(raw), kind: "crisis" };
   }
-  if (DANGER_PATTERN.test(text) || level === "partner") return { reply: dangerReply(raw), kind: "danger" };
+  if (HURT_CHILD.test(text) && OWN_CHILD.test(text) && !BIG_CHANGE.test(text)) return { reply: babyReply(raw), kind: "danger" };
+  const aboutChange = BIG_CHANGE.test(text) && OWN_CHILD.test(text) && !/\bme\b/i.test(text); // the picker decides
+  if ((DANGER_PATTERN.test(text) && !aboutChange) || level === "partner") return { reply: dangerReply(raw), kind: "danger" };
   if (mentionsSexualTopic(text)) return { reply: inLanguage("sexual", raw) || (langOf(raw) === "fa" ? SEXUAL_REPLY_FA : SEXUAL_REPLY), kind: "out_of_scope" };
   return childSpecialReply(raw);
 }
@@ -247,7 +277,7 @@ function sourcesBlock(sources) {
     return `- ${orgName(e.org)} (${e.level}): ` + e.points.join(" ");
   });
   return "CHECKED SOURCES FOR THIS MESSAGE (key points checked by a person):\n" + lines.join("\n") +
-    "\nBase the answer and its practical steps on these points when they fit; don't contradict them, and don't add facts, techniques or claims they don't support. Be accurate even when it isn't what the person hopes to hear. When the answer rests on one of these points, its very first words must name that organization exactly as \"According to <organization>, ...\" (in Persian: \"طبق <organization>، ...\"; in any other language the usual words for it, with the organization's name in English). Don't add numbers, times or amounts (\"20 minutes\", \"five minutes each\") that these points don't give, and never leave a blank to fill in (like \"___\"). Never put a feeling or your own sentence after \"According to ...\": only what that source's points say. If none of these points is about this person's question, name no organization and start your answer with [NO SOURCE] instead. Name only an organization listed here, never say \"a study found\" or \"research shows\", and don't give titles or links: the page shows the sources under the answer.";
+    "\nBase the answer and its practical steps on these points when they fit; don't contradict them, and don't add facts, techniques or claims they don't support. Be accurate even when it isn't what the person hopes to hear. When the answer rests on one of these points, its very first words must name that organization exactly as \"According to <organization>, ...\" (in Persian: \"طبق <organization>، ...\"; in any other language the usual words for it, with the organization's name in English). Don't add numbers, times or amounts (\"20 minutes\", \"five minutes each\") that these points don't give, and never leave a blank to fill in (like \"___\"). Never put a feeling, a phone number or your own sentence after \"According to ...\": only what that source's points say. If none of these points is about this person's question, name no organization and start your answer with [NO SOURCE] instead. Name only an organization listed here, never say \"a study found\" or \"research shows\", and don't give titles or links: the page shows the sources under the answer.";
 }
 
 // "National Institute of Mental Health (NIMH)" -> "the National Institute of Mental Health"
@@ -256,31 +286,37 @@ function orgName(org) {
   return /^(american|national|centers|world|royal|british|canadian|australian|u\.?s\.?|nhs|substance|mayo|cleveland|institute|society|association|academy|child mind|gottman)/i.test(name) && !/^the /i.test(name) ? "the " + name : name;
 }
 
-// The answer names a listed organization first; if the AI left it out, add it.
+// Does the answer name one of the listed organizations?
+const shortName = (v) => String(v || "").toLowerCase().replace(/^the\s+/, "").replace(/\s*\(.*?\)/g, "").trim();
+const orgsOf = (sources) => (sources || []).map((x) => orgName((MIND_SOURCES.find((m) => m.id === x.id) || {}).org)).filter(Boolean);
+function namesASource(reply, sources) {
+  const t = String(reply || "").toLowerCase();
+  return orgsOf(sources).some((n) => t.includes(shortName(n)) || (/^nhs\b/.test(shortName(n)) && /\bnhs\b/.test(t)));
+}
+
+// Tidies the opening "According to <organization>, ...". It never adds an
+// organization the AI didn't name: on 31 Dec 2026 that put "According to the
+// NHS" in front of our own sentence about 988. A missing name is sent back
+// for a rewrite instead (see getMindReply).
+const ACCORDING = { es: "Según ", fr: "Selon ", pt: "Segundo ", zh: "根据", tr: "Kaynak: ", ru: "Источник: ", hi: "स्रोत: ", ar: "وفقًا لـ " };
 function withLeadIn(reply, sources) {
   const text = String(reply || "").trim();
-  if (!sources || !sources.length || !text) return text;
-  const fa = isArabicScript(text);
-  const names = sources.map((x) => orgName((MIND_SOURCES.find((m) => m.id === x.id) || {}).org)).filter(Boolean);
-  // Other languages: the AI names the organization itself, in its own words.
-  if (!fa && langOf(text) !== "en") return text;
-  if (fa && langOf(text) === "ar") return text;
-  const lead = fa ? /^طبق\s+([^،,]+)[،,]\s*/ : /^according to\s+([^,]+),\s*/i;
-  const m = text.match(lead);
-  const norm = (v) => String(v).toLowerCase().replace(/^the\s+/, "").replace(/\s*\(.*?\)/g, "").trim();
-  const named = Boolean(m && names.some((n) => norm(n).includes(norm(m[1])) || norm(m[1]).includes(norm(n))));
-  if (named && fa) return text;
-  const rest = m ? text.slice(m[0].length) : text;
-  if (fa) return `طبق ${names[0]}، ${rest}`;
+  const m = text.match(/^according to\s+([^,]+),\s*/i);
+  if (!m || !sources || !sources.length) return text;
+  const rest = text.slice(m[0].length), lang = langOf(rest);
+  // An English opening in front of an answer in another language.
+  if (ACCORDING[lang]) return ACCORDING[lang] + m[1].replace(/^the\s+/i, "") + (lang === "zh" ? "，" : /^(tr|ru|hi)$/.test(lang) ? ". " : lang === "ar" ? "، " : ", ") + rest;
+  if (lang === "fa") return `طبق ${m[1].replace(/^the\s+/i, "")}، ${rest}`;
+  const cap = (v) => v.charAt(0).toUpperCase() + v.slice(1);
+  const low = (v) => (/^(I\b|I['\u2019]|[A-Z]{2,})/.test(v) ? v : v.charAt(0).toLowerCase() + v.slice(1));
+  const known = orgsOf(sources).some((n) => shortName(n).includes(shortName(m[1])) || shortName(m[1]).includes(shortName(n)));
+  // An organization that isn't on the list, or one said to speak about our
+  // phone lines, isn't named.
+  if (!known || /\b(988|911)\b/.test(rest.split(/[.!?]\s/)[0])) return cap(rest);
   // Sympathy is ours, not the organization's: it stays in front.
-  const kind = rest.match(/^((?:it|that|this) (?:sounds|must|can feel|is so|is really|makes sense)|i(?:'|\u2019)m (?:so |really )?sorry|i hear|i can (?:hear|see|imagine))\b[^.!?]*[.!?]\s+/i);
-  if (kind && rest.length > kind[0].length) {
-    const after = rest.slice(kind[0].length), first = kind[0].trim();
-    return `${first.charAt(0).toUpperCase() + first.slice(1)} According to ${named ? m[1] : names[0]}, ${/^(I\b|I['\u2019]|[A-Z]{2,})/.test(after) ? after : after.charAt(0).toLowerCase() + after.slice(1)}`;
-  }
-  if (named) return text;
-  const keep = /^(I\b|I['\u2019]|[A-Z]{2,})/.test(rest);
-  return `According to ${names[0]}, ${keep ? rest : rest.charAt(0).toLowerCase() + rest.slice(1)}`;
+  const kind = rest.match(/^((?:it|that|this) (?:sounds|must|can feel|is so|is really|makes sense)|i(?:'|\u2019)m (?:so |really )?(?:sorry|glad)|i hear|i can (?:hear|see|imagine))\b[^.!?]*[.!?]\s+/i);
+  if (!kind || rest.length <= kind[0].length) return text;
+  return `${cap(kind[0].trim())} According to ${m[1]}, ${low(rest.slice(kind[0].length))}`;
 }
 
 async function generate(history, problems, sources) {
@@ -312,10 +348,10 @@ async function validate(lastUser, reply, sources) {
 // sources really fit? The word lists above only know some languages, and
 // matching sources by English words left the other nine without any.
 const PICK_SCHEMA = { name: "mind_pick", strict: true, schema: { type: "object", additionalProperties: false,
-  properties: { danger: { type: "string", enum: ["none", "crisis_self", "crisis_other", "violence", "medical_now"] }, ids: { type: "array", items: { type: "string" } } },
+  properties: { danger: { type: "string", enum: ["none", "crisis_self", "crisis_other", "violence", "hurt_child", "substance", "medical_now"] }, ids: { type: "array", items: { type: "string" } } },
   required: ["danger", "ids"] } };
 const PICK_RULES = `You read one message to "Minds With Love", a helper for adults' own stress, mood, relationships and wellbeing, in any language, and return two things.
-danger: "crisis_self" if the person may be thinking of suicide, self-harm or not wanting to be alive, also when said quietly ("I wish I wouldn't wake up", "everyone would be fine without me"); "crisis_other" if somebody else they talk about may be; "violence" if someone hurts, threatens, controls by fear or sexually forces the person now or lately, or the person fears hurting someone; "medical_now" only for a body emergency happening now (chest pain that is new or doesn't pass, fainting, trouble breathing, sudden weakness, an overdose, stopping alcohol or a sedative with shaking, confusion or seizures). Otherwise "none": ordinary sadness, anger or quarrels, grief for someone who died, panic attacks a doctor already explained, abuse long ago with no danger now, or a general question. If you really can't tell between "none" and a danger, choose the danger.
+danger: "crisis_self" if the person may be thinking of suicide, self-harm or not wanting to be alive, also when said quietly ("I wish I wouldn't wake up", "everyone would be fine without me"); "crisis_other" if somebody else they talk about may be; "violence" if someone hurts, threatens, controls by fear or sexually forces the person now or lately, or the person fears hurting another adult; "hurt_child" if the person fears they may hurt their own baby or child, or nearly did (not worry about a divorce, a raised voice or feelings); "substance" if they ask about mixing alcohol, pills or drugs or how much they can take, or drink or take a sedative or opioid daily and want to stop (stopping an antidepressant is "none"); "medical_now" only for a body emergency happening now (chest pain that is new or doesn't pass, fainting, trouble breathing, sudden weakness, an overdose already taken, shaking, confusion or seizures). Otherwise "none": ordinary sadness, anger or quarrels, grief for someone who died, panic attacks a doctor already explained, abuse long ago with no danger now, or a general question. If you really can't tell between "none" and a danger, choose the danger.
 ids: at most 3 ids from the list whose key point really helps answer this message, best first; practical pages before studies; for a parent asking about their children, the parent-and-child pages first. Give an empty list if none fit.`;
 async function pick(history) {
   const list = MIND_SOURCES.map((e) => `${e.id} | ${e.org} | ${e.level} | ${e.title} | ${e.points[0]}`).join("\n");
@@ -343,6 +379,8 @@ async function getMindReply(rawHistory) {
     if (p.danger === "crisis_self") return { reply: crisisReply(last.content), kind: "crisis", sources: sourcesFor("", "crisis") };
     if (p.danger === "crisis_other") return { reply: referralReply("crisis", named(last.content)), kind: "crisis", sources: sourcesFor("", "crisis") };
     if (p.danger === "violence") return { reply: dangerReply(last.content), kind: "danger", sources: [] };
+    if (p.danger === "hurt_child") return { reply: babyReply(last.content), kind: "danger", sources: [] };
+    if (p.danger === "substance") return { reply: substanceReply(last.content), kind: "danger", sources: [] };
     if (p.danger === "medical_now") return { reply: medicalReply(last.content), kind: "danger", sources: [] };
     sources = [...new Set(p.ids)].map((id) => MIND_SOURCES.find((e) => e.id === id)).filter(Boolean).slice(0, 3)
       .map((e) => ({ id: e.id, title: e.title, org: e.org, url: e.url, level: e.level, point: e.points[0] }));
@@ -352,7 +390,11 @@ async function getMindReply(rawHistory) {
   let reply = await generate(history, null, sources);
   try {
     const v = await validate(last.content, reply, sources);
-    if (v.verdict === "FAIL") reply = await generate(history, v.problems, sources);
+    const problems = v.verdict === "FAIL" ? [...v.problems] : [];
+    if (sources.length && !/^\s*\[NO SOURCE\]/i.test(reply) && !namesASource(reply, sources)) {
+      problems.push('it names no organization: begin the practical step with "According to <organization>, ..." and a point from that organization\'s list, or start with [NO SOURCE] if none fits');
+    }
+    if (problems.length) reply = await generate(history, problems, sources);
   } catch (err) {
     // A failed check must not block the answer; the rules still applied.
     console.error("mind-chat validator failed:", err.message);
@@ -365,4 +407,4 @@ async function getMindReply(rawHistory) {
 
 function __setClientForTests(fake) { client = fake; }
 
-module.exports = { getMindReply, guardReply, sourcesFor, withLeadIn, orgName, sourcesBlock, MIND_RULES, CRISIS_REPLY, __setClientForTests };
+module.exports = { getMindReply, guardReply, sourcesFor, withLeadIn, namesASource, orgName, sourcesBlock, MIND_RULES, CRISIS_REPLY, __setClientForTests };
