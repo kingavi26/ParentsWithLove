@@ -168,6 +168,13 @@ function initDb() {
     );
   `);
 
+  // Doctor review of the source-first library answers (30 Dec 2026). Additive.
+  const lgCols = db.prepare("PRAGMA table_info(library_grounded)").all().map((c) => c.name);
+  if (!lgCols.includes("review_status")) db.exec("ALTER TABLE library_grounded ADD COLUMN review_status TEXT NOT NULL DEFAULT 'published'");
+  if (!lgCols.includes("reviewer")) db.exec("ALTER TABLE library_grounded ADD COLUMN reviewer TEXT");
+  if (!lgCols.includes("review_note")) db.exec("ALTER TABLE library_grounded ADD COLUMN review_note TEXT");
+  if (!lgCols.includes("reviewed_at")) db.exec("ALTER TABLE library_grounded ADD COLUMN reviewed_at TEXT");
+
   // Migration path for a users table created before social login existed
   // (password_hash was NOT NULL and there was no google_id/facebook_id).
   // Matters once a persistent disk is attached; a no-op on the current
