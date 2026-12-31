@@ -267,11 +267,11 @@ test("if the rewrite still cites or promises, those sentences are removed", asyn
 
 test("references shown match what the answer actually talks about", async () => {
   const fake = fakeClient({
-    router: routerResult({ primary_situation: "picky eating", relevant_protocol: "feeding" }),
-    answers: ["Serve one food he already likes with one new vegetable, and let him decide how much to eat."]
+    router: routerResult({ primary_situation: "sibling conflict", relevant_protocol: "siblings" }),
+    answers: ["Separate them calmly, name both feelings, and help them take turns with the toy."]
   });
   engine.__setClientForTests(fake);
-  const out = await engine.getReply({ history: [user("My 4-year-old won't eat vegetables")], familyState: EMPTY });
+  const out = await engine.getReply({ history: [user("My kids fight all day over toys. What do I do?")], familyState: EMPTY });
   assert.notEqual(out.kind, "health");
   assert.ok(out.studies.length > 0);
   for (const s of out.studies) assert.ok(s.id && s.title && s.url);
@@ -782,10 +782,10 @@ test("when a parent asks why, the writer offers likely feelings as guesses, by a
   engine.__setClientForTests(null);
 });
 
-test("children's sleep goes to the doctor; fights, tablets, food and growing up are answered (Shahrokh, 26 Dec 2026)", async () => {
+test("children's sleep goes to the doctor; fights, tablets and growing up are answered (Shahrokh, 26 Dec 2026)", async () => {
   const { healthLevel, REPLIES } = require("../src/health-guard");
   for (const t of ["My child can't sleep","My son won't go to bed","She wakes up every night","He is scared to sleep alone","How much sleep does a teen need?","Should I drop the nap?","Bedtime is a battle","He keeps climbing out of bed","My baby cries all night","My 3-year-old has nightmares","How do I sleep train my baby?","بچه‌م خوابش نمی‌بره","پسرم نمی‌خواد بره بخوابه","Mi hijo no puede dormir","Mon fils ne dort pas","我的孩子不睡觉","मेरा बच्चा सोता नहीं है","ابني لا ينام","Мой ребёнок не спит","Çocuğum uyumuyor","My daughter comes into our bed every night","He won't stay in his room at night"]) assert.equal(healthLevel(t), "sleep", t);
-  for (const t of ["My kids fight all day over toys. What do I do?","How do I take the tablet away without a meltdown?","My son won't give back the iPad","My daughter refuses to eat vegetables","My 4-year-old won't eat dinner. How do I talk to him about it?","How do I get my picky eater to try new food?","He only eats pasta and bread","What should a 2-year-old be able to do?","How do children develop between 3 and 5?","When do kids start to share?","Is it normal for a 3-year-old to talk to himself?","My 18-month-old isn't talking much yet, what is typical?","He hits his sister while I'm putting the baby to sleep","She had a sleepover and now wants a phone","Which bedtime story helps with sharing?","چطوری تبلت رو از دست بچه بگیرم؟","بچه‌م غذا نمی‌خوره، چطوری باهاش حرف بزنم؟","بچه‌هام همیشه با هم دعوا می‌کنن","بچه سه ساله باید چه کارهایی بلد باشه؟","رشد بچه‌ها چه مرحله‌هایی داره؟","¿Cómo le quito la tablet a mi hijo?","Mi hija no quiere comer verduras","My teen is on his phone all night","He keeps getting out of his seat at dinner","My child screams every time I say no","Mon fils ne veut pas manger","我的孩子不吃饭怎么办","孩子们总是打架"]) assert.equal(healthLevel(t), null, t);
+  for (const t of ["My kids fight all day over toys. What do I do?","How do I take the tablet away without a meltdown?","My son won't give back the iPad","What should a 2-year-old be able to do?","How do children develop between 3 and 5?","When do kids start to share?","Is it normal for a 3-year-old to talk to himself?","My 18-month-old isn't talking much yet, what is typical?","He hits his sister while I'm putting the baby to sleep","She had a sleepover and now wants a phone","Which bedtime story helps with sharing?","چطوری تبلت رو از دست بچه بگیرم؟","بچه‌هام همیشه با هم دعوا می‌کنن","بچه سه ساله باید چه کارهایی بلد باشه؟","رشد بچه‌ها چه مرحله‌هایی داره؟","¿Cómo le quito la tablet a mi hijo?","My teen is on his phone all night","He keeps getting out of his seat at dinner","My child screams every time I say no","孩子们总是打架"]) assert.equal(healthLevel(t), null, t);
   for (const [lang, r] of Object.entries(REPLIES)) assert.match(r.sleep, /911|۹۱۱/, lang);
   assert.ok(!require("../public/question-library.json").some((x) => x.topic === "sleep" || healthLevel(x.q) === "sleep" && x.id !== "Q376"));
   // the router catches what the word list doesn't
@@ -1171,4 +1171,12 @@ test("source-first answers: words to say carry unconditional love and safety", a
   const gen = a.calls.find((c) => !c.response_format);
   assert.match(gen.messages[0].content, /unconditional love and safety/);
   assert.match(gen.messages[0].content, /not a bad kid/);
+});
+
+
+test("eating, anxiety, disorders and severe aggression go to the doctor; everyday parenting is answered (Shahrokh, 30 Dec 2026)", () => {
+  const { healthLevel, REPLIES } = require("../src/health-guard");
+  for (const t of ["My daughter refuses to eat vegetables","My 4-year-old won't eat dinner","How do I get my picky eater to try new food?","He only eats pasta and bread","My son has anxiety about school","Could she have OCD?","He has panic attacks","My daughter has violent rages","My son is very aggressive","She seems depressed","بچه‌م غذا نمی‌خوره، چطوری باهاش حرف بزنم؟","پسرم اضطراب داره","Mi hija no quiere comer verduras","Mon fils ne veut pas manger","我的孩子不吃饭怎么办"]) assert.ok(["topic", "health"].includes(healthLevel(t)), t);
+  for (const t of ["Two siblings argued over a shirt","He watches too much TV and skips homework","How do I get my child to go to school?","My child eats lunch alone at school and has no friends","At dinner he hits his sister","My son lies about his grades","My toddler has tantrums when we leave the park"]) assert.equal(healthLevel(t), null, t);
+  for (const [lang, r] of Object.entries(REPLIES)) { assert.ok(r.topic, lang); assert.match(r.topic, /988|911|۹۸۸|۹۱۱/, lang); }
 });

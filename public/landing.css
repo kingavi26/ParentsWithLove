@@ -2376,3 +2376,5 @@ section.landing-section { padding: var(--phi-xl) 0; }
 .try-studies .study-point { color: #4b5563; font-weight: 400; font-size: 0.88em; margin: 0.1rem 0 0.35rem; line-height: 1.4; }
 .try-studies .study-ai-note { color: #6b7280; font-weight: 400; font-size: 0.82em; margin-top: 0.2rem; }
 .library-src .study-level { color: #6b7280; font-weight: 400; font-size: 0.85em; }
+/* Parenting-only note under the chatbot intro (30 Dec 2026). */
+.try-intro.scope-note { font-size: 0.9em; opacity: 0.85; margin-top: 4px; }

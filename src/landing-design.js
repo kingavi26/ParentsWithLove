@@ -181,6 +181,7 @@ const ALLOWED_EDITABLE = {
   "try-eyebrow": { label: "Eyebrow label", maxLen: 40, group: "Try the chatbot" },
   "try-heading": { label: "Heading", maxLen: 120, group: "Try the chatbot" },
   "try-subheading": { label: "Subheading", maxLen: 300, group: "Try the chatbot" },
+  "try-scope-note": { label: "Parenting-only note", maxLen: 300, group: "Try the chatbot" },
   "try-age-label": { label: "Child's age box label", maxLen: 60, group: "Try the chatbot" },
   "try-age-none": { label: "Child's age: not set", maxLen: 30, group: "Try the chatbot" },
   "try-age-under1": { label: "Child's age: under 1", maxLen: 30, group: "Try the chatbot" },
