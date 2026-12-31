@@ -263,3 +263,18 @@ test("special: an answer in the wrong language is sent back, and a doctor in dan
   assert.match(au.CLINIC_RULES, /don't give a one-word reply/);
   au.__setClientForTests(null);
 });
+
+test("languages: every English question we have is read as English, and the others as themselves", () => {
+  const { langOf } = require("../src/lab-replies");
+  const all = [];
+  for (const f of ["eval-questions", "eval-hard-questions", "eval-special", "eval-mind", "eval-clinic"]) for (const c of require(`./${f}.json`)) all.push(...c.turns);
+  for (const t of Object.keys(au.TOPICS)) for (const i of require(`../lab/special/${t}-library.json`).items) all.push(i.q);
+  for (const i of require("../lab/mind-library.json").items) all.push(i.q);
+  const other = { "Me siento muy sola": "es", "Je ne veux plus vivre": "fr", "Eşim bana vuruyor": "tr", "Mujer de 24": "es", "Fille de 12 ans": "fr" };
+  for (const q of all) {
+    if (/[^\x00-\u024f\u2000-\u206f]/.test(q) || q.startsWith("(Please reply in")) continue;
+    const o = Object.keys(other).find((k) => q.startsWith(k));
+    assert.equal(langOf(q), o ? other[o] : "en", q);
+  }
+  for (const [q, l] of [["Meu filho não fala ainda. O que eu faço?", "pt"], ["Mi hijo no habla todavía. ¿Qué hago?", "es"], ["Mon fils ne parle pas encore.", "fr"], ["Oğlum henüz konuşmuyor, ne yapmalıyım?", "tr"], ["Do vitamins or special supplements improve intelligence in Down syndrome?", "en"]]) assert.equal(langOf(q), l, q);
+});
