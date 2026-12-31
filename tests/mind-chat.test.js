@@ -147,3 +147,24 @@ test("library preview: admin-only page and route, uses grounding", () => {
   assert.match(src, /"\/api\/lab\/library-grounded", requireAdminAuth/);
   assert.match(src, /grounding: true/);
 });
+
+test("Dec 30: Minds With Love reads the sources first and names the organization", async () => {
+  const mind = require("../src/mind-chat");
+  const src = mind.sourcesFor("I'm so stressed at work, I feel overwhelmed every day", "answer");
+  assert.ok(src.length > 0);
+  assert.match(mind.sourcesBlock(src), /CHECKED SOURCES/);
+  const out = mind.withLeadIn("Try writing down what's on your mind for ten minutes.", src);
+  assert.match(out, /^According to /);
+  assert.strictEqual(mind.withLeadIn(out, src), out);
+  assert.match(mind.withLeadIn("یه کم بنویس.", src), /^طبق /);
+  let seen = "";
+  mind.__setClientForTests({ chat: { completions: { create: async (req) => {
+    if (req.response_format) return { choices: [{ message: { content: JSON.stringify({ verdict: "PASS", problems: [] }) } }] };
+    seen = req.messages[0].content;
+    return { choices: [{ message: { content: "Try a short walk and talk to someone you trust." } }] };
+  } } } });
+  const r = await mind.getMindReply([{ role: "user", content: "I'm so stressed at work, I feel overwhelmed every day" }]);
+  mind.__setClientForTests(null);
+  assert.match(seen, /CHECKED SOURCES/);
+  assert.match(r.reply, /^According to /);
+});

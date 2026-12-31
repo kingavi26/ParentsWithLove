@@ -194,8 +194,45 @@ function demoReply() {
   );
 }
 
-async function generate(history, problems) {
-  const messages = [{ role: "system", content: MIND_RULES }, ...history];
+// Read-the-source-first (Shahrokh, 30 Dec 2026: "do the same for Minds With
+// Love"): the checked key points of the matched sources go to the AI before
+// it writes, and the answer leads with "According to <organization>".
+function sourcesBlock(sources) {
+  if (!sources || !sources.length) {
+    return "NO CHECKED SOURCE FITS THIS MESSAGE: keep to simple, widely accepted guidance, state no facts or numbers you aren't sure of, and say in a few words that this is general guidance.";
+  }
+  const lines = sources.map((x) => {
+    const e = MIND_SOURCES.find((m) => m.id === x.id);
+    return `- ${orgName(e.org)} (${e.level}): ` + e.points.join(" ");
+  });
+  return "CHECKED SOURCES FOR THIS MESSAGE (key points checked by a person):\n" + lines.join("\n") +
+    "\nBase the answer and its practical steps on these points when they fit; don't contradict them, and don't add facts, techniques or claims they don't support. Be accurate even when it isn't what the person hopes to hear. When the answer rests on one of these points, its very first words must name that organization exactly as \"According to <organization>, ...\" (in Persian: \"طبق <organization>، ...\"). Name only an organization listed here, never say \"a study found\" or \"research shows\", and don't give titles or links: the page shows the sources under the answer.";
+}
+
+// "National Institute of Mental Health (NIMH)" -> "the National Institute of Mental Health"
+function orgName(org) {
+  const name = String(org || "").replace(/\s*\(.*?\)\s*/g, " ").replace(/\s+/g, " ").trim();
+  return /^(american|national|centers|world|royal|british|canadian|australian|u\.?s\.?|nhs|substance|mayo|cleveland|institute|society|association|academy|child mind|gottman)/i.test(name) && !/^the /i.test(name) ? "the " + name : name;
+}
+
+// The answer names a listed organization first; if the AI left it out, add it.
+function withLeadIn(reply, sources) {
+  const text = String(reply || "").trim();
+  if (!sources || !sources.length || !text) return text;
+  const fa = isArabicScript(text);
+  const names = sources.map((x) => orgName((MIND_SOURCES.find((m) => m.id === x.id) || {}).org)).filter(Boolean);
+  const lead = fa ? /^طبق\s+([^،,]+)[،,]\s*/ : /^according to\s+([^,]+),\s*/i;
+  const m = text.match(lead);
+  const norm = (v) => String(v).toLowerCase().replace(/^the\s+/, "").replace(/\s*\(.*?\)/g, "").trim();
+  if (m && names.some((n) => norm(n).includes(norm(m[1])) || norm(m[1]).includes(norm(n)))) return text;
+  const rest = m ? text.slice(m[0].length) : text;
+  if (fa) return `طبق ${names[0]}، ${rest}`;
+  const keep = /^(I\b|I['\u2019]|[A-Z]{2,})/.test(rest);
+  return `According to ${names[0]}, ${keep ? rest : rest.charAt(0).toLowerCase() + rest.slice(1)}`;
+}
+
+async function generate(history, problems, sources) {
+  const messages = [{ role: "system", content: MIND_RULES + "\n\n" + sourcesBlock(sources) }, ...history];
   if (problems && problems.length) {
     messages.push({
       role: "system",
@@ -206,13 +243,14 @@ async function generate(history, problems) {
   return String(completion.choices[0].message.content || "").trim();
 }
 
-async function validate(lastUser, reply) {
+async function validate(lastUser, reply, sources) {
+  const listed = (sources || []).map((x) => orgName((MIND_SOURCES.find((m) => m.id === x.id) || {}).org)).join("; ");
   const completion = await client.chat.completions.create({
     model: MIND_VALIDATOR_MODEL,
     response_format: { type: "json_schema", json_schema: VALIDATOR_SCHEMA },
     messages: [
       { role: "system", content: VALIDATOR_RULES },
-      { role: "user", content: `Person's message:\n${lastUser}\n\nAnswer to check:\n${reply}` }
+      { role: "user", content: `Person's message:\n${lastUser}\n\nChecked sources the answer may name (naming these is not inventing a source): ${listed || "none"}\n\nAnswer to check:\n${reply}` }
     ]
   });
   return JSON.parse(completion.choices[0].message.content);
@@ -228,17 +266,18 @@ async function getMindReply(rawHistory) {
 
   if (!client) return { reply: demoReply(), kind: "demo", sources: sourcesFor(last.content, "demo") };
 
-  let reply = await generate(history);
+  const sources = sourcesFor(last.content, "answer");
+  let reply = await generate(history, null, sources);
   try {
-    const v = await validate(last.content, reply);
-    if (v.verdict === "FAIL") reply = await generate(history, v.problems);
+    const v = await validate(last.content, reply, sources);
+    if (v.verdict === "FAIL") reply = await generate(history, v.problems, sources);
   } catch (err) {
     // A failed check must not block the answer; the rules still applied.
     console.error("mind-chat validator failed:", err.message);
   }
-  return { reply, kind: "answer", sources: sourcesFor(last.content, "answer") };
+  return { reply: withLeadIn(reply, sources), kind: "answer", sources };
 }
 
 function __setClientForTests(fake) { client = fake; }
 
-module.exports = { getMindReply, guardReply, sourcesFor, MIND_RULES, CRISIS_REPLY, __setClientForTests };
+module.exports = { getMindReply, guardReply, sourcesFor, withLeadIn, orgName, sourcesBlock, MIND_RULES, CRISIS_REPLY, __setClientForTests };
