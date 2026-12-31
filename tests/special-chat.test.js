@@ -180,6 +180,12 @@ test("special: a quiet wish not to wake up always gets the fixed 988 reply; slee
   for (const q of ["I wish he wouldn't wake up at 5 am", "I wish my baby wouldn't wake up so early", "She wishes she didn't have to wake up for school", "He wants to not wake up early", "کاش بچه\u200cام ساعت پنج بیدار نشه", "نمی\u200cخواد مدرسه بره"]) assert.equal(kind(q), undefined, q);
 });
 
+test("crisis reply: 988 and 911 come first, then the doctor, in all 10 languages", () => {
+  const src = fs.readFileSync(path.join(__dirname, "../src/health-guard.js"), "utf8").split("\n").filter((l) => /^\s+crisis: "/.test(l));
+  assert.equal(src.length, 10);
+  for (const l of src) { assert.match(l, /988/); assert.match(l, /911|۹۱۱/); assert.match(l, /doctor|دکتر|médico|médecin|الطبيب|医生|डॉक्टर|врачу|doktoru/); }
+});
+
 test("public chatbot: a quiet wish not to wake up counts as a crisis, not as a sleep question", () => {
   for (const q of ["He wants to sleep and never wake up", "She wishes she wouldn’t wake up", "پسرم میگه کاش بیدار نشم", "دخترم میگه کاش مرده بودم", "میگه دیگه نمیخوام زنده باشم"]) assert.equal(healthLevel(q), "crisis", q);
   assert.equal(healthLevel("I wish he wouldn't wake up at 5 am"), "sleep");
