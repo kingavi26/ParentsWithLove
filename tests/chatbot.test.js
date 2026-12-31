@@ -1221,3 +1221,12 @@ test("Dec 30: more organizations for screens, phones, potty training, sharing, d
   assert.ok(pick("My toddler cries and clings to me at daycare drop-off.").includes("rcnchildcare"));
   assert.ok(pick("Should I give my child an allowance? How much?").includes("rcnpocket"));
 });
+
+test("Dec 30: a parent who says they got angry or yelled gets a repair source; a child's anger doesn't", () => {
+  const ev = require("../src/evidence");
+  const pick = (q) => ev.selectForQuestion([], q, "");
+  const repair = (ids) => ids.includes("positivediscipline") || ids.includes("apologystudy");
+  assert.ok(repair(pick("My 6-year-old refuses to clean up his toys. Every night I end up doing it myself, angry.")));
+  assert.ok(repair(pick("I yelled at my 8-year-old this morning about her shoes")));
+  assert.ok(!pick("My son gets angry when I take his tablet").includes("apologystudy"));
+});

@@ -483,7 +483,22 @@ function selectForQuestion(hints, question, childAge) {
   // one to a question that already has its own sources (26 Dec 2026: "giving
   // children a say" showed under an ADHD dinner question).
   const fromHints = idsForText((hints || []).filter(Boolean).join(" ")).filter((id) => !own.length || !BROAD_STUDIES.has(id));
-  return varyOrganizations([...own, ...fromHints.filter((id) => !own.includes(id))]);
+  return withRepair(question, varyOrganizations([...own, ...fromHints.filter((id) => !own.includes(id))]));
+}
+
+// The parent says they got angry, yelled or lost their temper (Shahrokh, 30
+// Dec 2026: ChatGPT added a short "I'm sorry I shouted, I love you"). Make
+// sure a source with the repair advice is among the sources, so the answer
+// can give one short sentence to say sorry, from that source.
+const PARENT_ANGER = /\b(i|we)('m| am| get| got| end up| keep| always| often| sometimes| then)?[^.?!]{0,25}\b(angry|furious|mad|yell(ed|ing)?|shout(ed|ing)?|scream(ed|ing)?|snap(ped|ping)?|los(e|t|ing) (it|my temper|my cool|patience))\b|\b(doing it|do it) myself,? angry\b/i;
+const REPAIR_IDS = ["positivediscipline", "apologystudy"];
+function withRepair(question, ids) {
+  if (!PARENT_ANGER.test(String(question || "")) || ids.some((id) => REPAIR_IDS.includes(id))) return ids;
+  const add = REPAIR_IDS.find((id) => entry(id));
+  if (!add) return ids;
+  const out = ids.slice(0, MAX_STUDIES);
+  if (out.length < MAX_STUDIES) out.push(add); else out[out.length - 1] = add;
+  return out;
 }
 
 // Most parent pages are the AAP's, so most answers said "According to the
