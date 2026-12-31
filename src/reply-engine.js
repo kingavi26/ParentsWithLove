@@ -65,10 +65,16 @@ const SUPPORT_SCHEMA = {
 // lead-in is removed, so the answer never credits a source wrongly.
 const LEAD_IN = /(According to|Based on guidance from|Guidance from) ([^,\n]{2,120}),\s*/gi;
 function checkLeadIn(reply, supportedOrgs) {
-  const norm = (x) => String(x || "").toLowerCase().replace(/\s*\(.*?\)\s*/g, " ").replace(/^the\s+/, "").trim();
+  const norm = (x) => String(x || "").toLowerCase().replace(/\s*\(.*?\)\s*/g, " ").replace(/^the\s+/, "").replace(/^u\.?s\.?\s+/, "").trim();
+  // Common short names, so "According to the AAP" counts as the AAP.
+  const SHORT = { aap: "american academy of pediatrics", aacap: "american academy of child and adolescent psychiatry",
+    cdc: "centers for disease control and prevention", nimh: "national institute of mental health", nih: "national institutes of health",
+    apa: "american psychological association", aasm: "american academy of sleep medicine", nhs: "nhs", who: "world health organization",
+    samhsa: "samhsa", asha: "american speech-language-hearing association" };
+  const expand = (n) => SHORT[n] || n;
   const orgs = (supportedOrgs || []).map(norm).filter(Boolean);
   let out = String(reply).replace(LEAD_IN, (whole, _w, name) => {
-    const n = norm(name);
+    const n = expand(norm(name));
     return orgs.some((o) => o.includes(n) || n.includes(o)) ? whole : "\u0000";
   });
   // A removed lead-in at the start of a sentence: capitalize what follows.
@@ -83,7 +89,7 @@ function evidenceBlock(passages) {
   }
   return `\n\nCHECKED EVIDENCE FOR THIS QUESTION (key points from trusted sources, checked by a person; use only the ones that are relevant):\n` +
     passages.map((p) => `[${p.pid}] (${evidence.LEVEL_LABEL[p.level]}${p.org ? "; " + p.org : ""}) ${p.text}`).join("\n") +
-    `\nBase the WHY and any factual statement (ages, amounts, safety rules, warning signs, when to call the doctor) on these points when they apply, and never contradict them. Take the advice itself from these points too, and don't add facts, causes or claims they don't support. If none of them fit this question, keep to one simple, widely accepted step, say in a few words that it is general guidance, and never suggest research backs it. Be accurate even when it isn't what the parent hopes to hear: don't soften or leave out a point from these notes just to reassure, and say plainly when something needs a doctor. The exact words to say to the child must follow the approach these notes recommend (for example naming the feeling, giving a choice, staying calm, praising the specific effort): build the sentence from that approach, use any example wording the notes give, and don't invent a technique the notes don't support. Keep the answer's usual shape from the rules above, so the parent always knows exactly what to say. In the first or second sentence, when the answer rests on one of these points, include ONE short phrase that names its organization, written exactly as "According to <organization>, ..." (e.g. "According to the American Academy of Pediatrics, ..."). Name only an organization shown in these notes, never say "a study found" or "research shows", and never mention codes, note numbers or study titles: the app shows the clickable sources under the answer.`;
+    `\nBase the WHY and any factual statement (ages, amounts, safety rules, warning signs, when to call the doctor) on these points when they apply, and never contradict them. Take the advice itself from these points too, and don't add facts, causes or claims they don't support. If none of them fit this question, keep to one simple, widely accepted step, say in a few words that it is general guidance, and never suggest research backs it. Be accurate even when it isn't what the parent hopes to hear: don't soften or leave out a point from these notes just to reassure, and say plainly when something needs a doctor. The exact words to say to the child must follow the approach these notes recommend (for example naming the feeling, giving a choice, staying calm, praising the specific effort): build the sentence from that approach, use any example wording the notes give, and don't invent a technique the notes don't support. Keep the answer's usual shape from the rules above, so the parent always knows exactly what to say. When the answer rests on one of these points, its very first words must name the organization, written exactly as "According to <organization>, ..." with the organization's full name (e.g. "According to the American Academy of Pediatrics, ..."). Name only an organization shown in these notes, never say "a study found" or "research shows", and never mention codes, note numbers or study titles: the app shows the clickable sources under the answer.`;
 }
 
 async function checkSupport(reply, passages) {
