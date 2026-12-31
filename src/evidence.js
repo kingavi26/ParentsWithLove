@@ -53,7 +53,9 @@ const SIBLING_FIGHT = new RegExp(
   // "I have three kids, ages 12, 8 and 5. They fight every day..." (Dec 30:
   // the sentence break hid the fight and only screen-time pages showed).
   `\\b(?:two|three|four|five|[2-9]|my|our) (?:kids|children|boys|girls|sons|daughters)\\b[^?!]{0,90}\\b(?:they|both|all of them|the kids)\\b[^.?!]{0,15}\\b${FIGHT}\\b|` +
-  `\\btattl(?:e|es|ing|er)\\b|\\bboss(?:es|ing)? (?:around )?(?:the|his|her|their) (?:younger|little|older|big)|\\bwho (?:sits|gets|goes) (?:in the )?(?:front|first)\\b`, "i");
+  `\\btattl(?:e|es|ing|er)\\b|\\bboss(?:es|ing)? (?:around )?(?:the|his|her|their) (?:younger|little|older|big)|\\bwho (?:sits|gets|goes) (?:in the )?(?:front|first)\\b|` +
+  // "...goes into his 4-year-old sister's room and takes her things"
+  `\\b(?:his|her|their) (?:\\d{1,2}[- ]?year[- ]?old |little |big |older |younger |baby )*(?:sister|brother|sibling)'?s (?:room|things|toys|stuff|space)\\b`, "i");
 // Where or over what it happens, not what the question is about, once another
 // topic matches too: a fight over the TV is about the fight.
 const SCREEN_IDS = new Set(["media", "techtips", "digitalthrive", "firstphone", "socialmediamh", "socialdesign"]);
@@ -131,7 +133,7 @@ const STUDY_RULES = [
   [/(doesn'?t|won'?t|never|refuses? to|not) (listen|follow|obey|cooperate)|misbehav|defian|disobe|difficult behaviou?r|\bconsequences?\b/i, ["disobedient", "whatworks", "positivediscipline"]],
   [/(big|strong|his|her|their) (feelings?|emotions?)|name (the|his|her) feeling|emotional(ly)? (regulat|outburst)/i, ["gottman", "emotioncoachtrial"]],
   [/\bhomework\b/i, ["homeworkhelp", "buildingblocks"]],
-  [/\bchores?\b|help(s|ing)? (around|in) the house|clean(s|ing)? (up )?(his|her|their) room/i, ["buildingblocks", "choresstudy"]],
+  [/\bchores?\b|help(s|ing)? (around|in) the house|clean(s|ing)? (up )?(his|her|their) (room|toys|mess)|(pick|put|tid(y|ies))(s|ing|ed)? (up |away )?(his|her|their|the) toys|clean ?up time|\btid(y|ies|ying) up\b/i, ["buildingblocks", "choresstudy"]],
   [/family (meal|dinner)s?|eat(ing)? (dinner |meals )?together|at the dinner table/i, ["mealsstudy", "picky"]],
   [/bilingual|two languages|second language|multiple languages|more than one language|mix(es|ing)? (the |both |two )?languages/i, ["bilingualscience", "serve"]],
   [/(always|all day|glued|addict\w*|obsess\w*|too much|hours)[^.?!]{0,40}\b(screens?|tablet|ipad|video ?games?|gaming|youtube)\b|\b(screens?|tablet|ipad|video ?games?|gaming)\b[^.?!]{0,40}\b(all day|addict\w*|obsess\w*|too much|hours)/i, ["media", "screencircle", "techtips"]],
