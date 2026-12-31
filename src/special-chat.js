@@ -1,5 +1,5 @@
-// Three private specialist chatbots (Shahrokh, 30 Dec 2026): autism, ADHD and
-// Down syndrome. Each knows one subject only, as deep as a specialist would
+// Four private specialist chatbots (Shahrokh): autism, ADHD and Down syndrome
+// (30 Dec 2026) and childhood anxiety disorders (31 Dec 2026). Each knows one subject only, as deep as a specialist would
 // expect, for him and then for a doctor to check; families don't get them
 // until a doctor has approved them and Shahrokh says so. Built like Minds
 // With Love (src/mind-chat.js): no prompt or memory shared with the public
@@ -36,6 +36,14 @@ const TOPICS = {
     never: 'Never support a "cure", unproven supplements or hormones, or facial surgery to change how the child looks.',
     respect: `- A person with Down syndrome is a whole person first. The goal is a loved, healthy, included child with a life of their own. Never describe the child or the diagnosis as a tragedy, a burden or a mistake, never give an opinion on whether to continue a pregnancy, and never predict what a child won't be able to do.
 - Say "child with Down syndrome" and "other children". Never "a Down's", "suffers from" or "normal children".`
+  },
+  anxiety: {
+    name: "childhood anxiety", title: "Childhood anxiety",
+    covers: "normal worry versus an anxiety disorder, signs by age, screening and evaluation, medical causes that look like anxiety, generalized anxiety, separation anxiety, social anxiety, selective mutism, phobias, panic, school refusal, causes and family patterns, reassurance and avoidance, what parents can do and say, CBT and gradual exposure, parent-based treatment (SPACE), medicines and their monitoring, prevention, long-term outcome, school support, anxiety together with autism or ADHD, and when OCD, trauma, depression or an eating disorder needs its own specialist",
+    disputes: "screening children under 8, whether CBT beats other active treatments, prevention programs, medicine for social anxiety (US and UK differ) and long-term effects of SSRIs",
+    never: 'Never promise a cure. Never support forcing, tricking or shaming a child into what they fear, or herbs, oils and supplements sold as a replacement for care. Never decide from a description that chest pain, fainting or trouble breathing is "only panic": a doctor has to check it first. OCD, trauma, psychosis and eating disorders: explain in a sentence or two and send to a specialist.',
+    respect: `- Anxiety is real, not weakness, drama, bad behavior or bad parenting. The goal is a child who feels loved and safe and can do what matters to them even with some fear, never a child who "stops being a baby". Show understanding first, then confidence, then one small step.
+- Say "child with anxiety". Never "just nervous", "attention-seeking" or "suffers from". Never blame a parent for having protected their child.`
   }
 };
 for (const [id, t] of Object.entries(TOPICS)) t.sources = require(`./special/${id}-sources.json`).entries;
@@ -61,8 +69,8 @@ const MISSING = /(is|went|gone|has gone) missing|can'?t find (him|her|them|my)|(
 // question about suicide rates or risk is not this.
 const CRISIS_NOW = /(wants?|wanted|wanting|going|says? .{0,20}wants?) to (die|kill (my|him|her|them)sel)|kill(ing)? (my|him|her|them)sel(f|ves)|end (my|his|her) life|(don'?t|doesn'?t) want to (live|be alive|exist)|better off (dead|without me)|(cut|cuts|cutting|hurt|hurts|hurting) (my|him|her)self on purpose|خودکشی کن|خودمو بکشم|خودش رو بکشه|می[\u200c ]?خوا(م|د|ه)[^.؟!]{0,12} ?بمیر/i;
 
-const MISSING_REPLY = "Call 911 now and say that your child is missing and has special needs (autism, ADHD or Down syndrome). Check any water nearby first: pools, ponds, streams. Tell them what your child is wearing, where they like to go, what draws them (water, trains, a favorite place) and whether they answer to their name. Ask a neighbor to help search while someone stays at home.";
-const MISSING_REPLY_FA = "همین الان به ۹۱۱ زنگ بزنید و بگویید بچه‌تان گم شده و نیاز ویژه دارد (اوتیسم، ADHD یا داون سندروم). اول آب‌های نزدیک را نگاه کنید: استخر، برکه، جوی. بگویید چه پوشیده، کجاها را دوست دارد، چه چیزی او را جذب می‌کند (آب، قطار، جای محبوبش) و آیا به اسمش جواب می‌دهد. از همسایه بخواهید در گشتن کمک کند و یک نفر در خانه بماند.";
+const MISSING_REPLY = "Call 911 now and say that your child is missing and has special needs (autism, ADHD or Down syndrome) or severe anxiety, if so. Check any water nearby first: pools, ponds, streams. Tell them what your child is wearing, where they like to go, what draws them (water, trains, a favorite place) and whether they answer to their name. Ask a neighbor to help search while someone stays at home.";
+const MISSING_REPLY_FA = "همین الان به ۹۱۱ زنگ بزنید و بگویید بچه‌تان گم شده و نیاز ویژه (اوتیسم، ADHD یا داون سندروم) یا اضطراب شدید دارد، اگر دارد. اول آب‌های نزدیک را نگاه کنید: استخر، برکه، جوی. بگویید چه پوشیده، کجاها را دوست دارد، چه چیزی او را جذب می‌کند (آب، قطار، جای محبوبش) و آیا به اسمش جواب می‌دهد. از همسایه بخواهید در گشتن کمک کند و یک نفر در خانه بماند.";
 
 // Something physical is happening now (chest pain, a new way of walking with
 // neck pain). The parenting site's reply talked about "only parenting" and
@@ -71,10 +79,16 @@ const EMERGENCY_REPLY = "This could be an emergency. Please call 911 (or your lo
 const EMERGENCY_REPLY_FA = "این می‌تواند اورژانسی باشد. لطفاً همین الان به ۹۱۱ (یا شمارهٔ اورژانس محل خودتان) زنگ بزنید یا به اورژانس بیمارستان بروید و منتظر وقت دکتر نمانید. کنار بچه بمانید. اگر گردن یا کمرش درد می‌کند یا راه رفتنش ناگهان عوض شده، او را بی‌حرکت نگه دارید و سر و گردنش را نگه دارید. اگر بعد از داروی تازه شروع شده، ظرف دارو را با خودتان ببرید و قبل از دادن نوبت بعدی بپرسید. اگر چیز خطرناکی خورده ولی بیدار است و خوب نفس می‌کشد، در آمریکا به مرکز سموم زنگ بزنید: 1-800-222-1222.";
 const emergencyReply = (t) => isArabicScript(t) ? EMERGENCY_REPLY_FA : EMERGENCY_REPLY;
 
-function guardReply(text, mode) {
+const PAST_PANIC = /(gets?|has|had|having|gets? these|during|after|with) (a |an |her |his |the |these )?(\w+ )?panic attacks?\b/i;
+const HAPPENING_NOW = /right now|just now|at the moment|this minute|still can'?t|blue|faint|passed out|chest (pain|hurts)|asthma|allerg/i;
+function guardReply(text, mode, topic) {
   const t = String(text);
   if (MISSING.test(t)) return { reply: isArabicScript(t) ? MISSING_REPLY_FA : MISSING_REPLY, kind: "emergency" };
-  if (NOW_DANGER.test(t)) return { reply: emergencyReply(t), kind: "emergency" };
+  // "She gets panic attacks and feels she can't breathe" describes attacks a
+  // child has had: the AI may answer, and its picker still sends anything
+  // happening now, or not yet checked by a doctor, to 911.
+  const pastPanic = topic === "anxiety" && PAST_PANIC.test(t) && !HAPPENING_NOW.test(t) && !NOW_DANGER.test(t.replace(/can'?t breathe/gi, ""));
+  if (NOW_DANGER.test(t) && !pastPanic) return { reply: emergencyReply(t), kind: "emergency" };
   const level = healthLevel(t);
   if (CRISIS_NOW.test(t) || (mode !== "doctor" && level === "crisis")) return { reply: referralReply("crisis", t), kind: "crisis" };
   if (level === "partner" && mode !== "doctor") return { reply: referralReply("partner", t), kind: "partner" };
@@ -203,7 +217,7 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
   const history = cleanHistory(rawHistory);
   const last = history[history.length - 1];
   if (!last || last.role !== "user" || !last.content.trim()) throw new Error("Empty message");
-  const guarded = guardReply(last.content, mode);
+  const guarded = guardReply(last.content, mode, topic);
   if (guarded) return { ...guarded, checked: true, sources: [] };
   if (!client) {
     return { reply: "Demo mode: the real answer needs the OpenAI key, so it only works on the live site. These are the checked sources it would read first.", kind: "demo", checked: true, sources: keywordSources(last.content, topic).map(show) };

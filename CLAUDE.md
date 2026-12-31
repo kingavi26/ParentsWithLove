@@ -88,6 +88,8 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 - The doctor must not be given the admin password (it opens users' accounts). A separate doctor login touches login: ask Avi first.
 - Made stronger the same day (Shahrokh: "as strong as you can"): autism 103 sources / 74 questions, ADHD 84 / 59, Down syndrome 84 / 58. Doctor mode says how strong the evidence is for each main claim. Order he wants next: one condition at a time, then other conditions.
 
+- **Childhood anxiety (Shahrokh, 31 Dec 2026):** a fourth chatbot on the same engine and with the same lock, `/lab/anxiety` (60 sources, 63 questions, 10 five-minute cards). Serious anxiety: school refusal, selective mutism, panic, social anxiety, phobias. It never decides that chest pain, fainting or trouble breathing is "only panic"; OCD, trauma, psychosis and eating disorders are sent to a specialist. The public chatbot still sends anxiety questions to the child's doctor. Most sources were read as abstracts or official pages; the six books only from their publishers' descriptions.
+
 ## Read-the-source-first answers (Shahrokh, 30 Dec 2026): on for everyone
 - Shahrokh asked (30 Dec 2026) that the whole site answer "according to the sources", nothing made up. Grounding is now on by default for every chat answer (`EVIDENCE_GROUNDING` defaults on; set it to `off` in Render to switch back). Answers lead with "According to <organization>", only supported sources are shown, and no source means it says it's general guidance.
 - Shahrokh's wishes for these answers: accurate even when it isn't what the parent hopes to hear; the exact words to say to the child follow the sources' approach, not invented techniques; tone of love, safety and unconditional love.
@@ -97,7 +99,7 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 - Fuller everyday answers (Shahrokh, 31 Dec 2026): up to 130 words, two or three real examples that fit the child's age, and for everyday matters (boredom, toys, manners) the closing line invites the parent back without naming the doctor. The doctor is still named whenever it could matter, or when unsure. The fixed health, sleep and safety replies don't change.
 
 ## Test page and legal pages (31 Dec 2026)
-- `/lab/test` (admin login only, stores nothing) asks the real chatbots the test questions: `tests/eval-questions.json` (50), `eval-hard-questions.json` (21), `eval-special.json` (24). Run it after any change to prompts, checker or sources, and read the answers.
+- `/lab/test` (admin login only, stores nothing) asks the real chatbots the test questions: `tests/eval-questions.json` (50), `eval-hard-questions.json` (21), `eval-special.json` (32: special needs and anxiety). Run it after any change to prompts, checker or sources, and read the answers.
 - The privacy page must match what the site stores: questions on the public chat page ARE saved (`other_issue_submissions`, no account attached); logged-in chats are not saved as transcripts. If storage changes, change `public/privacy.html` in the same pull request. Shahrokh will show the site to a real lawyer.
 
 ## Five Minutes a Day (Shahrokh, 31 Dec 2026)

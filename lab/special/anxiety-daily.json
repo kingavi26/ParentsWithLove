@@ -1,0 +1,145 @@
+{
+ "note": "Five minutes a day (Shahrokh, 31 Dec 2026). Locked until a doctor approves.",
+ "days": [
+  {
+   "title": "Name the feeling",
+   "do": "When worry shows on your child's face, say what you see and stay close. Don't fix it yet.",
+   "say": "That looks scary to you. I'm right here.",
+   "easier": "Just sit beside your child for one minute.",
+   "source": {
+    "id": "mayo",
+    "org": "Mayo Clinic Health System",
+    "title": "9 tools for helping your child manage anxiety",
+    "url": "https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/9-tools-for-helping-your-child-manage-anxiety",
+    "level": "Expert guidance",
+    "point": "Helpful tools are finding triggers together, showing the child you understand, asking questions that lead to more realistic thoughts, slow belly breathing, small steps with rewards, role-play, and praising effort over results."
+   }
+  },
+  {
+   "title": "One brave step",
+   "do": "Choose something your child avoids and make it very small. Do that small part together today.",
+   "say": "We'll only say hi, and then we can go.",
+   "easier": "Look at it from far away, holding hands.",
+   "source": {
+    "id": "cmi",
+    "org": "Child Mind Institute (2024)",
+    "title": "Anxiety in Kids: Quick Facts",
+    "url": "https://childmind.org/wp-content/uploads/2024/07/CMI_Anxiety_Brochure_Clinical_Eng_2024.pdf",
+    "level": "Expert guidance",
+    "point": "For mild to moderate anxiety the recommended treatment is CBT: in a safe setting the child faces feared things gradually, learns to tolerate anxiety instead of avoiding it, and the anxiety slowly shrinks."
+   }
+  },
+  {
+   "title": "Praise the trying",
+   "do": "Notice one moment when your child was scared and tried anyway. Say it out loud.",
+   "say": "You were nervous and you still tried. That's brave.",
+   "easier": "Whisper it at the end of the day.",
+   "source": {
+    "id": "cmi",
+    "org": "Child Mind Institute (2024)",
+    "title": "Anxiety in Kids: Quick Facts",
+    "url": "https://childmind.org/wp-content/uploads/2024/07/CMI_Anxiety_Brochure_Clinical_Eng_2024.pdf",
+    "level": "Expert guidance",
+    "point": "Letting a child avoid what worries them strengthens the anxiety; listen without dismissing the fear or making it bigger, show confidence, and praise the child for facing it."
+   }
+  },
+  {
+   "title": "Belly breathing",
+   "do": "Practice when everyone is calm. Put a hand on the belly and breathe slowly together for a few minutes.",
+   "say": "Let's make our bellies go up like a balloon.",
+   "easier": "Do just five slow breaths together.",
+   "source": {
+    "id": "nhsbreath",
+    "org": "NHS",
+    "title": "Breathing exercises for stress",
+    "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/",
+    "level": "Expert guidance",
+    "point": "Get comfortable and breathe gently into your belly, in through the nose and out through the mouth, counting slowly from 1 to 5 if it helps."
+   }
+  },
+  {
+   "title": "Short goodbye",
+   "do": "Say goodbye the same way each time, keep it brief, and come back when you said you would.",
+   "say": "One hug, one wave. I'll be back after lunch.",
+   "easier": "Practice by going into the next room for one minute.",
+   "source": {
+    "id": "aapsep",
+    "org": "American Academy of Pediatrics (HealthyChildren.org)",
+    "title": "How to Ease Your Child's Separation Anxiety",
+    "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx",
+    "level": "Expert guidance",
+    "point": "Keep goodbyes brief with the same ritual each time; lingering tends to make the anxiety last longer."
+   }
+  },
+  {
+   "title": "Worry time",
+   "do": "Give worries ten minutes in the afternoon. Your child draws or tells them, and you listen.",
+   "say": "This is worry time. I want to hear them all.",
+   "easier": "Draw one worry together and put it in a box.",
+   "source": {
+    "id": "apa",
+    "org": "American Psychological Association",
+    "title": "Talking with your children about stress",
+    "url": "https://www.apa.org/topics/stress/talking",
+    "level": "Expert guidance",
+    "point": "Be available at the times children tend to talk, like bedtime or in the car, and listen."
+   }
+  },
+  {
+   "title": "Answer once",
+   "do": "When the same worry question comes again, answer kindly once. After that, show confidence instead.",
+   "say": "I know that's the worry talking. I know you can handle it.",
+   "easier": "Give a hug instead of a second answer.",
+   "source": {
+    "id": "cmi",
+    "org": "Child Mind Institute (2024)",
+    "title": "Anxiety in Kids: Quick Facts",
+    "url": "https://childmind.org/wp-content/uploads/2024/07/CMI_Anxiety_Brochure_Clinical_Eng_2024.pdf",
+    "level": "Expert guidance",
+    "point": "Letting a child avoid what worries them strengthens the anxiety; listen without dismissing the fear or making it bigger, show confidence, and praise the child for facing it."
+   }
+  },
+  {
+   "title": "Let your child do it",
+   "do": "Pick one thing you usually do for your child and let them try it. Small mistakes are fine.",
+   "say": "You order this time. I'm next to you.",
+   "easier": "Do the first half together.",
+   "source": {
+    "id": "overpar",
+    "org": "Meta-analysis, 2025 (PMC12466707)",
+    "title": "Associations Between Overparenting and Offspring's Mental Health: A Meta-Analysis of Multiple Moderators",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12466707/",
+    "level": "Research study",
+    "point": "Let children try things that fit their age, make small mistakes and solve small problems, with you nearby."
+   }
+  },
+  {
+   "title": "Practice with toys",
+   "do": "Use toys to act out something that feels hard, such as the first minute at school.",
+   "say": "The bear is scared to go in. What could help him?",
+   "easier": "You play both parts and your child watches.",
+   "source": {
+    "id": "mayo",
+    "org": "Mayo Clinic Health System",
+    "title": "9 tools for helping your child manage anxiety",
+    "url": "https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/9-tools-for-helping-your-child-manage-anxiety",
+    "level": "Expert guidance",
+    "point": "Helpful tools are finding triggers together, showing the child you understand, asking questions that lead to more realistic thoughts, slow belly breathing, small steps with rewards, role-play, and praising effort over results."
+   }
+  },
+  {
+   "title": "Show how you cope",
+   "do": "Let your child see you do something that makes you a little nervous, and say how you do it.",
+   "say": "I'm a bit nervous about this call. I'll breathe and do it.",
+   "easier": "Tell a short story about when you were nervous as a child.",
+   "source": {
+    "id": "ginsburg",
+    "org": "American Journal of Psychiatry, 2015 (Ginsburg et al.)",
+    "title": "Preventing Onset of Anxiety Disorders in Offspring of Anxious Parents: randomized trial",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6013063",
+    "level": "Research study",
+    "point": "Children of anxious parents have a higher risk; showing a lot of fear in front of them and controlling too much add to it."
+   }
+  }
+ ]
+}
