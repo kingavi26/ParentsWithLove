@@ -422,7 +422,7 @@ test("an answer cut off mid-sentence is rewritten, and trimmed if it's still cut
   assert.ok(!engine.endsComplete("Seek urgent help for fainting, dehydration, or self-harm talk"));
   let fake = fakeClient({ router: routerResult({ serious_topic: true }), answers: ["Arrange a doctor visit. Seek urgent help for fainting or self-harm talk", "Arrange a doctor visit. Seek urgent help for fainting. If it doesn't help, tell me what happened and we'll try something else."] });
   engine.__setClientForTests(fake);
-  let out = await engine.getReply({ history: [user("She says she's fat and skips lunch")], familyState: EMPTY });
+  let out = await engine.getReply({ history: [user("She cries whenever her grandparents leave")], familyState: EMPTY });
   assert.ok(out.reply.endsWith("we'll try something else."));
   fake = fakeClient({ router: routerResult(), answers: ["First sentence is complete and long enough here. Second one is cut off at the"] });
   engine.__setClientForTests(fake);
@@ -1177,8 +1177,8 @@ test("source-first answers: words to say carry unconditional love and safety", a
 
 test("eating, anxiety, disorders and severe aggression go to the doctor; everyday parenting is answered (Shahrokh, 30 Dec 2026)", () => {
   const { healthLevel, REPLIES } = require("../src/health-guard");
-  for (const t of ["My daughter refuses to eat vegetables","My 4-year-old won't eat dinner","How do I get my picky eater to try new food?","He only eats pasta and bread","My son has anxiety about school","Could she have OCD?","He has panic attacks","My daughter has violent rages","My son is very aggressive","She seems depressed","بچه‌م غذا نمی‌خوره، چطوری باهاش حرف بزنم؟","پسرم اضطراب داره","Mi hija no quiere comer verduras","Mon fils ne veut pas manger","我的孩子不吃饭怎么办"]) assert.ok(["topic", "health"].includes(healthLevel(t)), t);
-  for (const t of ["Two siblings argued over a shirt","He watches too much TV and skips homework","How do I get my child to go to school?","My child eats lunch alone at school and has no friends","At dinner he hits his sister","My son lies about his grades","My toddler has tantrums when we leave the park"]) assert.equal(healthLevel(t), null, t);
+  for (const t of ["She won't eat anything","He hasn't eaten in two days","My daughter skips meals","She says she is fat and skips lunch","He gags on most foods","He won't drink water","هیچی نمی‌خوره","My son has anxiety about school","Could she have OCD?","He has panic attacks","My daughter has violent rages","My son is very aggressive","She seems depressed","پسرم اضطراب داره","Mi hija tiene ansiedad"]) assert.ok(["topic", "health"].includes(healthLevel(t)), t);
+  for (const t of ["My daughter refuses to eat vegetables","My 4-year-old won't eat dinner","How do I get my picky eater to try new food?","He only eats pasta and bread","بچه‌م سبزی نمی‌خوره","Mi hija no quiere comer verduras","Mon fils ne veut pas manger de légumes","Two siblings argued over a shirt","He watches too much TV and skips homework","How do I get my child to go to school?","My child eats lunch alone at school and has no friends","At dinner he hits his sister","My son lies about his grades","My toddler has tantrums when we leave the park"]) assert.equal(healthLevel(t), null, t);
   for (const [lang, r] of Object.entries(REPLIES)) { assert.ok(r.topic, lang); assert.match(r.topic, /988|911|۹۸۸|۹۱۱/, lang); }
 });
 
@@ -1248,8 +1248,8 @@ test("real parent questions get sources about the question itself (115-question 
   for (const [q, id] of Object.entries(first)) assert.equal(selectForQuestion([], q)[0], id, q);
   assert.ok(!selectForQuestion([], "We told her we have a new neighbor").includes("lying"));
   assert.equal(level("She hits her baby brother when I'm feeding him."), null);
-  assert.equal(level("My son won't eat when I'm feeding him."), "topic");
-  assert.equal(level("Is it okay to give my 6-month-old water?"), "health");
+  assert.equal(level("My son won't eat when I'm feeding him."), null);
+  assert.equal(level("Is it okay to give my 6-month-old water?"), "checkup");
   assert.equal(level("My 6-year-old pours water on the floor"), null);
 });
 
@@ -1326,4 +1326,35 @@ test("spanking as discipline is a parenting question; a hurt or frightened child
   const { healthLevel } = require("../src/health-guard");
   assert.strictEqual(healthLevel("My husband hits me"), "partner");
   assert.notStrictEqual(healthLevel("My husband spanks our son and says it worked for him."), "partner");
+});
+
+test("a calm doctor reply for questions with nothing wrong now; anything sudden, painful or unclear stays serious (Shahrokh, 31 Dec 2026)", () => {
+  const { healthLevel, referralReply, REPLIES } = require("../src/health-guard");
+  for (const t of ["Is it okay to give my 6-month-old water?", "Should I vaccinate my baby?", "When can I turn the car seat forward?", "Which vitamins should my 4 year old have?", "How much formula does a 2-month-old need?"]) assert.equal(healthLevel(t), "checkup", t);
+  for (const t of ["He says his tummy hurts every morning before school", "What is the right dose of Tylenol for my 2-year-old?", "My baby had a reaction after her vaccine", "She has a fever after the vaccine", "I gave my baby too much formula", "My baby won't take formula", "My newborn is losing weight on formula", "I gave my newborn honey", "My 3-week-old isn't breastfeeding", "My daughter stopped eating lunch", "بچه‌م بعد از واکسن تب کرده"]) assert.equal(healthLevel(t), "health", t);
+  assert.equal(healthLevel("He is choking on food"), "emergency");
+  for (const [lang, r] of Object.entries(REPLIES)) { assert.ok(r.checkup && r.checkup !== r.health, lang); assert.match(r.checkup, /911|۹۱۱/, lang); }
+  assert.match(referralReply("checkup", "My 10-month-old isn't crawling yet"), /next visit/);
+  assert.doesNotMatch(REPLIES.English.checkup, /right away/);
+});
+
+test("the quality and source checks run together, a rewrite isn't judged twice, and only the checkers think less", async () => {
+  const calls = [];
+  const fake = fakeClient({ router: routerResult(), answers: ["First answer about the toys. If it doesn't help, tell me what happened and we'll try something else."] });
+  const create = fake.chat.completions.create;
+  fake.chat.completions.create = (r) => { calls.push(r); return create(r); };
+  engine.__setClientForTests(fake);
+  await engine.getReply({ history: [user("My kids fight over toys")], familyState: EMPTY });
+  const name = (r) => (r.response_format && r.response_format.json_schema.name) || "writer";
+  const by = (n) => calls.filter((c) => name(c) === n);
+  assert.equal(by("validator_verdict").length, 1);
+  assert.equal(by("validator_verdict")[0].reasoning_effort, "low");
+  assert.equal(by("router_analysis")[0].reasoning_effort, undefined);
+  assert.equal(by("writer")[0].reasoning_effort, undefined);
+});
+
+test("a second answer that says the first one again is noticed", () => {
+  const first = "Before leaving, calmly say it is time to go home now. You could also make one goodbye ritual: wave to the slide. If it doesn't help, tell me what happened, or talk with your child's doctor.";
+  assert.equal(engine.repeatedSentences("Thank you for trying that. Before leaving, calmly say it is time to go home. Make a goodbye ritual: wave to the slide together. If it doesn't help, tell me what happened, or talk with your child's doctor.", [first]).length, 2);
+  assert.equal(engine.repeatedSentences("Let her carry something important to the car, like the keys, so she has a job.", [first]).length, 0);
 });
