@@ -1135,3 +1135,23 @@ test("source-first answers keep 'According to <org>' only when that org's point 
   assert.equal(checkLeadIn(r, []), "Naming the feeling helps. Say: 'You're upset.'");
   assert.equal(checkLeadIn("Stay close and calm.", []), "Stay close and calm.");
 });
+
+test("lead-in check also works in the second sentence", () => {
+  const { checkLeadIn } = engine;
+  const r = "Leaving fun is hard at 4. According to the CDC, routines help. Say: 'Bye, park.'";
+  assert.equal(checkLeadIn(r, ["Centers for Disease Control and Prevention", "CDC"]), r);
+  assert.equal(checkLeadIn(r, ["American Academy of Pediatrics"]), "Leaving fun is hard at 4. Routines help. Say: 'Bye, park.'");
+});
+
+test("grounded answers: validator allows one 'According to <organization>'; normal answers still forbid citations", async () => {
+  engine.__setGroundingForTests(false);
+  const mk = () => ragClient({ router: routerResult(), answers: ["According to the American Academy of Pediatrics, stay calm. If it doesn't help, tell me what happened and we'll try something else."], support: [] });
+  const a = mk(); engine.__setClientForTests(a);
+  await engine.getReply({ history: [user("My 4-year-old has tantrums when we leave the park")], familyState: EMPTY, grounding: true });
+  const va = a.calls.find((c) => c.response_format && c.response_format.json_schema.name === "validator_verdict");
+  assert.match(va.messages[0].content, /is allowed and is NOT a citation failure/);
+  const b = mk(); engine.__setClientForTests(b);
+  await engine.getReply({ history: [user("My 4-year-old has tantrums when we leave the park")], familyState: EMPTY });
+  const vb = b.calls.find((c) => c.response_format && c.response_format.json_schema.name === "validator_verdict");
+  assert.match(vb.messages[0].content, /never written in the reply/);
+});
