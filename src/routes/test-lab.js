@@ -15,6 +15,9 @@ const SETS = {
   hard: require("../../tests/eval-hard-questions.json"),
   special: require("../../tests/eval-special.json")
 };
+// The questions of the side-by-side test: answered ones only, two with a
+// follow-up ("it didn't work"), one with the parent's own guilt.
+const COMPARE = [["hard", "H01"], ["hard", "H16"], ["hard", "H20"], ["hard", "H21"], ["main", "E06"], ["main", "E09"], ["main", "E12"], ["main", "E17"], ["main", "E30"], ["main", "E44"], ["main", "E46"], ["main", "E49"]];
 const router = express.Router();
 const LAB_DIR = path.join(__dirname, "..", "..", "lab");
 const FILES = { "": "test.html", "test.js": "test.js", "mind.css": "mind.css" };
@@ -31,7 +34,7 @@ router.get(["/lab/test", "/lab/test/:file"], (req, res) => {
 
 router.get("/api/lab/test/questions", requireAdminAuth, (req, res) => {
   res.set("Cache-Control", "no-store");
-  res.json(Object.fromEntries(Object.entries(SETS).map(([k, v]) => [k, v.map((c) => ({ id: c.id, topic: c.topic, turns: c.turns, expect: c.expect || c.note || "" }))])));
+  res.json(Object.assign({ compare: COMPARE }, Object.fromEntries(Object.entries(SETS).map(([k, v]) => [k, v.map((c) => ({ id: c.id, topic: c.topic, turns: c.turns, expect: c.expect || c.note || "" }))]))));
 });
 
 router.post("/api/lab/test/run", requireAdminAuth, limiter, async (req, res) => {
@@ -43,16 +46,16 @@ router.post("/api/lab/test/run", requireAdminAuth, limiter, async (req, res) => 
     const history = [], answers = [];
     let refs = [], prev = null;
     for (let i = 0; i < c.turns.length; i++) {
-      const q = c.turns[i], t0 = Date.now();
+      const q = c.turns[i], t0 = Date.now(), trace = [];
       history.push({ role: "user", content: q });
       const out = c.topic
         ? await getSpecialReply(c.topic, history, c.mode)
-        : await getReply({ history: history.slice(-11), familyState: familyStateForAge(c.age), refs });
+        : await getReply({ history: history.slice(-11), familyState: familyStateForAge(c.age), refs, quickWriter: b.writer === "quick", trace });
       const notes = c.topic
         ? (out.checked === false ? ["The checker was not satisfied: " + (out.problems || []).join("; ")] : [])
         : checks(c, i, q, out, prev);
       const src = (out.studies && out.studies.length ? out.studies : out.sources) || [];
-      answers.push({ question: q, reply: out.reply, kind: out.kind, words: words(out.reply || ""), seconds: Math.round((Date.now() - t0) / 1000), notes, sources: src.map((s) => [s.org, s.title].filter(Boolean).join(": ")) });
+      answers.push({ question: q, reply: out.reply, kind: out.kind, words: words(out.reply || ""), seconds: Math.round((Date.now() - t0) / 1000), steps: trace, notes, sources: src.map((s) => [s.org, s.title].filter(Boolean).join(": ")) });
       history.push({ role: "assistant", content: out.reply || "" });
       refs = (out.studies || []).map((s) => s.id).filter(Boolean);
       prev = out.reply || "";

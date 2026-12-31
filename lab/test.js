@@ -23,8 +23,52 @@
     });
     return { error: 0, notes };
   }
+  // Side by side: the same question to today's writer and to one that thinks less.
+  async function ask(set, id, writer) {
+    try {
+      const r = await fetch("/api/lab/test/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ set, id, writer }) });
+      return await r.json();
+    } catch (e) { return { error: "No connection." }; }
+  }
+  async function compare() {
+    const buttons = document.querySelectorAll("[data-set], #t-compare");
+    buttons.forEach((b) => { b.disabled = true; });
+    stop = false; $("t-stop").hidden = false; $("t-out").textContent = "";
+    const time = { today: [], quick: [] };
+    const avg = (a) => a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1) : "-";
+    let done = 0, errors = 0;
+    try {
+      if (!sets) sets = await (await fetch("/api/lab/test/questions")).json();
+      const list = sets.compare.slice();
+      const show = (word) => { $("t-status").textContent = word + " " + done + " of " + sets.compare.length + ". Errors: " + errors + ". Average seconds: today " + avg(time.today) + ", quicker " + avg(time.quick) + "."; };
+      show("Running:");
+      while (list.length && !stop) {
+        const [set, id] = list.shift();
+        const box = document.createElement("article");
+        box.append(el("h2", id), el("p", "Waiting…"));
+        $("t-out").append(box);
+        const both = await Promise.all([ask(set, id, "today"), ask(set, id, "quick")]);
+        box.lastChild.remove();
+        both.forEach((j, n) => {
+          const key = n ? "quick" : "today";
+          box.append(el("h3", n ? "Quicker writer" : "Today's writer"));
+          if (!j.answers) { errors++; box.append(el("p", "ERROR: " + (j.error || "unknown"))); if (/token/i.test(j.error || "")) stop = true; return; }
+          j.answers.forEach((a) => {
+            time[key].push(a.seconds);
+            const q = el("p", "Q: " + a.question), reply = el("p", a.reply || "(no answer)");
+            q.dir = reply.dir = "auto"; q.style.fontWeight = "700"; reply.style.whiteSpace = "pre-wrap";
+            box.append(q, reply, el("p", a.words + " words, " + a.seconds + " s (" + (a.steps || []).map((s) => s.step + " " + s.seconds).join(", ") + "). Sources: " + (a.sources.join(" | ") || "none")));
+            a.notes.forEach((x) => box.append(el("p", "CHECK: " + x)));
+          });
+        });
+        done++; show("Running:");
+      }
+      show(stop ? "Stopped:" : "Finished:");
+    } catch (e) { $("t-status").textContent = "Couldn't start. Please log in again."; }
+    buttons.forEach((b) => { b.disabled = false; }); $("t-stop").hidden = true;
+  }
   async function run(set) {
-    const buttons = document.querySelectorAll("[data-set]");
+    const buttons = document.querySelectorAll("[data-set], #t-compare");
     buttons.forEach((b) => { b.disabled = true; });
     stop = false; $("t-stop").hidden = false; $("t-out").textContent = "";
     let done = 0, errors = 0, notes = 0;
@@ -40,5 +84,6 @@
     buttons.forEach((b) => { b.disabled = false; }); $("t-stop").hidden = true;
   }
   document.querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", () => run(b.dataset.set)));
+  $("t-compare").addEventListener("click", compare);
   $("t-stop").addEventListener("click", () => { stop = true; });
 })();
