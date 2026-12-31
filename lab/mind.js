@@ -9,7 +9,7 @@
     var div = document.createElement("div");
     div.className = "mind-msg mind-" + role + (kind ? " mind-kind-" + kind : "");
     div.setAttribute("dir", "auto");
-    div.textContent = text;
+    div.words = document.createElement("div"); div.words.setAttribute("dir", "auto"); div.words.textContent = text; div.appendChild(div.words);
     log.appendChild(div);
     div.scrollIntoView({ block: "end", behavior: "smooth" });
     return div;
@@ -23,7 +23,7 @@
     history.push({ role: "user", content: L.prefix() + text });
     input.value = "";
     send.disabled = true;
-    var wait = add("assistant", "…");
+    var wait = add("assistant", "…"), asked = L.code();
     fetch("/api/lab/mind-chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -54,6 +54,7 @@
           if (x.j.kind !== "crisis") src.appendChild(note);
           box.appendChild(src);
         }
+        if (x.j.kind === "answer") box.appendChild(L.translate(x.j.reply, asked, function (t) { box.words.textContent = t; }));
         history.push({ role: "assistant", content: x.j.reply });
       })
       .catch(function () { wait.remove(); history.pop(); add("assistant", L.t("error", "Couldn't reach the server. Please try again."), "error"); })
@@ -100,6 +101,7 @@
           var d = document.createElement("details"); d.className = "mind-q";
           var sm = document.createElement("summary"); sm.textContent = i.q; d.appendChild(sm);
           var a = document.createElement("p"); a.textContent = i.a; d.appendChild(a);
+          d.appendChild(window.LAB_LANG.translate(i.q + "\n\n" + i.a, "en", function (t) { a.textContent = t; a.dir = "auto"; }));
           var ss = document.createElement("div"); ss.className = "mind-sources";
           i.refs.forEach(function (id) {
             var e = src[id]; if (!e) return;

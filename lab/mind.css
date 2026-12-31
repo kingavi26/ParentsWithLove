@@ -56,3 +56,13 @@ h1 { margin: 10px 0 4px; font-size: 28px; color: #1f6f6b; }
 /* Parts that stay in English keep running left to right. */
 main[dir="rtl"] .lab-lang { float: left; }
 main[dir="rtl"] :is(.mind-q, .mind-setup, .mind-sources, #au-sources, #au-topics, #mind-topics, #pr-list, #au-qcount) { direction: ltr; text-align: left; }
+/* The three pages, and the Translate button. */
+.lab-pages { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 14px; padding: 0 0 10px; border-bottom: 1px solid #e3ddd3; font-size: 14px; clear: both; }
+.lab-pages a { color: #1f6f6b; font-weight: 600; padding: 6px 0; text-decoration: none; }
+.lab-pages a[aria-current] { color: #23302f; border-bottom: 3px solid #1f8a84; }
+.lab-tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 10px; white-space: normal; }
+.lab-tr button { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+.mind-q p[dir="auto"] { white-space: pre-wrap; }
+.au-switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.au-switch a { color: #1f6f6b; font-weight: 600; border: 1px solid #1f8a84; border-radius: 10px; padding: 8px 16px; background: #fff; text-decoration: none; }
+.au-switch a[aria-current] { background: #1f8a84; color: #fff; }

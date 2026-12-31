@@ -1,0 +1,257 @@
+{
+ "items": [
+  {
+   "id": "M001",
+   "topic": "Depression",
+   "mode": "doctor",
+   "q": "What belongs in the assessment of an adult who may be depressed?",
+   "a": "NICE advises against relying on a symptom count: weigh severity, past episodes, duration, course, and any other mental or physical disorder [1]. Two things change the plan and are easy to miss. First, past mania or hypomania: early onset, recurrent episodes and a family history of bipolar disorder point that way [2]. Second, medical causes, with tests such as a blood count, TSH, electrolytes, B12 and folate [3]. Ask every patient directly about suicidal thoughts; this last point is general clinical practice. Evidence: guideline-level for the assessment, moderate for the bipolar clues.",
+   "refs": [
+    "ng222",
+    "bpgp",
+    "merckdep"
+   ]
+  },
+  {
+   "id": "M002",
+   "topic": "Depression",
+   "mode": "doctor",
+   "q": "How much does a PHQ-9 score of 10 or more tell me?",
+   "a": "It raises the probability of major depression; it does not make the diagnosis. In an individual participant data meta-analysis, a cut-off of 10 had a sensitivity of 0.85 and a specificity of 0.85 against semi-structured interviews, and specificity was 89% in people not already diagnosed or treated [1]. After a stroke, pooled sensitivity was lower, 0.77 [2]. The score doesn't separate unipolar from bipolar depression, grief or a medical cause, so an interview has to follow (general clinical knowledge). Evidence: strong for accuracy.",
+   "refs": [
+    "phq9new",
+    "phqstroke"
+   ]
+  },
+  {
+   "id": "M003",
+   "topic": "Depression",
+   "mode": "doctor",
+   "q": "Which medical causes can look like depression or anxiety?",
+   "a": "Thyroid disease is the classic one: both too much and too little hormone can bring depression and anxiety [1]. Patients with untreated hyperthyroidism reported more of both than controls [2]. The Merck Manual also lists adrenal disease, brain tumors, stroke, advanced HIV infection, Parkinson disease and multiple sclerosis, and suggests a blood count, TSH, electrolytes, B12 and folate [3]. Look harder when the first episode comes late in life, when there are neurological signs, or when the picture is unusual (general clinical knowledge). Evidence: moderate, mostly observational.",
+   "refs": [
+    "hypothy",
+    "graves",
+    "merckdep"
+   ]
+  },
+  {
+   "id": "M004",
+   "topic": "Bipolar disorder",
+   "mode": "doctor",
+   "q": "Which clues in a depressed patient point to bipolar disorder?",
+   "a": "A systematic review of 36 studies in general practice points to early age at onset, recurrent episodes, a family history of bipolar disorder, cyclothymic temperament and suicide attempts [1]. Add the history over the years and the response to earlier treatment [2]. Ask a relative too: patients often don't report hypomania as a problem (general clinical knowledge). Diagnosis is often delayed by more than ten years [1]. Evidence: moderate; the clues shift probability, and none proves it.",
+   "refs": [
+    "bpgp",
+    "bptools"
+   ]
+  },
+  {
+   "id": "M005",
+   "topic": "Bipolar disorder",
+   "mode": "doctor",
+   "q": "Can I rely on the Mood Disorder Questionnaire?",
+   "a": "Not to rule bipolar disorder out. In a community sample it was 96.2% specific but only 42.9% sensitive [1]. In primary care the figures were 93% and 58% [2]. It finds bipolar I (85.0%) far better than bipolar II (45.8%) [3]. A positive result calls for a full interview; a negative result with a suggestive history does too. Evidence: moderate and consistent across several validation studies.",
+   "refs": [
+    "mdqcom",
+    "bptools",
+    "mdqtype"
+   ]
+  },
+  {
+   "id": "M006",
+   "topic": "Personality and emotion regulation",
+   "mode": "doctor",
+   "q": "How do I tell borderline personality disorder from bipolar disorder?",
+   "a": "Look at time, triggers and the self. Mood in borderline personality disorder typically shifts within hours in response to relationships, while bipolar episodes last days to weeks (general clinical knowledge). Studies comparing the two find more mixed or manic symptoms in bipolar disorder and an earlier start of depressive symptoms in borderline personality disorder [1]. Unstable identity and self-image may help separate them [2]. About one in five patients with either also meets criteria for the other, so check for both [1]. Semi-structured interviews make the borderline diagnosis reliable [3]. Evidence: moderate to weak for the separating features.",
+   "refs": [
+    "bdbpd",
+    "bdbpdself",
+    "bpdwp"
+   ]
+  },
+  {
+   "id": "M007",
+   "topic": "Personality and emotion regulation",
+   "mode": "doctor",
+   "q": "Could a woman diagnosed with borderline personality disorder be autistic?",
+   "a": "It is worth asking. A conceptual analysis describes borderline personality disorder as one reason autism is recognized late, missed or misdiagnosed in girls and women [1]. Useful questions are about early childhood: social understanding, sensory sensitivities, routines and intense interests, from a parent or school records if possible (general clinical knowledge). The two can also be present together, and high suicide risk has to be taken seriously in both. Evidence: weak; this is a clinical argument more than trial data.",
+   "refs": [
+    "bpdmis"
+   ]
+  },
+  {
+   "id": "M008",
+   "topic": "Psychosis",
+   "mode": "doctor",
+   "q": "What must be ruled out in a first episode of psychosis?",
+   "a": "Delirium first: a fast start, fluctuating attention, or infection, abnormal blood sugar, low oxygen, electrolyte problems, drug interactions or withdrawal [1]. Then substances, and the autoimmune, metabolic, neurologic, infectious and genetic diseases that can present as psychosis [2]. Hypothyroidism is an old but still overlooked example [3]. There is no agreed standard work-up [2], so let the history and examination decide. Evidence: moderate, from reviews of case series.",
+   "refs": [
+    "psyafp",
+    "psysom",
+    "myxed"
+   ]
+  },
+  {
+   "id": "M009",
+   "topic": "Psychosis",
+   "mode": "doctor",
+   "q": "Which red flags suggest autoimmune encephalitis instead of a primary psychosis?",
+   "a": "Case reports describe a fluctuating course, early cognitive problems, fever without infection and no response to antipsychotics [1]. Seizures, abnormal movements, autonomic instability and catatonia add to the suspicion (general clinical knowledge), and catatonia is a known presentation of NMDA-receptor encephalitis [2]. These signs call for urgent neurological assessment, not another trial of an antipsychotic alone. Evidence: weak for how often each sign occurs, but missing the condition does great harm.",
+   "refs": [
+    "nmda",
+    "bapcat"
+   ]
+  },
+  {
+   "id": "M010",
+   "topic": "Psychosis",
+   "mode": "doctor",
+   "q": "Does every first psychosis need brain imaging?",
+   "a": "The sources don't support imaging as a stand-alone answer: routine imaging alone does not settle the cause and has to be read with the clinical picture [1], and academic societies have not agreed on a standard work-up [2]. Neurological signs, seizures, head injury, a late or atypical start or a fluctuating course make it more useful (general clinical knowledge). Local practice differs. Evidence: weak to moderate, with real disagreement.",
+   "refs": [
+    "psysec",
+    "psysom"
+   ]
+  },
+  {
+   "id": "M011",
+   "topic": "Substances and medicines",
+   "mode": "doctor",
+   "q": "How do I separate cannabis-induced psychosis from a primary psychotic disorder?",
+   "a": "Use the timeline. Psychosis that came before use, or that lasts beyond a month of abstinence, points to a primary disorder; cannabis-induced psychosis clears with abstinence [1]. Mood and anxiety features with few negative symptoms are more typical of the cannabis picture [2]. Even then, plan follow-up: reported transition to a schizophrenia-spectrum disorder ran from 36% to 46% in one review and near 20% in others [2], and clinic samples may overstate it [3]. Evidence: moderate.",
+   "refs": [
+    "cudstat",
+    "sip2026",
+    "sipmeta"
+   ]
+  },
+  {
+   "id": "M012",
+   "topic": "Delirium, dementia and catatonia",
+   "mode": "doctor",
+   "q": "How do I tell delirium, dementia and depression apart in an older adult?",
+   "a": "Start with attention and tempo. Delirium mainly shows inattention and comes on fast; dementia mainly shows memory impairment over a longer time, and it should not be diagnosed while delirium is present [1]. The 4AT takes under five minutes; a score of 4 or more means possible delirium, with sensitivity near 90% and specificity near 84% [2]. A long-term care guideline stresses separating all three [3]. A relative's account of when it began is often the most useful fact (general clinical knowledge). Evidence: strong for the 4AT, moderate for the rest.",
+   "refs": [
+    "deldem",
+    "cg103",
+    "delltc"
+   ]
+  },
+  {
+   "id": "M013",
+   "topic": "Delirium, dementia and catatonia",
+   "mode": "doctor",
+   "q": "A patient has stopped speaking and moving. How do I think about catatonia?",
+   "a": "Treat it as urgent and look for the cause. Catatonia occurs with depression, mania, schizophrenia, autism, autoimmune encephalitis, lupus, thyroid disease, epilepsy, and starting or stopping some medicines [1]. When it is unclear, rate the signs before and after a lorazepam challenge [1]. Antipsychotics are generally avoided in catatonia, which is one reason not to mistake it for delirium [2]. Check for fever, rigidity, dehydration and clots (general clinical knowledge). Evidence: guideline-level, though trials are few.",
+   "refs": [
+    "bapcat",
+    "catold"
+   ]
+  },
+  {
+   "id": "M014",
+   "topic": "Anxiety, panic and OCD",
+   "mode": "doctor",
+   "q": "Is it OCD, or worry, or rumination?",
+   "a": "Worry in generalized anxiety disorder is about real-life concerns and has no compulsions [1]. Rumination in depression follows the low mood, and in obsessive-compulsive personality disorder the rigid perfectionism is a lasting pattern [2]. In OCD the thoughts are unwanted and intrusive and drive repeated acts or mental rituals [3]. Ask about hidden mental rituals and about time spent each day. The Yale-Brown scale helps with severity [3]. Evidence: strong for the concepts, moderate for the tools.",
+   "refs": [
+    "ocdind",
+    "ocdgerman",
+    "ocdafp"
+   ]
+  },
+  {
+   "id": "M015",
+   "topic": "Anxiety, panic and OCD",
+   "mode": "doctor",
+   "q": "When should panic symptoms not be called panic?",
+   "a": "When a medical cause hasn't been checked. A panic attack usually passes within minutes and isn't life-threatening [1], but chest pain that is new or comes with exertion, fainting, or breathlessness that doesn't pass needs a medical assessment first (general clinical knowledge). Hyperthyroidism is a treatable mimic: untreated patients reported more anxiety than controls [2]. Ask about stimulants, caffeine, alcohol withdrawal and medicines. Evidence: moderate.",
+   "refs": [
+    "nimhpanic",
+    "graves"
+   ]
+  },
+  {
+   "id": "M016",
+   "topic": "Trauma",
+   "mode": "doctor",
+   "q": "How should PTSD be screened for and confirmed?",
+   "a": "The VA/DoD guideline suggests the PC-PTSD-5 for screening and a validated clinician interview such as the CAPS-5 to confirm it, both as weak recommendations [1]. The screen opens with lifetime trauma and then asks five yes/no questions about the past month [2]. No screening score should be the only basis for a diagnosis [3]. Assess suicidality, substance use and function as well [1]. Evidence: moderate, much of it in veterans.",
+   "refs": [
+    "vaptsd",
+    "pcptsd",
+    "va2017"
+   ]
+  },
+  {
+   "id": "M017",
+   "topic": "Trauma",
+   "mode": "doctor",
+   "q": "Is complex PTSD a separate diagnosis?",
+   "a": "It depends on the system. The 2017 VA/DoD guideline notes that DSM-5 does not list it as a separate diagnosis, and applies its recommendations whether or not a clinician would use the term [1]. ICD-11 does list it (general clinical knowledge). Lasting problems with emotions, self-image and relationships after trauma overlap with borderline personality disorder, which can be diagnosed reliably with semi-structured interviews [2]. Evidence: moderate, with real disagreement.",
+   "refs": [
+    "va2017",
+    "bpdwp"
+   ]
+  },
+  {
+   "id": "M018",
+   "topic": "Eating disorders",
+   "mode": "doctor",
+   "q": "Which findings in an eating disorder mean the patient may need a hospital?",
+   "a": "Slow heart rate, low blood pressure, and abnormal laboratory or ECG results may call for admission, and severe low blood sugar has been linked with sudden death [1]. Fainting, seizure, heart failure, pancreatitis and vomiting blood are serious complications [2]. Weight can look normal, above all with purging, so check the pulse, standing blood pressure, electrolytes and an ECG (general clinical knowledge). Suicide risk needs its own assessment. Evidence: guideline and expert level.",
+   "refs": [
+    "aedmed",
+    "aedafp"
+   ]
+  },
+  {
+   "id": "M019",
+   "topic": "Adult ADHD",
+   "mode": "doctor",
+   "q": "A 34-year-old asks for an ADHD diagnosis. What should I check?",
+   "a": "Look for signs from childhood, more than one source, and the mimics. A first diagnosis in adulthood may also reflect a mood, anxiety, substance, sleep, stress-related or personality condition, and the ASRS doesn't cleanly separate ADHD from anxious inattention [1]. Use an interview, a relative and school records; a checklist alone isn't enough, and a good response to a stimulant proves nothing [2]. It can also be missed: think of it when depression or anxiety doesn't respond to treatment [3]. Evidence: moderate, with experts divided on over- and underdiagnosis.",
+   "refs": [
+    "adultadhd",
+    "adhdover",
+    "adhdgp"
+   ]
+  },
+  {
+   "id": "M020",
+   "topic": "Suicide risk",
+   "mode": "doctor",
+   "q": "Can a scale tell me who will attempt suicide?",
+   "a": "No. Prediction for one person is beyond current clinical ability; the aim is to recognize foreseeable risk [1]. No tool takes in all of the complexity [2]. A validated screen such as the C-SSRS or PHQ-9 helps to find people [3], and then the interview counts: thoughts, plan, intent, access to means, past attempts, intoxication and what protects them. The evidence is not enough to say that screening programs lower suicide [3]. Evidence: strong that scales don't predict well.",
+   "refs": [
+    "suistat",
+    "suied",
+    "vasui"
+   ]
+  },
+  {
+   "id": "M021",
+   "topic": "Suicide risk",
+   "mode": "doctor",
+   "q": "What comes right after a positive suicide screen?",
+   "a": "Ask every patient about a plan, whatever the other answers were, including the method and access to means, and assess the intent to die [1]. Some risks can be changed now, such as access to firearms and isolation [2]. A person at imminent risk should not be left alone and needs an emergency evaluation; otherwise make a safety plan together, reduce access to means and set a near follow-up (general clinical practice). Give the 988 line. Evidence: expert and guideline level.",
+   "refs": [
+    "bssa",
+    "suied"
+   ]
+  },
+  {
+   "id": "M022",
+   "topic": "Medical causes",
+   "mode": "doctor",
+   "q": "Which endocrine disorders should I keep in mind?",
+   "a": "Thyroid first, in both directions [1], then diabetes, parathyroid and adrenal disease. Across endocrine disorders depression was reported in up to 62% and anxiety in up to 53% [2]. The Merck Manual lists hyperthyroidism as a possible cause of mania too [3]. A low threshold for TSH is sensible in new or treatment-resistant mood symptoms (general clinical knowledge). Evidence: moderate, from observational studies.",
+   "refs": [
+    "hypothy",
+    "endo",
+    "merckdep"
+   ]
+  }
+ ]
+}

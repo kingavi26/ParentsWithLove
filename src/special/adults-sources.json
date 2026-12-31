@@ -1,0 +1,803 @@
+{
+ "_about": "Checked sources of the private adult mental health tool for doctors (31 Dec 2026). Most were read as abstracts or excerpts, not full papers.",
+ "entries": [
+  {
+   "id": "ng222",
+   "topic": "Depression",
+   "level": "Clinical guideline",
+   "org": "National Institute for Health and Care Excellence (NICE NG222, UK)",
+   "title": "Depression in adults: treatment and management",
+   "url": "https://www.nice.org.uk/guidance/ng222/chapter/recommendations/",
+   "match": "depress|low mood|sad|tired|anhedoni|empty|hopeless|افسرد",
+   "points": [
+    "Assessment should not rest on a symptom count alone: weigh severity, past history, duration, the course of the illness, and any history of depression or other mental or physical disorders.",
+    "New episodes are grouped as less severe (subthreshold and mild) or more severe (moderate and severe), using validated scales as an indicator."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "phq9new",
+   "topic": "Depression",
+   "level": "Research study",
+   "org": "BMJ, 2021 (Negeri et al., individual participant data meta-analysis)",
+   "title": "Accuracy of the Patient Health Questionnaire-9 for screening to detect major depression",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8491108/",
+   "match": "phq|depress|screen|questionnaire|scale|cut-?off|score|افسرد",
+   "points": [
+    "Against semi-structured interviews, a PHQ-9 score of 10 or more had a sensitivity of 0.85 and a specificity of 0.85 for major depression.",
+    "Among people not already diagnosed or treated, sensitivity stayed the same and specificity rose to 89%; specificity was somewhat higher in men and in people aged 60 or older.",
+    "It screens; a positive score still needs a clinical interview."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "phqstroke",
+   "topic": "Depression",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis (PubMed 40170548)",
+   "title": "Predictive Validity of the PHQ-9 for Depression in Poststroke Patients",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40170548",
+   "match": "stroke|phq|neurolog|medical",
+   "points": [
+    "After a stroke, a PHQ-9 cut-off of 10 had pooled sensitivity 0.77 and specificity 0.85 (9 studies)."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nimhdep",
+   "topic": "Depression",
+   "level": "Expert guidance",
+   "org": "National Institute of Mental Health (NIMH)",
+   "title": "Depression",
+   "url": "https://www.nimh.nih.gov/health/topics/depression",
+   "match": "depress|\\bsad(ness)?\\b|hopeless|low mood|(feel|felt|feeling) (so |really )?(down|low|empty|flat)|unmotivat|no energy|no motivation|can'?t get out of bed|nothing (feels )?enjoyable|افسرد|غمگین|ناامید|بی‌حوصله|بی حوصله|(don'?t|do not|can'?t|no longer) enjoy|lost interest|no interest|stay(ing)? in bed|in bed all day|no energy",
+   "points": [
+    "Depression is an illness that goes beyond ordinary sadness and can affect mood, thinking, sleep, appetite and work.",
+    "Treatments include talk therapy (also by telehealth or online) and medications, prescribed and followed by a professional.",
+    "Anyone struggling or having thoughts of suicide can call or text 988; in a life-threatening situation, call 911."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cuijpersmard",
+   "topic": "Depression",
+   "level": "Research study",
+   "org": "Journal of Affective Disorders, 2023 (Cuijpers et al.)",
+   "title": "Psychological treatment of depression: an overview of 118 meta-analyses",
+   "url": "https://portal.fis.tum.de/en/publications/psychological-treatment-of-depression-a-systematic-overview-of-a--2/",
+   "match": "depress|\\bsad(ness)?\\b|hopeless|low mood|(feel|felt|feeling) (so |really )?(down|low|empty|flat)|unmotivat|no energy|no motivation|can'?t get out of bed|nothing (feels )?enjoyable|افسرد|غمگین|ناامید|بی‌حوصله|بی حوصله|medication|antidepress|therapy|(don'?t|do not|can'?t|no longer) enjoy|lost interest|no interest|stay(ing)? in bed|in bed all day|no energy",
+   "points": [
+    "Psychotherapy can considerably reduce the burden of depression, and therapy combined with medication works better than either alone, in the short and longer term."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "nhsgrief",
+   "topic": "Depression",
+   "level": "Expert guidance",
+   "org": "NHS",
+   "title": "Get help with grief after bereavement or loss",
+   "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/grief-bereavement-loss/",
+   "match": "grief|griev|died|death|passed away|loss|lost my|break ?up|divorce|سوگ|فوت|مرد|از دست دادم|جدایی|طلاق",
+   "points": [
+    "There is no single right way to grieve; shock, numbness, sadness, anger and guilt are common and usually ease over time.",
+    "Talking to someone you trust, regular meals and small goals help; see a doctor if low mood lasts over two weeks or coping feels too hard."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "merckdep",
+   "topic": "Medical causes",
+   "level": "Expert guidance",
+   "org": "Merck Manual, Professional Edition",
+   "title": "Depressive Disorders",
+   "url": "https://www.merckmanuals.com/professional/psychiatric-disorders/mood-disorders/depressive-disorders",
+   "match": "medical|lab|blood|thyroid|b12|test|workup|work-up|tired|fatigue|mania|depress|آزمایش|تیروئید",
+   "points": [
+    "Depressive symptoms can accompany thyroid and adrenal disease, brain tumors, stroke, advanced HIV infection, Parkinson disease and multiple sclerosis; hyperthyroidism can also go with mania.",
+    "Suggested tests include a complete blood count, thyroid-stimulating hormone, electrolytes, vitamin B12 and folate, testosterone in older men, and sometimes a drug screen."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "hypothy",
+   "topic": "Medical causes",
+   "level": "Research study",
+   "org": "Narrative review, 2022 (PMC9392461)",
+   "title": "Hypothyroidism and Depression",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9392461/",
+   "match": "thyroid|hypothyroid|cold|weight gain|slow|depress|تیروئید",
+   "points": [
+    "Depression and cognitive impairment are the most common neuropsychiatric signs of thyroid disease; both too much and too little hormone can bring depression and anxiety.",
+    "Depression should be considered in every patient with subclinical or clinical hypothyroidism."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "graves",
+   "topic": "Medical causes",
+   "level": "Research study",
+   "org": "Case-control study of Graves' disease, 2024 (PMC10895301)",
+   "title": "Psychiatric complications in Graves' disease",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10895301/",
+   "match": "hyperthyroid|graves|anxi|palpitat|weight loss|tremor|sweat|heart rac|تیروئید",
+   "points": [
+    "Patients with untreated hyperthyroidism reported more depression and anxiety than controls (64 patients).",
+    "They had no more earlier psychiatric illness than controls, which fits symptoms coming with the thyroid disease."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "myxed",
+   "topic": "Medical causes",
+   "level": "Research study",
+   "org": "Clinical review (PMC419396)",
+   "title": "Hypothyroidism Presenting as Psychosis: Myxedema Madness Revisited",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC419396/",
+   "match": "thyroid|psychos|hallucinat|slow|توهم|تیروئید",
+   "points": [
+    "Hypothyroidism can present with cognitive problems, depression or psychosis, and is often overlooked."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "endo",
+   "topic": "Medical causes",
+   "level": "Research study",
+   "org": "Clinical practice review, 2022 (PMC9122171)",
+   "title": "Management of Psychiatric Disorders in Patients with Endocrine Disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9122171/",
+   "match": "endocrin|diabet|parathyroid|cushing|addison|thyroid|hormon|هورمون",
+   "points": [
+    "Across endocrine disorders, depression (up to 62%) and anxiety (up to 53%) are the most frequent psychiatric problems reported."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bpgp",
+   "topic": "Bipolar disorder",
+   "level": "Research study",
+   "org": "Systematic review, 2026 (PMC13591959)",
+   "title": "Distinguishing bipolar disorder from unipolar depression in general practice",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13591959/",
+   "match": "bipolar|mania|manic|hypoman|mood swing|energy|spending|antidepress|depress|دوقطبی|شیدایی",
+   "points": [
+    "In 36 studies, features that point toward bipolar disorder in a depressed patient included early age at onset, recurrent episodes, a family history of bipolar disorder, cyclothymic temperament and suicide attempts.",
+    "Diagnosis is often delayed by more than ten years; a structured clinical interview should add to screening tools such as the Mood Disorder Questionnaire."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bptools",
+   "topic": "Bipolar disorder",
+   "level": "Research study",
+   "org": "Primary care review, 2010 (PMC2902192)",
+   "title": "Tools to Improve Differential Diagnosis of Bipolar Disorder in Primary Care",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2902192/",
+   "match": "bipolar|mdq|mania|manic|hypoman|history|screen|دوقطبی",
+   "points": [
+    "Telling bipolar from unipolar depression needs a full history: the symptoms themselves, family history, the course over the years, and the response to earlier treatment.",
+    "In primary care the Mood Disorder Questionnaire had a sensitivity of 58% and a specificity of 93%."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "mdqcom",
+   "topic": "Bipolar disorder",
+   "level": "Research study",
+   "org": "Community study of 2,337 people, 2025 (PMC12073064)",
+   "title": "The Inaccuracy of the Mood Disorder Questionnaire for Bipolar Disorder in a Community Sample",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12073064/",
+   "match": "bipolar|mdq|screen|questionnaire|hypoman|دوقطبی",
+   "points": [
+    "In the community the Mood Disorder Questionnaire was specific (96.2%) but not sensitive (42.9%): a negative result does not rule bipolar disorder out."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "mdqtype",
+   "topic": "Bipolar disorder",
+   "level": "Research study",
+   "org": "Validation study (PubMed 19200693)",
+   "title": "Performance of the Mood Disorder Questionnaire according to bipolar subtype and symptom severity",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19200693/",
+   "match": "bipolar ii|bipolar 2|mdq|hypoman|دوقطبی",
+   "points": [
+    "The questionnaire found bipolar I (85.0%) much better than bipolar II (45.8%)."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bdbpd",
+   "topic": "Personality and emotion regulation",
+   "level": "Research study",
+   "org": "Systematic review of cross-diagnostic studies, 2021 (PMC8220090)",
+   "title": "Clinical Features, Neuropsychology and Neuroimaging in Bipolar and Borderline Personality Disorder",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8220090/",
+   "match": "borderline|bpd|bipolar|personality|mood swing|unstable|impulsiv|مرزی|دوقطبی",
+   "points": [
+    "About one in five patients with either condition also meets criteria for the other (21.6% and 18.5% in one meta-analysis), so having one does not rule out the other.",
+    "Depressive symptoms start earlier in borderline personality disorder, while bipolar disorder shows more mixed or manic symptoms."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bdbpdself",
+   "topic": "Personality and emotion regulation",
+   "level": "Research study",
+   "org": "Review (PubMed 33811707)",
+   "title": "Differential diagnosis of borderline personality disorder and bipolar disorder: Self-concept, identity and self-esteem",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33811707/",
+   "match": "borderline|bpd|bipolar|identity|self-esteem|personality|مرزی",
+   "points": [
+    "When the two are not present together, looking at identity, self-concept and self-esteem may help tell borderline personality disorder from bipolar disorder; the authors propose it as an addition to structured interviews."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bpdwp",
+   "topic": "Personality and emotion regulation",
+   "level": "Research study",
+   "org": "World Psychiatry, 2024 (Leichsenring et al.)",
+   "title": "Borderline personality disorder: a comprehensive review of diagnosis and clinical presentation, etiology, treatment, and current controversies",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786009/",
+   "match": "borderline|bpd|personality|abandon|empt|self-harm|unstable|impulsiv|مرزی|شخصیت",
+   "points": [
+    "Features include impulsivity, intense anger, emptiness, strong fear of abandonment, suicidal or self-mutilating behavior, and brief stress-related paranoid ideas or dissociation.",
+    "Semi-structured interviews can diagnose it reliably and tell it apart from other mental disorders; the risk of self-mutilation and suicide is high.",
+    "Psychotherapy is the treatment of choice."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bpdafp",
+   "topic": "Personality and emotion regulation",
+   "level": "Expert guidance",
+   "org": "American Family Physician, 2022",
+   "title": "Borderline Personality Disorder",
+   "url": "https://www.aafp.org/afp/2022/0200/p156",
+   "match": "borderline|bpd|personality|medic|somatic|safety plan|مرزی",
+   "points": [
+    "Safety planning is an effective way to lower suicide risk in these patients, whose suicidality is higher than in the general population (expert-opinion level of evidence).",
+    "Cochrane reviews found little promise for antipsychotics, mood stabilizers or omega-3 for specific symptoms, often from single trials."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bpdmis",
+   "topic": "Personality and emotion regulation",
+   "level": "Research study",
+   "org": "Conceptual analysis, 2024 (PMC11861065)",
+   "title": "Borderline Personality as a Factor in Late, Missed, and Mis-Diagnosis in Autistic Girls and Women",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11861065/",
+   "match": "borderline|autis|women|girl|misdiagnos|اوتیسم|مرزی",
+   "points": [
+    "Autistic girls and women may be at risk of being misdiagnosed with borderline personality disorder."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "psyafp",
+   "topic": "Psychosis",
+   "level": "Expert guidance",
+   "org": "American Family Physician, 2015",
+   "title": "Recognition and Differential Diagnosis of Psychosis in Primary Care",
+   "url": "https://www.aafp.org/pubs/afp/issues/2015/0615/p856.html",
+   "match": "psychos|voice|hallucinat|delusion|paranoi|schizo|confus|توهم|هذیان|صدا",
+   "points": [
+    "The key distinction is whether psychotic symptoms come from delirium, a psychiatric disorder or a defined medical condition; delirium must be ruled out before a firm diagnosis.",
+    "Delirium comes on fast and can follow abnormal blood sugar, low oxygen, sepsis, electrolyte or metabolic problems, drug interactions or withdrawal."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "psysom",
+   "topic": "Psychosis",
+   "level": "Research study",
+   "org": "Systematic literature review, 2023 (PMC10529854)",
+   "title": "Psychosis Caused by a Somatic Condition: How to Make the Diagnosis?",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10529854/",
+   "match": "psychos|medical|workup|work-up|lab|hallucinat|organic|autoimmune|توهم|آزمایش",
+   "points": [
+    "Autoimmune, metabolic, neurologic, infectious and genetic diseases can all present as psychosis (85 articles).",
+    "Academic societies have not agreed on one standard medical work-up."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "psysec",
+   "topic": "Psychosis",
+   "level": "Research study",
+   "org": "World Psychiatry review, 2013 (PMC3619167)",
+   "title": "Secondary psychoses: an update",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3619167/",
+   "match": "psychos|imaging|mri|scan|secondary|organic|توهم",
+   "points": [
+    "Routine brain imaging alone does not settle the cause of psychosis; it has to be read together with the clinical picture."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "psygp",
+   "topic": "Psychosis",
+   "level": "Research study",
+   "org": "Primary care review, 2024 (PMC11575730)",
+   "title": "Primary care approach to first-episode psychosis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575730/",
+   "match": "first episode|psychos|schizo|voice|hallucinat|delusion|توهم|هذیان",
+   "points": [
+    "The differential for a first episode includes brief psychotic disorder, schizophreniform disorder, schizophrenia, schizoaffective disorder and bipolar disorder with psychotic features.",
+    "Autoimmune encephalitis belongs on the list when the neuropsychiatric picture is atypical."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nmda",
+   "topic": "Psychosis",
+   "level": "Research study",
+   "org": "Case report and discussion of red flags, 2026 (PMC13445306)",
+   "title": "Acute Psychosis and Autoimmune Encephalitis: A Diagnostic Challenge in Clinical Practice",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13445306/",
+   "match": "encephalit|nmda|autoimmune|fever|seizure|fluctuat|catatoni|psychos|تب|تشنج|توهم",
+   "points": [
+    "In one case first called acute psychosis, the red flags for a medical cause were a fluctuating course, early cognitive problems, fever without infection and no response to antipsychotics.",
+    "This is a single case: it shows what to look for, not how common it is."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "sipmeta",
+   "topic": "Substances and medicines",
+   "level": "Research study",
+   "org": "Schizophrenia Bulletin, 2020 (Murrie et al.)",
+   "title": "Transition of Substance-Induced, Brief, and Atypical Psychoses to Schizophrenia: A Systematic Review and Meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7147575/",
+   "match": "cannabis|marijuana|drug|substance|amphetamine|psychos|weed|meth|ماریجوانا|مواد|حشیش",
+   "points": [
+    "The meta-analysis pooled 25 studies of substance-induced psychosis covering 34,244 people to estimate how many are later diagnosed with schizophrenia; a later paper quotes its cannabis figure as 34%.",
+    "Figures from treatment clinics may be too high, because people with lasting illness are more likely to stay in contact with services."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "sip2026",
+   "topic": "Substances and medicines",
+   "level": "Research study",
+   "org": "Systematic review, 2026 (PubMed 42037032)",
+   "title": "Clinical Phenomenology, Differential Diagnosis and Prognostic Outcomes of Substance-Induced Psychotic Disorders",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42037032/",
+   "match": "cannabis|marijuana|drug|substance|psychos|weed|ماریجوانا|مواد|حشیش",
+   "points": [
+    "Across 36 studies, cannabis-induced psychosis showed prominent positive symptoms, few negative symptoms and marked mood and anxiety features.",
+    "Reported transition to a schizophrenia-spectrum disorder ranged from 36% to 46%; other reviews give lower figures, near 20%."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cudstat",
+   "topic": "Substances and medicines",
+   "level": "Expert guidance",
+   "org": "StatPearls, NCBI Bookshelf",
+   "title": "Cannabis Use Disorder",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK538131/",
+   "match": "cannabis|marijuana|weed|thc|abstinen|psychos|anxi|ماریجوانا|حشیش",
+   "points": [
+    "Psychosis that came before cannabis use, or lasts beyond a month of abstinence, points to a primary psychotic disorder; cannabis-induced psychosis clears with abstinence.",
+    "Withdrawal can bring irritability, anxiety and insomnia."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "samhsa",
+   "topic": "Substances and medicines",
+   "level": "Expert guidance",
+   "org": "SAMHSA",
+   "title": "SAMHSA's National Helpline",
+   "url": "https://www.samhsa.gov/find-help/helplines/national-helpline",
+   "match": "alcohol|drink(ing)?|drunk|drug|weed|cannabis|addict|opioid|pills|gambl|الکل|مشروب|مواد|اعتیاد",
+   "points": [
+    "SAMHSA's National Helpline, 1-800-662-4357, is free, confidential and open 24 hours a day, every day, in English and Spanish, for treatment referrals and information."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cg103",
+   "topic": "Delirium, dementia and catatonia",
+   "level": "Clinical guideline",
+   "org": "National Institute for Health and Care Excellence (NICE CG103 evidence review, UK)",
+   "title": "Delirium: diagnostic accuracy of tests to identify delirium",
+   "url": "https://www.nice.org.uk/guidance/cg103/evidence/a-diagnostic-accuracy-of-tests-to-identify-delirium-pdf-11320715486",
+   "match": "deliri|confus|elder|older|4at|hospital|dement|fluctuat|گیجی|سالمند|فراموشی",
+   "points": [
+    "The 4AT takes under 5 minutes; a score of 4 or more means possible delirium, with sensitivity of about 90% and specificity of about 84% in the evidence reviewed."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "deldem",
+   "topic": "Delirium, dementia and catatonia",
+   "level": "Research study",
+   "org": "Review, 2024 (PMC12323708)",
+   "title": "The Relationship between Delirium and Dementia",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323708/",
+   "match": "deliri|dement|memory|confus|elder|older|alzheimer|فراموشی|سالمند|گیجی",
+   "points": [
+    "Delirium mainly shows inattention; dementia mainly shows memory impairment. Dementia should not be diagnosed while delirium is present.",
+    "Telling them apart is hard even for experienced clinicians, above all in advanced dementia."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "delltc",
+   "topic": "Delirium, dementia and catatonia",
+   "level": "Clinical guideline",
+   "org": "Clinical practice guideline for long-term care, 2020 (PMC7664888)",
+   "title": "Development and Evaluation of Clinical Practice Guideline for Delirium in Long-Term Care",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7664888/",
+   "match": "deliri|dement|depress|older|elder|nursing home|سالمند|گیجی",
+   "points": [
+    "In older adults, telling delirium from dementia and from depression is especially important, and any change in thinking, perception, physical function or social behavior should be assessed."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bapcat",
+   "topic": "Delirium, dementia and catatonia",
+   "level": "Clinical guideline",
+   "org": "British Association for Psychopharmacology (summary of the 2023 guideline)",
+   "title": "The diagnosis and treatment of catatonia",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11046566/",
+   "match": "catatoni|mute|mutism|freez|postur|rigid|stupor|not eating|not moving|کاتاتونی|حرف نمی",
+   "points": [
+    "Catatonia occurs in many conditions: depression, mania, schizophrenia, autism, autoimmune encephalitis (above all NMDA-receptor), lupus, thyroid disease, epilepsy, and starting or stopping some medicines.",
+    "When it is unclear, a lorazepam challenge with a rating of signs before and after can help; first-line treatment is a benzodiazepine, electroconvulsive therapy or both."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "catold",
+   "topic": "Delirium, dementia and catatonia",
+   "level": "Research study",
+   "org": "Review, 2018 (PMC6319219)",
+   "title": "Recognizing Catatonia in Medically Hospitalized Older Adults: Why It Matters",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319219/",
+   "match": "catatoni|deliri|antipsychotic|older|hospital|کاتاتونی|سالمند",
+   "points": [
+    "The difference from delirium matters for treatment: antipsychotics, often used for delirium symptoms, are generally avoided in catatonia, and lorazepam is rarely the choice in delirium except for benzodiazepine withdrawal."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nimhgad",
+   "topic": "Anxiety, panic and OCD",
+   "level": "Expert guidance",
+   "org": "National Institute of Mental Health (NIMH)",
+   "title": "Generalized Anxiety Disorder: What You Need to Know",
+   "url": "https://www.nimh.nih.gov/health/publications/generalized-anxiety-disorder-gad",
+   "match": "worr(y|ying|ied) (all the time|constantly|about everything)|can'?t stop worrying|always worr|همیشه نگران",
+   "points": [
+    "Worrying too much about everyday things and struggling to stop, with restlessness, poor sleep or muscle tension, is worth bringing to a professional.",
+    "Therapy such as CBT is the most-studied treatment; exercise, good sleep and less caffeine support it but don't replace it."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "nimhpanic",
+   "topic": "Anxiety, panic and OCD",
+   "level": "Expert guidance",
+   "org": "National Institute of Mental Health (NIMH)",
+   "title": "Panic Disorder: What You Need to Know",
+   "url": "https://www.nimh.nih.gov/health/publications/panic-disorder-when-fear-overwhelms",
+   "match": "panic|heart (is )?racing|can'?t breathe|chest|attack|پنیک|حمله|قلبم",
+   "points": [
+    "A panic attack is a sudden surge of intense fear with physical signs like a racing heart, sweating or dizziness; it usually passes within minutes and is not life-threatening.",
+    "Panic is treatable; cognitive behavioral therapy is the most-studied talk therapy, and a primary care doctor can refer you."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "carpenter2018",
+   "topic": "Anxiety, panic and OCD",
+   "level": "Research study",
+   "org": "Depression and Anxiety, 2018 (Carpenter et al.)",
+   "title": "CBT for anxiety and related disorders: meta-analysis of placebo-controlled trials",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5992015/",
+   "match": "anxi|worr|nervous|panic|fear|phobia|avoid|overthink|اضطراب|نگران|ترس|استرس|therapy|cbt|treatment",
+   "points": [
+    "Compared with placebo, cognitive behavioral therapy had moderate effects on anxiety symptoms and also improved depression and quality of life."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ocdafp",
+   "topic": "Anxiety, panic and OCD",
+   "level": "Research study",
+   "org": "American Family Physician, 2024 (Semenya & Bhatnagar)",
+   "title": "Diagnosis and Management of Obsessive-Compulsive Disorder in the Primary Care Setting",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39418554",
+   "match": "ocd|obsess|compuls|intrusive|checking|washing|ritual|وسواس",
+   "points": [
+    "OCD is common and often missed or misdiagnosed; obsessions are unwanted intrusive thoughts, images or urges that cause distress and drive repeated acts or mental rituals.",
+    "The Yale-Brown Obsessive-Compulsive Scale helps in diagnosis and in following severity."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ocdgerman",
+   "topic": "Anxiety, panic and OCD",
+   "level": "Research study",
+   "org": "Review for continuing medical education, 2026 (PMC13802003)",
+   "title": "Obsessive-Compulsive Disorder in Adulthood: Etiology, Diagnosis, and Treatment",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13802003/",
+   "match": "ocd|obsess|compuls|ruminat|worry|perfection|insight|وسواس",
+   "points": [
+    "OCD must be told apart from rumination in depression, excessive worry in generalized anxiety disorder, and obsessive-compulsive personality disorder, where the rigid perfectionism is a lasting pattern.",
+    "ICD-11 requires symptoms that take real time, for example more than an hour a day, and asks for the level of insight to be coded."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ocdind",
+   "topic": "Anxiety, panic and OCD",
+   "level": "Clinical guideline",
+   "org": "Indian Psychiatric Society, 2025 update",
+   "title": "Clinical practice guidelines for obsessive-compulsive disorder",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12900050/",
+   "match": "ocd|obsess|compuls|treat|ssri|worry|وسواس",
+   "points": [
+    "Worry in generalized anxiety disorder is about real-life concerns and does not come with compulsions, unlike OCD.",
+    "SSRIs and cognitive behavior therapy remain first-line for OCD; assess symptoms, insight, comorbidity and earlier treatment."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ocdjama",
+   "topic": "Anxiety, panic and OCD",
+   "level": "Research study",
+   "org": "JAMA review, 2017 (Hirschtritt et al.)",
+   "title": "Obsessive-Compulsive Disorder: Advances in Diagnosis and Treatment",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28384832/",
+   "match": "ocd|obsess|compuls|preval|وسواس",
+   "points": [
+    "OCD affects 1% to 3% of people in their lifetime, is often missed in primary care and is often undertreated."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "vaptsd",
+   "topic": "Trauma",
+   "level": "Clinical guideline",
+   "org": "US Departments of Veterans Affairs and Defense (VA/DoD), 2023",
+   "title": "Clinical Practice Guideline for Management of Posttraumatic Stress Disorder and Acute Stress Disorder",
+   "url": "https://www.healthquality.va.gov/guidelines/MH/ptsd/VA-DoD-CPG-PTSD-Provider-Summary.pdf",
+   "match": "ptsd|trauma|nightmare|flashback|assault|war|accident|avoid|تروما|کابوس|جنگ",
+   "points": [
+    "For screening the guideline suggests the PC-PTSD-5; to confirm the diagnosis it suggests a validated clinician interview such as the CAPS-5 (both weak recommendations).",
+    "Assessment also covers mental status including suicidality, medical status, function, and substance use."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "pcptsd",
+   "topic": "Trauma",
+   "level": "Expert guidance",
+   "org": "National Center for PTSD",
+   "title": "Primary Care PTSD Screen for DSM-5 (PC-PTSD-5)",
+   "url": "https://www.ptsd.va.gov/professional/assessment/screens/pc-ptsd.asp",
+   "match": "ptsd|trauma|screen|nightmare|flashback|تروما|کابوس",
+   "points": [
+    "It first asks about any lifetime trauma; only if yes come five yes/no questions about the past month.",
+    "It finds probable PTSD; a positive screen needs further assessment."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "va2017",
+   "topic": "Trauma",
+   "level": "Clinical guideline",
+   "org": "VA/DoD, 2017 (earlier version)",
+   "title": "Clinical Practice Guideline for the Management of Posttraumatic Stress Disorder and Acute Stress Disorder (2017)",
+   "url": "https://www.ptsd.va.gov/professional/articles/article-pdf/id88366.pdf",
+   "match": "complex ptsd|ptsd|trauma|dissociat|screen|تروما",
+   "points": [
+    "No screening measure or cut-off should be the only basis for a diagnosis.",
+    "DSM-5 does not list complex PTSD as a separate diagnosis; the guideline applies whether or not a clinician would call the picture complex PTSD."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aedafp",
+   "topic": "Eating disorders",
+   "level": "Expert guidance",
+   "org": "American Family Physician, 2021",
+   "title": "Eating Disorders in Primary Care: Diagnosis and Management",
+   "url": "https://www.aafp.org/afp/2021/0101/p22",
+   "match": "eating|anorex|bulimi|binge|vomit|purg|weight|food|اشتها|لاغر|استفراغ|غذا",
+   "points": [
+    "The first medical evaluation should establish the diagnosis and exclude thyroid, gastrointestinal, celiac and other disease, diabetes and malignancy.",
+    "Fainting, seizure, heart failure, pancreatitis or vomiting blood are serious medical complications of malnutrition or purging that call for a higher level of care."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aedmed",
+   "topic": "Eating disorders",
+   "level": "Research study",
+   "org": "Review, 2024 (PMC11231475)",
+   "title": "Medical Considerations and Consequences of Eating Disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11231475/",
+   "match": "eating|anorex|bulimi|purg|heart|bradycard|electrolyt|hospital|لاغر|غذا",
+   "points": [
+    "Slow heart rate, low blood pressure and abnormal laboratory or ECG results may call for medical admission.",
+    "Severe low blood sugar in restrictive eating disorders has been linked with sudden death."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "adultadhd",
+   "topic": "Adult ADHD",
+   "level": "Research study",
+   "org": "Narrative review, 2026 (PMC13604483)",
+   "title": "Childhood ADHD and Its Adult Mimics: When First-Time ADHD Diagnoses in Adulthood May Reflect Other Conditions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13604483/",
+   "match": "adhd|attention|concentrat|focus|distract|forgetful|تمرکز|بیش.?فعال",
+   "points": [
+    "A first ADHD diagnosis in adulthood may instead, or also, reflect a mood, anxiety, substance-use, sleep, stress-related or personality condition.",
+    "The Adult ADHD Self-Report Scale does not cleanly separate ADHD from inattention driven by anxiety."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "adhdover",
+   "topic": "Adult ADHD",
+   "level": "Research study",
+   "org": "Review, 2015 (PMC4500182)",
+   "title": "Is Adult Attention-Deficit Hyperactivity Disorder Being Overdiagnosed?",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4500182/",
+   "match": "adhd|attention|stimulant|concentrat|checklist|تمرکز|بیش.?فعال",
+   "points": [
+    "Diagnose adult ADHD cautiously and from several sources: interview, a relative or partner, childhood records and, when useful, testing.",
+    "A symptom checklist alone is not enough, and a good response to a stimulant does not prove the diagnosis."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "adhdgp",
+   "topic": "Adult ADHD",
+   "level": "Research study",
+   "org": "British Journal of General Practice, 2020 (PMC7449447)",
+   "title": "ADHD in adults: common in primary care, misdiagnosed, and impairing, but highly responsive to treatment",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7449447/",
+   "match": "adhd|treatment.resistant|bipolar|anxi|missed|misdiagnos|تمرکز|بیش.?فعال",
+   "points": [
+    "ADHD can also be missed: up to 80% have another psychiatric condition, and clinicians may see only the anxiety, or mistake mood instability and overspending for bipolar disorder.",
+    "Think of it in depression or anxiety that does not respond to treatment."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "adhdbdbpd",
+   "topic": "Adult ADHD",
+   "level": "Research study",
+   "org": "Review (PubMed 24804976)",
+   "title": "Differential diagnosis, comorbidity, and treatment of ADHD in relation to bipolar disorder or borderline personality disorder in adults",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24804976/",
+   "match": "adhd|bipolar|borderline|impulsiv|تمرکز|دوقطبی|مرزی",
+   "points": [
+    "Adult ADHD can resemble, and often occurs together with, bipolar disorder and borderline personality disorder; mistaken diagnoses lead to ineffective treatment."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "vasui",
+   "topic": "Suicide risk",
+   "level": "Clinical guideline",
+   "org": "US Departments of Veterans Affairs and Defense (VA/DoD), 2024",
+   "title": "Clinical Practice Guideline for Assessment and Management of Patients at Risk for Suicide",
+   "url": "https://www.healthquality.va.gov/guidelines/MH/srb/VADoD-CPG-Suicide-Risk-Full-CPG-2024_Final_508.pdf",
+   "match": "suicid|self-harm|kill|risk|safety|خودکشی",
+   "points": [
+    "When choosing a screening tool, the guideline suggests a validated one; for the general population it lists the Columbia scale screener (C-SSRS), the Suicide Cognition Scale-Revised and the PHQ-9.",
+    "There is not enough evidence to recommend for or against suicide risk screening programs as a way to reduce suicide or attempts."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "suistat",
+   "topic": "Suicide risk",
+   "level": "Expert guidance",
+   "org": "StatPearls, NCBI Bookshelf (updated 2026)",
+   "title": "Suicide: Assessment and Management",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK617057/",
+   "match": "suicid|self-harm|predict|risk|kill|خودکشی",
+   "points": [
+    "Screening tools such as the C-SSRS, ASQ and PHQ-9 help identify people at risk but do not replace full clinical judgment, collateral information and record review.",
+    "Assessment aims at foreseeable risk, not prediction: predicting suicide for one person is beyond current clinical ability."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "suied",
+   "topic": "Suicide risk",
+   "level": "Research study",
+   "org": "Review of suicide risk in the emergency setting, 2023 (PMC10172543)",
+   "title": "Suicide Risk Assessment, Management, and Mitigation in the Emergency Setting",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10172543/",
+   "match": "suicid|emergency|firearm|gun|access|intoxicat|self-harm|خودکشی",
+   "points": [
+    "Some risk factors can change, such as social isolation or access to firearms, and some cannot, such as age and chronic illness; suicidal thoughts may also follow intoxication or an argument.",
+    "No evidence-based screening or assessment tool takes all of this complexity into account."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "asq",
+   "topic": "Suicide risk",
+   "level": "Expert guidance",
+   "org": "National Institute of Mental Health (NIMH)",
+   "title": "Ask Suicide-Screening Questions (ASQ) Toolkit",
+   "url": "https://www.nimh.nih.gov/research/research-conducted-at-nimh/asq-toolkit-materials",
+   "match": "suicid|screen|asq|self-harm|teen|خودکشی",
+   "points": [
+    "The ASQ is a set of four questions that takes about 20 seconds; in an NIMH study a yes to one or more identified 97% of youth aged 10 to 21 at risk for suicide.",
+    "A multisite study found it is also valid for adult medical patients, and the Joint Commission approves it for all ages."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bssa",
+   "topic": "Suicide risk",
+   "level": "Expert guidance",
+   "org": "National Institute of Mental Health (NIMH), ASQ Toolkit",
+   "title": "Brief Suicide Safety Assessment: Adult Outpatient",
+   "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/adult-outpatient/bssa-outpatient-adult-asq-nimh-toolkit.pdf",
+   "match": "suicid|plan|intent|means|safety|خودکشی",
+   "points": [
+    "After a positive screen, ask every patient about a suicide plan, whatever the other answers were, including the method and access to means, and assess the intent to die.",
+    "It is a guide for trained clinicians that helps decide the next step; it does not replace judgment."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "lifeline988",
+   "topic": "Suicide risk",
+   "level": "Expert guidance",
+   "org": "988 Lifeline",
+   "title": "988 Suicide & Crisis Lifeline",
+   "url": "https://988lifeline.org/",
+   "match": "$^",
+   "points": [
+    "Call or text 988, or chat at 988lifeline.org, any time: it is free and confidential, with text and chat also in Spanish."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "suicidality",
+   "topic": "Suicide risk",
+   "level": "Research study",
+   "org": "Molecular Autism, 2018 (Cassidy et al.)",
+   "title": "Risk markers for suicidality in autistic adults",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6069847/",
+   "match": "suicid|self-?harm|risk|camouflag|mask|خودکشی",
+   "points": [
+    "72% of autistic adults surveyed scored above the clinical cut-off for suicide risk, versus 33% of other adults.",
+    "Hiding autistic traits, self-injury and unmet support needs each predicted higher risk."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "dvhotline",
+   "topic": "Trauma",
+   "level": "Expert guidance",
+   "org": "National Domestic Violence Hotline",
+   "title": "Understand Relationship Abuse",
+   "url": "https://www.thehotline.org/identify-abuse/understand-relationship-abuse/",
+   "match": "control(s|ling)? (me|my)|jealous|check(s)? my phone|won'?t let me|afraid of (him|her|my)|threaten|کنترل|حسادت|می‌ترسم ازش",
+   "points": [
+    "Abuse is a pattern of behavior one partner uses to gain power and control, including threats, emotional abuse, manipulation and financial control, not only violence.",
+    "Advocates are available 24/7 at 1-800-799-7233 or by texting START to 88788; in immediate danger, call 911."
+   ],
+   "checked_on": "2026-12-30"
+  }
+ ]
+}

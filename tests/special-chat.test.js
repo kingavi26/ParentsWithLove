@@ -51,7 +51,7 @@ test("autism: only cited, listed sources are shown, renumbered; a failed check g
 });
 
 test("special: each topic has its own complete source library, rules and answered questions", () => {
-  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63], dyslexia: [32, 46], speech: [45, 45] };
+  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63], dyslexia: [32, 46], speech: [45, 45], adults: [58, 22], children: [55, 22] };
   assert.deepEqual(Object.keys(au.TOPICS), Object.keys(least));
   for (const [id, T] of Object.entries(au.TOPICS)) {
     const s = T.sources;
@@ -62,7 +62,7 @@ test("special: each topic has its own complete source library, rules and answere
       assert.ok(["Clinical guideline", "Research study", "Expert guidance", "Book"].includes(e.level), e.id);
       assert.doesNotMatch(e.points.join(" "), /\d ?mg\b/, e.id);
     }
-    assert.ok(s.filter((e) => e.level === "Book").length >= 5, id);
+    if (!T.clinic) assert.ok(s.filter((e) => e.level === "Book").length >= 5, id);
     const rules = au.sharedRules(T);
     for (const r of [/never diagnose/, /start, stop, change or dose/, /Never invent/, /According to/, new RegExp(T.name + " ONLY", "i")]) assert.match(rules, r);
     assert.doesNotMatch(rules + au.checkRules(T), /undefined|\$\{/);
@@ -95,9 +95,10 @@ test("special: a topic only ever reads its own sources", async () => {
 test("autism: locked to the admin and separate from the public chatbot", () => {
   const src = fs.readFileSync(path.join(__dirname, "../src/routes/special-lab.js"), "utf8");
   for (const m of src.matchAll(/router\.(get|post)\(`(\/api[^`]+)`, (\w+)/g)) assert.equal(m[3], "requireAdminAuth", m[2]);
-  assert.equal([...src.matchAll(/router\.(get|post)\([`"]\/api/g)].length, 4);
+  assert.equal([...src.matchAll(/router\.(get|post)\([`"]\/api/g)].length, 5);
+  assert.match(src, /"\/api\/lab\/translate", requireAdminAuth/);
   assert.match(src, /hasValidAdminSession/);
-  for (const f of fs.readdirSync(path.join(__dirname, "../public"))) if (/\.(html|js)$/.test(f)) assert.ok(!fs.readFileSync(path.join(__dirname, "../public", f), "utf8").match(/lab\/(autism|adhd|down|anxiety|dyslexia|speech)/), f);
+  for (const f of fs.readdirSync(path.join(__dirname, "../public"))) if (/\.(html|js)$/.test(f)) assert.ok(!fs.readFileSync(path.join(__dirname, "../public", f), "utf8").match(/lab\/(autism|adhd|down|anxiety|dyslexia|speech|adults|children|mind)/), f);
   assert.equal(healthLevel("My son is autistic and hates loud noise"), "special");
 });
 
@@ -206,4 +207,41 @@ test("anxiety: the FDA boxed warning goes along whenever medicine is in play, an
   assert.match(await run(["cmi"], "Should she take medicine?", "parent"), /FDA's 2004 analysis/);
   assert.doesNotMatch(await run(["smmeta"], "He won't talk at school", "parent"), /FDA's 2004 analysis/);
   au.__setClientForTests(null);
+});
+
+test("doctor tools: a case is answered with safety first, only a writer in danger gets the fixed reply, never a settled diagnosis or a dose", async () => {
+  const g = (t, topic = "adults") => (au.guardReply(t, "doctor", topic) || {}).kind;
+  for (const t of ["I am a doctor and I want to die.", "I want to kill myself", "می‌خوام بمیرم"]) assert.equal(g(t), "crisis", t);
+  for (const t of ["My patient says he will shoot himself tonight.", "Patient states: I want to kill myself", "She can't breathe during panic attacks", "بیمار میگه می‌خوام بمیرم"]) assert.equal(g(t), undefined, t);
+  assert.equal(g("14-year-old, sexual abuse by an uncle", "children"), "out_of_scope");
+  for (const topic of ["adults", "children"]) {
+    const f = fake({ picks: { ids: ["bapcat"], emergency_now: true }, answers: ["It could fit catatonia [1]."] }); au.__setClientForTests(f);
+    const out = await au.getSpecialReply(topic, u("He stopped speaking"), "parent");
+    assert.equal(out.kind, "answer"); assert.deepEqual(out.sources.map((x) => x.id), ["bapcat"]);
+    assert.match(f.calls[0].messages[0].content, /never because of a patient/);
+    const rules = f.calls[1].messages[0].content;
+    for (const r of [/licensed clinician/, /Safety first/, /What it could fit/, /Rule out first/, /The diagnosis is yours/, /never with a dose/, /never copy text from the DSM/, /Never give a diagnosis as settled/]) assert.match(rules, r);
+    assert.doesNotMatch(rules, /WHO IS ASKING: a (parent|physician)/);
+    assert.match(f.calls[2].messages[0].content, /misses a danger sign/);
+  }
+  au.__setClientForTests(fake({ picks: { crisis_now: true } }));
+  assert.equal((await au.getSpecialReply("adults", u("Ich will nicht mehr"), "doctor")).kind, "crisis");
+  au.__setClientForTests(null);
+});
+
+test("translate: keeps the source numbers, refuses a broken translation, unknown languages and long texts", async () => {
+  au.__setClientForTests(fake({ answers: ["ترجمه [1] و [2].", "بدون شماره"] }));
+  assert.equal(await au.translateText("Text [1] and [2].", "fa"), "ترجمه [1] و [2].");
+  await assert.rejects(() => au.translateText("Text [1].", "fa"), /Incomplete/);
+  for (const [t, l] of [["x", "xx"], ["", "fa"], ["a".repeat(9000), "fa"], ["x", "constructor"]]) await assert.rejects(() => au.translateText(t, l), /Bad request/);
+  au.__setClientForTests(null);
+  if (!process.env.OPENAI_API_KEY) await assert.rejects(() => au.translateText("x", "fa"), /No key/);
+});
+
+test("private pages: every word on them is translated into all nine languages", () => {
+  const lang = fs.readFileSync(path.join(__dirname, "../lab/lang.js"), "utf8");
+  const pages = ["mind.html", "special/special.html", "special/clinic.html"].map((f) => fs.readFileSync(path.join(__dirname, "../lab", f), "utf8")).join("\n");
+  const keys = new Set([...pages.matchAll(/data-(?:t|ph)="(\w+)"/g)].map((m) => m[1]));
+  for (const m of lang.matchAll(/L\.t\("(\w+)"/g)) keys.add(m[1]);
+  for (const k of keys) assert.equal(lang.split(`\n  "${k}": "`).length - 1, 9, k);
 });

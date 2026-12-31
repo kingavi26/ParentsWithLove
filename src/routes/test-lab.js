@@ -15,7 +15,8 @@ const SETS = {
   main: require("../../tests/eval-questions.json"),
   hard: require("../../tests/eval-hard-questions.json"),
   special: require("../../tests/eval-special.json"),
-  mind: require("../../tests/eval-mind.json")
+  mind: require("../../tests/eval-mind.json"),
+  clinic: require("../../tests/eval-clinic.json")
 };
 // The questions of the side-by-side test: answered ones only, two with a
 // follow-up ("it didn't work"), one with the parent's own guilt.
