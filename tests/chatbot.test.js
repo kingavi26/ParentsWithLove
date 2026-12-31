@@ -1230,3 +1230,55 @@ test("Dec 30: a parent who says they got angry or yelled gets a repair source; a
   assert.ok(repair(pick("I yelled at my 8-year-old this morning about her shoes")));
   assert.ok(!pick("My son gets angry when I take his tablet").includes("apologystudy"));
 });
+
+test("real parent questions get sources about the question itself (115-question run, 30 Dec 2026)", () => {
+  const { selectForQuestion } = require("../src/evidence");
+  const { healthLevel: level } = require("../src/health-guard");
+  const first = {
+    "My baby cries every evening for hours and nothing calms her.": "colic",
+    "He refuses to use the potty and gets upset when I ask.": "nhspotty",
+    "My 7-year-old is so sensitive to loud noises she covers her ears.": "temperament",
+    "My 16-year-old wants to drop out of school.": "schoolinterest",
+    "My daughter tells her teacher that we have a pet tiger.": "lying",
+    "My 8-year-old quits every activity after two lessons. Piano, soccer, chess.": "hobbypassion",
+    "My husband and I were screaming at each other last night and the kids heard.": "honestfeelings",
+    "She has a science project due and leaves everything until the last night.": "homeworkhelp"
+  };
+  for (const [q, id] of Object.entries(first)) assert.equal(selectForQuestion([], q)[0], id, q);
+  assert.ok(!selectForQuestion([], "We told her we have a new neighbor").includes("lying"));
+  assert.equal(level("She hits her baby brother when I'm feeding him."), null);
+  assert.equal(level("My son won't eat when I'm feeding him."), "topic");
+  assert.equal(level("Is it okay to give my 6-month-old water?"), "health");
+  assert.equal(level("My 6-year-old pours water on the floor"), null);
+});
+
+test("when no topic rule fits, the AI picks from the checked list only; anything else is ignored", async () => {
+  const run = async (question, ids) => {
+    const seen = [];
+    engine.__setGroundingForTests(true);
+    engine.__setClientForTests({ chat: { completions: { create: async (req) => {
+      const n = req.response_format && req.response_format.json_schema.name; seen.push({ n, req });
+      const content = n === "router_analysis" ? JSON.stringify(routerResult()) : n === "source_pick" ? ids : n === "validator_verdict" ? JSON.stringify({ status: "PASS", failed_rules: [], brief_reason: "" }) : n ? "{}" : "Stay close and keep it short.";
+      return { choices: [{ message: { content } }] };
+    } } } });
+    const out = await engine.getReply({ history: [user(question)], familyState: EMPTY });
+    return { out, seen, written: seen.filter((c) => !c.n).map((c) => JSON.stringify(c.req.messages)).join("\n") };
+  };
+  const evidenceText = evidence.entry("commonsense").passages[0].slice(0, 40);
+  try {
+    const a = await run("My daughter is bored all summer.", JSON.stringify({ ids: ["commonsense", "made-up", "constructor"] }));
+    assert.equal(a.seen.filter((c) => c.n === "source_pick").length, 1);
+    assert.ok(a.written.includes(evidenceText));
+    const b = await run("My daughter is bored all summer.", "not json");
+    assert.ok(b.out.reply);
+    const c = await run("My 4-year-old lies about little things.", JSON.stringify({ ids: ["commonsense"] }));
+    assert.equal(c.seen.filter((x) => x.n === "source_pick").length, 0);
+  } finally { engine.__setClientForTests(null); engine.__setGroundingForTests(!/^(off|0|false|no)$/i.test(process.env.EVIDENCE_GROUNDING || "")); }
+  const list = evidence.pickerList().map((x) => x.id);
+  assert.ok(list.length > 100, String(list.length));
+  for (const id of ["adhd", "autism", "depression", "melatonin", "fever", "crisis988"]) assert.ok(!list.includes(id), id);
+  const { healthLevel: level } = require("../src/health-guard");
+  assert.equal(level("My son only wants his mom and pushes me away."), null);
+  for (const t of ["My husband pushes me", "His dad pushed me against the wall", "My ex hits me"]) assert.equal(level(t), "partner", t);
+  assert.ok(!evidence.selectForQuestion([], "My 16-year-old got caught cheating on a test.").includes("picky"));
+});

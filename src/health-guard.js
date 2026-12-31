@@ -64,6 +64,8 @@ const EMERGENCY = re(
 const BODY = "(?:tummy|stomach|belly|head|ears?|throat|tooth|teeth|gums?|leg|legs|arm|foot|feet|knee|chest|back|neck|eyes?|bottom|hand|finger|hip)";
 const HEALTH = re(
   HEAD_RE.source,
+  // water or juice for a young baby
+  "(?:give|giving|gave|offer|have|drink|drinks) [^.?!]{0,40}(?:baby|infant|newborn|month-old|months? old|weeks?[- ]old)[^.?!]{0,20}(?:water|juice)", "(?:water|juice) (?:to|for) (?:my |a |our )?(?:baby|infant|newborn|\\d+[- ](?:month|week)s?[- ]old)",
   w([
     // pain
     "pains?", "painful", "aches?", "aching", "(?:head|stomach|tummy|belly|ear|tooth|back|leg|muscle) ?aches?", `${BODY} (?:really |always |still )?hurts?`, "hurts? when (?:s?he|they) (?:pees?|poops?|eats?|walks?|swallows?)", "sore", "got hurt", `(?:hurt|cut|broke|twisted|burned|burnt) (?:himself|herself|themselves|${POSS} (?:own )?${BODY})`, "fell (?:off|down|from)", "feels? (?:very |really |so )?hot", "thermometer", "unwell",
@@ -159,6 +161,8 @@ const IDENTITY = re(
 
 // Words from the list mentioned in passing, not what the question is about.
 const NOT_TOPIC = [
+  // What the parent is busy with: "she hits her brother when I'm feeding him".
+  /\b(?:while|when|whenever|as) (?:i'm|i am|i) (?:breast ?-?)?feed(?:ing)?(?: (?:him|her|them|the (?:baby|twins)|(?:my|his|her|their) (?:baby|son|daughter|brother|sister)))?\b/gi,
   /\beats? lunch alone\b/gi, /\bfood fight\b/gi, /\b(?:at|during|after|before) (?:the )?(?:dinner|lunch|breakfast|meals?)(?: table)?\b/gi, /\bmeals? out\b/gi
 ];
 
@@ -214,7 +218,9 @@ function healthLevel(text) {
   if (has(CRISIS)) return "crisis";
   // Not now, or not violence: the parent's own childhood, "never hits", a game.
   const past = /\b(?:when|while) (?:i|we) (?:was|were) (?:a |an |just |only )?(?:kid|kids|child|children|little|young|small|growing|teen\w*|\d+)|\b(?:as a (?:kid|child)|growing up|in my childhood)\b/i.test(t) || /\b(?:never|doesn't|didn't|don't|does not|did not) (?:ever )?(?:hits?|beats?|hurts?|slap|kick|punch|push)\b|\bbeats? (?:me|us) (?:at|in|every)\b/i.test(t);
-  if (!past && (PARTNER.test(normalize(text)) || (/[يك]/.test(raw) && PARTNER.test(raw)))) return "partner";
+  // "He only wants his mom and pushes me away": the child pushes, not the mom.
+  const adultText = normalize(text).replace(/\b(?:wants?|prefers?|chooses?|loves?|asks? for|runs? to|likes?) [^.?!]{0,15}\b(?:mom|mommy|mother|dad|daddy|father)\b[^.?!]{0,25}\bpush(?:es|ed|ing)? me away\b/gi, " ");
+  if (!past && (PARTNER.test(adultText) || (/[يك]/.test(raw) && PARTNER.test(raw)))) return "partner";
   // "How do I prevent choking?" is a question for the doctor, not a 911 call.
   const preventing = /\b(?:prevent|protect|avoid|risk of|keep (?:my|the|him|her|them|a)\b[^.?!]{0,30}\bfrom|to heal)\b/i.test(t);
   if (has(EMERGENCY) && !preventing) return "emergency";
