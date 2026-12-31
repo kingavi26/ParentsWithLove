@@ -1,0 +1,145 @@
+{
+ "note": "Five minutes a day (Shahrokh, 31 Dec 2026). Locked until a doctor approves.",
+ "days": [
+  {
+   "title": "One clear direction",
+   "do": "Go close, say your child's name, and give one short direction. Then wait.",
+   "say": "Maya. Shoes on, please.",
+   "easier": "Do the first part together: hand over one shoe.",
+   "source": {
+    "id": "nonpharm",
+    "org": "Translational Pediatrics, 2020 (PMC7082245)",
+    "title": "Non-pharmacologic management of ADHD in children and adolescents: a review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082245/",
+    "level": "Research study",
+    "point": "Helpful school adjustments include fewer homework problems with the same content, a quiet place to study, and simple, clear directions."
+   }
+  },
+  {
+   "title": "Catch it quickly",
+   "do": "Notice one thing your child does right and say it within seconds.",
+   "say": "You started right away. That helped!",
+   "easier": "Look for something tiny, like sitting down.",
+   "source": {
+    "id": "daley",
+    "org": "Journal of the American Academy of Child and Adolescent Psychiatry, 2014 (Daley et al.)",
+    "title": "Behavioral interventions in ADHD: a meta-analysis of randomized controlled trials",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25062591/",
+    "level": "Research study",
+    "point": "Even with probably blinded ratings, behavioral programs improved positive parenting (SMD 0.63), lowered harsh parenting (0.43) and reduced conduct problems (0.31)."
+   }
+  },
+  {
+   "title": "Move first",
+   "do": "Before homework or a chore, move together for five minutes: jump, dance, race to the tree.",
+   "say": "Ten jumps, then we begin. Ready?",
+   "easier": "Walk around the room together once.",
+   "source": {
+    "id": "exercise",
+    "org": "Umbrella review with meta-analysis, 2026 (PubMed 42284935)",
+    "title": "Physical exercise interventions in children and adolescents with ADHD",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42284935/",
+    "level": "Research study",
+    "point": "Across 45 meta-analyses, exercise improved core ADHD symptoms (SMD 0.50) and executive functions (SMD 0.77)."
+   }
+  },
+  {
+   "title": "One goal on a card",
+   "do": "Pick one small goal for tomorrow and write what TO do, not what to stop. Agree on it together.",
+   "say": "Tomorrow's goal: backpack by the door. Shall we draw it?",
+   "easier": "Draw it as a picture, and do the first one together now.",
+   "source": {
+    "id": "drchow",
+    "org": "Psychiatry review (PMC2998237)",
+    "title": "Psychosocial Interventions to Improve the School Performance of Students with ADHD",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2998237/",
+    "level": "Research study",
+    "point": "A daily report card usually has three to five goals chosen by parents and teachers together, worded positively so the child knows exactly what to do."
+   }
+  },
+  {
+   "title": "Pack it tonight",
+   "do": "Spend five minutes together putting tomorrow's things in one place.",
+   "say": "What does tomorrow-you need? Let's help them.",
+   "easier": "Pack only one thing, the one that gets forgotten most.",
+   "source": {
+    "id": "ost",
+    "org": "Clinical Psychology Review, 2017 (Bikic et al.)",
+    "title": "Meta-analysis of organizational skills interventions for children and adolescents with ADHD",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28088557/",
+    "level": "Research study",
+    "point": "Organizational skills training teaches a child to manage time and materials for schoolwork."
+   }
+  },
+  {
+   "title": "Solve one problem early",
+   "do": "At a calm time, choose one problem that keeps coming back. Ask what makes it hard, and listen.",
+   "say": "Getting off the game has been hard. What's going on for you?",
+   "easier": "Only ask and listen today. The solution can wait.",
+   "source": {
+    "id": "bk_explosive",
+    "org": "Ross W. Greene",
+    "title": "The Explosive Child",
+    "url": "https://www.additudemag.com/slideshows/9-parenting-books-about-adhd-and-ld/",
+    "level": "Book",
+    "point": "Sees outbursts as a sign of missing skills in easily frustrated children, and has parent and child solve problems together ahead of time."
+   }
+  },
+  {
+   "title": "A quiet spot",
+   "do": "Set up a place for homework with few things on the table. Let your child choose where you sit.",
+   "say": "Do you want me beside you or across from you?",
+   "easier": "Clear the table for ten minutes only.",
+   "source": {
+    "id": "nonpharm",
+    "org": "Translational Pediatrics, 2020 (PMC7082245)",
+    "title": "Non-pharmacologic management of ADHD in children and adolescents: a review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082245/",
+    "level": "Research study",
+    "point": "Helpful school adjustments include fewer homework problems with the same content, a quiet place to study, and simple, clear directions."
+   }
+  },
+  {
+   "title": "Playdate plan",
+   "do": "Before a friend comes, choose two games together and practice what to say when you lose.",
+   "say": "If you lose, you can say: \"Good game. Again?\"",
+   "easier": "Practice with a quick game between the two of you.",
+   "source": {
+    "id": "friendcoach",
+    "org": "Meta-analysis, 2021 (PMC8785297)",
+    "title": "Psychoeducation Intervention Effectiveness to Improve Social Skills in Young People with ADHD",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8785297/",
+    "level": "Research study",
+    "point": "When parents were taught to coach friendships (Parental Friendship Coaching), children had less conflict on playdates."
+   }
+  },
+  {
+   "title": "Name a strength",
+   "do": "Tell your child one real strength you saw this week, with the moment it happened.",
+   "say": "You had three ideas for the fort. Your mind is full of ideas.",
+   "easier": "Write it on a note and leave it on the pillow.",
+   "source": {
+    "id": "nice87",
+    "org": "NICE (UK guideline NG87)",
+    "title": "Attention deficit hyperactivity disorder: diagnosis and management",
+    "url": "https://www.nice.org.uk/guidance/ng87/chapter/recommendations",
+    "level": "Clinical guideline",
+    "point": "Families should hear about the good sides of a diagnosis, such as understanding and strengths, and about stigma and labels."
+   }
+  },
+  {
+   "title": "Calm yourself first",
+   "do": "When things get loud, stop for one slow breath before you speak.",
+   "say": "I'm taking a breath. Then I'll help.",
+   "easier": "Practice the breath now, while it's quiet.",
+   "source": {
+    "id": "bk_mindful",
+    "org": "Mark Bertin",
+    "title": "Mindful Parenting for ADHD",
+    "url": "https://www.choc.org/files/mental_health_toolkit/parent/recommended_books/ADHD_Recommended_Books.pdf",
+    "level": "Book",
+    "point": "A pediatrician's guide to staying calmer and less stressed as a parent of a child with ADHD."
+   }
+  }
+ ]
+}

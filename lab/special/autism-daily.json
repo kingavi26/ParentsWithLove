@@ -1,0 +1,145 @@
+{
+ "note": "Five minutes a day (Shahrokh, 31 Dec 2026). Locked until a doctor approves.",
+ "days": [
+  {
+   "title": "Join the game",
+   "do": "Sit near your child for five minutes. Do what your child is doing, with the same kind of toy, without changing the game.",
+   "say": "You're lining them up. I'll line mine up too.",
+   "easier": "Just sit close and watch what your child enjoys.",
+   "source": {
+    "id": "parentplay",
+    "org": "Review Journal of Autism and Developmental Disorders (meta-analysis)",
+    "title": "Parent-Mediated Play-Based Interventions to Improve Social Communication of Preschool Autistic Children",
+    "url": "https://link.springer.com/article/10.1007/s40489-024-00463-0",
+    "level": "Research study",
+    "point": "For preschool-age autistic children, playing with a parent who has learned to follow the child's lead helped them connect and communicate."
+   }
+  },
+  {
+   "title": "Wait for it",
+   "do": "Hold a favorite thing where your child can see it. Wait quietly for any sign: a look, a sound, a reach, a tap. Give it right away.",
+   "say": "You want the bubbles! Here come bubbles.",
+   "easier": "Count to five in your head, then give it anyway. No test, no pressure.",
+   "source": {
+    "id": "ndbi",
+    "org": "Journal of Autism and Developmental Disorders, 2015 (Schreibman et al.)",
+    "title": "Naturalistic Developmental Behavioral Interventions: Empirically Validated Treatments for Autism",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25737021/",
+    "level": "Research study",
+    "point": "Naturalistic developmental behavioral interventions teach through everyday life and play; adult and child share the lead, and the reward is part of the activity itself."
+   }
+  },
+  {
+   "title": "Show the next step",
+   "do": "Draw or photograph two things: what is happening now, and what comes next. Point to them.",
+   "say": "First shoes. Then swing.",
+   "easier": "Use the real things instead of pictures: hold up the shoe.",
+   "source": {
+    "id": "visual",
+    "org": "AFIRM, University of North Carolina",
+    "title": "Visual Supports",
+    "url": "https://afirm.fpg.unc.edu/wp-content/uploads/Visual-Supports-Brief-Packet-Sam-AFIRM-Team-Updated-2024.pdf",
+    "level": "Expert guidance",
+    "point": "Visual supports, such as picture schedules, are an evidence-based practice from infancy to age 22, backed by 104 single-case and 2 group studies."
+   }
+  },
+  {
+   "title": "Every way counts",
+   "do": "For five minutes, answer every kind of message, such as pointing, pulling your hand, a picture or a button, as if it were a full sentence.",
+   "say": "You showed me juice. You told me!",
+   "easier": "Pick just one moment, like snack time.",
+   "source": {
+    "id": "everyoneaac",
+    "org": "Perspectives of the ASHA Special Interest Groups, 2021",
+    "title": "'Everyone Deserves AAC': speaking autistic adults who use AAC",
+    "url": "https://pubs.asha.org/doi/10.1044/2021_PERSP-20-00220",
+    "level": "Research study",
+    "point": "An estimated 25 to 35 percent of autistic children may stay minimally verbal even after early intervention, and some autistic people who do speak also find AAC useful."
+   }
+  },
+  {
+   "title": "Let the hands flap",
+   "do": "When your child rocks, flaps or hums and nobody is getting hurt, let it be. Notice when it happens: joy, noise, waiting?",
+   "say": "You're so excited! I see it.",
+   "easier": "Only watch today. Write down one thing you noticed.",
+   "source": {
+    "id": "stimviews",
+    "org": "Autism, 2019 (Kapp et al.)",
+    "title": "'People should be allowed to do what they like': autistic adults' views and experiences of stimming",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6728747/",
+    "level": "Research study",
+    "point": "Autistic adults described stimming as a way to soothe or express strong feelings, and objected to treatment that aims to stop it."
+   }
+  },
+  {
+   "title": "Talk about what they love",
+   "do": "Join your child's favorite subject for five minutes. Say one short thing, then wait.",
+   "say": "That train is fast. Show me your favorite.",
+   "easier": "Sit together and look at pictures of it, with no talking.",
+   "source": {
+    "id": "bk_words",
+    "org": "Fern Sussman (The Hanen Centre)",
+    "title": "More Than Words / TalkAbility",
+    "url": "https://www.autismparentingmagazine.com/?p=67458",
+    "level": "Book",
+    "point": "Guides for parents on building communication in everyday situations by observing the child and joining what already interests them."
+   }
+  },
+  {
+   "title": "A calm place, together",
+   "do": "Choose one quiet corner. Put in one or two things your child finds soothing. Visit it when everyone is calm.",
+   "say": "This is our quiet place. No one is in trouble here.",
+   "easier": "Start with one thing: a blanket, or headphones.",
+   "source": {
+    "id": "adultgoals",
+    "org": "Mixed-methods systematic review, 2026 (PMC13392167)",
+    "title": "The Views of Autistic Adults on Early Autism Interventions",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392167/",
+    "level": "Research study",
+    "point": "Autistic people rated safety, the child's well-being and support from adults as the best goals of early intervention, and changing stimming or eye contact as the worst."
+   }
+  },
+  {
+   "title": "Practice before the visit",
+   "do": "Watch a short video, or look at photos, of a place your child will visit soon, such as the dentist.",
+   "say": "This is the chair. This is the light. I'll be there.",
+   "easier": "Look at only one picture today.",
+   "source": {
+    "id": "dental",
+    "org": "Systematic review of randomized trials, 2024 (PMC11641856)",
+    "title": "Dental Adaptation Strategies for Children with Autism",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11641856/",
+    "level": "Research study",
+    "point": "Video modeling (watching a short video of the visit first) and calmer, sensory-adapted rooms were especially good at lowering distress at the dentist."
+   }
+  },
+  {
+   "title": "Play as a team",
+   "do": "Give your child and a brother, sister or friend one shared job, like filling one bucket. Agree first where each can rest.",
+   "say": "You two are a team. If it's too much, here's your rest spot.",
+   "easier": "Do it with you as the partner, for two minutes.",
+   "source": {
+    "id": "sibplay",
+    "org": "American Academy of Pediatrics (HealthyChildren.org)",
+    "title": "Siblings as Playmates",
+    "url": "https://www.healthychildren.org/English/family-life/power-of-play/Pages/helping-siblings-play-together-peacefully.aspx",
+    "level": "Expert guidance",
+    "point": "Autistic children may need extra help playing with another child. Prompt siblings to play as a team, and agree ahead of time where each can rest when play gets heated."
+   }
+  },
+  {
+   "title": "Five minutes for you",
+   "do": "Sit down and breathe slowly for five minutes. Your thoughts can come and go.",
+   "say": "This is hard, and I'm doing it with love.",
+   "easier": "Take three slow breaths at the sink. That's enough.",
+   "source": {
+    "id": "mindparents",
+    "org": "Autism, 2023 (PMC10853488)",
+    "title": "Mindfulness-Based Stress Reduction and Psychoeducational Support for parents of autistic preschoolers",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853488",
+    "level": "Research study",
+    "point": "Both mindfulness training and education with support lowered parents' stress; mindfulness lowered it more, and the difference was clearest a year later."
+   }
+  }
+ ]
+}
