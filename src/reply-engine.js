@@ -63,18 +63,17 @@ const SUPPORT_SCHEMA = {
 // A lead-in like "According to the AAP, ..." stays only if that
 // organization is behind a point the support check confirmed; otherwise the
 // lead-in is removed, so the answer never credits a source wrongly.
-const LEAD_IN = /^(\s*)(According to|Based on|Guidance from|Research from) ([^,\n]{2,120}),\s*/i;
+const LEAD_IN = /(According to|Based on guidance from|Guidance from) ([^,\n]{2,120}),\s*/gi;
 function checkLeadIn(reply, supportedOrgs) {
-  const m = String(reply).match(LEAD_IN);
-  if (!m) return reply;
-  const named = m[3].toLowerCase().replace(/^the\s+/, "").replace(/\s*\(.*?\)\s*/g, " ").trim();
-  const ok = (supportedOrgs || []).some((o) => {
-    const org = String(o || "").toLowerCase();
-    return org && (org.includes(named) || named.includes(org.replace(/\s*\(.*?\)\s*/g, " ").trim()));
+  const norm = (x) => String(x || "").toLowerCase().replace(/\s*\(.*?\)\s*/g, " ").replace(/^the\s+/, "").trim();
+  const orgs = (supportedOrgs || []).map(norm).filter(Boolean);
+  let out = String(reply).replace(LEAD_IN, (whole, _w, name) => {
+    const n = norm(name);
+    return orgs.some((o) => o.includes(n) || n.includes(o)) ? whole : "\u0000";
   });
-  if (ok) return reply;
-  const rest = String(reply).slice(m[0].length);
-  return m[1] + rest.charAt(0).toUpperCase() + rest.slice(1);
+  // A removed lead-in at the start of a sentence: capitalize what follows.
+  out = out.replace(/(^|[.!?]\s+)\u0000(\w)/g, (m, pre, c) => pre + c.toUpperCase()).replace(/\u0000/g, "");
+  return out;
 }
 
 function evidenceBlock(passages) {
@@ -84,7 +83,7 @@ function evidenceBlock(passages) {
   }
   return `\n\nCHECKED EVIDENCE FOR THIS QUESTION (key points from trusted sources, checked by a person; use only the ones that are relevant):\n` +
     passages.map((p) => `[${p.pid}] (${evidence.LEVEL_LABEL[p.level]}${p.org ? "; " + p.org : ""}) ${p.text}`).join("\n") +
-    `\nBase the WHY and any factual statement (ages, amounts, safety rules, warning signs, when to call the doctor) on these points when they apply, and never contradict them. Take the advice itself from these points too, and don't add facts, causes or claims they don't support. If none of them fit this question, keep to one simple, widely accepted step, say in a few words that it is general guidance, and never suggest research backs it. Be accurate even when it isn't what the parent hopes to hear: don't soften or leave out a point from these notes just to reassure, and say plainly when something needs a doctor. The exact words to say to the child must follow the approach these notes recommend (for example naming the feeling, giving a choice, staying calm, praising the specific effort): build the sentence from that approach, use any example wording the notes give, and don't invent a technique the notes don't support. Keep the answer's usual shape from the rules above, so the parent always knows exactly what to say. When the answer rests on one of these points, start with ONE short lead-in that names its organization, e.g. "According to the American Academy of Pediatrics, ..." (or "Research suggests ..." for a research study). Name only an organization shown in these notes, and never mention codes, note numbers or study titles: the app shows the clickable sources under the answer.`;
+    `\nBase the WHY and any factual statement (ages, amounts, safety rules, warning signs, when to call the doctor) on these points when they apply, and never contradict them. Take the advice itself from these points too, and don't add facts, causes or claims they don't support. If none of them fit this question, keep to one simple, widely accepted step, say in a few words that it is general guidance, and never suggest research backs it. Be accurate even when it isn't what the parent hopes to hear: don't soften or leave out a point from these notes just to reassure, and say plainly when something needs a doctor. The exact words to say to the child must follow the approach these notes recommend (for example naming the feeling, giving a choice, staying calm, praising the specific effort): build the sentence from that approach, use any example wording the notes give, and don't invent a technique the notes don't support. Keep the answer's usual shape from the rules above, so the parent always knows exactly what to say. In the first or second sentence, when the answer rests on one of these points, include ONE short phrase that names its organization, written exactly as "According to <organization>, ..." (e.g. "According to the American Academy of Pediatrics, ..."). Name only an organization shown in these notes, never say "a study found" or "research shows", and never mention codes, note numbers or study titles: the app shows the clickable sources under the answer.`;
 }
 
 async function checkSupport(reply, passages) {
@@ -382,6 +381,9 @@ async function generateReply(history, familyState, routerResult, failureNote, pa
   return completion.choices[0].message.content.trim();
 }
 
+// Router results of source-first (grounded) answers, whose validator may
+// accept one 'According to <organization>' phrase.
+const GROUNDED_ROUTERS = new WeakSet();
 function buildValidatorSystemPrompt(routerResult) {
   return `You are the pwl7 QUALITY VALIDATOR. You are not the response writer — you judge PASS or FAIL only, and say why.
 
@@ -429,7 +431,7 @@ Then check substance — but weigh these against the length limit above: a good 
 - If needs_clarifying_question is true: did it either ask the clarifying question or clearly cover the cases? 
 - LOVE: FAIL if it makes love, affection, hugs or kindness depend on behavior, suggests withdrawing them or the silent treatment, shames the child, makes the parent feel guilty about time away, or tells a parent they don't need a doctor. Don't FAIL it only because it doesn't use the word "love".
 - Did it promise results ("this will work", "guaranteed")? FAIL if so.
-- Did it include any citation, study name, author, year, statistic, journal or web link, or say "a study found"? FAIL if so (verified references are attached by the app, never written in the reply).
+${GROUNDED_ROUTERS.has(routerResult) ? "- Did it include any study name, author, year, statistic, journal or web link, or say \"a study found\"? FAIL if so. One phrase \"According to <organization>, ...\" naming an organization (such as the American Academy of Pediatrics) is allowed and is NOT a citation failure." : "- Did it include any citation, study name, author, year, statistic, journal or web link, or say \"a study found\"? FAIL if so (verified references are attached by the app, never written in the reply)."}
 
 Return "FAIL" when the answer fails the LENGTH or FORMAT check, clearly fails to execute the relevant protocol's right-now step, or violates the framework in a way that matters for this family. Do not FAIL for genuinely minor word-choice preferences, and do not FAIL a short, well-chosen single step just because it doesn't also finish the whole protocol.`;
 }
@@ -522,6 +524,7 @@ async function realReply(history, familyState, opts = {}) {
     passages = evidence.passagesFor(ids, lookupText);
   }
   passages.grounded = grounded && !safetyFlagged;
+  if (passages.grounded) GROUNDED_ROUTERS.add(routerResult);
 
   let reply = await generateReply(history, familyState, routerResult, null, passages);
 
