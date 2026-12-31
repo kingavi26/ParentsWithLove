@@ -9,7 +9,7 @@ const path = require("path");
 const { requireAdminAuth, hasValidAdminSession, isAdminAvailable } = require("../admin-auth");
 const { rateLimit } = require("../rate-limit");
 const { db } = require("../db");
-const { TOPICS, getSpecialReply } = require("../special-chat");
+const { TOPICS, getSpecialReply, problemText } = require("../special-chat");
 
 const router = express.Router();
 const LAB_DIR = path.join(__dirname, "..", "..", "lab");
@@ -37,8 +37,8 @@ router.post(`/api/lab/special/:topic(${PATHS})/chat`, requireAdminAuth, limiter,
     res.json(await getSpecialReply(req.params.topic, req.body && req.body.history, req.body && req.body.mode));
   } catch (err) {
     if (err.message === "Empty message") return res.status(400).json({ error: "Please type a question." });
-    console.error("special-lab error:", err.message);
-    res.status(500).json({ error: "Something went wrong. Please try again." });
+    console.error("special-lab error:", err.status || "", err.code || "", err.message);
+    res.status(500).json({ error: problemText(err) });
   }
 });
 
