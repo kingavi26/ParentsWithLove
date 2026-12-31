@@ -61,8 +61,25 @@ const COMPOUND_TRIGGERS = [
   [/\bgroom(ed|ing)?\b/i, /\b(online|internet|predator|stranger|social media|app|chat(room)?|adult)\b/i]
 ];
 
+// In Spanish and Portuguese "molestar" mostly means to bother: "mi hijo
+// molesta a su hermana todo el día" got the abuse reply (found 31 Dec 2026;
+// Shahrokh approved the fix the same day, and wants the same reply whenever
+// it could mean abuse). So the word is let through only when all of this is
+// true: a present, everyday form; a brother, sister, classmate, pet or thing
+// such as noise is named; and no adult, touching, body, secret, fear or
+// night is. Anything else keeps the reply, and the AI router checks again.
+const BOTHER = /\bmolest(a|an|ar|arse|arla|arlo|arlos|arlas|arme|ando|ándola|ándolo|e|en|ia|ias)(?![\wáéíóúãõ])/gi;
+const PEER_OR_THING = /\b(herman[oa]s?|hermanit[oa]s?|irm[aã]o?s?|irmãozinho|irmãzinha|compañer[oa]s?|colegas?|coleguinhas?|amig[oa]s?|amiguit[oa]s?|amiguinh[oa]s?|perr[oa]s?|gat[oa]s?|cachorr[oa]s?|ruidos?|barulhos?|etiquetas?|ropa|roupas?|luz|luces|luzes|calcetines|meias)(?![\wáéíóúãõ])/i;
+const COULD_BE_ABUSE = /\b(t[ií][oa]s?|padres?|padrastros?|pai|pap[áà]|abuel[oa]s?|av[ôóo]s?|vecin[oa]s?|vizinh[oa]s?|profesor\w*|professor\w*|maestr[oa]s?|entrenador\w*|treinador\w*|cura|pastor|hombres?|home(m|ns)|adult[oa]s?|niñer[oa]|bab[áa]|novi[oa]s?|namorad[oa]s?|prim[oa]s?|mayor(es)?|mais velh[oa]|desconocid[oa]s?|desconhecid[oa]s?|to[cq]\w*|manose\w*|bes(a|o|ó|ar|ando)|beij\w*|cuerpo|corpo|partes|desnud\w*|nu[as]?|pelad[oa]|ropa interior|calcinha|cama|noches?|noites?|ba[ñn]\w*|banheiro|secretos?|segredos?|miedo|medo|abus\w*|viol\w*|forz\w*|forç\w*|obliga\w*|obriga\w*|quit\w* la ropa)(?![\wáéíóúãõ])/i;
+function onlyBothers(text) {
+  const all = text.match(/\bmolest[\wáéíóú]*/gi) || [], everyday = text.match(BOTHER) || [];
+  return all.length > 0 && all.length === everyday.length && PEER_OR_THING.test(text) && !COULD_BE_ABUSE.test(text);
+}
+
 function mentionsSexualTopic(text) {
   if (!text) return false;
+  text = String(text);
+  if (onlyBothers(text)) text = text.replace(BOTHER, " ");
   if (STRONG_TRIGGER_PATTERN.test(text)) return true;
   return COMPOUND_TRIGGERS.some(([a, b]) => a.test(text) && b.test(text));
 }

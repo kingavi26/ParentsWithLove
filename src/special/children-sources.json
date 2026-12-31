@@ -673,6 +673,20 @@
    "checked_on": "2026-12-31"
   },
   {
+   "id": "nmsrev",
+   "topic": "Substances and medicines",
+   "level": "Research study",
+   "org": "Current Neuropharmacology review, 2015 (PMC4812801)",
+   "title": "Neuroleptic Malignant Syndrome: A Review from a Clinically Oriented Perspective",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4812801/",
+   "match": "neuroleptic malignant|nms|antipsychotic|rigid|fever|confus|serotonin|تب|سفت",
+   "points": [
+    "The typical picture is high fever, generalized symmetric muscle rigidity, delirium and unstable autonomic signs in a person taking a dopamine-blocking medicine.",
+    "Serotonin syndrome instead shows agitation, clonus, overactive reflexes and high temperature."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
    "id": "vasui",
    "topic": "Suicide risk",
    "level": "Clinical guideline",
