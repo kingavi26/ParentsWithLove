@@ -2,6 +2,7 @@ const express = require("express");
 const { db } = require("../db");
 const { requireAdminAuth } = require("../admin-auth");
 const { rateLimit, byIp } = require("../rate-limit");
+const { hasValidAdminSession } = require("../admin-auth");
 const { getReply } = require("../reply-engine");
 
 const router = express.Router();
@@ -76,7 +77,9 @@ router.post("/other-issue", otherIssueLimiter, async (req, res) => {
     const result = await getReply({
       history: history.concat([{ role: "user", content: text }]),
       familyState: familyStateForAge(req.body && req.body.age),
-      refs
+      refs,
+      // Read-the-source-first answers, for the admin only (Shahrokh's test).
+      grounding: hasValidAdminSession(req)
     });
     reply = result.reply;
     kind = result.kind;

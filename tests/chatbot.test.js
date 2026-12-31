@@ -1111,3 +1111,18 @@ test("Persian answers show the sources' key points in Persian, never an outdated
   assert.equal(publicStudy("siblings", "Some other text").pointFa, undefined);
   assert.match(publicStudy("siblingmediation", REGISTRY.siblingmediation.passages[0]).pointFa, /۵ تا ۱۰ ساله/);
 });
+
+test("admin-only grounding: the evidence block is used only when grounding is asked for, with the global switch off", async () => {
+  engine.__setGroundingForTests(false);
+  const q = "My 4-year-old has tantrums every time we leave the park. What do I do?";
+  const a = ragClient({ router: routerResult(), answers: ["Stay close and name the feeling. If it doesn't help, tell me what happened and we'll try something else."], support: [] });
+  engine.__setClientForTests(a);
+  await engine.getReply({ history: [user(q)], familyState: EMPTY, grounding: true });
+  const genA = a.calls.find((c) => !c.response_format);
+  assert.match(genA.messages[0].content, /CHECKED EVIDENCE|NO CHECKED SOURCE FITS/);
+  const b = ragClient({ router: routerResult(), answers: ["Stay close and name the feeling. If it doesn't help, tell me what happened and we'll try something else."], support: [] });
+  engine.__setClientForTests(b);
+  await engine.getReply({ history: [user(q)], familyState: EMPTY });
+  const genB = b.calls.find((c) => !c.response_format);
+  assert.doesNotMatch(genB.messages[0].content, /CHECKED EVIDENCE|NO CHECKED SOURCE FITS/);
+});

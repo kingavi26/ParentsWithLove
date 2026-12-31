@@ -63,7 +63,7 @@ const SUPPORT_SCHEMA = {
 function evidenceBlock(passages) {
   if (!passages || !passages.length) {
     // Library on, but nothing in it fits: stay simple and say so.
-    return EVIDENCE_GROUNDING ? `\n\nNO CHECKED SOURCE FITS THIS QUESTION: keep to simple, widely accepted parenting guidance, state no facts, numbers or causes you aren't sure of, and say in a few words that this is general guidance.` : "";
+    return passages && passages.grounded ? `\n\nNO CHECKED SOURCE FITS THIS QUESTION: keep to simple, widely accepted parenting guidance, state no facts, numbers or causes you aren't sure of, and say in a few words that this is general guidance.` : "";
   }
   return `\n\nCHECKED EVIDENCE FOR THIS QUESTION (key points from trusted sources, checked by a person; use only the ones that are relevant):\n` +
     passages.map((p) => `[${p.pid}] (${evidence.LEVEL_LABEL[p.level]}) ${p.text}`).join("\n") +
@@ -457,7 +457,7 @@ function sameWords(original, english) {
   return n / a.size >= 0.5;
 }
 
-async function realReply(history, familyState) {
+async function realReply(history, familyState, opts = {}) {
   let routerResult = null;
   try {
     routerResult = await routerAnalyze(history, familyState);
@@ -495,11 +495,16 @@ async function realReply(history, familyState) {
   const lookupText = !inEnglish && english ? english : lastUserText;
   // Evidence for this question: sources chosen by the checked topic rules
   // from the question and the router's topic labels, then their key points.
+  // Read-the-source-first is on for everyone with EVIDENCE_GROUNDING=on,
+  // or only for the admin's own questions (Shahrokh, 30 Dec 2026: try it
+  // live and show doctors before turning it on for all parents).
+  const grounded = EVIDENCE_GROUNDING || Boolean(opts.grounding);
   let passages = [];
-  if (EVIDENCE_GROUNDING && !safetyFlagged) {
+  if (grounded && !safetyFlagged) {
     const ids = evidence.selectForQuestion(routerHints, lookupText, routerResult.child_age_or_stage);
     passages = evidence.passagesFor(ids, lookupText);
   }
+  passages.grounded = grounded && !safetyFlagged;
 
   let reply = await generateReply(history, familyState, routerResult, null, passages);
 
@@ -778,7 +783,7 @@ Return meaningful_change: false, and echo the current appendix back unchanged in
  * @param {{children: Array<{name:string|null, age:number|null}>, topics_discussed: string[], notes: string[]}} familyState - everything stored about this user
  * @returns {Promise<{reply: string, extracted: {children: Array, topics: string[], notes: string[]}, sources: Array<{id: string, org: string, title: string, url: string}>}>}
  */
-async function getReply({ history, familyState, refs }) {
+async function getReply({ history, familyState, refs, grounding }) {
   const lastUserMessage = history[history.length - 1].content;
 
   // Deterministic backstop, checked first — before demo mode, before the
@@ -817,7 +822,7 @@ async function getReply({ history, familyState, refs }) {
   }
 
   if (client) {
-    return realReply(history, familyState);
+    return realReply(history, familyState, { grounding });
   }
 
   const { reply, matchedTopic } = demoReply(lastUserMessage);

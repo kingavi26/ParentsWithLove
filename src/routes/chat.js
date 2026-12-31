@@ -1,6 +1,7 @@
 const express = require("express");
 const { db } = require("../db");
 const { requireAuth } = require("../auth-middleware");
+const { hasValidAdminSession } = require("../admin-auth");
 const { getReply, isDemoMode } = require("../reply-engine");
 const { loadFamilyState } = require("../family-state");
 const { rateLimit, byUserId } = require("../rate-limit");
@@ -130,7 +131,7 @@ router.post("/chat", requireAuth, chatLimiter, async (req, res) => {
 
   let result;
   try {
-    result = await getReply({ history, familyState });
+    result = await getReply({ history, familyState, grounding: hasValidAdminSession(req) });
   } catch (err) {
     console.error("[pwl7] getReply failed:", err);
     return res.status(502).json({ error: "The assistant is unavailable right now. Please try again in a moment." });
