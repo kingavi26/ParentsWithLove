@@ -1302,8 +1302,28 @@ test("everyday answers give real examples, and the doctor is named only when it 
 
 test("a parent's own feeling is noticed, and no placeholder reaches a parent", () => {
   const { parentFeeling, fillPlaceholders } = require("../src/reply-engine");
-  for (const t of ["My 3-year-old only wants mom and pushes me away. It hurts.", "I yelled and I feel so guilty", "I'm exhausted", "I feel like a bad mom", "خیلی خسته‌ام از این وضع".replace("\u200c", ""), "دلم می‌شکنه"]) assert.ok(parentFeeling(t), t);
+  for (const t of ["My 3-year-old only wants mom and pushes me away. It hurts.", "I yelled and I feel so guilty", "I'm exhausted", "I feel like a bad mom", "I keep yelling at my kids and then I feel like the worst mom.", "خیلی خسته‌ام از این وضع".replace("\u200c", ""), "دلم می‌شکنه"]) assert.ok(parentFeeling(t), t);
   for (const t of ["He says it hurts his feelings", "She is tired after school", "My son is sad when he loses", "My 14-year-old cheated on a test."]) assert.ok(!parentFeeling(t), t);
   assert.strictEqual(fillPlaceholders("You want Mom, and it's time with [parent] now."), "You want Mom, and it's time with me now.");
   assert.strictEqual(fillPlaceholders("I love you, [child's name]."), "I love you.");
+});
+
+test("a kind sentence after a failed try stays in front of the source", () => {
+  const { addLeadIn } = require("../src/reply-engine");
+  assert.strictEqual(addLeadIn("Thank you for trying that. Make the walk a game.", "Child Mind Institute"), "Thank you for trying that. According to the Child Mind Institute, make the walk a game.");
+});
+
+test("the organization is named once, and not in front of our own comfort", () => {
+  const { addLeadIn } = require("../src/reply-engine");
+  const t = "You are not the worst mom; you care. According to the American Academy of Pediatrics, take a short pause.";
+  assert.strictEqual(addLeadIn(t, "American Academy of Pediatrics"), t);
+});
+
+test("spanking as discipline is a parenting question; a hurt or frightened child still gets the hotline", () => {
+  const src = require("fs").readFileSync(require("path").join(__dirname, "..", "src", "reply-engine.js"), "utf8");
+  assert.match(src, /answer it as parenting, against spanking/);
+  assert.match(src, /has marks or an injury, was hit with an object/);
+  const { healthLevel } = require("../src/health-guard");
+  assert.strictEqual(healthLevel("My husband hits me"), "partner");
+  assert.notStrictEqual(healthLevel("My husband spanks our son and says it worked for him."), "partner");
 });

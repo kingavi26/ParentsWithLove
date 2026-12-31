@@ -1,0 +1,635 @@
+{
+ "note": "Five minutes a day (Shahrokh, 31 Dec 2026). Written by AI from the checked sources named by id in src/evidence-registry.json; not reviewed by a doctor yet.",
+ "groups": [
+  {
+   "id": "baby",
+   "label": "Under 1",
+   "days": [
+    {
+     "title": "Answer the sound",
+     "do": "Sit face to face. When your baby makes a sound, make it back, then wait for the next one.",
+     "say": "Aaah? You're telling me something!",
+     "easier": "If your baby looks away, that's a rest, not a no. Wait, and try again later for one minute.",
+     "source": {
+      "id": "serve",
+      "name": "Harvard Center on the Developing Child: serve and return",
+      "url": "https://developingchild.harvard.edu/resources/5-steps-for-brain-building-serve-and-return",
+      "point": "Simple back-and-forth moments help build strong connections in a young child's brain: the child makes a sound, look or gesture, and the adult answers."
+     }
+    },
+    {
+     "title": "Tell the story of a diaper",
+     "do": "While you change or dress your baby, say what your hands are doing.",
+     "say": "Now your left foot. There it is!",
+     "easier": "Say just three short things. Smiles and sounds count as talking.",
+     "source": {
+      "id": "talkturns",
+      "name": "Harvard and MIT: back-and-forth talk and language (Romeo et al., 2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5945324/",
+      "point": "With a baby, a conversation can be taking turns with sounds and smiles. With a toddler, it can be repeating what they say and adding a little."
+     }
+    },
+    {
+     "title": "One cuddle, phone away",
+     "do": "Put your phone in another room and hold your baby for five minutes. Nothing else to do.",
+     "say": "I've got you. I love you.",
+     "easier": "Any calm moment works, even one minute while feeding.",
+     "source": {
+      "id": "loveways",
+      "name": "American Academy of Pediatrics: ways to show your child love (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/family-life/family-dynamics/Pages/14-Ways-to-Show-Your-Child-Love.aspx",
+      "point": "Set aside regular one-on-one time with each child, with phones and other devices put away."
+     }
+    },
+    {
+     "title": "Follow the eyes",
+     "do": "See what your baby is looking at. Say its name and bring it closer.",
+     "say": "You found the light! Light.",
+     "easier": "Pick one thing in the room and wait for your baby to look.",
+     "source": {
+      "id": "harvardserve",
+      "name": "Harvard University Center on the Developing Child: serve and return",
+      "url": "https://developingchild.harvard.edu/key-concept/serve-and-return/",
+      "point": "When a baby or young child babbles, points or cries and an adult responds with eye contact, words or a hug, this back-and-forth 'serve and return' builds brain connections for language, social skills and emotional well-being."
+     }
+    },
+    {
+     "title": "The floor game",
+     "do": "Lie on the floor beside your awake baby and copy one movement they make.",
+     "say": "You kicked! I'll kick too.",
+     "easier": "Stay close and just smile. Being there is the game.",
+     "source": {
+      "id": "playfeelings",
+      "name": "Happy play and children's behavior: 39 studies (Schneider et al., 2022)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9110017/",
+      "point": "Keep play warm and cheerful, and let the child lead instead of controlling the play."
+     }
+    },
+    {
+     "title": "Simple toy, real talk",
+     "do": "Take one safe, simple thing, like a big soft block or a cloth book. Look at it together.",
+     "say": "Soft! Feel how soft.",
+     "easier": "No toy needed. Your face is your baby's favorite thing.",
+     "source": {
+      "id": "simpletoys",
+      "name": "Simple toys, more talking: 26 babies (Sosa, 2016)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26720437/",
+      "point": "Expensive toys aren't needed. The parent's voice and attention matter most."
+     }
+    },
+    {
+     "title": "A tiny song",
+     "do": "Sing one short song slowly and stop before the last word. Watch your baby's face.",
+     "say": "You were waiting for it!",
+     "easier": "Hum instead of singing. It's your voice that counts.",
+     "source": {
+      "id": "serve",
+      "name": "Harvard Center on the Developing Child: serve and return",
+      "url": "https://developingchild.harvard.edu/resources/5-steps-for-brain-building-serve-and-return",
+      "point": "This can start before babies can talk. Warm care that answers a child's signals is linked to how the brain grows and works."
+     }
+    },
+    {
+     "title": "Peekaboo",
+     "do": "Hide behind your hands, wait one second, and come back with a big smile.",
+     "say": "Here I am! I always come back.",
+     "easier": "Hide only half of your face, and go slower.",
+     "source": {
+      "id": "powerofplay",
+      "name": "American Academy of Pediatrics: the power of play (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/news/Pages/healthier-children-play-according-to-the-aap.aspx",
+      "point": "Sharing happy moments in play brings parent and child closer."
+     }
+    },
+    {
+     "title": "Look at a book",
+     "do": "Show two or three pages of a picture book. Point and name what you see.",
+     "say": "A dog! The dog says woof.",
+     "easier": "One page is enough. Let your baby touch it.",
+     "source": {
+      "id": "talkturns",
+      "name": "Harvard and MIT: back-and-forth talk and language (Romeo et al., 2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5945324/",
+      "point": "For children aged 4 to 6, taking turns in conversation was linked to stronger language skills, more than the number of words they heard."
+     }
+    },
+    {
+     "title": "One kind thing about you",
+     "do": "Name one thing you did well for your baby today, out loud.",
+     "say": "I was tired and I still came to you. I love you.",
+     "easier": "If today was hard, just say: \"We'll try again tomorrow. I love you.\"",
+     "source": {
+      "id": "loverogers",
+      "name": "Unconditional love: psychologist Carl Rogers' idea of unconditional positive regard (EBSCO Research Starters)",
+      "url": "https://www.ebsco.com/research-starters/psychology/positive-regard-and-caregiving",
+      "point": "Psychologist Carl Rogers described unconditional positive regard: a person is valued for who they are, not for what they achieve."
+     }
+    }
+   ]
+  },
+  {
+   "id": "toddler",
+   "label": "1 to 3",
+   "days": [
+    {
+     "title": "Five minutes, child in charge",
+     "do": "Sit on the floor. Your child picks the game and you follow, without teaching or fixing.",
+     "say": "You choose. I'll play what you play.",
+     "easier": "Try two minutes, right after something your child already enjoys.",
+     "source": {
+      "id": "playfeelings",
+      "name": "Happy play and children's behavior: 39 studies (Schneider et al., 2022)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9110017/",
+      "point": "Keep play warm and cheerful, and let the child lead instead of controlling the play."
+     }
+    },
+    {
+     "title": "Name one feeling",
+     "do": "When a feeling shows up today, say its name before you say anything else.",
+     "say": "You're mad. You wanted the blue cup.",
+     "easier": "If it's too loud for words, stay close and quiet, and name it later.",
+     "source": {
+      "id": "bigemo",
+      "name": "American Academy of Pediatrics: helping children with big emotions",
+      "url": "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/handling-big-emotions",
+      "point": "Help the child name the feeling, offer simple choices, and praise using words instead of tantrums or aggression; a calming routine such as a calm-down corner can help."
+     }
+    },
+    {
+     "title": "Two good choices",
+     "do": "Give two choices that are both fine with you.",
+     "say": "Red shirt or green shirt?",
+     "easier": "Hold up both things and let your child point.",
+     "source": {
+      "id": "bigemo",
+      "name": "American Academy of Pediatrics: helping children with big emotions",
+      "url": "https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/handling-big-emotions",
+      "point": "Help the child name the feeling, offer simple choices, and praise using words instead of tantrums or aggression; a calming routine such as a calm-down corner can help."
+     }
+    },
+    {
+     "title": "Praise what they did",
+     "do": "Catch one small effort and say exactly what you saw.",
+     "say": "You kept trying with that lid!",
+     "easier": "Look for something tiny, like waiting for three seconds.",
+     "source": {
+      "id": "praisetoddlers",
+      "name": "Praising effort in toddlers (Gunderson et al., 2013)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3655123/",
+      "point": "In a small study, toddlers who heard more praise for what they did (\"you worked hard on that\") liked challenges more at age 7 or 8."
+     }
+    },
+    {
+     "title": "Read one book, slowly",
+     "do": "Ask about the pictures and wait for an answer, even one word or a point.",
+     "say": "Where's the cat? You found it!",
+     "easier": "Let your child turn the pages and skip some. That's still reading.",
+     "source": {
+      "id": "bookshare",
+      "name": "Sharing picture books: 19 trials (Dowdall et al., 2020)",
+      "url": "https://www.spi.ox.ac.uk/node/672261",
+      "point": "Helping parents share picture books with children aged 1 to 6 improved how the children spoke and understood words."
+     }
+    },
+    {
+     "title": "A little helper",
+     "do": "Give one tiny real job, like putting spoons on the table.",
+     "say": "Thank you. You helped our family.",
+     "easier": "Do it together, hand in hand.",
+     "source": {
+      "id": "rcnchores",
+      "name": "Raising Children Network (Australia): household chores for children",
+      "url": "https://raisingchildren.net.au/school-age/family-life/routines-rituals-rules/chores-for-children",
+      "point": "Match chores to the child's age and ability; let children over 6 have a say in which chores they take on."
+     }
+    },
+    {
+     "title": "End the screen at the end",
+     "do": "Turn the screen off when the episode ends, not in the middle, and go straight to the next thing.",
+     "say": "It's over! Bye-bye show. Now we wash the apples.",
+     "easier": "Pick the next activity before the show begins, and do it the same way each day.",
+     "source": {
+      "id": "screenend",
+      "name": "University of Washington: ending screen time without a tantrum (Hiniker et al., 2016)",
+      "url": "https://www.washington.edu/news/2016/05/05/two-minute-warnings-make-kids-screen-time-tantrums-worse/",
+      "point": "For children aged 1 to 5, stopping a screen went better when it was part of a daily routine, or at a natural stopping point such as the end of an episode."
+     }
+    },
+    {
+     "title": "Gentle roughhousing",
+     "do": "Play a chase or tickle game. Stop the moment your child says stop.",
+     "say": "You said stop, so I stopped.",
+     "easier": "Keep it slow: roll a ball back and forth.",
+     "source": {
+      "id": "fatherplay",
+      "name": "Playing with dad in the first three years (University of Cambridge, 2020)",
+      "url": "https://www.cam.ac.uk/research/news/playtime-with-dad-may-improve-childrens-self-control",
+      "point": "Active, physical play gives children practice in controlling their strength and stopping in time. Mothers and other caregivers can play this way too."
+     }
+    },
+    {
+     "title": "Outside, no plan",
+     "do": "Go outside for five minutes. Stop at whatever your child stops at.",
+     "say": "You found an ant. Let's look.",
+     "easier": "Look out of a window together and name what moves.",
+     "source": {
+      "id": "naturetime",
+      "name": "Time in nature: a review of nearly 300 studies (Pediatrics, 2021)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34588297/",
+      "point": "Time in nature is linked to children being more active and feeling better."
+     }
+    },
+    {
+     "title": "Love after a hard moment",
+     "do": "After a tantrum today, come close first. Talk about it later.",
+     "say": "I love you when you're mad, too.",
+     "easier": "No tantrum? Say it anyway, for no reason at all.",
+     "source": {
+      "id": "loveways",
+      "name": "American Academy of Pediatrics: ways to show your child love (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/family-life/family-dynamics/Pages/14-Ways-to-Show-Your-Child-Love.aspx",
+      "point": "When a child acts out, stay calm and offer affection first. Talk about what happened later."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pre",
+   "label": "3 to 6",
+   "days": [
+    {
+     "title": "Special time",
+     "do": "Set a timer for five minutes. Phone away. Your child leads the whole game.",
+     "say": "For five minutes I'm all yours. What shall we play?",
+     "easier": "If you're worn out, let your child \"be the doctor\" while you lie down.",
+     "source": {
+      "id": "loveways",
+      "name": "American Academy of Pediatrics: ways to show your child love (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/family-life/family-dynamics/Pages/14-Ways-to-Show-Your-Child-Love.aspx",
+      "point": "Set aside regular one-on-one time with each child, with phones and other devices put away."
+     }
+    },
+    {
+     "title": "Guess the feeling",
+     "do": "Name the feeling you see and let your child correct you.",
+     "say": "You look disappointed. Did I get it right?",
+     "easier": "Do it with a character in a book or a show instead.",
+     "source": {
+      "id": "gottman",
+      "name": "Emotion coaching, based on John Gottman's research (Greater Good Science Center)",
+      "url": "https://greatergood.berkeley.edu/article/item/emotion_coaching_one_of_the_most_important_parenting_practices_in_the_histo",
+      "point": "The first step of emotion coaching is to name the feeling your child is having and show that you understand it."
+     }
+    },
+    {
+     "title": "Praise the trying",
+     "do": "Praise one effort, not how smart your child is.",
+     "say": "You tried three ways to build that bridge.",
+     "easier": "Say what you see, without \"good\": \"You used all the blue ones.\"",
+     "source": {
+      "id": "dweck",
+      "name": "Mueller & Dweck (1998): praise for effort",
+      "url": "https://www.columbia.edu/cu/psychology/courses/3615/Readings/Mueller_Dweck.pdf",
+      "point": "In studies with fifth graders, children praised for being smart ('you must be smart') later gave up sooner, enjoyed the work less and did worse after failing than children praised for effort."
+     }
+    },
+    {
+     "title": "Five back-and-forths",
+     "do": "Ask one question about something your child loves, and keep the talk going for five turns.",
+     "say": "And then what did the dragon do?",
+     "easier": "Start with a silly wrong guess and let your child correct you.",
+     "source": {
+      "id": "talkturns",
+      "name": "Harvard and MIT: back-and-forth talk and language (Romeo et al., 2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5945324/",
+      "point": "For children aged 4 to 6, taking turns in conversation was linked to stronger language skills, more than the number of words they heard."
+     }
+    },
+    {
+     "title": "A real job",
+     "do": "Teach one small job, side by side, like matching socks.",
+     "say": "You found the match! Thank you for helping.",
+     "easier": "Make it a game: \"Can we beat the song?\"",
+     "source": {
+      "id": "rcnchores",
+      "name": "Raising Children Network (Australia): household chores for children",
+      "url": "https://raisingchildren.net.au/school-age/family-life/routines-rituals-rules/chores-for-children",
+      "point": "Show them how by doing the chore together until they can manage alone, give clear instructions, and write down who does what."
+     }
+    },
+    {
+     "title": "Your child decides one thing",
+     "do": "Let your child choose one real thing today: the song, the game, the way home.",
+     "say": "You decide this one.",
+     "easier": "Offer two choices if an open one is too hard.",
+     "source": {
+      "id": "autonomymeta",
+      "name": "Giving children a say: a meta-analysis across cultures (Bradshaw et al., 2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39052356/",
+      "point": "Listening to children's views and giving them choices is linked to better well-being, across cultures and ages."
+     }
+    },
+    {
+     "title": "Draw today",
+     "do": "Draw one good and one hard thing from today, both of you.",
+     "say": "This was my hard part. What was yours?",
+     "easier": "Draw only the good thing. Stick figures are perfect.",
+     "source": {
+      "id": "emotioncoachtrial",
+      "name": "University of Melbourne: emotion coaching, a trial with 54 families (Havighurst et al., 2013)",
+      "url": "https://core.ac.uk/download/186359614.pdf",
+      "point": "When parents learned to notice, name and accept feelings, their young children understood emotions better."
+     }
+    },
+    {
+     "title": "Say what you feel, calmly",
+     "do": "When you're a bit upset, say so in one calm sentence.",
+     "say": "I'm a little upset. It's not your fault. I'm taking a breath.",
+     "easier": "Take the breath together: in like smelling a flower, out like blowing a candle.",
+     "source": {
+      "id": "honestfeelings",
+      "name": "Showing feelings in a healthy way: 109 parents (Karnilowicz, Waters & Mendes, 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6764913/",
+      "point": "When parents tried to hide their stress completely, they were less warm with their child, and the child was less warm too."
+     }
+    },
+    {
+     "title": "Follow the \"why\"",
+     "do": "Take one \"why\" question seriously and look for the answer together.",
+     "say": "Great question. How could we find out?",
+     "easier": "If you're out of energy: \"Let's write it down for tomorrow.\"",
+     "source": {
+      "id": "curiositystudy",
+      "name": "Curious children: 6,200 children (Shah et al., 2018)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6203666/",
+      "point": "More curious children did slightly better in reading and math in kindergarten. Welcome a child's questions and follow what interests them."
+     }
+    },
+    {
+     "title": "Love with no reason",
+     "do": "Tell your child you love them when nothing special happened.",
+     "say": "I love you. Not because you did anything. Just because you're you.",
+     "easier": "If words feel strange, put a small drawn heart by their plate.",
+     "source": {
+      "id": "selfesteem",
+      "name": "American Academy of Pediatrics: signs of low self-esteem (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/Pages/Signs-of-Low-Self-Esteem.aspx",
+      "point": "Tell your child you love them with no conditions. Children need to hear the words \"I love you,\" not only see it in what you do."
+     }
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "label": "6 to 12",
+   "days": [
+    {
+     "title": "Ten minutes, no questions",
+     "do": "Do something your child likes, next to them, without asking about school.",
+     "say": "Can I sit with you?",
+     "easier": "Start with five minutes and a snack.",
+     "source": {
+      "id": "loveways",
+      "name": "American Academy of Pediatrics: ways to show your child love (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/family-life/family-dynamics/Pages/14-Ways-to-Show-Your-Child-Love.aspx",
+      "point": "Set aside regular one-on-one time with each child, with phones and other devices put away."
+     }
+    },
+    {
+     "title": "Listen before fixing",
+     "do": "When your child tells you a problem, say the feeling first. Don't solve it yet.",
+     "say": "That sounds embarrassing. Tell me more.",
+     "easier": "If advice slips out, stop and say: \"Sorry, I want to listen first.\"",
+     "source": {
+      "id": "howtotalk",
+      "name": "Talking so children listen: a trial of the How to Talk book's program, 293 parents (Joussemet et al., 2025)",
+      "url": "https://doi.org/10.1111/famp.70081",
+      "point": "Listen with full attention, name the child's feeling, then describe the problem in a few words instead of blaming or lecturing."
+     }
+    },
+    {
+     "title": "Small, honest praise",
+     "do": "Give one simple, true compliment about something your child did.",
+     "say": "You went back and checked your work.",
+     "easier": "Write it on a note instead of saying it.",
+     "source": {
+      "id": "inflatedpraise",
+      "name": "Honest praise beats huge praise: 120 families (Brummelman et al., 2017)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28857141/",
+      "point": "For children aged 7 to 11, over-the-top praise (\"incredibly amazing!\") was linked to lower self-esteem later. Simple, honest praise was not."
+     }
+    },
+    {
+     "title": "Ask their opinion",
+     "do": "Ask what your child thinks about one real family question, and use part of the answer.",
+     "say": "What would make mornings easier for you?",
+     "easier": "Ask about something light, like dinner on Friday.",
+     "source": {
+      "id": "autonomymeta",
+      "name": "Giving children a say: a meta-analysis across cultures (Bradshaw et al., 2025)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39052356/",
+      "point": "Listening to children's views and giving them choices is linked to better well-being, across cultures and ages."
+     }
+    },
+    {
+     "title": "A job that matters",
+     "do": "Let your child choose one job the family really needs, and do it together the first time.",
+     "say": "Which one do you want to be in charge of?",
+     "easier": "Choose the smallest job there is, and say thank you.",
+     "source": {
+      "id": "rcnchores",
+      "name": "Raising Children Network (Australia): household chores for children",
+      "url": "https://raisingchildren.net.au/school-age/family-life/routines-rituals-rules/chores-for-children",
+      "point": "Match chores to the child's age and ability; let children over 6 have a say in which chores they take on."
+     }
+    },
+    {
+     "title": "Three good things",
+     "do": "Each of you names something you're grateful for today, and why.",
+     "say": "I'm grateful you made me laugh this morning.",
+     "easier": "You go first, and let your child just listen.",
+     "source": {
+      "id": "gratitudestudy",
+      "name": "Growing gratitude: 101 families (Hussong et al., 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6980353/",
+      "point": "Parents who showed and talked about gratitude more often saw more gratitude in their children aged 6 to 9."
+     }
+    },
+    {
+     "title": "Describe, don't blame",
+     "do": "Turn one complaint into a short description of the problem.",
+     "say": "The towel is on the floor.",
+     "easier": "Try one single word, in a friendly voice: \"Towel.\"",
+     "source": {
+      "id": "howtotalk",
+      "name": "Talking so children listen: a trial of the How to Talk book's program, 293 parents (Joussemet et al., 2025)",
+      "url": "https://doi.org/10.1111/famp.70081",
+      "point": "Listen with full attention, name the child's feeling, then describe the problem in a few words instead of blaming or lecturing."
+     }
+    },
+    {
+     "title": "Say sorry well",
+     "do": "If you were too sharp lately, repair it with no \"but\".",
+     "say": "I yelled. That wasn't okay, and it wasn't your fault. I'm sorry.",
+     "easier": "Nothing to repair? Tell a story of a mistake you made at their age.",
+     "source": {
+      "id": "loveways",
+      "name": "American Academy of Pediatrics: ways to show your child love (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/family-life/family-dynamics/Pages/14-Ways-to-Show-Your-Child-Love.aspx",
+      "point": "If you react harshly, say sorry. Forgive yourself too, and show your child how to forgive."
+     }
+    },
+    {
+     "title": "Teach me",
+     "do": "Ask your child to teach you something: a game, a song, a drawing.",
+     "say": "Show me how. I'm new at this.",
+     "easier": "Ask for just one tip.",
+     "source": {
+      "id": "loveways",
+      "name": "American Academy of Pediatrics: ways to show your child love (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/family-life/family-dynamics/Pages/14-Ways-to-Show-Your-Child-Love.aspx",
+      "point": "Set aside regular one-on-one time with each child, with phones and other devices put away."
+     }
+    },
+    {
+     "title": "Love that doesn't depend",
+     "do": "Say plainly that your love doesn't change with grades or behavior.",
+     "say": "I love you on good days and on bad days. Always.",
+     "easier": "Say it in a text, or on a note in the lunch box.",
+     "source": {
+      "id": "loverogers",
+      "name": "Unconditional love: psychologist Carl Rogers' idea of unconditional positive regard (EBSCO Research Starters)",
+      "url": "https://www.ebsco.com/research-starters/psychology/positive-regard-and-caregiving",
+      "point": "For parents it means the child always has their love, even when they expect a lot from the child."
+     }
+    }
+   ]
+  },
+  {
+   "id": "teen",
+   "label": "13 to 18",
+   "days": [
+    {
+     "title": "Be nearby",
+     "do": "Spend ten minutes in the same room with nothing to discuss.",
+     "say": "I'm just going to sit here with my tea.",
+     "easier": "Offer a snack and leave. That counts.",
+     "source": {
+      "id": "unicefteen",
+      "name": "UNICEF: 11 tips for communicating with your teen",
+      "url": "https://www.unicef.org/parenting/child-care/11-tips-communicating-your-teen",
+      "point": "If your teen isn't ready to talk, let them know you're there and don't push; make room for humor and fun together."
+     }
+    },
+    {
+     "title": "One open question",
+     "do": "Ask one question that can't be answered with yes or no. Then listen without advice.",
+     "say": "What's something people get wrong about your age?",
+     "easier": "Ask it in the car, where nobody has to look at anybody.",
+     "source": {
+      "id": "unicefteen",
+      "name": "UNICEF: 11 tips for communicating with your teen",
+      "url": "https://www.unicef.org/parenting/child-care/11-tips-communicating-your-teen",
+      "point": "Show real interest in what matters to your teen, and ask for their opinions so you understand how they feel."
+     }
+    },
+    {
+     "title": "Say back what you heard",
+     "do": "Repeat it in your own words before you give your view.",
+     "say": "So it felt unfair, because you'd already told him. Is that right?",
+     "easier": "Only say: \"That makes sense.\"",
+     "source": {
+      "id": "unicefteen",
+      "name": "UNICEF: 11 tips for communicating with your teen",
+      "url": "https://www.unicef.org/parenting/child-care/11-tips-communicating-your-teen",
+      "point": "Listen actively, ask open-ended questions, and repeat back in your own words what you heard."
+     }
+    },
+    {
+     "title": "Their music, their show",
+     "do": "Ask your teen to play you one song or one clip they like. No criticism.",
+     "say": "Tell me what you like about it.",
+     "easier": "Ask for the name and listen on your own.",
+     "source": {
+      "id": "ages15to17",
+      "name": "CDC: what is typical at ages 15 to 17",
+      "url": "https://stacks.cdc.gov/view/cdc/155271",
+      "point": "At ages 15 to 17, teens become more independent and spend more time with friends and less with parents. Conflict with parents often eases."
+     }
+    },
+    {
+     "title": "Eat something together",
+     "do": "Have one meal or snack together with all phones away, yours too.",
+     "say": "No phones for ten minutes. Mine's going first.",
+     "easier": "Make their favorite snack and sit down for five minutes.",
+     "source": {
+      "id": "teenpositive",
+      "name": "American Academy of Pediatrics: creating positive experiences for teens (HealthyChildren.org)",
+      "url": "https://www.healthychildren.org/English/healthy-living/emotional-wellness/Building-Resilience/Pages/Creating-Positive-Experiences-for-Teens.aspx",
+      "point": "Regular family meals are a time to check in, build trust and stay close, which helps parents set limits and keep teens safe."
+     }
+    },
+    {
+     "title": "Share a decision",
+     "do": "Let your teen help set one family rule.",
+     "say": "What would be fair, and what would make me less worried?",
+     "easier": "Ask only: \"What part of this rule doesn't work for you?\"",
+     "source": {
+      "id": "ages12to14",
+      "name": "CDC: what is typical at ages 12 to 14",
+      "url": "https://stacks.cdc.gov/view/cdc/155274",
+      "point": "Listen, respect their opinion, and let them help decide how to meet clear family rules."
+     }
+    },
+    {
+     "title": "A real apology",
+     "do": "If something went wrong between you, say sorry for how it hurt them, without defending yourself.",
+     "say": "I didn't listen, and that hurt you. I'm sorry.",
+     "easier": "Send it as a message. Don't expect an answer.",
+     "source": {
+      "id": "apologystudy",
+      "name": "When a parent says sorry: a study with 288 teens (Robichaud et al., 2025)",
+      "url": "https://doi.org/10.1111/jora.70024",
+      "point": "Saying sorry had little link with a parent losing authority. So say sorry without defending yourself or adding \"but you...\"."
+     }
+    },
+    {
+     "title": "Be easy to tell",
+     "do": "If your teen tells you something, thank them before anything else.",
+     "say": "Thank you for telling me.",
+     "easier": "Nothing told today? Share one small thing from your own day.",
+     "source": {
+      "id": "teendisclosure",
+      "name": "How parents know what's going on with their teen: 32 studies (Liu, Chen & Brown, 2020)",
+      "url": "https://doi.org/10.1007/s10964-019-01154-4",
+      "point": "Parents of children aged 10 to 18 know most about their lives when the child chooses to tell them, more than from rules or questioning. So being easy to talk to matters."
+     }
+    },
+    {
+     "title": "Do it together",
+     "do": "Cook, fix, walk or shop, side by side.",
+     "say": "Can you keep me company while I do this?",
+     "easier": "Ask for five minutes of help with something they're good at.",
+     "source": {
+      "id": "parenttime",
+      "name": "National Institutes of Health: time with parents (2015)",
+      "url": "https://www.nichd.nih.gov/newsroom/releases/042715-time-with-parents",
+      "point": "For teens, more time doing things together with their parents was linked to fewer behavior problems and less substance use."
+     }
+    },
+    {
+     "title": "Say it anyway",
+     "do": "Tell your teen you love them, even if they roll their eyes.",
+     "say": "You don't have to say anything. I love you.",
+     "easier": "A short text works: \"Thinking of you. Love you.\"",
+     "source": {
+      "id": "ages15to17",
+      "name": "CDC: what is typical at ages 15 to 17",
+      "url": "https://stacks.cdc.gov/view/cdc/155271",
+      "point": "Show affection, spend time on things you both enjoy, and respect their opinion."
+     }
+    }
+   ]
+  }
+ ]
+}

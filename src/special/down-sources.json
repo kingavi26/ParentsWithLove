@@ -1093,6 +1093,20 @@
     "This small Japanese follow-up study disagrees with US guidance: its authors recommend X-ray screening in infancy and adolescence. It is weak (level IV) evidence."
    ],
    "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ellisvit",
+   "topic": "Health",
+   "org": "BMJ, 2008 (Ellis et al.)",
+   "title": "Supplementation with antioxidants and folinic acid for children with Down's syndrome: randomised controlled trial",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2267988",
+   "match": "vitamin|supplement|antioxidant|folinic|folate|zinc|selenium|intelligen|iq\\b|cure|ویتامین|مکمل|هوش",
+   "points": [
+    "In a randomized trial of 156 babies with Down syndrome, daily antioxidants (selenium, zinc, vitamins A, E and C), folinic acid, or both made no significant difference to development or language after 18 months.",
+    "The authors found no evidence to support giving these supplements to children with Down syndrome."
+   ],
+   "level": "Research study",
+   "checked_on": "2026-12-31"
   }
  ]
 }

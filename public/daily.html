@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Install the site like an app ("Add to Home Screen"), 30 Dec 2026. Separate from /manifest.json, which the Android app uses for /app. -->
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Parents+Love" />
+  <title>Five Minutes a Day — Parents with Love</title>
+  <meta name="description" content="One small thing to do with your child each day, by age, with the words to say and the source behind it." />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <link rel="stylesheet" href="/landing.css" />
+  <meta name="theme-color" content="#1f3552" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+</head>
+<body>
+
+  <div class="wrap">
+    <nav class="landing-nav">
+      <a class="brand-lockup" href="/" aria-label="Parents with Love home">
+        <div class="brand-wordmark"><span data-editable="brand-parents">Parents</span><span class="brand-with" data-editable="brand-with">with</span><span class="brand-love" data-editable="brand-love">Love</span></div>
+        <span class="beta-pill" data-editable="beta-pill">Beta</span>
+      </a>
+      <div class="nav-right">
+        <label class="lang-pick"><span aria-hidden="true">&#127760;</span><span class="sr-only">Language</span>
+          <select id="lang-select" aria-label="Language"></select>
+        </label>
+        <a class="nav-login-link" href="/app" data-editable="nav-login-link">App log in</a>
+        <a class="nav-cta" href="/chat#beta" data-editable="nav-cta">Get the free app</a>
+      </div>
+    </nav>
+  </div>
+  <nav class="page-nav" aria-label="Site sections">
+    <div class="page-nav-inner">
+      <a href="/"><span class="pnav-full" data-editable="pnav-home">Home</span><span class="pnav-short" data-editable="pnav-home-short">Home</span></a>
+      <a href="/chat"><span class="pnav-full" data-editable="pnav-chat">AI Parenting Chatbot</span><span class="pnav-short" data-editable="pnav-chat-short">Chatbot</span></a>
+      <a href="/library"><span class="pnav-full" data-editable="pnav-library">Question Library</span><span class="pnav-short" data-editable="pnav-library-short">Library</span></a>
+      <a href="/understand"><span class="pnav-full" data-editable="pnav-understand">Understand Your Child</span><span class="pnav-short" data-editable="pnav-understand-short">Understand</span></a>
+      <a href="/practice"><span class="pnav-full" data-editable="pnav-practice">Practice Parenting</span><span class="pnav-short" data-editable="pnav-practice-short">Practice</span></a>
+      <a href="/stories"><span class="pnav-full" data-editable="pnav-stories">Bedtime Stories</span><span class="pnav-short" data-editable="pnav-stories-short">Stories</span></a>
+      <a href="/research"><span class="pnav-full" data-editable="pnav-research">Research & Trust</span><span class="pnav-short" data-editable="pnav-research-short">Research</span></a>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="wrap">
+      <div class="section-eyebrow" data-editable="ph-daily-eyebrow">Five Minutes a Day</div>
+      <h1 data-editable="ph-daily-title">One Small Thing, Every Day</h1>
+      <p data-editable="ph-daily-sub">Five minutes with your child, the words to say, and where the idea comes from.</p>
+    </div>
+  </header>
+  <div>
+    <section class="landing-section is-tinted" id="daily" data-reorder-id="daily">
+      <div class="wrap">
+        <div class="section-head">
+          <p data-editable="daily-subheading">Choose your child's age. You'll get one small thing for today. Come back tomorrow, tell us how it went, and get the next one.</p>
+          <div class="section-rule"></div>
+        </div>
+        <form class="story-form" id="daily-form">
+          <label><span data-editable="daily-age-label">Child's age</span><select id="daily-age"></select></label>
+        </form>
+        <div id="daily-back" class="daily-card daily-back" hidden>
+          <p class="daily-q"><span data-editable="daily-back-label">How did it go?</span> <strong id="daily-back-title"></strong></p>
+          <div class="daily-rates">
+            <button type="button" data-rate="good" data-editable="daily-good">It went well</button>
+            <button type="button" data-rate="hard" data-editable="daily-hard">It was hard</button>
+            <button type="button" data-rate="skip" data-editable="daily-skip">I didn't do it</button>
+          </div>
+        </div>
+        <p id="daily-msg" class="daily-msg" aria-live="polite"></p>
+        <article id="daily-card" class="daily-card" hidden></article>
+        <p class="story-note" data-editable="daily-note">Written by AI from the source shown on each card. No doctor has reviewed these yet. Your age choice and answers stay on this device and aren't sent to us. If something worries you, or it stays hard, talk with your child's doctor.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="wrap landing-footer">
+    <span data-editable="footer-copyright">&copy; 3DWDS &mdash; Parents with Love</span>
+    <div class="footer-links">
+      <a href="/sources.html" data-editable="footer-sources-link">Sources</a>
+      <a href="/privacy.html" data-editable="footer-privacy-link">Privacy</a>
+      <a href="/terms.html" data-editable="footer-terms-link">Terms of Service</a>
+      <a href="/app" data-editable="footer-login-link">Have the app? Log in &rarr;</a>
+    </div>
+  </footer>
+
+  <!-- Out-loud conversation status bar (landing-voice.js) -->
+  <div class="voice-bar" id="voice-bar" role="status" aria-live="polite" hidden>
+    <span id="voice-bar-text"></span>
+    <button type="button" id="voice-bar-end" data-editable="voice-end-btn">End</button>
+  </div>
+
+  <!-- One-time agreement before a visitor's first question or practice
+       (landing-terms.js). Remembered in this browser. -->
+  <div class="rp-overlay terms-gate" id="terms-gate" role="dialog" aria-modal="true" aria-labelledby="terms-gate-title" hidden>
+    <div class="rp-panel terms-gate-panel">
+      <h2 id="terms-gate-title" data-editable="terms-gate-title">Before you ask</h2>
+      <p data-editable="terms-gate-body">Parents with Love is a research-informed parenting advice chatbot. Its AI answers are ideas for you to consider. They are not medical or psychological advice and don't replace your child's doctor, a therapist or other professional. You make the decisions for your family.</p>
+      <p class="crisis-988" data-editable="terms-gate-emergency">In an emergency, call 911. In the US, for a mental health crisis, call or text 988.</p>
+      <label class="terms-gate-agree"><input type="checkbox" id="terms-gate-check" /> <span data-editable="terms-gate-check">I understand and agree to the Terms of Service.</span></label>
+      <p class="terms-gate-links"><a href="/terms.html" target="_blank" rel="noopener" data-editable="terms-gate-terms-link">Read the Terms of Service</a> · <a href="/sources.html" target="_blank" rel="noopener" data-editable="terms-gate-sources-link">See all our sources</a></p>
+      <div class="rp-btns">
+        <button type="button" class="rp-go" id="terms-gate-ok" disabled><span data-editable="terms-gate-ok">Continue</span></button>
+        <button type="button" class="rp-fb" id="terms-gate-cancel"><span data-editable="terms-gate-cancel">Not now</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/landing-terms.js"></script>
+  <script src="/landing-i18n.js"></script>
+  <script src="/landing-mic.js"></script>
+  <script src="/landing-voice.js"></script>
+  <script src="/landing.js"></script>
+  <script src="/daily.js"></script>
+  <script src="/answer-i18n.js"></script>
+  <script src="/landing-library.js"></script>
+  <script src="/landing-design.js"></script>
+</body>
+</html>

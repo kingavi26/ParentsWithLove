@@ -85,7 +85,7 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 - Every answer says where it comes from ("According to ... [1]", "I took this answer from:"). Two ways to answer: "A parent" (plain words, with love) and "A doctor" (clinical detail, evidence and its limits; medicines as evidence only, never a dose). Anything without a checked source must be called general clinical knowledge.
 - Conversations aren't stored. A doctor's Correct / Needs a change, with name and note, is saved in `autism_reviews` (column `topic`; no user data).
 - The doctor must not be given the admin password (it opens users' accounts). A separate doctor login touches login: ask Avi first.
-- Made stronger the same day (Shahrokh: "as strong as you can"): autism 103 sources / 74 questions, ADHD 83 / 59, Down syndrome 83 / 58. Doctor mode says how strong the evidence is for each main claim. Order he wants next: one condition at a time, then other conditions.
+- Made stronger the same day (Shahrokh: "as strong as you can"): autism 103 sources / 74 questions, ADHD 84 / 59, Down syndrome 84 / 58. Doctor mode says how strong the evidence is for each main claim. Order he wants next: one condition at a time, then other conditions.
 
 ## Read-the-source-first answers (Shahrokh, 30 Dec 2026): on for everyone
 - Shahrokh asked (30 Dec 2026) that the whole site answer "according to the sources", nothing made up. Grounding is now on by default for every chat answer (`EVIDENCE_GROUNDING` defaults on; set it to `off` in Render to switch back). Answers lead with "According to <organization>", only supported sources are shown, and no source means it says it's general guidance.
@@ -98,6 +98,10 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 ## Test page and legal pages (31 Dec 2026)
 - `/lab/test` (admin login only, stores nothing) asks the real chatbots the test questions: `tests/eval-questions.json` (50), `eval-hard-questions.json` (15), `eval-special.json` (24). Run it after any change to prompts, checker or sources, and read the answers.
 - The privacy page must match what the site stores: questions on the public chat page ARE saved (`other_issue_submissions`, no account attached); logged-in chats are not saved as transcripts. If storage changes, change `public/privacy.html` in the same pull request. Shahrokh will show the site to a real lawyer.
+
+## Five Minutes a Day (Shahrokh, 31 Dec 2026)
+- `/daily` (`public/daily.html`, `daily.js`, `daily-plan.json`): one small thing per day by age (5 ages, 10 days each), then "How did it go?" the next day. Written in advance from `src/evidence-registry.json` sources, so no AI call and no cost. Age and answers stay in the browser. No sleep, health or eating cards. Not reviewed by a doctor yet.
+- Public claims must stay true: don't write "every answer", "real parents' questions" or "tested on hundreds" unless it is so, and say that named organizations haven't endorsed the site.
 
 ## Environment variables (names only; values live in Render)
 `SESSION_SECRET`, `OPENAI_API_KEY`, `APP_BASE_URL`, `DB_PATH`, `NODE_ENV`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`. Optional: `INSTAGRAM_ACCESS_TOKEN`, model, voice and `TWILIO_*` settings. See `.env.example`.
