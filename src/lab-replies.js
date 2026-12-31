@@ -12,7 +12,7 @@ const WORDS = {
   pt: /\b(o|os|que|meu|minha|me|não|nao|estou|tenho|quero|posso|como|muito|com|por|para|uma?|é|está|sinto|mas|quando|já|eu|você|e|seu|sua|ao|do|da|se|filho|filha|isso|agora)\b/g,
   fr: /\b(le|la|les|que|mon|ma|mes|me|ne|pas|je|suis|veux|peux|comment|très|avec|pour|une?|est|sens|mais|quand|plus|et)\b|\bj'|\bn'/g,
   tr: /\b(bir|ve|ben|beni|bana|benim|çok|değil|istiyorum|istemiyorum|nasıl|için|ama|ne|var|yok|hissediyorum|artık|kendimi|eşim|veya|ya|da|de|hemen|birine|arayın|olduğunuzda|buradayım)\b/g,
-  en: /\b(the|i|my|me|is|am|are|and|to|don't|want|can|how|with|for|a|it|but|when|feel|not|of|he|she)\b/g
+  en: /\b(the|i|my|me|is|am|are|was|were|be|been|and|or|to|don't|do|does|did|doesn't|will|would|should|could|can|can't|what|when|why|how|who|which|with|without|for|from|of|in|at|about|a|an|it|its|if|this|that|these|but|so|not|feel|he|she|his|her|him|they|them|we|you|your|has|have|had|give|get|child|children|kids?|son|daughter|baby|year|years|old|help|than|more|after|before|any|all|only|just|no|yes|one|two|month|months|week|weeks|words?|next|new|since|says?|said|now)\b/g
 };
 
 // "en", "fa", "es"… The language picked on the page wins, then the letters,
