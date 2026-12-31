@@ -84,6 +84,20 @@ function checkLeadIn(reply, supportedOrgs) {
   return out;
 }
 
+// "Make adult-set turns..." -> "According to the American Academy of
+// Pediatrics, make adult-set turns..." when no lead-in is there yet.
+function addLeadIn(reply, org) {
+  const text = String(reply || "");
+  const name = String(org || "").replace(/\s*\(.*?\)\s*/g, " ").trim();
+  if (!name || /^\s*according to\b/i.test(text) || !/^\s*[A-Z]/.test(text)) return text;
+  const article = /^(the |zero to three|healthychildren)/i.test(name) || !/^(american|national|centers|world|child|society|royal|nhs|u\.?s\.?|institute|academy|canadian|british|australian)/i.test(name) ? "" : "the ";
+  return text.replace(/^(\s*)(\S+)/, (m, sp, w) => {
+    // Keep "I", acronyms and names capitalized; lower-case an ordinary first word.
+    const keep = w === "I" || /^[A-Z]{2,}/.test(w) || /^I['’]/.test(w);
+    return `${sp}According to ${article}${name}, ${keep ? w : w.charAt(0).toLowerCase() + w.slice(1)}`;
+  });
+}
+
 function evidenceBlock(passages) {
   if (!passages || !passages.length) {
     // Library on, but nothing in it fits: stay simple and say so.
@@ -91,7 +105,7 @@ function evidenceBlock(passages) {
   }
   return `\n\nCHECKED EVIDENCE FOR THIS QUESTION (key points from trusted sources, checked by a person; use only the ones that are relevant):\n` +
     passages.map((p) => `[${p.pid}] (${evidence.LEVEL_LABEL[p.level]}${p.org ? "; " + p.org : ""}) ${p.text}`).join("\n") +
-    `\nBase the WHY and any factual statement (ages, amounts, safety rules, warning signs, when to call the doctor) on these points when they apply, and never contradict them. Take the advice itself from these points too, and don't add facts, causes or claims they don't support. If none of them fit this question, keep to one simple, widely accepted step, say in a few words that it is general guidance, and never suggest research backs it. Be accurate even when it isn't what the parent hopes to hear: don't soften or leave out a point from these notes just to reassure, and say plainly when something needs a doctor. The exact words to say to the child must follow the approach these notes recommend (for example naming the feeling, giving a choice, staying calm, praising the specific effort): build the sentence from that approach, use any example wording the notes give, and don't invent a technique the notes don't support. The words to say must also carry unconditional love and safety, in a warm, gentle tone: the child should feel loved, safe and that they are not a bad kid, even when a behavior has to change ("I love you. You're not in trouble for feeling upset."), never shamed, blamed or threatened. Keep the answer's usual shape from the rules above, so the parent always knows exactly what to say. When the answer rests on one of these points, its very first words must name the organization, written exactly as "According to <organization>, ..." with the organization's full name (e.g. "According to the American Academy of Pediatrics, ..."). Name only an organization shown in these notes, never say "a study found" or "research shows", and never mention codes, note numbers or study titles: the app shows the clickable sources under the answer.`;
+    `\nBase the WHY and any factual statement (ages, amounts, safety rules, warning signs, when to call the doctor) on these points when they apply, and never contradict them. Take the advice itself from these points too, and don't add facts, causes or claims they don't support. If none of them fit this question, keep to one simple, widely accepted step, say in a few words that it is general guidance, and never suggest research backs it. Be accurate even when it isn't what the parent hopes to hear: don't soften or leave out a point from these notes just to reassure, and say plainly when something needs a doctor. The exact words to say to the child must follow the approach these notes recommend (for example naming the feeling, giving a choice, staying calm, praising the specific effort): build the sentence from that approach, use any example wording the notes give, and don't invent a technique the notes don't support. Never invent a name for a child: use the parent's own names for their children, or words like \"your sister\" or \"it's your brother's turn\". The words to say must also carry unconditional love and safety, in a warm, gentle tone: the child should feel loved, safe and that they are not a bad kid, even when a behavior has to change ("I love you. You're not in trouble for feeling upset."), never shamed, blamed or threatened. Keep the answer's usual shape from the rules above, so the parent always knows exactly what to say. When the answer rests on one of these points, its very first words must name the organization, written exactly as "According to <organization>, ..." with the organization's full name (e.g. "According to the American Academy of Pediatrics, ..."). Name only an organization shown in these notes, never say "a study found" or "research shows", and never mention codes, note numbers or study titles: the app shows the clickable sources under the answer.`;
 }
 
 async function checkSupport(reply, passages) {
@@ -612,6 +626,10 @@ async function realReply(history, familyState, opts = {}) {
       ? passages.filter((p) => support.supported.includes(p.pid)).map((p) => p.org)
       : [];
     reply = checkLeadIn(reply, ok);
+    // Shahrokh (30 Dec 2026): every answer that rests on a checked source
+    // names it first. If the AI left the lead-in out, add it (English only).
+    const lastUser = [...history].reverse().find((m) => m.role === "user");
+    if (ok.length && evidence.languageOf(lastUser && lastUser.content) === "English") reply = addLeadIn(reply, ok[0]);
   }
 
   // Never show an answer that stops mid-sentence (24-26 Dec 2026: a long,
@@ -877,4 +895,4 @@ function __setClientForTests(fake) {
   client = fake;
 }
 
-module.exports = { checkLeadIn, getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey, __setClientForTests, endsComplete, trimToLastSentence, __setGroundingForTests };
+module.exports = { addLeadIn, checkLeadIn, getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey, __setClientForTests, endsComplete, trimToLastSentence, __setGroundingForTests };
