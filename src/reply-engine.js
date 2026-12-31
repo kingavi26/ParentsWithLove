@@ -503,7 +503,7 @@ async function generateReply(history, familyState, routerResult, failureNote, pa
   }
 
   const completion = await client.chat.completions.create({
-    model: GENERATOR_MODEL,
+    model: GENERATOR_MODEL, ...(passages && passages.quickWriter ? quick(GENERATOR_MODEL) : {}),
     messages: [{ role: "system", content: systemPrompt }, ...history]
   });
   return fillPlaceholders(completion.choices[0].message.content.trim());
@@ -618,7 +618,11 @@ function sameWords(original, english) {
   return n / a.size >= 0.5;
 }
 
+// opts.quickWriter and opts.trace are only used by the admin's test page
+// (/lab/test), to compare a writer that thinks less with today's answers.
 async function realReply(history, familyState, opts = {}) {
+  let last = Date.now();
+  const mark = (step) => { if (opts.trace) { const now = Date.now(); opts.trace.push({ step, seconds: Math.round((now - last) / 100) / 10 }); last = now; } };
   let routerResult = null;
   // When no topic rule knows the question, an AI call picks the sources. It
   // starts together with the router instead of after it (English questions).
@@ -672,9 +676,12 @@ async function realReply(history, familyState, opts = {}) {
     passages = evidence.passagesFor(ids, lookupText);
   }
   passages.grounded = grounded && !safetyFlagged;
+  if (opts.quickWriter) passages.quickWriter = true;
+  mark("understanding and sources");
   if (passages.grounded) GROUNDED_ROUTERS.add(routerResult);
 
   let reply = await generateReply(history, familyState, routerResult, null, passages);
+  mark("writing");
 
   // The quality check and the source check read the same answer, so they run
   // side by side (31 Dec 2026: answers took 15 to 40 seconds). On FAIL there
@@ -692,6 +699,7 @@ async function realReply(history, familyState, opts = {}) {
       passages.length ? checkSupport(reply, passages).catch((err) => { console.error("[pwl7] evidence support check failed:", err.message); return null; }) : null
     ]);
     earlySupport = sup;
+    mark("checking");
     const repeated = routerResult.parent_reports_failed_attempt ? repeatedSentences(reply, previousAnswers) : [];
     if (verdict.status === "FAIL" || repeated.length > 1) {
       console.warn("[pwl7] regenerating:", verdict.failed_rules || [], verdict.brief_reason || "", repeated.length ? `${repeated.length} repeated sentences` : "");
@@ -701,6 +709,7 @@ async function realReply(history, familyState, opts = {}) {
       const failureNote = `Failures:\n${lines.join("\n")}${verdict.status === "FAIL" && verdict.brief_reason ? `\nReason: ${verdict.brief_reason}` : ""}`;
       reply = await generateReply(history, familyState, routerResult, failureNote, passages);
       earlySupport = null; // the text changed
+      mark("rewriting after the check");
     }
   }
 
@@ -740,6 +749,7 @@ async function realReply(history, familyState, opts = {}) {
       support = null;
     }
   }
+  mark("last source check");
   // Keep "According to <organization>, ..." only when that organization is
   // behind a confirmed point.
   if (passages.grounded) {
@@ -962,7 +972,7 @@ Return meaningful_change: false, and echo the current appendix back unchanged in
  * @param {{children: Array<{name:string|null, age:number|null}>, topics_discussed: string[], notes: string[]}} familyState - everything stored about this user
  * @returns {Promise<{reply: string, extracted: {children: Array, topics: string[], notes: string[]}, sources: Array<{id: string, org: string, title: string, url: string}>}>}
  */
-async function getReply({ history, familyState, refs, grounding }) {
+async function getReply({ history, familyState, refs, grounding, quickWriter, trace }) {
   const lastUserMessage = history[history.length - 1].content;
 
   // Deterministic backstop, checked first — before demo mode, before the
@@ -1001,7 +1011,7 @@ async function getReply({ history, familyState, refs, grounding }) {
   }
 
   if (client) {
-    return realReply(history, familyState, { grounding });
+    return realReply(history, familyState, { grounding, quickWriter, trace });
   }
 
   const { reply, matchedTopic } = demoReply(lastUserMessage);

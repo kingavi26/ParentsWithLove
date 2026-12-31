@@ -21,3 +21,9 @@ test("privacy page says that public chat questions are saved, as the code does",
   assert.match(read("src/routes/other-issue.js"), /INSERT INTO other_issue_submissions/);
   assert.match(read("public/privacy.html"), /your question and the answer are saved on our server/);
 });
+
+test("test page: every side-by-side question exists", () => {
+  const src = read("src/routes/test-lab.js").match(/const COMPARE = (\[\[[\s\S]*?\]\]);/)[1];
+  const files = { main: "questions", hard: "hard-questions" };
+  for (const [set, id] of JSON.parse(src)) assert.ok(require(`./eval-${files[set]}.json`).some((c) => c.id === id), id);
+});

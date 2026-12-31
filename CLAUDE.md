@@ -107,6 +107,7 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 
 ## Speed (31 Dec 2026)
 - After the writer, the quality check and the source check run side by side; the source picker starts together with the router; a rewrite isn't judged a second time (that verdict never changed anything). The checkers and the router's analysis use `reasoning_effort: "low"`; the writer and the separate safety decision (`checkReferral`, side by side with the router; the more serious of the two counts) keep the default. If answers get worse, that is the first thing to undo.
+- `/lab/test` has a "Compare" button: 12 questions to today's writer and to one with `reasoning_effort: "low"` (`quickWriter`), side by side with the seconds of each step. Families never get the quicker writer until Shahrokh says so.
 
 ## Environment variables (names only; values live in Render)
 `SESSION_SECRET`, `OPENAI_API_KEY`, `APP_BASE_URL`, `DB_PATH`, `NODE_ENV`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`. Optional: `INSTAGRAM_ACCESS_TOKEN`, model, voice and `TWILIO_*` settings. See `.env.example`.

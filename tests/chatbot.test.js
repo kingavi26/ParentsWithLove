@@ -1374,3 +1374,21 @@ test("two safety opinions: the more serious one counts, and a mild doubt doesn't
   assert.equal(s("crisis", "health"), "crisis");
   assert.equal(s(null, "emergency"), "emergency");
 });
+
+test("the quicker writer is only for the test page: families keep today's writer", async () => {
+  const run = async (extra) => {
+    const calls = [];
+    const fake = fakeClient({ router: routerResult(), answers: ["Offer two choices. If it doesn't help, tell me what happened and we'll try something else."] });
+    const create = fake.chat.completions.create;
+    fake.chat.completions.create = (r) => { calls.push(r); return create(r); };
+    engine.__setClientForTests(fake);
+    await engine.getReply({ history: [user("My kids fight over toys")], familyState: EMPTY, ...extra });
+    engine.__setClientForTests(null);
+    return calls.find((c) => !c.response_format).reasoning_effort;
+  };
+  const trace = [];
+  assert.equal(await run({}), undefined);
+  assert.equal(await run({ quickWriter: true, trace }), "low");
+  assert.ok(trace.some((s) => s.step === "writing"));
+  for (const f of ["other-issue", "chat"]) assert.doesNotMatch(require("fs").readFileSync(require("path").join(__dirname, "..", "src", "routes", f + ".js"), "utf8"), /quickWriter/);
+});
