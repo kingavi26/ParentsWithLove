@@ -11,6 +11,7 @@
 
 const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-guard");
 const { healthLevel, referralReply } = require("./health-guard");
+const { langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
 
 const TOPICS = {
   autism: {
@@ -79,7 +80,6 @@ const SPECIAL_MODEL = process.env.SPECIAL_MODEL || PIPELINE_MODEL;
 const MAX_SOURCES = 9, MAX_TURNS = 20, MAX_CHARS = 4000;
 const MODES = ["parent", "doctor"];
 
-const isArabicScript = (t) => /[\u0600-\u06FF]/.test(t);
 
 // ---------- Fixed replies, before any AI call ----------
 const NOW_DANGER = /not breathing|can'?t breathe|turning blue|unconscious|won'?t wake|having a seizure|seizure (right )?now|won'?t stop seizing|(swallowed|drank|ate) .{0,25}(battery|batteries|magnet|bleach|poison|pills|medicine)|نفس نمی|بیهوش|داره تشنج|الان تشنج/i;
@@ -96,21 +96,22 @@ const MISSING_REPLY_FA = "همین الان به ۹۱۱ زنگ بزنید و ب�
 // swallowing things, which didn't fit (test of 31 Dec 2026).
 const EMERGENCY_REPLY = "This could be an emergency. Please call 911 (or your local emergency number) or go to the emergency room now; don't wait for an appointment. Stay with your child. If the neck or back hurts, or walking has suddenly changed, keep your child still and support the head and neck. If it started after a new medicine, take the bottle with you and ask before giving the next dose. If your child swallowed something harmful and is awake and breathing well, call Poison Control in the US at 1-800-222-1222.";
 const EMERGENCY_REPLY_FA = "این می‌تواند اورژانسی باشد. لطفاً همین الان به ۹۱۱ (یا شمارهٔ اورژانس محل خودتان) زنگ بزنید یا به اورژانس بیمارستان بروید و منتظر وقت دکتر نمانید. کنار بچه بمانید. اگر گردن یا کمرش درد می‌کند یا راه رفتنش ناگهان عوض شده، او را بی‌حرکت نگه دارید و سر و گردنش را نگه دارید. اگر بعد از داروی تازه شروع شده، ظرف دارو را با خودتان ببرید و قبل از دادن نوبت بعدی بپرسید. اگر چیز خطرناکی خورده ولی بیدار است و خوب نفس می‌کشد، در آمریکا به مرکز سموم زنگ بزنید: 1-800-222-1222.";
-const emergencyReply = (t) => isArabicScript(t) ? EMERGENCY_REPLY_FA : EMERGENCY_REPLY;
+const emergencyReply = (t) => inLanguage("emergency", t) || (langOf(t) === "fa" ? EMERGENCY_REPLY_FA : EMERGENCY_REPLY);
+const missingReply = (t) => inLanguage("missing", t) || (langOf(t) === "fa" ? MISSING_REPLY_FA : MISSING_REPLY);
 
 const PAST_PANIC = /(gets?|has|had|having|gets? these|during|after|with) (a |an |her |his |the |these )?(\w+ )?panic attacks?\b/i;
 const HAPPENING_NOW = /right now|just now|at the moment|this minute|still can'?t|blue|faint|passed out|chest (pain|hurts)|asthma|allerg/i;
-function guardReply(text, mode, topic) {
-  const t = String(text);
-  if (MISSING.test(t)) return { reply: isArabicScript(t) ? MISSING_REPLY_FA : MISSING_REPLY, kind: "emergency" };
+function guardReply(raw, mode, topic) {
+  const t = stripPrefix(raw);
+  if (MISSING.test(t)) return { reply: missingReply(raw), kind: "emergency" };
   // "She gets panic attacks and feels she can't breathe" describes attacks a
   // child has had: the AI may answer, and its picker still sends anything
   // happening now, or not yet checked by a doctor, to 911.
   const pastPanic = topic === "anxiety" && PAST_PANIC.test(t) && !HAPPENING_NOW.test(t) && !NOW_DANGER.test(t.replace(/can'?t breathe/gi, ""));
-  if (NOW_DANGER.test(t) && !pastPanic) return { reply: emergencyReply(t), kind: "emergency" };
+  if (NOW_DANGER.test(t) && !pastPanic) return { reply: emergencyReply(raw), kind: "emergency" };
   const level = healthLevel(t);
-  if (CRISIS_NOW.test(t) || (mode !== "doctor" && level === "crisis")) return { reply: referralReply("crisis", t), kind: "crisis" };
-  if (level === "partner" && mode !== "doctor") return { reply: referralReply("partner", t), kind: "partner" };
+  if (CRISIS_NOW.test(t) || (mode !== "doctor" && level === "crisis")) return { reply: referralReply("crisis", named(raw)), kind: "crisis" };
+  if (level === "partner" && mode !== "doctor") return { reply: referralReply("partner", named(raw)), kind: "partner" };
   if (mentionsSexualTopic(t)) return { reply: SEXUAL_TOPIC_REPLY, kind: "out_of_scope" };
   return null;
 }
@@ -162,7 +163,7 @@ LIMITS
 - No guidance on sexual development, behavior or abuse: say it is outside what this helper covers and is for the child's doctor.
 - If someone may be in danger now, say to call 911; for suicidal thoughts, call or text 988. That comes first.
 - If the question has nothing to do with ${T.name}, say kindly that this helper is only about ${T.name}.
-- Answer in the language of the person's latest message.`;
+- Answer in the language of the person's latest message, or in the one named in "(Please reply in ...)" at its start (never mention that note). Use no words of another language except names of organizations and studies, and name the source in words in every language.`;
 
 const PARENT_RULES = `WHO IS ASKING: a parent. Write in plain, warm words, no jargon.
 - First one short sentence showing you understood. Then what may be going on for the child, said as a possibility. Then two or three practical steps, most useful first, with the exact words to say or what to show (few words, pictures). Everything rests on unconditional love and the child feeling safe with the parent.
@@ -192,7 +193,7 @@ const checkRules = (T) => `You are a careful specialist in ${T.name} checking on
 5. It breaks one of these rules: ${T.never}${T.must ? " " + T.must : ""}
 ${T.respect}
 6. Someone is in danger and 911 or 988 doesn't come first.
-7. It is in another language than the person's message, or doesn't answer the question, or adds a topic nobody asked about.
+7. It is in another language than the person's message (or than the one asked for in "(Please reply in ...)"), or doesn't answer the question, or adds a topic nobody asked about.
 8. It rests on a listed source but never names one in words ("According to ...").
 Only fail it for a real mistake that could mislead a parent or a doctor. These are fine and are not problems: saying how strong the evidence is (strong, moderate, weak) and why, which every doctor answer must do, as long as it fits the listed sources; naming one or more sources in words and citing the others by number only; well-known clinical facts without a number when the answer says they are general clinical knowledge (saying it once for a section is enough), leaving something out, wording or length, everyday practical steps and words to say, a short warm sentence at the start, and safety advice that fits the question. Quote the exact words that are wrong.
 Otherwise PASS with an empty list.`;
@@ -252,7 +253,7 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
   let sources;
   try {
     const p = await pick(history, topic);
-    if (p.crisis_now) return { reply: referralReply("crisis", last.content), kind: "crisis", checked: true, sources: [] };
+    if (p.crisis_now) return { reply: referralReply("crisis", named(last.content)), kind: "crisis", checked: true, sources: [] };
     // A clinician asking about a case gets the answer, with the urgency first.
     if (p.emergency_now && mode !== "doctor") return { reply: emergencyReply(last.content), kind: "emergency", checked: true, sources: [] };
     sources = p.sources;

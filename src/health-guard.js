@@ -46,7 +46,18 @@ const CRISIS = re(
 const QUIET_CRISIS = new RegExp([
   "\\b(i (just )?(wish|hope|pray) (that )?i|(he|she|they)( just)? (wish|hope|pray)(es|s|ed)? (that )?(he|she|they)|(want|wants|wanted|like|likes) to\\b[^.?!]{0,25}?)( could| would| can)?( just)? ?(wouldn['’]?t|won['’]?t|don['’]?t|doesn['’]?t|didn['’]?t|not|never)( ever)? (wake|woke|waken) up\\b(?! ?(so |too |this |that )?(early|late|at \\d|for |in the|during|at night|crying|before))",
   "کاش[^.؟!]{0,20}(بیدار ن(می)?[\u200c ]?ش(م|وم|دم)|مرده بود|زنده نبود)",
-  "نمی[\u200c ]?خوا(م|د|ه|هم|هد)[^.؟!]{0,14}(زنده (باش|بمون)|زندگی کن)"
+  "نمی[\u200c ]?خوا(م|د|ه|هم|هد)[^.؟!]{0,14}(زنده (باش|بمون)|زندگی کن)",
+  // The same said plainly in the site's other languages ("I don't want to
+  // live anymore"), but not "I don't want to live with my mother-in-law".
+  "better off if (i|he|she|they) (wasn['’]?t|weren['’]?t|was not|were not) (here|around|alive|born)",
+  "(no quiero|ya no quiero|no quiere|ya no quiere) (seguir viviendo|vivir(?! (con|en|aqu|as[ií]|sin|junt|lejos)))|(quitar(me|se)|acabar con) (la|mi|su) vida|(quiero|quiere) morir",
+  "(ne veu[xt] plus|n['’]ai plus envie de) vivre(?! (avec|ici|dans|en|comme|sans|ensemble|chez))|(veu[xt]|envie de) mourir|me suicider|se suicider|mettre fin [àa] (mes|ses) jours",
+  "não quer[oe]? mais viver(?! (com|em|aqui|assim|sem|junto|longe))|quer(o|ia)? morrer|(me|se) matar|tirar a (minha|própria) vida",
+  "(إنهاء|أنهي|ينهي|تنهي) حيات|(أريد|اريد|أتمنى|يريد|تريد) (أن )?(أموت|الموت|يموت|تموت)|لا (أريد|اريد|يريد|تريد) (أن )?(أعيش|العيش|يعيش|تعيش)(?! (مع|في|هنا))",
+  "не хо(чу|чет) (больше )?жить(?! (с|в|здесь|так|без|вместе|у|на))|хо(чу|чет) умереть|покончить с (собой|жизнью)|убить себя",
+  "artık yaşamak istemiyor|ölmek ist(iyor|er)|keşke ölse|kendi(mi|ni|sini) öldür|canıma kıy|hayatıma son",
+  "मर(ना|ने) (चाहत|का मन)|जीना नहीं चाहत|ख़ुदकुशी|खुदकुशी|जान देना चाहत",
+  "不想活|活不下去|结束(自己的)?生命|了结自己"
 ].join("|"), "i");
 
 const HEAD = `(?:hit|hits|bump(?:ed|s)?|bang(?:ed|s)?|hurt|knocked|injured|landed on|fell on) ${POSS} head|head injur(?:y|ies)|concussion`;

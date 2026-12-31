@@ -16,7 +16,7 @@ const VOICE_LANGS = ["en", "fa", "es", "ar", "fr", "pt", "zh", "hi", "ru", "tr"]
 const router = express.Router();
 const LAB_DIR = path.join(__dirname, "..", "..", "lab");
 const { problemText } = require("../special-chat");
-const FILES = { "": "mind.html", "mind.js": "mind.js", "mind.css": "mind.css", "mind-library.json": "mind-library.json" };
+const FILES = { "": "mind.html", "mind.js": "mind.js", "mind.css": "mind.css", "lang.js": "lang.js", "mind-library.json": "mind-library.json" };
 const LIB_FILES = { "": "library-preview.html", "library-preview.js": "library-preview.js" };
 
 const mindLimiter = rateLimit({

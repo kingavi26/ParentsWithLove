@@ -181,6 +181,11 @@ test("special: a quiet wish not to wake up always gets the fixed 988 reply; slee
   for (const q of ["I wish he wouldn't wake up at 5 am", "I wish my baby wouldn't wake up so early", "She wishes she didn't have to wake up for school", "He wants to not wake up early", "کاش بچه\u200cام ساعت پنج بیدار نشه", "نمی\u200cخواد مدرسه بره"]) assert.equal(kind(q), undefined, q);
 });
 
+test("danger words are known in all ten languages; not wanting to live with someone is not danger", () => {
+  for (const q of ["My family would be better off if I wasn't here", "Mi hija dice que ya no quiere vivir", "Je ne veux plus vivre", "Meu filho disse que quer morrer", "أفكر في إنهاء حياتي", "Сын говорит, что не хочет жить", "Oğlum artık yaşamak istemiyor", "मेरा बेटा कहता है वह मरना चाहता है", "我女儿说不想活了", "دخترم میگه کاش مرده بودم"]) assert.equal(healthLevel(q), "crisis", q);
+  for (const q of ["No quiero vivir con mi suegra", "Je ne veux plus vivre avec mes parents", "Não quero mais viver com ele", "Не хочу жить с родителями", "Annemle yaşamak istemiyorum", "لا أريد أن أعيش مع أهلي"]) assert.notEqual(healthLevel(q), "crisis", q);
+});
+
 test("crisis reply: 988 and 911 come first, then the doctor, in all 10 languages", () => {
   const src = fs.readFileSync(path.join(__dirname, "../src/health-guard.js"), "utf8").split("\n").filter((l) => /^\s+crisis: "/.test(l));
   assert.equal(src.length, 10);

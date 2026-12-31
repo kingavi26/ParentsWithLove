@@ -3,7 +3,7 @@
   var form = document.getElementById("mind-form");
   var input = document.getElementById("mind-input");
   var send = document.getElementById("mind-send");
-  var history = [];
+  var history = [], L = window.LAB_LANG; // lang.js
 
   function add(role, text, kind) {
     var div = document.createElement("div");
@@ -20,7 +20,7 @@
     var text = input.value.trim();
     if (!text) return;
     add("user", text);
-    history.push({ role: "user", content: text });
+    history.push({ role: "user", content: L.prefix() + text });
     input.value = "";
     send.disabled = true;
     var wait = add("assistant", "…");
@@ -50,13 +50,13 @@
             src.appendChild(row);
           });
           var note = document.createElement("div"); note.className = "mind-point";
-          note.textContent = "The practical steps were written by our AI, guided by sources like these.";
+          note.textContent = L.t("ai", "The practical steps were written by our AI, guided by sources like these.");
           if (x.j.kind !== "crisis") src.appendChild(note);
           box.appendChild(src);
         }
         history.push({ role: "assistant", content: x.j.reply });
       })
-      .catch(function () { wait.remove(); history.pop(); add("assistant", "Couldn't reach the server. Please try again.", "error"); })
+      .catch(function () { wait.remove(); history.pop(); add("assistant", L.t("error", "Couldn't reach the server. Please try again."), "error"); })
       .then(function () { send.disabled = false; input.focus(); });
   });
 
@@ -159,7 +159,7 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var t = input.value.trim(); if (!t || !current) return;
-    msg("user", t); history.push({ role: "user", content: t }); input.value = ""; send.disabled = true;
+    msg("user", t); history.push({ role: "user", content: window.LAB_LANG.prefix() + t }); input.value = ""; send.disabled = true;
     var w = msg("assistant", "…");
     post({ scenarioId: current.id, history: history }).then(function (x) {
       w.remove();
@@ -193,7 +193,7 @@
     aloudWrap.hidden = false;
     if (canRecord) mic.hidden = false;
   }).catch(function () {});
-  function lang() { return /[\u0600-\u06FF]/.test(input.value) ? "fa" : "en"; }
+  function lang() { var c = window.LAB_LANG.code(); return c === "en" && /[\u0600-\u06FF]/.test(input.value) ? "fa" : c; }
   window.mindSpeak = function (text) {
     if (aloudWrap.hidden || !aloud.checked) return;
     fetch("/api/lab/mind-voice/speak", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ text: text }) })
@@ -223,7 +223,7 @@
             if (x.ok && x.j.text) { input.value = x.j.text; form.requestSubmit(); }
             else { input.placeholder = (x.j && x.j.error) || "Couldn't hear that. Please try again."; }
           }).catch(function () { input.placeholder = "Couldn't reach the server."; })
-          .then(function () { mic.textContent = "Speak"; mic.disabled = false; mic.classList.remove("is-rec"); });
+          .then(function () { mic.textContent = window.LAB_LANG.t("speak", "Speak"); mic.disabled = false; mic.classList.remove("is-rec"); });
       };
       rec.start(); mic.textContent = "Stop"; mic.classList.add("is-rec");
       setTimeout(stopRec, 60000);
