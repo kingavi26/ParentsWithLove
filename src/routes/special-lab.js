@@ -14,7 +14,7 @@ const { TOPICS, getSpecialReply, problemText } = require("../special-chat");
 const router = express.Router();
 const LAB_DIR = path.join(__dirname, "..", "..", "lab");
 const PATHS = Object.keys(TOPICS).join("|");
-const fileFor = (topic, name) => ({ "": "special/special.html", "special.js": "special/special.js", "special.css": "special/special.css", "mind.css": "mind.css", "library.json": `special/${topic}-library.json`, "daily.json": `special/${topic}-daily.json` })[name];
+const fileFor = (topic, name) => ({ "": "special/special.html", "special.js": "special/special.js", "special.css": "special/special.css", "mind.css": "mind.css", "lang.js": "lang.js", "library.json": `special/${topic}-library.json`, "daily.json": `special/${topic}-daily.json` })[name];
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 40, keyFn: (req) => req.ip, message: "Too many messages in a short time. Please wait a few minutes." });
 
 router.get([`/lab/:topic(${PATHS})`, `/lab/:topic(${PATHS})/:file`], (req, res) => {

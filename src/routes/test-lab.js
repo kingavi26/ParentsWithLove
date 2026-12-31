@@ -7,13 +7,15 @@ const { requireAdminAuth, hasValidAdminSession, isAdminAvailable } = require("..
 const { rateLimit } = require("../rate-limit");
 const { getReply } = require("../reply-engine");
 const { getSpecialReply, problemText } = require("../special-chat");
+const { getMindReply } = require("../mind-chat");
 const { familyStateForAge } = require("./other-issue");
 const { checks, words } = require("../eval-checks");
 
 const SETS = {
   main: require("../../tests/eval-questions.json"),
   hard: require("../../tests/eval-hard-questions.json"),
-  special: require("../../tests/eval-special.json")
+  special: require("../../tests/eval-special.json"),
+  mind: require("../../tests/eval-mind.json")
 };
 // The questions of the side-by-side test: answered ones only, two with a
 // follow-up ("it didn't work"), one with the parent's own guilt.
@@ -48,7 +50,7 @@ router.post("/api/lab/test/run", requireAdminAuth, limiter, async (req, res) => 
     for (let i = 0; i < c.turns.length; i++) {
       const q = c.turns[i], t0 = Date.now(), trace = [];
       history.push({ role: "user", content: q });
-      const out = c.topic
+      const out = c.topic === "mind" ? await getMindReply(history) : c.topic
         ? await getSpecialReply(c.topic, history, c.mode)
         : await getReply({ history: history.slice(-11), familyState: familyStateForAge(c.age), refs, quickWriter: b.writer === "quick", trace });
       const notes = c.topic

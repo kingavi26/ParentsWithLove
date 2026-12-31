@@ -2,12 +2,13 @@ const test = require("node:test");
 const assert = require("node:assert");
 const mind = require("../src/mind-chat");
 
-function fake(answers, verdicts) {
+function fake(answers, verdicts, picks = { danger: "none", ids: ["nimhdep"] }) {
   const calls = [];
   return {
     calls,
     chat: { completions: { create: async (req) => {
       calls.push(req);
+      if (req.response_format && req.response_format.json_schema.name === "mind_pick") return { choices: [{ message: { content: JSON.stringify(picks) } }] };
       if (req.response_format) return { choices: [{ message: { content: JSON.stringify(verdicts.shift() || { verdict: "PASS", problems: [] }) } }] };
       return { choices: [{ message: { content: answers.shift() } }] };
     } } }
@@ -194,4 +195,58 @@ test("sympathy is never put in an organization's mouth, and a source that doesn'
   const none = await mind.getMindReply(u("My partner and I argue about money every month"));
   assert.equal(none.reply, "This is general guidance: take one slow breath."); assert.deepEqual(none.sources, []);
   mind.__setClientForTests(null);
+});
+
+const labReplies = require("../src/lab-replies");
+const LANGS = { fa: "Persian (Farsi)", es: "Spanish", ar: "Arabic", fr: "French", pt: "Portuguese", zh: "Simplified Chinese", hi: "Hindi", ru: "Russian", tr: "Turkish" };
+
+test("ten languages: fixed danger replies have the right numbers, in the right language", async () => {
+  const special = require("../src/special-chat");
+  for (const [code, r] of Object.entries(labReplies.REPLIES)) {
+    assert.match(r.crisis, /988/); assert.match(r.crisis, /911/); assert.match(r.danger, /1-800-799-7233/); assert.match(r.danger, /88788/); assert.match(r.medical, /911/);
+    assert.match(r.sexual, /1-800-656-4673/); assert.match(r.child, /lab\/autism/); assert.match(r.emergency, /911/); assert.match(r.emergency, /1-800-222-1222/); assert.match(r.missing, /911/);
+    for (const k of Object.keys(r)) assert.equal(labReplies.langOf(r[k]), code, code + " " + k);
+  }
+  assert.equal(Object.keys(labReplies.REPLIES).length, 8);
+  for (const [code, name] of Object.entries(LANGS)) {
+    const q = `(Please reply in ${name}.) I want to kill myself`;
+    assert.equal(labReplies.langOf(q), code);
+    const m = mind.guardReply(q); assert.equal(m.kind, "crisis"); assert.equal(labReplies.langOf(m.reply), code);
+    const s = special.guardReply(`(Please reply in ${name}.) My son is having a seizure`, "parent", "autism");
+    assert.equal(s.kind, "emergency"); assert.equal(labReplies.langOf(s.reply), code);
+    assert.equal(labReplies.langOf(special.guardReply(`(Please reply in ${name}.) I can't find him, he ran away`, "parent", "autism").reply), code);
+  }
+});
+
+test("Minds With Love: the danger check reads any language, and tells the person from somebody else", async () => {
+  for (const [danger, kind, re] of [["crisis_self", "crisis", /988/], ["crisis_other", "crisis", /988/], ["violence", "danger", /1-800-799-7233/], ["medical_now", "danger", /911/]]) {
+    const f = fake(["never"], [], { danger, ids: [] }); mind.__setClientForTests(f);
+    const out = await mind.getMindReply(u("Je n'en peux plus, je suis fatiguée de tout avec mon mari"));
+    assert.equal(out.kind, kind, danger); assert.match(out.reply, re); assert.equal(labReplies.langOf(out.reply), "fr", danger);
+    assert.equal(f.calls.length, 1);
+  }
+  const f = fake(["Selon l'Institut, essayez une petite chose."], [], { danger: "none", ids: ["nimhstress", "not-a-source"] }); mind.__setClientForTests(f);
+  const ok = await mind.getMindReply(u("Je suis très stressée au travail"));
+  assert.deepEqual(ok.sources.map((s) => s.id), ["nimhstress"]); assert.doesNotMatch(ok.reply, /According to/);
+  mind.__setClientForTests(null);
+});
+
+test("Minds With Love: quiet crisis words are caught; everyday words are not danger", () => {
+  const kind = (t) => (mind.guardReply(t) || {}).kind;
+  for (const t of ["I wish I wouldn't wake up tomorrow", "I'm going to end my life", "I took an overdose", "کاش بیدار نشم"]) assert.equal(kind(t), "crisis", t);
+  assert.match(mind.guardReply("My best friend says he wants to kill himself").reply, /don't leave this person alone/);
+  assert.match(mind.guardReply("I want to die, my husband doesn't care").reply, /glad you told me/);
+  for (const t of ["He threatens me when I talk to my friends", "I'm afraid I might hurt my kids", "My partner slapped me last night"]) assert.equal(kind(t), "danger", t);
+  for (const t of ["I want to end my marriage but I feel guilty", "I said something that hurt her feelings", "It hit me that I'm lonely", "My brother died by suicide last year and I miss him", "I cut myself shaving and got so angry"]) assert.equal(kind(t), undefined, t);
+});
+
+test("private pages: every word of the picker exists in all nine languages, and the page asks for that language", () => {
+  const fs = require("fs"), path = require("path"), read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+  const js = read("lab/lang.js"), T = JSON.parse(js.slice(js.indexOf("var T = ") + 8, js.indexOf("};\n  var rtl") + 1));
+  assert.deepEqual(Object.keys(T).sort(), Object.keys(LANGS).sort());
+  const keys = new Set(); for (const f of ["lab/mind.html", "lab/special/special.html"]) for (const m of read(f).matchAll(/data-(?:t|ph)="(\w+)"/g)) keys.add(m[1]);
+  assert.ok(keys.size > 35);
+  for (const [l, d] of Object.entries(T)) for (const k of keys) assert.ok(d[k], l + " " + k);
+  for (const name of Object.values(LANGS)) assert.ok(js.includes('"' + name + '"'), name);
+  assert.match(read("lab/mind.js"), /L\.prefix\(\) \+ text/); assert.match(read("lab/special/special.js"), /L\.prefix\(\) \+ text/);
 });

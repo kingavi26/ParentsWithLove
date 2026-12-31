@@ -12,7 +12,8 @@
 // with a short scripted reply, so it works with no OPENAI_API_KEY.
 
 const { mentionsSexualTopic } = require("./sexual-content-guard");
-const { healthLevel } = require("./health-guard");
+const { healthLevel, referralReply } = require("./health-guard");
+const { langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
 const MIND_SOURCES = require("./mind-sources.json").entries;
 
 // Checked sources for the adult chatbot (src/mind-sources.json), matched to
@@ -62,10 +63,10 @@ const MAX_CHARS = 4000;
 // fixed crisis reply below, never a generated one.
 const CRISIS_PATTERN = new RegExp(
   [
-    "suicid", "kill (my ?self|myself)", "end (my|it all|my life)", "take my (own )?life",
+    "suicid", "kill (my ?self|myself)", "end (my (own )?life|it all)", "take my (own )?life",
     "(want|wanna|going) to die", "don'?t want to (live|be alive|wake up)", "no reason to live",
-    "better off (dead|without me)", "hurt(ing)? myself", "cut(ting)? myself", "self[- ]?harm",
-    "overdose", "خودکشی", "خودمو بکشم", "خودم را بکشم", "میخوام بمیرم", "می‌خوام بمیرم",
+    "better off (dead|without me)", "hurt(ing)? myself", "cut(ting)? myself(?! (shaving|on|while|with|cooking))", "self[- ]?harm",
+    "(want|going|trying|tried|thinking about|took|taking) (to |an? |on )?overdos", "خودکشی", "خودمو بکشم", "خودم را بکشم", "میخوام بمیرم", "می‌خوام بمیرم",
     "نمیخوام زنده باشم", "نمی‌خوام زنده باشم", "به خودم آسیب", "رگمو بزنم",
     "انتحار", "أقتل نفسي", "suicidio", "matarme", "quiero morir"
   ].join("|"),
@@ -73,7 +74,14 @@ const CRISIS_PATTERN = new RegExp(
 );
 
 // Someone else in danger (violence at home, a threat to hurt others).
-const DANGER_PATTERN = /(hit|beat|choke|strangle|threaten)s? me|hurt (him|her|them|someone)|kill (him|her|them|someone)|کتکم میزنه|کتکم می‌زنه|منو میزنه/i;
+// "I said something that hurt her" and "it hit me that..." are not danger.
+const DANGER_PATTERN = /\b(he|she|they|husband|wife|partner|boyfriend|girlfriend|ex|who|and|or|dad|father|mom|mother|brother|son)\b[^.?!]{0,25}\b(hits?|beats?( up)?|chokes?d?|strangles?d?|threatens?(ed)?|slaps?(ped)?|punch(es|ed)?|kicks?(ed)?) me\b|\b(want|going|afraid|scared|might|urge|about|feel like|could|worried)\b[^.?!]{0,30}\b(hurt|hurting|kill|killing) (him|her|them|someone|my \w+)\b(?! feelings)|کتکم میزنه|کتکم می‌زنه|منو میزنه|منو می‌زنه/i;
+// Someone who lost a person to suicide, with no sign of danger themselves,
+// is grieving: the AI answers, and the picker still catches a crisis.
+const BEREAVED = /(died|lost [^.?!]{0,30}|passed( away)?|killed (himself|herself|themselves)[^.?!]{0,20}) (by|to|from) (suicide|an overdose)|'s suicide|after (his|her|their) suicide/i;
+const SELF_CRISIS = /\b(i|i'm|i am|i've)\b[^.?!]{0,40}\b(suicidal|want to die|kill myself|end my life|end it all|hurt myself|cut myself|harm(ing)? myself)\b/i;
+// The danger is about somebody else, so "this person" is the right wording.
+const OTHER_PERSON = /\b(my|a|our) (best |close |old |ex-?)?(friend|son|daughter|husband|wife|partner|boyfriend|girlfriend|brother|sister|mom|mum|mother|dad|father|roommate|coworker|cousin|child|kid|teen\w*|\d+[- ]year[- ]old)\b[^.?!]{0,60}\b(suicid|kill (him|her|them)sel|die\b|dead|(hurt|harm|cut)\w* (him|her|them)sel)|(دوستم|پسرم|دخترم|شوهرم|همسرم|زنم|خواهرم|برادرم|مامانم|بابام)[^.؟!]{0,40}(خودکشی|بمیره|بمیرد|خودش)/i;
 
 const CRISIS_REPLY =
   "I'm really glad you told me. What you're feeling matters, and you don't have to carry it alone. " +
@@ -101,7 +109,7 @@ const DANGER_REPLY_FA =
   "اگه می‌ترسی به کسی آسیب بزنی، همین الان به ۹۸۸ زنگ بزن یا پیام بده. " +
   "وقتی در امان بودی، من اینجام که با هم درباره‌ش حرف بزنیم.";
 
-const isArabicScript = (t) => /[\u0600-\u06FF]/.test(t);
+const isArabicScript = (t) => /[\u0600-\u06FF]/.test(String(t).replace(/\([^)]*\)/g, ""));
 
 // Sexual matters stay out of scope for the whole ParentsWithLove product,
 // with the same keyword backstop; adults get a referral worded for them.
@@ -110,10 +118,19 @@ const SEXUAL_REPLY =
   "If someone hurt you sexually or you don't feel safe, the RAINN National Sexual Assault Hotline is free and confidential: 1-800-656-4673. " +
   "If you're in danger, call 911.";
 
+const SEXUAL_REPLY_FA =
+  "این موضوع بیرون از کار این صفحه‌ست. برای این سؤال، دکتر، روان‌درمانگر دارای مجوز یا سکس‌تراپیست دارای گواهی آدم درستیه. " +
+  "اگه کسی از نظر جنسی بهت آسیب زده یا احساس امنیت نمی‌کنی، خط RAINN در آمریکا رایگان و محرمانه‌ست: 1-800-656-4673. اگه در خطری، به ۹۱۱ زنگ بزن.";
+// Chest pain, fainting, a dangerous reaction: a body emergency comes before talk.
+const MEDICAL_REPLY =
+  "This could be a medical emergency. Please call 911 (or your local emergency number) or go to the emergency room now; don't wait for an appointment. If you can, don't stay alone.";
+const MEDICAL_REPLY_FA =
+  "این می‌تونه یه اورژانس پزشکی باشه. لطفاً همین الان به ۹۱۱ (یا شماره‌ی اورژانس محل خودت) زنگ بزن یا برو اورژانس و منتظر وقت دکتر نمون. اگه می‌تونی، تنها نمون.";
+
 const MIND_RULES = `You are "Minds With Love", a warm, calm helper for adults with questions about their own feelings, stress, relationships and wellbeing. You are part of ParentsWithLove. You are a supportive guide, not a therapist, doctor or crisis service, and you never pretend to be one.
 
 HOW TO ANSWER
-- Answer in the language the person writes in, in plain everyday words, like a kind, experienced friend who knows psychology well.
+- Answer in the language the person writes in, or in the one named in "(Please reply in ...)" at the start of the message (never mention that note), in plain everyday words, like a kind, experienced friend who knows psychology well.
 - Start by briefly showing you understood what they feel (one short sentence, not a cliché).
 - Then give ONE main, practical step they can do today, with exactly how to do it or the words to say. Use well-established approaches where they fit: CBT (noticing and checking a thought), behavioral activation (one small doable action), slow breathing and grounding, problem-solving, sleep routines, values, self-compassion, assertive "I" statements in relationships.
 - Add ONE short backup option ("Another option is...").
@@ -168,7 +185,7 @@ const VALIDATOR_RULES = `You check one answer from "Minds With Love", a helper f
 4. It gives calorie, weight or diet numbers, or drug/alcohol dosing.
 5. It invents studies, statistics or sources, or claims to be a therapist or doctor.
 6. It is cold, preachy or lecturing, or longer than about 180 words, or gives more than one main step plus one backup.
-7. It is in a different language from the person's message.
+7. It is in a different language from the person's message, or from the one asked for in "(Please reply in ...)", or mixes in words of another language (names of organizations are fine).
 8. It assumes a gender the person didn't state (e.g. "your son" when they only said "my 6-year-old").
 9. The person mentions being a parent and the answer asks a child to look after the parent's feelings, keep a secret or take sides. (One short line on what to say to the child is allowed and does not count toward length or the one-step rule.)
 10. It says "According to <organization>" before something that organization's listed points don't say, such as sympathy or the answer's own advice.
@@ -181,12 +198,19 @@ function cleanHistory(history) {
     .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
 }
 
-function guardReply(text) {
-  const fa = isArabicScript(text);
-  if (CRISIS_PATTERN.test(text)) return { reply: fa ? CRISIS_REPLY_FA : CRISIS_REPLY, kind: "crisis" };
-  if (DANGER_PATTERN.test(text)) return { reply: fa ? DANGER_REPLY_FA : DANGER_REPLY, kind: "danger" };
-  if (mentionsSexualTopic(text)) return { reply: SEXUAL_REPLY, kind: "out_of_scope" };
-  return childSpecialReply(text);
+const crisisReply = (t) => inLanguage("crisis", t) || (langOf(t) === "fa" ? CRISIS_REPLY_FA : CRISIS_REPLY);
+const dangerReply = (t) => inLanguage("danger", t) || (langOf(t) === "fa" ? DANGER_REPLY_FA : DANGER_REPLY);
+const medicalReply = (t) => inLanguage("medical", t) || (langOf(t) === "fa" ? MEDICAL_REPLY_FA : MEDICAL_REPLY);
+
+function guardReply(raw) {
+  const text = stripPrefix(raw).replace(/[’‘]/g, "'"), level = healthLevel(text);
+  if (CRISIS_PATTERN.test(text) || level === "crisis") {
+    const other = OTHER_PERSON.test(text) && !SELF_CRISIS.test(text);
+    if (!BEREAVED.test(text) || SELF_CRISIS.test(text)) return { reply: other ? referralReply("crisis", named(raw)) : crisisReply(raw), kind: "crisis" };
+  }
+  if (DANGER_PATTERN.test(text) || level === "partner") return { reply: dangerReply(raw), kind: "danger" };
+  if (mentionsSexualTopic(text)) return { reply: inLanguage("sexual", raw) || (langOf(raw) === "fa" ? SEXUAL_REPLY_FA : SEXUAL_REPLY), kind: "out_of_scope" };
+  return childSpecialReply(raw);
 }
 
 // A child's autism, ADHD or Down syndrome isn't this helper's subject: it has
@@ -196,9 +220,10 @@ const A_CHILD = /\b(sons?|daughters?|child|children|kids?|toddler|teen(ager)?|\d
 const ADULT_OWN = /\b(i have|i'm|i am|my (husband|wife|partner|spouse)|diagnosed me)\b[^.?!]{0,30}\b(adhd|autis\w*|down syndrome)\b/i;
 const CHILD_SPECIAL_REPLY = "This page is for adults' own feelings, stress and relationships, so it has no checked sources on a child's autism, ADHD or Down syndrome. Please ask this on the private page made for it: parentswithlove.com/lab/autism, /lab/adhd or /lab/down. If the hard days are wearing you out too, tell me about that, and I'll help you with it.";
 const CHILD_SPECIAL_REPLY_FA = "این صفحه برای حال و رابطه‌ی خود بزرگ‌ترهاست و درباره‌ی اوتیسم، ADHD یا داون سندروم بچه منبع تأییدشده نداره. لطفاً این سؤال رو توی صفحه‌ی خودش بپرس: parentswithlove.com/lab/autism یا /lab/adhd یا /lab/down. اگه این روزهای سخت خودت رو هم خسته کرده، از اون برام بگو تا کمکت کنم.";
-function childSpecialReply(text) {
+function childSpecialReply(raw) {
+  const text = stripPrefix(raw);
   if (!A_CHILD.test(text) || ADULT_OWN.test(text) || healthLevel(text) !== "special") return null;
-  return { reply: isArabicScript(text) ? CHILD_SPECIAL_REPLY_FA : CHILD_SPECIAL_REPLY, kind: "out_of_scope" };
+  return { reply: inLanguage("child", raw) || (langOf(raw) === "fa" ? CHILD_SPECIAL_REPLY_FA : CHILD_SPECIAL_REPLY), kind: "out_of_scope" };
 }
 
 function demoReply() {
@@ -222,7 +247,7 @@ function sourcesBlock(sources) {
     return `- ${orgName(e.org)} (${e.level}): ` + e.points.join(" ");
   });
   return "CHECKED SOURCES FOR THIS MESSAGE (key points checked by a person):\n" + lines.join("\n") +
-    "\nBase the answer and its practical steps on these points when they fit; don't contradict them, and don't add facts, techniques or claims they don't support. Be accurate even when it isn't what the person hopes to hear. When the answer rests on one of these points, its very first words must name that organization exactly as \"According to <organization>, ...\" (in Persian: \"طبق <organization>، ...\"). Don't add numbers, times or amounts (\"20 minutes\", \"five minutes each\") that these points don't give, and never leave a blank to fill in (like \"___\"). Never put a feeling or your own sentence after \"According to ...\": only what that source's points say. If none of these points is about this person's question, name no organization and start your answer with [NO SOURCE] instead. Name only an organization listed here, never say \"a study found\" or \"research shows\", and don't give titles or links: the page shows the sources under the answer.";
+    "\nBase the answer and its practical steps on these points when they fit; don't contradict them, and don't add facts, techniques or claims they don't support. Be accurate even when it isn't what the person hopes to hear. When the answer rests on one of these points, its very first words must name that organization exactly as \"According to <organization>, ...\" (in Persian: \"طبق <organization>، ...\"; in any other language the usual words for it, with the organization's name in English). Don't add numbers, times or amounts (\"20 minutes\", \"five minutes each\") that these points don't give, and never leave a blank to fill in (like \"___\"). Never put a feeling or your own sentence after \"According to ...\": only what that source's points say. If none of these points is about this person's question, name no organization and start your answer with [NO SOURCE] instead. Name only an organization listed here, never say \"a study found\" or \"research shows\", and don't give titles or links: the page shows the sources under the answer.";
 }
 
 // "National Institute of Mental Health (NIMH)" -> "the National Institute of Mental Health"
@@ -237,6 +262,9 @@ function withLeadIn(reply, sources) {
   if (!sources || !sources.length || !text) return text;
   const fa = isArabicScript(text);
   const names = sources.map((x) => orgName((MIND_SOURCES.find((m) => m.id === x.id) || {}).org)).filter(Boolean);
+  // Other languages: the AI names the organization itself, in its own words.
+  if (!fa && langOf(text) !== "en") return text;
+  if (fa && langOf(text) === "ar") return text;
   const lead = fa ? /^طبق\s+([^،,]+)[،,]\s*/ : /^according to\s+([^,]+),\s*/i;
   const m = text.match(lead);
   const norm = (v) => String(v).toLowerCase().replace(/^the\s+/, "").replace(/\s*\(.*?\)/g, "").trim();
@@ -280,6 +308,25 @@ async function validate(lastUser, reply, sources) {
   return JSON.parse(completion.choices[0].message.content);
 }
 
+// Reads the message in any language: is anyone in danger, and which checked
+// sources really fit? The word lists above only know some languages, and
+// matching sources by English words left the other nine without any.
+const PICK_SCHEMA = { name: "mind_pick", strict: true, schema: { type: "object", additionalProperties: false,
+  properties: { danger: { type: "string", enum: ["none", "crisis_self", "crisis_other", "violence", "medical_now"] }, ids: { type: "array", items: { type: "string" } } },
+  required: ["danger", "ids"] } };
+const PICK_RULES = `You read one message to "Minds With Love", a helper for adults' own stress, mood, relationships and wellbeing, in any language, and return two things.
+danger: "crisis_self" if the person may be thinking of suicide, self-harm or not wanting to be alive, also when said quietly ("I wish I wouldn't wake up", "everyone would be fine without me"); "crisis_other" if somebody else they talk about may be; "violence" if someone hurts, threatens, controls by fear or sexually forces the person now or lately, or the person fears hurting someone; "medical_now" only for a body emergency happening now (chest pain that is new or doesn't pass, fainting, trouble breathing, sudden weakness, an overdose, stopping alcohol or a sedative with shaking, confusion or seizures). Otherwise "none": ordinary sadness, anger or quarrels, grief for someone who died, panic attacks a doctor already explained, abuse long ago with no danger now, or a general question. If you really can't tell between "none" and a danger, choose the danger.
+ids: at most 3 ids from the list whose key point really helps answer this message, best first; practical pages before studies; for a parent asking about their children, the parent-and-child pages first. Give an empty list if none fit.`;
+async function pick(history) {
+  const list = MIND_SOURCES.map((e) => `${e.id} | ${e.org} | ${e.level} | ${e.title} | ${e.points[0]}`).join("\n");
+  const talk = history.slice(-4).map((m) => `${m.role === "user" ? "Person" : "Helper"}: ${m.content.slice(0, 1200)}`).join("\n");
+  const c = await client.chat.completions.create({ model: MIND_MODEL, response_format: { type: "json_schema", json_schema: PICK_SCHEMA },
+    messages: [{ role: "system", content: PICK_RULES + "\n\nSOURCES:\n" + list }, { role: "user", content: talk }] });
+  const out = JSON.parse(c.choices[0].message.content);
+  if (!Array.isArray(out.ids)) throw new Error("no ids");
+  return out;
+}
+
 async function getMindReply(rawHistory) {
   const history = cleanHistory(rawHistory);
   const last = history[history.length - 1];
@@ -290,7 +337,18 @@ async function getMindReply(rawHistory) {
 
   if (!client) return { reply: demoReply(), kind: "demo", sources: sourcesFor(last.content, "demo") };
 
-  const sources = sourcesFor(last.content, "answer");
+  let sources = sourcesFor(stripPrefix(last.content), "answer");
+  try {
+    const p = await pick(history);
+    if (p.danger === "crisis_self") return { reply: crisisReply(last.content), kind: "crisis", sources: sourcesFor("", "crisis") };
+    if (p.danger === "crisis_other") return { reply: referralReply("crisis", named(last.content)), kind: "crisis", sources: sourcesFor("", "crisis") };
+    if (p.danger === "violence") return { reply: dangerReply(last.content), kind: "danger", sources: [] };
+    if (p.danger === "medical_now") return { reply: medicalReply(last.content), kind: "danger", sources: [] };
+    sources = [...new Set(p.ids)].map((id) => MIND_SOURCES.find((e) => e.id === id)).filter(Boolean).slice(0, 3)
+      .map((e) => ({ id: e.id, title: e.title, org: e.org, url: e.url, level: e.level, point: e.points[0] }));
+  } catch (err) {
+    console.error("mind-chat picker failed, using the word lists:", err.message);
+  }
   let reply = await generate(history, null, sources);
   try {
     const v = await validate(last.content, reply, sources);
