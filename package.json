@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test tests/chatbot.test.js tests/mind-chat.test.js tests/special-chat.test.js tests/library-rewrite.test.js tests/test-lab.test.js && node tests/audit-library.js",
+    "test": "node --test tests/chatbot.test.js tests/mind-chat.test.js tests/special-chat.test.js tests/library-rewrite.test.js tests/test-lab.test.js tests/daily-plan.test.js && node tests/audit-library.js",
     "eval:live": "node scripts/live-eval.js"
   },
   "engines": {

@@ -99,6 +99,10 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 - `/lab/test` (admin login only, stores nothing) asks the real chatbots the test questions: `tests/eval-questions.json` (50), `eval-hard-questions.json` (15), `eval-special.json` (24). Run it after any change to prompts, checker or sources, and read the answers.
 - The privacy page must match what the site stores: questions on the public chat page ARE saved (`other_issue_submissions`, no account attached); logged-in chats are not saved as transcripts. If storage changes, change `public/privacy.html` in the same pull request. Shahrokh will show the site to a real lawyer.
 
+## Five Minutes a Day (Shahrokh, 31 Dec 2026)
+- `/daily` (`public/daily.html`, `daily.js`, `daily-plan.json`): one small thing per day by age (5 ages, 10 days each), then "How did it go?" the next day. Written in advance from `src/evidence-registry.json` sources, so no AI call and no cost. Age and answers stay in the browser. No sleep, health or eating cards. Not reviewed by a doctor yet.
+- Public claims must stay true: don't write "every answer", "real parents' questions" or "tested on hundreds" unless it is so, and say that named organizations haven't endorsed the site.
+
 ## Environment variables (names only; values live in Render)
 `SESSION_SECRET`, `OPENAI_API_KEY`, `APP_BASE_URL`, `DB_PATH`, `NODE_ENV`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`. Optional: `INSTAGRAM_ACCESS_TOKEN`, model, voice and `TWILIO_*` settings. See `.env.example`.
 

@@ -112,7 +112,7 @@ app.get("/app", (req, res) => {
 });
 
 // Seven-page site (18 Dec 2026): clean URLs for each page.
-for (const page of ["chat", "library", "understand", "practice", "stories", "research"]) {
+for (const page of ["chat", "library", "understand", "practice", "stories", "daily", "research"]) {
   app.get("/" + page, (req, res) => res.sendFile(path.join(__dirname, "public", page + ".html")));
 }
 // The library, with answers rewritten from the checked sources in place of
