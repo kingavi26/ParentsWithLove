@@ -1299,3 +1299,11 @@ test("everyday answers give real examples, and the doctor is named only when it 
   const { healthLevel: level } = require("../src/health-guard");
   assert.equal(level("My son has a stomach ache"), "health"); assert.equal(level("My daughter won't sleep at night"), "sleep");
 });
+
+test("a parent's own feeling is noticed, and no placeholder reaches a parent", () => {
+  const { parentFeeling, fillPlaceholders } = require("../src/reply-engine");
+  for (const t of ["My 3-year-old only wants mom and pushes me away. It hurts.", "I yelled and I feel so guilty", "I'm exhausted", "I feel like a bad mom", "خیلی خسته‌ام از این وضع".replace("\u200c", ""), "دلم می‌شکنه"]) assert.ok(parentFeeling(t), t);
+  for (const t of ["He says it hurts his feelings", "She is tired after school", "My son is sad when he loses", "My 14-year-old cheated on a test."]) assert.ok(!parentFeeling(t), t);
+  assert.strictEqual(fillPlaceholders("You want Mom, and it's time with [parent] now."), "You want Mom, and it's time with me now.");
+  assert.strictEqual(fillPlaceholders("I love you, [child's name]."), "I love you.");
+});
