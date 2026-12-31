@@ -112,6 +112,7 @@ test("practice: AI plays the other person, crisis words step out of the role, fe
 
 test("parent bridge: rules tell the child it's not their fault, never make the child carry the parent's feelings", () => {
   assert.match(mind.MIND_RULES, /WHEN THE PERSON IS A PARENT/);
+  assert.match(mind.MIND_RULES, /Don't assume the child's \(or anyone's\) gender/);
   assert.match(mind.MIND_RULES, /not to blame/);
   assert.match(mind.MIND_RULES, /Never suggest a child should look after the parent's feelings, keep secrets, or take sides/);
   const lib = require("../lab/mind-library.json").items.filter((i) => i.topic === "Family Bridge");
