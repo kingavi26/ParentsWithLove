@@ -130,7 +130,13 @@
       "type": "guideline",
       "url": "https://pubmed.ncbi.nlm.nih.gov/30397164/",
       "summary": "AAP policy: spanking, yelling and shaming work poorly short-term and not at all long-term; it recommends positive, teaching-based discipline.",
-      "verified_on": "2026-12-24"
+      "verified_on": "2026-12-24",
+      "passages": [
+        "The AAP advises against spanking: it increases aggression in young children over time and doesn't teach responsibility or self-control.",
+        "Shaming, humiliating and harsh words also harm children: they may make a child fearful for a moment without improving behavior, and harsh verbal discipline is linked to later mental-health problems.",
+        "Healthy discipline means rewarding good behavior, setting clear rules and expectations ahead of time, being consistent, setting limits, redirecting, and staying calm."
+      ],
+      "passages_checked_on": "2026-12-30"
     },
     "tantrum": {
       "title": "Temper Tantrums and Outbursts (Facts for Families No. 136)",
@@ -454,10 +460,10 @@
       "passages": [
         "Separation anxiety often gets stronger around 9 months in babies and around 15 to 18 months in toddlers, and it varies a lot between children.",
         "Keep goodbyes brief with the same ritual each time; lingering tends to make the anxiety last longer.",
-        "Come back when you say you will.",
+        "Keep your promise to come back when you say you will; that steadiness is what builds the child's trust and independence.",
         "Separation anxiety rarely continues every day after the preschool years; talk with the pediatrician if you are worried."
       ],
-      "passages_checked_on": "2026-12-26"
+      "passages_checked_on": "2026-12-30"
     },
     "divorce": {
       "title": "Children and Divorce (Facts for Families No. 1)",
@@ -4945,6 +4951,53 @@
       "summary": "Teens who were told about their biological origins before age 7 had better family relationships and wellbeing than those told later.",
       "passages": [
         "Children who were told about their biological origins before age 7 had better family relationships and higher wellbeing as teenagers than those told later."
+      ],
+      "verified_on": "2026-12-30",
+      "passages_checked_on": "2026-12-30"
+    },
+    "whoparenting": {
+      "title": "WHO guidelines on parenting interventions to prevent maltreatment and enhance parent–child relationships with children aged 0–17 years",
+      "short": "World Health Organization (2023): parenting programmes for parents of children 0 to 17",
+      "organization": "World Health Organization",
+      "published": "February 2023",
+      "type": "guideline",
+      "url": "https://www.who.int/news/item/23-02-2023-new-who-guidelines-on-parenting-aim-to-help-prevent-child-maltreatment-and-enhance--parent-child-relationships",
+      "summary": "WHO recommends evidence-based parenting programmes for all parents of children 0 to 17; they increase positive parenting and reduce harsh parenting and child behavior problems.",
+      "passages": [
+        "The World Health Organization recommends that evidence-based parenting programmes be available to all parents and caregivers of children aged 0 to 17, in groups or one-to-one.",
+        "These programmes increase positive parenting and reduce harsh parenting and maltreatment, children's behavior and emotional problems, and parents' own stress."
+      ],
+      "verified_on": "2026-12-30",
+      "passages_checked_on": "2026-12-30"
+    },
+    "triplepmeta": {
+      "title": "The Triple P-Positive Parenting Program: A systematic review and meta-analysis of a multi-level system of parenting support",
+      "short": "Positive parenting programs: 101 studies of 16,099 families (Sanders et al., 2014)",
+      "organization": "Clinical Psychology Review",
+      "authors": "Sanders MR, Kirby JN, Tellegen CL, Day JJ.",
+      "published": "2014",
+      "publication": "Clinical Psychology Review, 34(4), 337-357",
+      "type": "research",
+      "url": "https://www.pubmed.gov/24842549/",
+      "summary": "Across 101 studies, a positive parenting program improved children's behavior and feelings, parenting, and parents' confidence, with effects that lasted.",
+      "passages": [
+        "Across 101 studies of 16,099 families, learning positive parenting skills improved children's social, emotional and behavioral wellbeing, parents' skills and confidence, and parents' own adjustment, and the benefits lasted over time."
+      ],
+      "verified_on": "2026-12-30",
+      "passages_checked_on": "2026-12-30"
+    },
+    "mediaschoolage": {
+      "title": "Use of Media by School-Aged Children and Adolescents: A Policy Statement from the AAP",
+      "short": "American Academy of Pediatrics: media use for school-age children and teens (policy summary, American Family Physician 2017)",
+      "organization": "American Academy of Pediatrics",
+      "published": "July 2017",
+      "type": "guideline",
+      "url": "https://www.aafp.org/pubs/afp/issues/2017/0701/p56.html",
+      "summary": "Make a family media plan with limits, keep media-free times and places, no entertainment media during homework, and watch together.",
+      "passages": [
+        "Make a family media plan that sets what kinds of media each person uses, how much, and the expected behavior.",
+        "Keep media-free times, such as meals, and media-free places, such as bedrooms, and keep the same rules when children are with other caregivers.",
+        "Don't allow entertainment media while doing homework, and help choose and watch media together with children."
       ],
       "verified_on": "2026-12-30",
       "passages_checked_on": "2026-12-30"
