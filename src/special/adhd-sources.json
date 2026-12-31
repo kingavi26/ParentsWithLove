@@ -1107,6 +1107,20 @@
     "High-dose dextroamphetamine seemed to worsen tics in one short study, and alpha agonists or atomoxetine are options if a stimulant worsens tics in one child."
    ],
    "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nfwestwood",
+   "topic": "Other treatments",
+   "org": "JAMA Psychiatry, 2025 (Westwood et al.)",
+   "title": "Neurofeedback for Attention-Deficit/Hyperactivity Disorder: A Systematic Review and Meta-Analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39661381/",
+   "match": "neurofeedback|brain train|biofeedback|eeg|نوروفیدبک",
+   "points": [
+    "Across 38 randomized trials, neurofeedback did not meaningfully help people with ADHD as a group.",
+    "When the people rating symptoms probably didn't know who got the treatment, there was no significant improvement in total ADHD symptoms (20 comparisons, 1,214 participants)."
+   ],
+   "level": "Research study",
+   "checked_on": "2026-12-31"
   }
  ]
 }
