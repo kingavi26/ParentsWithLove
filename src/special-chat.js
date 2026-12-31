@@ -43,7 +43,9 @@ for (const [id, t] of Object.entries(TOPICS)) t.sources = require(`./special/${i
 let client = null;
 if (process.env.OPENAI_API_KEY) {
   const OpenAI = require("openai");
-  client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+  // After each deploy the library rewrite uses the same key, so a busy or
+  // slow moment is retried instead of shown as an error.
+  client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY, maxRetries: 5, timeout: 90 * 1000 });
 }
 const PIPELINE_MODEL = process.env.PIPELINE_MODEL || "gpt-5.6-terra";
 const SPECIAL_MODEL = process.env.SPECIAL_MODEL || PIPELINE_MODEL;
@@ -222,4 +224,15 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
 }
 
 function __setClientForTests(fake) { client = fake; }
-module.exports = { TOPICS, getSpecialReply, guardReply, keywordSources, citedOnly, sourcesBlock, sharedRules, checkRules, DOCTOR_RULES, PARENT_RULES, __setClientForTests };
+// Admin-only page: say what went wrong in plain words, never the raw error.
+function problemText(err) {
+  const st = err && err.status, code = String((err && err.code) || "");
+  if (code === "insufficient_quota") return "The OpenAI account has run out of credit. Avi can add more.";
+  if (st === 429) return "The AI service is busy right now (code 429). Please wait a minute and press Send again.";
+  if (st === 401 || st === 403) return `The AI service refused the site's key (code ${st}). Avi can check it.`;
+  if (st >= 500) return `The AI service had a problem (code ${st}). Please try again in a minute.`;
+  if (/timeout|timed out|connection/i.test(`${err && err.name} ${err && err.message}`)) return "The AI service took too long to answer. Please press Send again.";
+  return `Something went wrong${st ? ` (code ${st})` : ""}. Please try again.`;
+}
+
+module.exports = { problemText, TOPICS, getSpecialReply, guardReply, keywordSources, citedOnly, sourcesBlock, sharedRules, checkRules, DOCTOR_RULES, PARENT_RULES, __setClientForTests };

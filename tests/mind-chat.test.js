@@ -173,3 +173,25 @@ test("Dec 30: Minds With Love reads the sources first and names the organization
   assert.match(seen, /CHECKED SOURCES/);
   assert.match(r.reply, /^According to /);
 });
+
+test("a child's autism, ADHD or Down syndrome is sent to its own page, with no AI call or unrelated sources", async () => {
+  const f = fake([], []); mind.__setClientForTests(f);
+  for (const t of ["My 5-year-old autistic son has meltdowns every time we change his routine. How can I help him?", "My daughter has Down syndrome. How do I help her?", "پسرم اوتیسم داره، چیکار کنم؟"]) {
+    const out = await mind.getMindReply(u(t));
+    assert.equal(out.kind, "out_of_scope", t); assert.match(out.reply, /lab\/autism/); assert.equal(out.sources.length, 0, t);
+  }
+  assert.equal(f.calls.length, 0);
+  for (const t of ["I have ADHD and I feel like I fail my kids", "I'm stressed at work and snap at my son"]) assert.equal(mind.guardReply(t), null, t);
+});
+
+test("sympathy is never put in an organization's mouth, and a source that doesn't fit isn't shown", async () => {
+  const src = mind.sourcesFor("My partner and I argue about money every month", "answer");
+  assert.ok(src.length);
+  const out = mind.withLeadIn("According to The Gottman Institute, it sounds exhausting to fight every month. Try one calm talk.", src);
+  assert.match(out, /^It sounds exhausting to fight every month\. According to /);
+  assert.match(mind.withLeadIn("Try one calm talk.", src), /^According to .*, try one calm talk\.$/);
+  mind.__setClientForTests(fake(["[NO SOURCE] This is general guidance: take one slow breath."], []));
+  const none = await mind.getMindReply(u("My partner and I argue about money every month"));
+  assert.equal(none.reply, "This is general guidance: take one slow breath."); assert.deepEqual(none.sources, []);
+  mind.__setClientForTests(null);
+});
