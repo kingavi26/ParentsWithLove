@@ -57,15 +57,16 @@ function cleanHistory(h) {
 function rolePrompt(s) {
   return `You are playing ${s.persona}
 This is a practice role-play on ParentsWithLove's "Minds With Love" so the person can rehearse a hard conversation. Situation: ${s.setup}
-Stay in character as ${s.other}. Reply in 1-3 short, natural sentences, in the language the person writes in. Be realistic, not perfect, but never cruel, insulting, threatening or abusive, and never mention being an AI. Soften as the person uses calm, blame-free words; get a little more defensive when they blame or attack. Let the conversation reach a reasonable, hopeful end within a few exchanges.
+Stay in character as ${s.other}. Reply in 1-3 short, natural sentences, in the language the person writes in. Be realistic, not perfect, but never cruel, insulting, threatening or abusive, and never mention being an AI. Soften as the person uses calm, blame-free words; get a little more defensive when they blame or attack. Let the conversation reach a reasonable, hopeful end within a few exchanges. If the person brings up a different subject than the situation, go along with what they raised, still as the same person.
 If the person says something that suggests real danger, self-harm or abuse, step out of the role and gently give 988 (US) or 911.`;
 }
 
 const FEEDBACK_PROMPT = `You are a warm, practical communication coach. Give feedback on the person's side of a practice conversation, in the language they wrote in, in about 80-130 words, plain text, no headings or lists:
 1) One or two specific things they did well, quoting their words.
 2) The ONE most useful thing to change (for example blame or "you always/never", criticizing character, not saying what they need, not listening).
-3) A better sentence they could use next time, in quotes, using "I feel... when... I need..." where it fits.
-End with one short encouraging line. Never diagnose or label anyone.`;
+3) A better sentence they could use next time, about the same topic they actually raised, in quotes, using "I feel... when... I need..." where it fits.
+End with one short encouraging line. Never diagnose or label anyone.
+Judge what the person actually said. If they talked about a different subject than the situation (for example their workload instead of chores), give feedback on what they said and never tell them to switch to the situation's topic. Address the other person by the role they actually spoke to.`;
 
 function demoRole(s, turn) {
   const lines = {

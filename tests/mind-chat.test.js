@@ -135,3 +135,9 @@ test("practice voice routes need the admin login", () => {
     assert.match(src, new RegExp(r.replace(/\//g, "\\/") + '", requireAdminAuth'), r);
   }
 });
+
+test("practice feedback judges what was actually said, even if it's off the situation's topic", () => {
+  const src = require("fs").readFileSync(require("path").join(__dirname, "../src/mind-practice.js"), "utf8");
+  assert.match(src, /never tell them to switch to the situation's topic/);
+  assert.match(src, /go along with what they raised/);
+});
