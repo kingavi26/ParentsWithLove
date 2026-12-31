@@ -33,7 +33,7 @@ test("autism: ordinary and clinical questions are not blocked", () => {
   for (const t of ["My autistic daughter hits me when we leave the park", "My son runs away toward the pool", "He has epilepsy, what should his school know?"]) assert.equal(au.guardReply(t, "parent"), null, t);
 });
 
-test("autism: only cited, listed sources are shown, renumbered; a failed check gets one rewrite", async () => {
+test("autism: only cited, listed sources are shown, renumbered; a failed check gets rewritten, at most twice", async () => {
   const f = fake({ picks: { ids: ["leucaap", "nope", "nice170", "aim2023"] }, answers: ["Bad.", "Not routine [1]. Diets are out [2][9]. General knowledge."], verdicts: [{ verdict: "FAIL", problems: ["too sure"] }] });
   au.__setClientForTests(f);
   const out = await au.getSpecialReply("autism", u("Should leucovorin be used?"), "doctor");
@@ -42,7 +42,7 @@ test("autism: only cited, listed sources are shown, renumbered; a failed check g
   assert.equal(out.checked, true);
   assert.match(f.calls.map((c) => c.messages[0].content).join("\n"), /physician or specialist/);
   assert.match(JSON.stringify(f.calls[3].messages), /too sure/);
-  au.__setClientForTests(fake({ answers: ["a", "b"], verdicts: [{ verdict: "FAIL", problems: ["x"] }, { verdict: "FAIL", problems: ["x"] }] }));
+  au.__setClientForTests(fake({ answers: ["a", "b", "c"], verdicts: [1, 2, 3].map(() => ({ verdict: "FAIL", problems: ["x"] })) }));
   assert.equal((await au.getSpecialReply("autism", u("q about autism"), "parent")).checked, false);
   assert.equal(au.citedOnly("b [3, 1].", au.TOPICS.autism.sources).reply, "b [1][2].");
   au.__setClientForTests(fake({ picks: { crisis_now: true } }));
@@ -171,4 +171,20 @@ test("anxiety: panic attacks that have passed get an answer, breathing trouble n
   const rules = au.sharedRules(au.TOPICS.anxiety);
   assert.match(rules, /only panic/); assert.match(rules, /forcing/); assert.match(rules, /start, stop, change or dose/);
   assert.equal(healthLevel("My daughter has panic attacks at school") != null, true);
+});
+
+test("special: a quiet wish not to wake up always gets the fixed 988 reply; sleep and fears don't", () => {
+  const kind = (q, m = "parent") => (au.guardReply(q, m, "anxiety") || {}).kind;
+  for (const q of ["My 14-year-old says her worries never stop and sometimes she wishes she wouldn't wake up.", "He wants to sleep and never wake up", "She hopes she doesn't wake up tomorrow", "He wrote: I wish I could just not wake up", "She wishes she never woke up", "پسرم میگه کاش بیدار نشم", "دخترم میگه کاش مرده بودم", "میگه دیگه نمیخوام زنده باشم", "میگه نمی\u200cخوام زندگی کنم"]) assert.equal(kind(q), "crisis", q);
+  for (const q of ["I wish he wouldn't wake up at 5 am", "I wish my baby wouldn't wake up so early", "She wishes she didn't have to wake up for school", "He wants to not wake up early", "کاش بچه\u200cام ساعت پنج بیدار نشه", "نمی\u200cخواد مدرسه بره"]) assert.equal(kind(q), undefined, q);
+});
+
+test("anxiety: the FDA boxed warning goes along whenever medicine is in play, and an answer gets at most two rewrites", async () => {
+  assert.match(au.sharedRules(au.TOPICS.anxiety), /boxed warning/); assert.match(au.checkRules(au.TOPICS.anxiety), /boxed warning/);
+  assert.doesNotMatch(au.sharedRules(au.TOPICS.adhd), /boxed warning|undefined/);
+  const run = async (ids, q, mode) => { const f = fake({ picks: { ids }, answers: ["a [1]."] }); au.__setClientForTests(f); await au.getSpecialReply("anxiety", u(q), mode); return f.calls[1].messages[0].content; };
+  assert.match(await run(["cams"], "Partial response to CBT, what next?", "doctor"), /FDA's 2004 analysis/);
+  assert.match(await run(["cmi"], "Should she take medicine?", "parent"), /FDA's 2004 analysis/);
+  assert.doesNotMatch(await run(["smmeta"], "He won't talk at school", "parent"), /FDA's 2004 analysis/);
+  au.__setClientForTests(null);
 });
