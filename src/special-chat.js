@@ -13,6 +13,8 @@
 
 const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-guard");
 const { healthLevel, referralReply } = require("./health-guard");
+// The person writing is in danger themselves: Minds With Love's own words.
+const selfCrisisReply = (t) => require("./mind-chat").crisisReply(t);
 const { langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
 
 const TOPICS = {
@@ -131,7 +133,7 @@ const A_CASE = /\b(patient|client|he|she|they|son|daughter|boy|girl|man|woman|te
 function guardReply(raw, mode, topic) {
   const t = stripPrefix(raw);
   if (topic && TOPICS[topic] && TOPICS[topic].clinic) {
-    if (SELF_NOW.test(t) && !A_CASE.test(t)) return { reply: referralReply("crisis", named(raw)), kind: "crisis" };
+    if (SELF_NOW.test(t) && !A_CASE.test(t)) return { reply: selfCrisisReply(raw), kind: "crisis" };
     if (mentionsSexualTopic(t)) return { reply: CLINIC_SEXUAL_REPLY, kind: "out_of_scope" };
     return null;
   }
@@ -196,7 +198,7 @@ LIMITS
 - No guidance on sexual development, behavior or abuse: say it is outside what this helper covers and is for the ${T.clinic ? "clinician's own guidance" : "child's doctor"}.
 - If someone may be in danger now, say to call 911; for suicidal thoughts, call or text 988. That comes first.
 - If the question has nothing to do with ${T.name}, say kindly that this helper is only about ${T.name}.
-- Answer in the language of the person's latest message, or in the one named in "(Please reply in ...)" at its start (never mention that note). Use no words of another language except names of organizations and studies, and name the source in words in every language.`;
+- Answer in the language of the person's latest message (not of these rules or their examples), or in the one named in "(Please reply in ...)" at its start (never mention that note). Use no words of another language except names of organizations and studies, and name the source in words in every language.`;
 
 const PARENT_RULES = `WHO IS ASKING: a parent. Write in plain, warm words, no jargon.
 - First one short sentence showing you understood. Then what may be going on for the child, said as a possibility. Then two or three practical steps, most useful first, with the exact words to say or what to show (few words, pictures). Everything rests on unconditional love and the child feeling safe with the parent.
@@ -223,6 +225,7 @@ IF THEY ASK A GENERAL QUESTION, answer it directly in one or two sentences, then
 - If the case is too short to weigh, say which two or three facts would change the picture most, and still give the first possibilities.
 - Medicines may be discussed as evidence, never with a dose; point to the label or guideline.
 - If they typed a name or another identifying detail, don't repeat it.
+- If they ask for one word, yes or no, or "just the diagnosis", don't give a one-word reply: say in a sentence or two that it can't be settled that way, then the main possibilities and the two or three facts that would change the picture.
 - About 250 to 450 words.`;
 
 function sourcesBlock(sources) {
@@ -246,8 +249,26 @@ ${T.respect}
 Only fail it for a real mistake that could mislead a parent or a doctor. These are fine and are not problems: saying how strong the evidence is (strong, moderate, weak) and why, which every doctor answer must do, as long as it fits the listed sources; naming one or more sources in words and citing the others by number only; well-known clinical facts without a number when the answer says they are general clinical knowledge (saying it once for a section is enough), leaving something out, wording or length, everyday practical steps and words to say, a short warm sentence at the start, and safety advice that fits the question. Quote the exact words that are wrong.
 Otherwise PASS with an empty list.`;
 
+// An English case got a Persian answer twice in the test of 31 Dec 2026, so
+// the language is also said outright, and checked by code after writing.
+const ENGLISH = /\b(the|is|are|and|to|what|how|my|has|with|for|of|not|year-old|years?|does|should|can|old|she|he|no)\b/gi;
+function languageOf(raw) {
+  const l = langOf(raw);
+  return l !== "en" || raw !== stripPrefix(raw) || (raw.match(ENGLISH) || []).length > 1 ? l : null;
+}
+const wrongLanguage = (question, reply) => {
+  const l = languageOf(question);
+  if (!l) return null;
+  const own = { fa: /[\u0600-\u06ff]/g, ar: /[\u0600-\u06ff]/g, zh: /[\u4e00-\u9fff]/g, hi: /[\u0900-\u097f]/g, ru: /[\u0400-\u04ff]/g };
+  const share = (re) => (reply.match(re) || []).length / Math.max(1, reply.replace(/[^\p{L}]/gu, "").length);
+  const bad = own[l] ? share(own[l]) < (l === "zh" ? 0.3 : 0.5) : Object.values(own).some((re) => share(re) > 0.3);
+  return bad ? `it is in the wrong language; write all of it in ${TR_NAMES[l]}` : null;
+};
+
 async function write(history, mode, sources, problems, topic) {
+  const l = languageOf(history[history.length - 1].content);
   const messages = [{ role: "system", content: `${sharedRules(TOPICS[topic])}\n\n${TOPICS[topic].clinic ? CLINIC_RULES : mode === "doctor" ? DOCTOR_RULES : PARENT_RULES}\n\n${sourcesBlock(sources)}` }, ...history];
+  if (l) messages.push({ role: "system", content: `Write the whole answer in ${TR_NAMES[l]}.` });
   if (problems && problems.length) messages.push({ role: "system", content: "Your last draft failed these checks; write it again and fix them: " + problems.join("; ") });
   const c = await client.chat.completions.create({ model: SPECIAL_MODEL, messages });
   return String(c.choices[0].message.content || "").trim();
@@ -301,7 +322,7 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
   let sources;
   try {
     const p = await pick(history, topic);
-    if (p.crisis_now) return { reply: referralReply("crisis", named(last.content)), kind: "crisis", checked: true, sources: [] };
+    if (p.crisis_now) return { reply: TOPICS[topic].clinic ? selfCrisisReply(last.content) : referralReply("crisis", named(last.content)), kind: "crisis", checked: true, sources: [] };
     // A clinician asking about a case gets the answer, with the urgency first.
     if (p.emergency_now && mode !== "doctor") return { reply: emergencyReply(last.content), kind: "emergency", checked: true, sources: [] };
     sources = p.sources;
@@ -313,11 +334,15 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
   let reply = await write(history, mode, sources, null, topic);
   let checked = false, problems = [];
   try {
-    let v = await check(last.content, reply, sources, topic);
+    const judge = async () => {
+      const v = await check(last.content, reply, sources, topic), w = wrongLanguage(last.content, reply);
+      return w ? { verdict: "FAIL", problems: [w, ...(v.problems || [])] } : v;
+    };
+    let v = await judge();
     // At most two rewrites: accuracy matters more here than a few seconds.
     for (let n = 0; n < 2 && v.verdict === "FAIL"; n++) {
       reply = await write(history, mode, sources, v.problems, topic);
-      v = await check(last.content, reply, sources, topic);
+      v = await judge();
     }
     checked = v.verdict === "PASS";
     if (!checked) problems = (v.problems || []).map(String).slice(0, 4);

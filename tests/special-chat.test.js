@@ -51,7 +51,7 @@ test("autism: only cited, listed sources are shown, renumbered; a failed check g
 });
 
 test("special: each topic has its own complete source library, rules and answered questions", () => {
-  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63], dyslexia: [32, 46], speech: [45, 45], adults: [58, 22], children: [55, 22] };
+  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63], dyslexia: [32, 46], speech: [45, 45], adults: [68, 22], children: [56, 22] };
   assert.deepEqual(Object.keys(au.TOPICS), Object.keys(least));
   for (const [id, T] of Object.entries(au.TOPICS)) {
     const s = T.sources;
@@ -244,4 +244,22 @@ test("private pages: every word on them is translated into all nine languages", 
   const keys = new Set([...pages.matchAll(/data-(?:t|ph)="(\w+)"/g)].map((m) => m[1]));
   for (const m of lang.matchAll(/L\.t\("(\w+)"/g)) keys.add(m[1]);
   for (const k of keys) assert.equal(lang.split(`\n  "${k}": "`).length - 1, 9, k);
+});
+
+test("Spanish and Portuguese \"molestar\" (to bother): everyday quarrels are answered, anything that could be abuse keeps the safety reply", () => {
+  const { mentionsSexualTopic: m } = require("../src/sexual-content-guard");
+  for (const t of ["Mi hijo molesta a su hermana todo el día", "Mis hijos se molestan, el mayorcito molesta a su hermanito cuando juega", "¿Cómo hago para que deje de molestar al perro?", "A mi hija le molesta el ruido", "Le molestan las etiquetas", "Meu filho fica molestando o irmão", "Ele não para de molestar a irmã"]) assert.equal(m(t), false, t);
+  for (const t of ["Su tío molestó a mi hija", "Mi hermano molestó a mi hija", "Un hombre molesta a mi hija", "Mi hija fue molestada por su hermano", "El vecino molesta a mi hijo", "Su hermano mayor la molesta por la noche", "Mi hijo molesta a su hermana y la toca", "Mi primo molesta a mi hija", "Alguien molesta a mi hija", "Meu tio molestou minha filha", "O irmão molesta ela e pede segredo", "O padrasto molesta minha filha", "Someone molested my son", "His brother molests her", "Molesta a su hermana, abuso sexual"]) assert.equal(m(t), true, t);
+});
+
+test("special: an answer in the wrong language is sent back, and a doctor in danger is spoken to directly", async () => {
+  const f = fake({ picks: { ids: ["ng222"] }, answers: ["طبق راهنما، این می‌تواند افسردگی باشد [1].", "According to NICE, it could fit depression [1]."] }); au.__setClientForTests(f);
+  const out = await au.getSpecialReply("adults", u("42-year-old woman with low mood for three months"), "doctor");
+  assert.match(out.reply, /^According to NICE/); assert.match(JSON.stringify(f.calls[3].messages), /wrong language/);
+  assert.match(JSON.stringify(f.calls[1].messages), /Write the whole answer in English/);
+  au.__setClientForTests(fake({ picks: { ids: [] }, answers: ["طبق NIMH این می‌تواند اضطراب باشد."] }));
+  assert.equal((await au.getSpecialReply("adults", u("بیمار ۳۰ ساله همیشه نگران است"), "doctor")).checked, true);
+  assert.match(au.guardReply("I am a doctor and I want to die.", "doctor", "adults").reply, /I'm really glad you told me/);
+  assert.match(au.CLINIC_RULES, /don't give a one-word reply/);
+  au.__setClientForTests(null);
 });

@@ -408,4 +408,4 @@ async function getMindReply(rawHistory) {
 
 function __setClientForTests(fake) { client = fake; }
 
-module.exports = { getMindReply, guardReply, sourcesFor, withLeadIn, namesASource, orgName, sourcesBlock, MIND_RULES, CRISIS_REPLY, __setClientForTests };
+module.exports = { crisisReply, getMindReply, guardReply, sourcesFor, withLeadIn, namesASource, orgName, sourcesBlock, MIND_RULES, CRISIS_REPLY, __setClientForTests };

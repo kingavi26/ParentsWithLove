@@ -689,6 +689,140 @@
    "checked_on": "2026-12-31"
   },
   {
+   "id": "nmsrev",
+   "topic": "Substances and medicines",
+   "level": "Research study",
+   "org": "Current Neuropharmacology review, 2015 (PMC4812801)",
+   "title": "Neuroleptic Malignant Syndrome: A Review from a Clinically Oriented Perspective",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4812801/",
+   "match": "neuroleptic malignant|nms|antipsychotic|rigid|fever|confus|serotonin|تب|سفت",
+   "points": [
+    "The typical picture is high fever, generalized symmetric muscle rigidity, delirium and unstable autonomic signs in a person taking a dopamine-blocking medicine.",
+    "Serotonin syndrome instead shows agitation, clonus, overactive reflexes and high temperature."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nmscat",
+   "topic": "Substances and medicines",
+   "level": "Research study",
+   "org": "Case discussion, 2015 (PMC4361981)",
+   "title": "Catatonia versus neuroleptic malignant syndrome: the diagnostic dilemma and treatment",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4361981/",
+   "match": "catatoni|neuroleptic malignant|nms|rigid|antipsychotic|کاتاتونی",
+   "points": [
+    "No fever, no raised white cells, no autonomic instability, no cogwheel rigidity and a clear sensorium pointed to catatonia and away from neuroleptic malignant syndrome."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ssnms",
+   "topic": "Substances and medicines",
+   "level": "Research study",
+   "org": "Case report with comparison, 2014 (PMC4069678)",
+   "title": "Serotonin syndrome versus neuroleptic malignant syndrome: a challenging clinical quandary",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4069678/",
+   "match": "serotonin|clonus|reflex|ssri|nms|tremor|toxic",
+   "points": [
+    "Overactive reflexes with clonus, more in the legs, eye clonus and tremor suggest serotonin syndrome; slowness with uniform lead-pipe rigidity suggests neuroleptic malignant syndrome. Both can be present."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aws21",
+   "topic": "Substances and medicines",
+   "level": "Expert guidance",
+   "org": "American Family Physician, 2021",
+   "title": "Alcohol Withdrawal Syndrome: Outpatient Management",
+   "url": "https://www.aafp.org/afp/2021/0900/p253",
+   "match": "alcohol|drink|withdraw|shak|sweat|tremor|الکل|لرز",
+   "points": [
+    "About half of patients with alcohol use disorder who stop or cut down abruptly develop withdrawal: tremor, insomnia, nausea, hallucinations, anxiety and agitation.",
+    "Untreated or undertreated, it can progress to seizures, delirium tremens and death."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aws13",
+   "topic": "Substances and medicines",
+   "level": "Expert guidance",
+   "org": "American Family Physician, 2013 (Muncie et al.)",
+   "title": "Outpatient Management of Alcohol Withdrawal Syndrome",
+   "url": "https://www.aafp.org/pubs/afp/issues/2013/1101/p589.html",
+   "match": "alcohol|drink|withdraw|delirium tremens|الکل",
+   "points": [
+    "Withdrawal begins 6 to 24 hours after the last drink; patients with delirium tremens should be treated in the hospital."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "awsstat",
+   "topic": "Substances and medicines",
+   "level": "Expert guidance",
+   "org": "StatPearls, NCBI Bookshelf",
+   "title": "Alcohol Withdrawal Syndrome",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441882/",
+   "match": "alcohol|drink|withdraw|hallucinat|delirium tremens|الکل|توهم",
+   "points": [
+    "Alcoholic hallucinosis usually settles within 48 hours of stopping; withdrawal delirium can appear up to 3 to 5 days after, and seizures within just a few hours."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ppp",
+   "topic": "After birth",
+   "level": "Research study",
+   "org": "Clinical review, 2023 (PMC9838449)",
+   "title": "Postpartum Psychosis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9838449/",
+   "match": "postpartum|birth|baby|newborn|pregnan|زایمان|نوزاد|باردار",
+   "points": [
+    "It usually begins suddenly in the first weeks after birth and is a psychiatric emergency, because of the risk of harm to the child and of suicide.",
+    "Women with bipolar disorder are at higher risk, and it can be the first sign of bipolar disorder."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "pppstat",
+   "topic": "After birth",
+   "level": "Expert guidance",
+   "org": "StatPearls, NCBI Bookshelf",
+   "title": "Postpartum Psychosis (clinical reference chapter)",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK544304/",
+   "match": "postpartum|birth|baby|psychos|زایمان|نوزاد",
+   "points": [
+    "Mothers at risk of harming themselves or the baby need immediate hospital care; the illness is usually brief and responds quickly to treatment."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "pppemerg",
+   "topic": "After birth",
+   "level": "Research study",
+   "org": "Review for primary care, 2018 (PMC6143388)",
+   "title": "Psychiatric emergencies in pregnancy and postpartum",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6143388/",
+   "match": "postpartum|pregnan|birth|baby|infanticide|زایمان|باردار",
+   "points": [
+    "Infanticide is rare; the risk with postpartum psychosis is put at about 4%, so early recognition matters."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "acogscr",
+   "topic": "After birth",
+   "level": "Expert guidance",
+   "org": "American College of Obstetricians and Gynecologists (ACOG)",
+   "title": "Perinatal Mental Health: Patient Screening",
+   "url": "https://www.acog.org/programs/perinatal-mental-health/patient-screening",
+   "match": "postpartum|pregnan|birth|perinatal|depress|screen|antidepress|زایمان|باردار",
+   "points": [
+    "Screen for depression and anxiety with validated tools at the first prenatal visit, later in pregnancy and after birth.",
+    "Screen for bipolar disorder before starting an antidepressant: about 1 in 5 women who screen positive for depression may have bipolar disorder."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
    "id": "vasui",
    "topic": "Suicide risk",
    "level": "Clinical guideline",
