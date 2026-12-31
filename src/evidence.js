@@ -324,6 +324,8 @@ const STUDY_RULES = [
   [/(biological|birth|real) (father|dad|mother|mom|parent)|(isn'?t|is not|not) (her|his|their) (biological|real) (father|dad|mother|mom)|donor[- ]conceived|sperm donor|egg donor/i, ["disclosureage", "adoptiontell"]],
   [/(grand(son|daughter|child)|son|daughter|child)[^.?!]{0,30}(now )?living with (his|her) (dad|mom|father|mother)|(new|two) homes?\b|custody/i, ["divorceadjust", "divorce"]],
   [/(help|get) (my |our )?(child|son|daughter|kid)[^.?!]{0,20}(read|reading) (well|better)|learn(ing)? to read|reading skills/i, ["lovereading", "readyread"]],
+  [/parenting (program|programme|class|course|group)s?\b|positive parenting (skills|program)/i, ["whoparenting", "triplepmeta"]],
+  [/family media plan|(screen|phone|tablet|tv|media) (rules|limits)\b|(\btv\b|screens?|phone|tablet|video games?)[^.?!]{0,40}homework|homework[^.?!]{0,40}(\btv\b|screens?|phone|tablet|video games?)/i, ["mediaschoolage"]],
   [/(teen\w*|\b1[3-9][- ]?(year|yo)\b|\b1[3-9]\b)[^.?!]{0,60}(always (thinks|says) (she|he)'?s? (is )?right|(terrible|rude|mean|awful|disrespectful) to (her|his|me|us)|get through to (her|him))|(granddaughter|grandson)[^.?!]{0,30}(terrible|rude|mean) to (her|his) (mother|father|mom|dad)/i, ["teenpositive", "teendisclosure", "yellteens"]],
 ];
 
