@@ -176,7 +176,9 @@ function citedOnly(reply, sources) {
     if (!s) return "";
     if (!order.includes(s)) order.push(s);
     return `[${order.indexOf(s) + 1}]`;
-  }).join("")).replace(/[ \t]+([.,;:!?؟،])/g, "$1");
+  }).join("")).replace(/[ \t]+([.,;:!?؟،])/g, "$1")
+    // the page shows **bold** but not *italics*
+    .replace(/(^|[^*\w])\*([^*\s](?:[^*\n]*[^*\s])?)\*(?![*\w])/g, "$1$2");
   return { reply: text, sources: order };
 }
 const show = (s) => ({ id: s.id, title: s.title, org: s.org, url: s.url, level: s.level, points: s.points });

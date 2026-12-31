@@ -117,3 +117,7 @@ test("special: a failed AI call says what went wrong in plain words, without the
   assert.match(au.problemText({ name: "APIConnectionTimeoutError", message: "Request timed out." }), /too long/);
   assert.doesNotMatch(au.problemText(new Error("secret sk-123")), /sk-123/);
 });
+
+test("special: single stars around a word don't show on the page; bold stays", () => {
+  assert.equal(au.citedOnly('Do you mean *ball* or *bike*? **Use signs.**', []).reply, "Do you mean ball or bike? **Use signs.**");
+});
