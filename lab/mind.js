@@ -153,7 +153,8 @@
         var b = document.createElement("button"); b.type = "button"; b.className = "mind-chip"; b.dataset.id = s.id;
         b.textContent = s.title; b.addEventListener("click", function () { pick(s); }); list.appendChild(b);
       });
-    }).catch(function () { list.textContent = "Couldn't load the situations."; });
+      if (scenarios.length) pick(scenarios[0]);
+    }).catch(function () { list.textContent = "Couldn't load the situations. Please reload the page."; });
   };
   form.addEventListener("submit", function (e) {
     e.preventDefault();

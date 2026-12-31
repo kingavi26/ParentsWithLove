@@ -17,6 +17,8 @@ const MIND_SOURCES = require("./mind-sources.json").entries;
 // Checked sources for the adult chatbot (src/mind-sources.json), matched to
 // the person's message by topic, at most 2. Each comes with its checked key
 // points. The crisis line is shown with crisis replies.
+const PARENT_PATTERN = /good enough (parent|mom|mum|dad)|bad (parent|mom|mum|dad)|\bparenting\b|i'?m a (single |new |working )?(mom|mum|dad|parent|mother|father)|as a (mom|mum|dad|parent)|\bmy (son|daughter|kid|kids|child|children|toddler|baby|boys|girls|\d+[- ]year[- ]old)|the kids|our kids|بچه‌هام|بچه‌ام|بچه هام|پسرم|دخترم/i;
+
 function sourcesFor(text, kind) {
   const show = (e) => ({ id: e.id, title: e.title, org: e.org, url: e.url, level: e.level, point: e.points[0] });
   if (kind === "crisis") return MIND_SOURCES.filter((e) => e.id === "lifeline988").map(show);
@@ -24,9 +26,13 @@ function sourcesFor(text, kind) {
   // Rank by how many different topic words each source matches, so a
   // couples question isn't given a depression page for "shutting down".
   // Show the best practical page and the best research study, in that order.
+  // Family Bridge: when the person is a parent talking about their child,
+  // the parent-and-child sources come first.
+  const isParent = PARENT_PATTERN.test(String(text));
   const scored = MIND_SOURCES.map((e, i) => {
     const hits = new Set((String(text).match(new RegExp(e.match, "gi")) || []).map((h) => h.toLowerCase()));
-    return { e, i, score: hits.size };
+    const bonus = isParent && e.family && hits.size ? 3 : 0;
+    return { e, i, score: hits.size * (e.weight || 1) + bonus };
   }).filter((x) => x.score > 0);
   scored.sort((a, b) => b.score - a.score || a.i - b.i);
   const guide = scored.find((x) => x.e.level !== "Research study");
