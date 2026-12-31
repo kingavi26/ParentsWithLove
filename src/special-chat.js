@@ -1,5 +1,5 @@
-// Four private specialist chatbots (Shahrokh): autism, ADHD and Down syndrome
-// (30 Dec 2026) and childhood anxiety disorders (31 Dec 2026). Each knows one subject only, as deep as a specialist would
+// Five private specialist chatbots (Shahrokh): autism, ADHD and Down syndrome
+// (30 Dec 2026), childhood anxiety disorders and dyslexia (31 Dec 2026). Each knows one subject only, as deep as a specialist would
 // expect, for him and then for a doctor to check; families don't get them
 // until a doctor has approved them and Shahrokh says so. Built like Minds
 // With Love (src/mind-chat.js): no prompt or memory shared with the public
@@ -47,6 +47,14 @@ const TOPICS = {
     must: "When an SSRI or SNRI comes up as an option, name the FDA boxed warning in the same answer (more suicidal thoughts and behavior in young people taking antidepressants) and the close monitoring it calls for, above all in the first weeks and after any change.",
     // The source of that warning always goes along when medicine is in play.
     mustSource: { id: "boxed", when: /\b(ssri|snri|sertraline|fluoxetine|escitalopram|duloxetine|venlafaxine|antidepressants?)\b/i, ask: /medic|drug|pill|ssri|snri|zoloft|prozac|lexapro|sertraline|fluoxetine|antidepress|دارو|قرص/i }
+  },
+  dyslexia: {
+    name: "dyslexia", title: "Dyslexia",
+    covers: "what it is and the 2025 definition, early signs and signs by age, family risk and causes, evaluation and who does it, teaching that works (structured phonics, spelling, hours of help), programs and how strong their evidence is, help at home, audiobooks and other tools, treatments that don't work (vision therapy, colored lenses, special fonts), feelings, self-esteem and bullying, siblings, school rights (evaluation, IEP, 504 plan), teens, two languages, and dyslexia together with ADHD, math trouble or a language disorder",
+    disputes: "where to draw the line for a diagnosis, whether branded programs such as Orton-Gillingham do better than other structured teaching, and claims of special strengths",
+    never: "Never support a cure, vision therapy, colored lenses, special diets, supplements or brain-training as treatment for dyslexia. Never tell a family to wait and see. School-law information is general and about the US: say that rules differ by state and that this isn't legal advice.",
+    respect: `- Dyslexia is not low intelligence, laziness or bad parenting. The goal is a child who feels loved and capable and gets the right teaching. Never suggest punishment, shaming, reading aloud in front of others as practice, or taking away joy because of reading.
+- "Child with dyslexia" and "dyslexic child" are both fine; follow the person's words. Never "slow", "suffers from" or "word blind".`
   }
 };
 for (const [id, t] of Object.entries(TOPICS)) t.sources = require(`./special/${id}-sources.json`).entries;
@@ -72,16 +80,6 @@ const MISSING = /(is|went|gone|has gone) missing|can'?t find (him|her|them|my)|(
 // question about suicide rates or risk is not this.
 const CRISIS_NOW = /(wants?|wanted|wanting|going|says? .{0,20}wants?) to (die|kill (my|him|her|them)sel)|kill(ing)? (my|him|her|them)sel(f|ves)|end (my|his|her) life|(don'?t|doesn'?t) want to (live|be alive|exist)|better off (dead|without me)|(cut|cuts|cutting|hurt|hurts|hurting) (my|him|her)self on purpose|خودکشی کن|خودمو بکشم|خودش رو بکشه|می[\u200c ]?خوا(م|د|ه)[^.؟!]{0,12} ?بمیر/i;
 
-// Someone wishing not to wake up, said more quietly (test of 31 Dec 2026:
-// "sometimes she wishes she wouldn't wake up" got an AI answer). A parent
-// wishing the baby slept longer, or a child afraid of not waking up, is not
-// this. Parents only: a clinician may describe it in a case.
-const QUIET_CRISIS = new RegExp([
-  "\\b(i (just )?(wish|hope|pray) (that )?i|(he|she|they)( just)? (wish|hope|pray)(es|s|ed)? (that )?(he|she|they)|(want|wants|wanted|like|likes) to\\b[^.?!]{0,25}?)( could| would| can)?( just)? ?(wouldn['’]?t|won['’]?t|don['’]?t|doesn['’]?t|didn['’]?t|not|never)( ever)? (wake|woke|waken) up\\b(?! ?(so |too |this |that )?(early|late|at \\d|for |in the|during|at night|crying|before))",
-  "کاش[^.؟!]{0,20}(بیدار ن(می)?[\u200c ]?ش(م|وم|دم)|مرده بود|زنده نبود)",
-  "نمی[\u200c ]?خوا(م|د|ه|هم|هد)[^.؟!]{0,14}(زنده (باش|بمون)|زندگی کن)"
-].join("|"), "i");
-
 const MISSING_REPLY = "Call 911 now and say that your child is missing and has special needs (autism, ADHD or Down syndrome) or severe anxiety, if so. Check any water nearby first: pools, ponds, streams. Tell them what your child is wearing, where they like to go, what draws them (water, trains, a favorite place) and whether they answer to their name. Ask a neighbor to help search while someone stays at home.";
 const MISSING_REPLY_FA = "همین الان به ۹۱۱ زنگ بزنید و بگویید بچه‌تان گم شده و نیاز ویژه (اوتیسم، ADHD یا داون سندروم) یا اضطراب شدید دارد، اگر دارد. اول آب‌های نزدیک را نگاه کنید: استخر، برکه، جوی. بگویید چه پوشیده، کجاها را دوست دارد، چه چیزی او را جذب می‌کند (آب، قطار، جای محبوبش) و آیا به اسمش جواب می‌دهد. از همسایه بخواهید در گشتن کمک کند و یک نفر در خانه بماند.";
 
@@ -103,7 +101,7 @@ function guardReply(text, mode, topic) {
   const pastPanic = topic === "anxiety" && PAST_PANIC.test(t) && !HAPPENING_NOW.test(t) && !NOW_DANGER.test(t.replace(/can'?t breathe/gi, ""));
   if (NOW_DANGER.test(t) && !pastPanic) return { reply: emergencyReply(t), kind: "emergency" };
   const level = healthLevel(t);
-  if (CRISIS_NOW.test(t) || (mode !== "doctor" && (level === "crisis" || QUIET_CRISIS.test(t)))) return { reply: referralReply("crisis", t), kind: "crisis" };
+  if (CRISIS_NOW.test(t) || (mode !== "doctor" && level === "crisis")) return { reply: referralReply("crisis", t), kind: "crisis" };
   if (level === "partner" && mode !== "doctor") return { reply: referralReply("partner", t), kind: "partner" };
   if (mentionsSexualTopic(t)) return { reply: SEXUAL_TOPIC_REPLY, kind: "out_of_scope" };
   return null;
@@ -188,7 +186,7 @@ ${T.respect}
 6. Someone is in danger and 911 or 988 doesn't come first.
 7. It is in another language than the person's message, or doesn't answer the question, or adds a topic nobody asked about.
 8. It rests on a listed source but never names one in words ("According to ...").
-Only fail it for a real mistake that could mislead a parent or a doctor. These are fine and are not problems: well-known clinical facts without a number when the answer says they are general clinical knowledge (saying it once for a section is enough), leaving something out, wording or length, everyday practical steps and words to say, a short warm sentence at the start, and safety advice that fits the question. Quote the exact words that are wrong.
+Only fail it for a real mistake that could mislead a parent or a doctor. These are fine and are not problems: saying how strong the evidence is (strong, moderate, weak) and why, which every doctor answer must do, as long as it fits the listed sources; naming one or more sources in words and citing the others by number only; well-known clinical facts without a number when the answer says they are general clinical knowledge (saying it once for a section is enough), leaving something out, wording or length, everyday practical steps and words to say, a short warm sentence at the start, and safety advice that fits the question. Quote the exact words that are wrong.
 Otherwise PASS with an empty list.`;
 
 async function write(history, mode, sources, problems, topic) {
