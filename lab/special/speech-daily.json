@@ -1,0 +1,145 @@
+{
+ "note": "Five minutes a day (Shahrokh, 31 Dec 2026). Locked until a doctor approves.",
+ "days": [
+  {
+   "title": "Get face to face",
+   "do": "Sit on the floor at your child's level, so you can see each other's faces. Watch what they look at.",
+   "say": "You see the car! Vroom.",
+   "easier": "One minute at diaper time or bath time.",
+   "source": {
+    "id": "serve",
+    "org": "Harvard University Center on the Developing Child",
+    "title": "Serve and Return",
+    "url": "https://developingchild.harvard.edu/key-concept/serve-and-return/",
+    "level": "Expert guidance",
+    "point": "When a baby or young child babbles, points or cries and an adult responds with eye contact, words or a hug, this back-and-forth 'serve and return' builds brain connections for language, social skills and emotional well-being."
+   }
+  },
+  {
+   "title": "Say one, wait five",
+   "do": "Say one simple word about what your child is doing. Then count to five in your head and wait.",
+   "say": "Ball.",
+   "easier": "Just wait and smile. Any sound counts as an answer.",
+   "source": {
+    "id": "nemours",
+    "org": "Nemours KidsHealth",
+    "title": "Delayed Speech or Language Development",
+    "url": "https://www.nemours.org/kidshealth/parents/articles/not-talk.html",
+    "level": "Expert guidance",
+    "point": "At home: talk, sing and read with your child, name what you see and do, and keep your language simple."
+   }
+  },
+  {
+   "title": "Add one word",
+   "do": "When your child says a word, say it back with one more. Don't ask for a repeat.",
+   "say": "Car. Yes, big car!",
+   "easier": "If your child points, say the word for them.",
+   "source": {
+    "id": "bkhanen",
+    "org": "Elaine Weitzman, The Hanen Centre",
+    "title": "It Takes Two to Talk: A Practical Guide for Parents of Children with Language Delays (5th edition)",
+    "url": "https://hanen.org/Online-Store/Products/It-Takes-Two-To-Talk-Guidebook.aspx",
+    "level": "Book",
+    "point": "Shows parents how to build language into meals, bath, play and books, so the child starts talking more, takes turns and uses more words."
+   }
+  },
+  {
+   "title": "Two choices",
+   "do": "Hold up two things and name them. Accept a look, a point or a sound.",
+   "say": "Milk or water?",
+   "easier": "Offer one thing you know your child loves.",
+   "source": {
+    "id": "bkhanen",
+    "org": "Elaine Weitzman, The Hanen Centre",
+    "title": "It Takes Two to Talk: A Practical Guide for Parents of Children with Language Delays (5th edition)",
+    "url": "https://hanen.org/Online-Store/Products/It-Takes-Two-To-Talk-Guidebook.aspx",
+    "level": "Book",
+    "point": "Shows parents how to build language into meals, bath, play and books, so the child starts talking more, takes turns and uses more words."
+   }
+  },
+  {
+   "title": "Talk about the pictures",
+   "do": "Open a book and talk about one picture. No need to read the words.",
+   "say": "Look, a dog. Woof!",
+   "easier": "Let your child turn the pages while you name one thing.",
+   "source": {
+    "id": "books20",
+    "org": "Child Development, 2020 (Dowdall et al.)",
+    "title": "Shared Picture Book Reading Interventions for Child Language Development: meta-analysis",
+    "url": "https://www.spi.ox.ac.uk/node/672261",
+    "level": "Research study",
+    "point": "In 19 randomized trials with 2,594 children aged 1 to 6, teaching parents how to share picture books helped speaking (d = 0.41) and understanding (d = 0.26); very short programs had minimal effect."
+   }
+  },
+  {
+   "title": "A song with a gap",
+   "do": "Sing a song your child knows and stop before the last word. Look and wait.",
+   "say": "Twinkle, twinkle, little...",
+   "easier": "Sing it whole and do the hand movements.",
+   "source": {
+    "id": "nemours",
+    "org": "Nemours KidsHealth",
+    "title": "Delayed Speech or Language Development",
+    "url": "https://www.nemours.org/kidshealth/parents/articles/not-talk.html",
+    "level": "Expert guidance",
+    "point": "At home: talk, sing and read with your child, name what you see and do, and keep your language simple."
+   }
+  },
+  {
+   "title": "Quiet house",
+   "do": "Turn off the TV in the background for one part of the day and talk while you do something together.",
+   "say": "Let's wash the apple. Wash, wash.",
+   "easier": "Only during one meal.",
+   "source": {
+    "id": "madigan",
+    "org": "JAMA Pediatrics, 2020 (Madigan et al.)",
+    "title": "Associations Between Screen Use and Child Language Skills: meta-analysis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7091394",
+    "level": "Research study",
+    "point": "In 42 studies, more screen time and background TV went with somewhat weaker language (r = -0.14 for screen time), while good educational programs and watching together went with stronger language."
+   }
+  },
+  {
+   "title": "Follow the point",
+   "do": "When your child points or shows you something, stop, look and answer.",
+   "say": "Oh, you found a bird!",
+   "easier": "Point to something yourself and look excited.",
+   "source": {
+    "id": "serve",
+    "org": "Harvard University Center on the Developing Child",
+    "title": "Serve and Return",
+    "url": "https://developingchild.harvard.edu/key-concept/serve-and-return/",
+    "level": "Expert guidance",
+    "point": "When a baby or young child babbles, points or cries and an adult responds with eye contact, words or a hug, this back-and-forth 'serve and return' builds brain connections for language, social skills and emotional well-being."
+   }
+  },
+  {
+   "title": "Your own language",
+   "do": "Tell your child something in the language you feel most at home in.",
+   "say": "(In your language) I love you. Come, let's cook.",
+   "easier": "Sing a song from your own childhood.",
+   "source": {
+    "id": "aapbil",
+    "org": "American Academy of Pediatrics (HealthyChildren.org)",
+    "title": "Young Children Learning Multiple Languages: Parent FAQs",
+    "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/7-Myths-Facts-Bilingual-Children-Learning-Language.aspx",
+    "level": "Expert guidance",
+    "point": "Families can use all the languages they speak at home with their child."
+   }
+  },
+  {
+   "title": "Notice the try",
+   "do": "When your child tries to tell you something, show you understood, even if it isn't clear.",
+   "say": "You told me! You want up.",
+   "easier": "Answer with a hug and the word.",
+   "source": {
+    "id": "parent19",
+    "org": "JAMA Pediatrics, 2019 (Roberts et al.)",
+    "title": "Association of Parent Training With Child Language Development: meta-analysis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6537769",
+    "level": "Research study",
+    "point": "In 76 studies with 5,848 children, training parents in language strategies was linked to better child language and communication (g = 0.33, 95% CI 0.22 to 0.45)."
+   }
+  }
+ ]
+}

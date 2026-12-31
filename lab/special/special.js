@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var topic = (location.pathname.match(/^\/lab\/(autism|adhd|down|anxiety|dyslexia)/) || [])[1] || "autism", API = "/api/lab/special/" + topic + "/";
+  var topic = (location.pathname.match(/^\/lab\/(autism|adhd|down|anxiety|dyslexia|speech)/) || [])[1] || "autism", API = "/api/lab/special/" + topic + "/";
   var allSources = null, reviews = {};
   document.querySelectorAll(".au-switch a").forEach(function (a) { if (a.getAttribute("href") === "/lab/" + topic) a.setAttribute("aria-current", "page"); });
   $("au-csv").href = API + "reviews?format=csv";

@@ -1,0 +1,637 @@
+{
+ "_about": "Checked sources of the private speech and language delay chatbot (Shahrokh, 31 Dec 2026). Read as abstracts, summaries or official pages, not full papers. Not reviewed by a doctor yet.",
+ "entries": [
+  {
+   "id": "aaplang",
+   "topic": "Milestones and warning signs",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Language Delays in Toddlers: Information for Parents",
+   "url": "https://healthychildren.org/English/ages-stages/toddler/Pages/Language-Delay.aspx",
+   "match": "mileston|how many words|1 year|2 year|month|normal|late|behind|doctor|چند کلمه|سالگی|دیر|طبیعی",
+   "points": [
+    "By 1 year most babies respond to their name, wave, point, babble with rising and falling tones and say at least one word.",
+    "By 2 years most toddlers say about 50 to 100 words, put two words together, follow one-step directions without gestures and are understood about half the time.",
+    "Tell the doctor if your child stops doing things they used to do, doesn't respond to some sounds, recites letters or TV lines but can't ask for things, or seems to tune people out.",
+    "The doctor may order a hearing test, refer to a speech and language therapist and to early intervention; if a \"wait and see\" answer still worries you, ask for a second opinion or a referral.",
+    "If only speaking is delayed, home strategies or therapy may be suggested; delays in both understanding and speaking need further evaluation."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aapei",
+   "topic": "Help that works",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org): early intervention",
+   "title": "Language Delays in Toddlers: getting services",
+   "url": "https://healthychildren.org/English/ages-stages/toddler/Pages/Language-Delay.aspx#services",
+   "match": "early intervention|service|free|under 3|school|iep|refer|call|خدمات|رایگان|مدرسه",
+   "points": [
+    "Under age 3, a parent can contact the early intervention program directly; a child doesn't need a formal diagnosis to get services.",
+    "From age 3, contact the local public school; a child who qualifies gets an Individualized Education Program (IEP)."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "zero",
+   "topic": "Help that works",
+   "level": "Expert guidance",
+   "org": "Zero to Three",
+   "title": "What You Need to Know: Early Intervention",
+   "url": "https://www.zerotothree.org/early-intervention",
+   "match": "early intervention|free|cost|how long|call|part c|refer|insurance|رایگان|هزینه",
+   "points": [
+    "Anyone can refer a child under 3, families included; no diagnosis or doctor's approval is needed. Say: I'm concerned about my child's development and want an evaluation under Part C of IDEA.",
+    "The evaluation is free; some states charge sliding fees for some services, but no child can be refused because the family can't pay.",
+    "The state generally has 45 days from the referral to finish the evaluation and hold the first planning meeting."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nemours",
+   "topic": "Milestones and warning signs",
+   "level": "Expert guidance",
+   "org": "Nemours KidsHealth",
+   "title": "Delayed Speech or Language Development",
+   "url": "https://www.nemours.org/kidshealth/parents/articles/not-talk.html",
+   "match": "sign|understand|clear|gesture|point|pathologist|test|home|cause|نشانه|اشاره|واضح",
+   "points": [
+    "Have a baby who doesn't respond to sound or make sounds checked right away; other signs are no gestures by 12 months, preferring gestures over sounds by 18 months, and only imitating words, or not following simple directions, by 2 years.",
+    "Parents should understand about 50% of a child's speech at 2 and 75% at 3; by 4, people who don't know the child should mostly understand.",
+    "A speech-language pathologist checks understanding, speaking, sounds and the mouth; an audiologist should test hearing whenever there is a speech concern.",
+    "At home: talk, sing and read with your child, name what you see and do, and keep your language simple."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "feldman",
+   "topic": "Milestones and warning signs",
+   "level": "Expert guidance",
+   "org": "Pediatrics in Review, 2019 (Feldman)",
+   "title": "How Young Children Learn Language and Speech: implications for pediatric practice",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7236655",
+   "match": "wait|catch up|refer|cause|boys|prognos|evaluat|24 months|apraxia|group|صبر|پسر|علت",
+   "points": [
+    "About 16% of children have early language delays and about half of those delays persist; about half of children delayed at 2 catch up by 3.",
+    "Fewer than 50 words or no two-word combinations at 24 months should lead to a full evaluation; waiting is rarely a good approach, and being a boy, bilingual or a younger sibling, or having ear fluid, is no reason to postpone.",
+    "Children who understand well and play pretend well do better.",
+    "Recheck hearing in every child with a speech or language problem, even after a normal newborn screen.",
+    "Therapy generally works for sounds and vocabulary, less clearly for grammar, with little evidence for understanding; trained parents can deliver home programs, and group and individual therapy did not differ.",
+    "Apraxia of speech responds to short, frequent sessions, at least four a week."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "catalise",
+   "topic": "Milestones and warning signs",
+   "level": "Clinical guideline",
+   "org": "CATALISE expert panel, 2016 (PLOS ONE)",
+   "title": "Identifying Language Impairments in Children: a multinational consensus study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4938414",
+   "match": "red flag|sign|age 3|age 4|preschool|late talk|bilingual|iq|predict|family|نشانه|دو زبان",
+   "points": [
+    "Reasons to refer, by expert consensus: at 1 to 2 years no babbling, no response to speech or sounds, or hardly any attempt to communicate; at 2 to 3 no words, little interaction, or language that stalls or goes backwards; at 3 to 4 at most two-word sentences or not understanding simple commands; at 4 to 5 at most three-word sentences or strangers can't understand much.",
+    "Many late talkers catch up without help, but it is hard to predict who will; the risk is highest with poor understanding, few gestures and a family history, and the panel advised a new check after six months.",
+    "In a bilingual child a real language problem should show in the home language too.",
+    "A language problem should be identified whether or not it is out of line with nonverbal ability."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "dld",
+   "topic": "Causes and what it can be",
+   "level": "Clinical guideline",
+   "org": "CATALISE-2 expert panel, 2017 (Bishop et al.)",
+   "title": "Problems with language development: Terminology",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5638113/",
+   "match": "dld|developmental language disorder|name|diagnos|term|sli|اختلال",
+   "points": [
+    "Language disorder means language problems that get in the way of daily life and are likely to last; it is called developmental language disorder (DLD) when no medical cause is known.",
+    "About 3% to 7% of children have language problems, depending on age and definition."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "uspstf",
+   "topic": "Milestones and warning signs",
+   "level": "Clinical guideline",
+   "org": "US Preventive Services Task Force, 2024",
+   "title": "Screening for Speech and Language Delay and Disorders in Children",
+   "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/speech-and-language-delay-and-disorders-in-children-age-5-and-younger-screening",
+   "match": "screen|routine|check|common|how many|boys|شایع|غربال",
+   "points": [
+    "For children 5 and under with no signs and no concerns, the evidence is not enough to recommend for or against routine screening (I statement); this doesn't apply when a parent or doctor is worried.",
+    "About 3% to 16% of US children and teens aged 3 to 21 have a speech or language disorder; boys are more than twice as likely.",
+    "Doctors should watch for signs and listen to any concern of a parent."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "latetalk",
+   "topic": "Later outcomes",
+   "level": "Research study",
+   "org": "Review of late-talker studies (PMC2862655)",
+   "title": "Language outcomes of late talking toddlers at preschool and beyond",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2862655",
+   "match": "late talk|catch up|grow out|future|later|outcome|school|جبران|آینده",
+   "points": [
+    "Most late talkers score in the normal range by school entry; in one study 74% were in the normal range for grammar at kindergarten.",
+    "As a group they stayed somewhat weaker than classmates in vocabulary and grammar, at 13 too, so their progress should be followed.",
+    "The families studied were mostly middle or upper income, so results may not fit everyone."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ecls",
+   "topic": "Later outcomes",
+   "level": "Research study",
+   "org": "US national birth-cohort study, 2016 (PMC5962923)",
+   "title": "Risk Factors Associated With Language Delay at 24 months and later school readiness",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5962923",
+   "match": "risk|late talk|predict|birth weight|parenting|child ?care|school readiness|علت|مهد",
+   "points": [
+    "In 6,050 US children, about 1 in 4 late talkers still had a low vocabulary at age 4; late talking raised the odds about three times.",
+    "Boys, twins and children of low birth weight were more often late talkers; warm, high-quality parenting and more than 10 hours a week of child care were linked to less late talking."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "fisher",
+   "topic": "Later outcomes",
+   "level": "Research study",
+   "org": "Journal of Speech, Language, and Hearing Research, 2017 (Fisher)",
+   "title": "Predictors of Expressive-Language Outcomes Among Late Talkers: meta-analysis",
+   "url": "https://pubs.asha.org/doi/10.1044/2017_JSLHR-L-16-0310",
+   "match": "predict|late talk|who|understand|family history|gender",
+   "points": [
+    "Among late talkers, toddler vocabulary size, how much the child understands, and family income and education predicted later speaking; gender and family history did not reach significance."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cochranelong",
+   "topic": "Later outcomes",
+   "level": "Research study",
+   "org": "Cochrane review, 2026",
+   "title": "Long-term prognosis of childhood language disorders and difficulties",
+   "url": "https://www.cochrane.org/evidence/CD015268_do-children-early-language-difficulties-keep-facing-problems-they-grow",
+   "match": "long-term|adult|future|reading|mental|friends|prognos|outcome|آینده|خواندن",
+   "points": [
+    "Across 15 groups followed over time (about 28,800 people), children with low language did much worse later in language (g = -1.36, 95% CI -1.80 to -0.92, moderate certainty) and reading (g = -1.12, -1.28 to -0.96, high certainty).",
+    "Emotional well-being was also lower (g = -0.50, -0.80 to -0.19, moderate certainty); the result for friendships was not clear (g = -0.64, 95% CI -1.35 to 0.07)."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "parent19",
+   "topic": "Help that works",
+   "level": "Research study",
+   "org": "JAMA Pediatrics, 2019 (Roberts et al.)",
+   "title": "Association of Parent Training With Child Language Development: meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6537769",
+   "match": "parent|home|train|therapy|what can i do|help|works|evidence|خونه|خانه|مادر|پدر|چیکار|کمک",
+   "points": [
+    "In 76 studies with 5,848 children, training parents in language strategies was linked to better child language and communication (g = 0.33, 95% CI 0.22 to 0.45).",
+    "The effect was larger in children with developmental language disorder (g = 0.82), but only 10 studies looked at them, and smaller in autism (g = 0.26)."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "heid20",
+   "topic": "Help that works",
+   "level": "Research study",
+   "org": "Early Childhood Research Quarterly, 2020 (Heidlage et al.)",
+   "title": "The effects of parent-implemented language interventions: meta-analysis",
+   "url": "https://apps.asha.org/EvidenceMaps/Articles/ArticleSummary/2df79249-9828-4a65-9c01-ff8a849e7a39",
+   "match": "parent|home|vocabulary|evidence|receptive",
+   "points": [
+    "Programs carried out by parents improved children's speaking a little (g = 0.27), with no clear effect on understanding (g = 0.07)."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cochranetx",
+   "topic": "Help that works",
+   "level": "Research study",
+   "org": "Cochrane review, 2003 (Law et al.)",
+   "title": "Speech and language therapy interventions for children with primary speech and language delay or disorder",
+   "url": "https://www.cochrane.org/evidence/CD004110_speech-and-language-therapy-interventions-children-primary-speech-and-language-delay-or-disorder",
+   "match": "therap|treat|work|evidence|receptive|grammar|clinician|درمان|گفتاردرمان",
+   "points": [
+    "In 25 studies, therapy helped speech sounds (SMD 0.44, 95% CI 0.01 to 0.86) and vocabulary (SMD 0.89, 0.21 to 1.56); results for grammar were mixed, and there was little evidence of an effect on understanding (SMD -0.04).",
+    "No significant difference was found between therapy given by clinicians and by trained parents."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "books20",
+   "topic": "Help that works",
+   "level": "Research study",
+   "org": "Child Development, 2020 (Dowdall et al.)",
+   "title": "Shared Picture Book Reading Interventions for Child Language Development: meta-analysis",
+   "url": "https://www.spi.ox.ac.uk/node/672261",
+   "match": "book|read|picture|story|کتاب|قصه",
+   "points": [
+    "In 19 randomized trials with 2,594 children aged 1 to 6, teaching parents how to share picture books helped speaking (d = 0.41) and understanding (d = 0.26); very short programs had minimal effect."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "noble19",
+   "topic": "Help that works",
+   "level": "Research study",
+   "org": "Educational Research Review, 2019 (Noble et al.)",
+   "title": "The impact of shared book reading on children's language skills: meta-analysis",
+   "url": "https://forms.mpi.nl/node/52547",
+   "match": "book|read|evidence|story|کتاب",
+   "points": [
+    "Across many study designs, the effect of shared reading on language was smaller than earlier reviews reported (about 0.19)."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aapbil",
+   "topic": "Two languages",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Young Children Learning Multiple Languages: Parent FAQs",
+   "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/school/Pages/7-Myths-Facts-Bilingual-Children-Learning-Language.aspx",
+   "match": "bilingual|two language|languages|farsi|persian|spanish|english|دو زبان|فارسی|انگلیسی",
+   "points": [
+    "Using more than one language with babies and toddlers does not cause delays in communication development.",
+    "Most children say a first word around 12 months and two-word phrases by 24 months, whatever the number of languages; count words in all languages together.",
+    "Families can use all the languages they speak at home with their child."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bilsci",
+   "topic": "Two languages",
+   "level": "Research study",
+   "org": "Byers-Heinlein and Lew-Williams, 2013",
+   "title": "Bilingualism in the Early Years: What the Science Says",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6168212/",
+   "match": "bilingual|two language|mix|confus|دو زبان|قاطی",
+   "points": [
+    "Growing up with two languages does not confuse children. Mixing words from both is normal.",
+    "What helps most is hearing and using each language often, with people who speak it comfortably."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "serve",
+   "topic": "Help that works",
+   "level": "Expert guidance",
+   "org": "Harvard University Center on the Developing Child",
+   "title": "Serve and Return",
+   "url": "https://developingchild.harvard.edu/key-concept/serve-and-return/",
+   "match": "play|respond|talk|baby|back-and-forth|بازی|نوزاد",
+   "points": [
+    "When a baby or young child babbles, points or cries and an adult responds with eye contact, words or a hug, this back-and-forth 'serve and return' builds brain connections for language, social skills and emotional well-being.",
+    "When responses are often missing or harsh, a child's development can be disrupted."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "babytalk",
+   "topic": "Milestones and warning signs",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Baby Language Development at 4 to 7 Months",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Language-Development-4-to-7-Months.aspx",
+   "match": "baby|babbl|7 months|6 months|نوزاد",
+   "points": [
+    "By 4 months babies notice the individual sounds you make.",
+    "If a baby doesn't babble or imitate any sounds by 7 months, it could mean a hearing or speech problem worth checking with the doctor."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aapbooks",
+   "topic": "Help that works",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "How to Share Books With Your Baby",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/how-to-share-books-with-your-baby.aspx",
+   "match": "baby|book|read|کتاب|نوزاد",
+   "points": [
+    "It's never too early to read to a baby: even newborns absorb the rhythm, tones and sounds of speech, which supports brain development and later language.",
+    "Hold the baby on your lap, make eye contact, use different voices and point to pictures; babies benefit most from hearing your voice and snuggling."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "asha",
+   "topic": "Speech sounds and stuttering",
+   "level": "Expert guidance",
+   "org": "American Speech-Language-Hearing Association",
+   "title": "Stuttering",
+   "url": "https://www.asha.org/public/speech/disorders/stuttering/",
+   "match": "stutter|stammer|repeat|لکنت|تکرار",
+   "points": [
+    "If you think your child stutters, get help from a speech-language pathologist as early as possible; early help may lower the chance stuttering continues.",
+    "Contact a speech-language pathologist if stuttering lasts 6 to 12 months, starts after age 3½, becomes more frequent, or the child avoids talking.",
+    "Parents are a key part of treatment, and a speech-language pathologist can show how to respond when the child stutters."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cdchear",
+   "topic": "Hearing",
+   "level": "Expert guidance",
+   "org": "Centers for Disease Control and Prevention",
+   "title": "About Hearing Loss in Children",
+   "url": "https://www.cdc.gov/hearing-loss-children/about/index.html",
+   "match": "hear|ear|deaf|شنوا|گوش",
+   "points": [
+    "Hearing loss can affect a child's ability to develop speech, language and social skills, and the earlier services start, the more likely the child reaches their full potential.",
+    "If you suspect hearing loss, ask your child's doctor for a hearing screening right away; don't wait.",
+    "Babies should have a hearing screening by 1 month, and a baby who doesn't pass needs a full hearing test, ideally by 3 months."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "madigan",
+   "topic": "Causes and what it can be",
+   "level": "Research study",
+   "org": "JAMA Pediatrics, 2020 (Madigan et al.)",
+   "title": "Associations Between Screen Use and Child Language Skills: meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7091394",
+   "match": "screen|tv|tablet|phone|youtube|video|cartoon|تلویزیون|گوشی|تبلت|کارتون",
+   "points": [
+    "In 42 studies, more screen time and background TV went with somewhat weaker language (r = -0.14 for screen time), while good educational programs and watching together went with stronger language.",
+    "These are links, not proof that screens cause a delay."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ome",
+   "topic": "Hearing",
+   "level": "Clinical guideline",
+   "org": "American Academy of Otolaryngology-Head and Neck Surgery, 2016",
+   "title": "Clinical Practice Guideline: Otitis Media with Effusion",
+   "url": "https://www.aafp.org/pubs/afp/issues/2016/1101/p747.html",
+   "match": "ear|fluid|infection|tubes|hearing|گوش|عفونت|لوله",
+   "points": [
+    "Fluid behind the eardrum in a child not at risk can be watched for 3 months; if it lasts 3 months or longer, or in any child at risk for speech or learning problems, a hearing test is advised.",
+    "When both ears have fluid and hearing is reduced, the family should be told about the possible effect on speech and language; tubes may be offered."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "kummer",
+   "topic": "Tongue-tie",
+   "level": "Research study",
+   "org": "Seminars in Speech and Language, 2023 (Kummer)",
+   "title": "Ankyloglossia: Typical Characteristics, Effects on Function, and Clinical Implications",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37748489/",
+   "match": "tongue|tie|frenotomy|frenulum|clip|زبان گرفتگی|بند زبان",
+   "points": [
+    "Systematic reviews found no evidence that tongue-tie causes speech disorders, perhaps because children find simple ways to make the sounds."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aaptie",
+   "topic": "Tongue-tie",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Tongue Tie in Babies: How Ankyloglossia Affects Breastfeeding",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/tongue-tie-in-babies-how-ankyloglossia-affects-breastfeeding.aspx",
+   "match": "tongue|tie|frenotomy|clip|laser|surgery|بند زبان|جراحی",
+   "points": [
+    "Tongue-tie will not delay a child's speech development, and experts worry that it is overdiagnosed and leads to surgery that isn't needed."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nsomt",
+   "topic": "What doesn't work",
+   "level": "Research study",
+   "org": "Cochrane review, 2015 (Lee and Gibbon)",
+   "title": "Non-speech oral motor treatment for children with developmental speech sound disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743085",
+   "match": "blow|exercise|oral motor|mouth|straw|whistle|massage|فوت|ورزش زبان|دهان",
+   "points": [
+    "There is currently no strong evidence that mouth exercises without speech, such as blowing or pursing the lips, help children's speech sounds; only three small studies were found."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ffw",
+   "topic": "What doesn't work",
+   "level": "Research study",
+   "org": "Journal of Child Psychology and Psychiatry, 2011 (Strong et al.)",
+   "title": "Evidence for the effectiveness of the Fast ForWord language program: meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3061204",
+   "match": "fast forword|computer|program|app|brain|auditory|برنامه",
+   "points": [
+    "Fast ForWord, a computer program, had no significant effect on any language or reading measure compared with other activities or no treatment."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "fishoil",
+   "topic": "What doesn't work",
+   "level": "Expert guidance",
+   "org": "Apraxia Kids",
+   "title": "Do Fish Oils Help Children with Apraxia?",
+   "url": "https://www.apraxia-kids.org/?p=1289",
+   "match": "fish oil|omega|vitamin|supplement|diet|مکمل|ویتامین|امگا",
+   "points": [
+    "No scientific evidence shows that fish oil or other supplements help children with apraxia of speech; ask the doctor before giving any."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cas",
+   "topic": "Speech sounds and stuttering",
+   "level": "Research study",
+   "org": "Cochrane review, 2018 (Morgan et al.)",
+   "title": "Interventions for childhood apraxia of speech",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494637",
+   "match": "apraxia|dyspraxia|rest|nuffield|inconsisten|آپراکسی",
+   "points": [
+    "Childhood apraxia of speech makes it hard to produce sounds and syllables precisely and consistently and gives speech an unusual rhythm.",
+    "Only one randomized trial was found: at ages 4 to 12, two intensive therapies (Nuffield Dyspraxia Programme and ReST) improved word accuracy one month later; evidence moderate, from one study."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "hustad",
+   "topic": "Speech sounds and stuttering",
+   "level": "Research study",
+   "org": "Journal of Speech, Language, and Hearing Research, 2021 (Hustad et al.)",
+   "title": "Speech intelligibility growth in 538 typical children aged 2.5 to 9",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9132140/",
+   "match": "clear|understand|stranger|pronounc|sounds|4-year|intelligib|واضح|تلفظ",
+   "points": [
+    "A child should be at least 50% understandable to strangers by age 4; typical children vary a lot, and clarity keeps growing to about age 9.",
+    "For single words, typical children reached 75% between about 4 and 7 years."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "stutrev",
+   "topic": "Speech sounds and stuttering",
+   "level": "Expert guidance",
+   "org": "Pediatric Health, Medicine and Therapeutics, 2016 (PMC5683286)",
+   "title": "Managing childhood stuttering",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5683286",
+   "match": "stutter|stammer|recover|wait|cause|anxi|لکنت",
+   "points": [
+    "Stuttering usually starts between 2 and 4; up to 11% of preschoolers stutter at some time, and about two thirds recover naturally, but no one can predict who will.",
+    "It most likely comes from the timing of speech in the brain; no theory of the cause has been proven.",
+    "If it began less than 6 months ago and doesn't bother the child, therapists often monitor; treatment can wait up to 12 months after it began without lengthening it.",
+    "Anxiety is linked to stuttering and likely rises toward the teen years."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "lidcombe",
+   "topic": "Speech sounds and stuttering",
+   "level": "Research study",
+   "org": "Cochrane review, 2021",
+   "title": "Non-pharmacological interventions for stuttering in children six years and younger",
+   "url": "https://cochrane.org/evidence/CD013489_medicine-free-treatment-stuttering-children-aged-six-years-and-younger",
+   "match": "stutter|lidcombe|treat|evidence|لکنت",
+   "points": [
+    "In four trials with 151 children aged 2 to 6, the Lidcombe Program lowered stuttering more than waiting (2.16 percentage points fewer stuttered syllables, 95% CI 0.84 to 3.48; very low certainty).",
+    "No study followed children through the whole program or reported side effects or feelings."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "regress",
+   "topic": "Milestones and warning signs",
+   "level": "Expert guidance",
+   "org": "Raising Children Network (Australia)",
+   "title": "Developmental regression",
+   "url": "https://raisingchildren.net.au/guides/thriving-kids/developmental-concerns/developmental-regression",
+   "match": "lost|lose|stopped talking|used to|regress|backward|از دست داد|دیگه حرف نمی|قبلا حرف",
+   "points": [
+    "If a child loses words or other skills, talk with the doctor as soon as you notice; tell them what was lost, when, and what the child could do before, and bring videos.",
+    "Causes can include autism, an epilepsy condition such as Landau-Kleffner syndrome, and genetic or metabolic conditions."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "wordloss",
+   "topic": "Milestones and warning signs",
+   "level": "Research study",
+   "org": "Journal of Child Psychology and Psychiatry, 2004 (Lord et al.)",
+   "title": "Regression and word loss in autistic spectrum disorders",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15225337/",
+   "match": "lost|lose|regress|used to|autis|از دست داد|اوتیسم",
+   "points": [
+    "In children followed from age 2, using a few words with meaning and then losing them all was seen only in children who were later diagnosed with autism."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "autearly",
+   "topic": "With autism or other conditions",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "AAP updates its autism recommendations: identification, evaluation and management",
+   "url": "https://www.healthychildren.org/English/news/Pages/Identification-Evaluation-Management-of-Children-with-Autism.aspx",
+   "match": "autis|18 months|24 months|m-chat|eye contact|اوتیسم",
+   "points": [
+    "Autism-specific screening is recommended at 18 and 24 months, and autism can be diagnosed as young as 18 months.",
+    "There is no reason to wait for an autism diagnosis before starting some services, such as speech or behavioral therapy."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aac",
+   "topic": "With autism or other conditions",
+   "level": "Research study",
+   "org": "American Journal of Speech-Language Pathology (Schlosser & Wendt)",
+   "title": "Effects of AAC Intervention on Speech Production in Children With Autism: systematic review",
+   "url": "https://pubs.asha.org/doi/10.1044/1058-0360(2008/021)",
+   "match": "aac|tablet|device|sign|picture|talker|تبلت|عکس|اشاره",
+   "points": [
+    "Augmentative and alternative communication does not hold back speech; most studies reported some gain in speech, though modest."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "dldteen",
+   "topic": "Later outcomes",
+   "level": "Research study",
+   "org": "Study of teens with DLD (PMC7908163)",
+   "title": "Developmental language disorder, peer problems and emotional problems in adolescence",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7908163",
+   "match": "teen|friend|anxi|depress|bully|lonely|نوجوان|دوست|اضطراب",
+   "points": [
+    "Teens with developmental language disorder are at higher risk of anxiety, depression and trouble with peers."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bkhanen",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Elaine Weitzman, The Hanen Centre",
+   "title": "It Takes Two to Talk: A Practical Guide for Parents of Children with Language Delays (5th edition)",
+   "url": "https://hanen.org/Online-Store/Products/It-Takes-Two-To-Talk-Guidebook.aspx",
+   "match": "book|read|hanen|کتاب",
+   "points": [
+    "Shows parents how to build language into meals, bath, play and books, so the child starts talking more, takes turns and uses more words."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bkcam",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Stephen M. Camarata",
+   "title": "Late-Talking Children (revised and expanded edition)",
+   "url": "https://mitpressbookstore.mit.edu/book/9780262551663",
+   "match": "book|late talk|misdiagnos|کتاب",
+   "points": [
+    "A guide by a researcher who was a late talker himself, on delays, avoiding a wrong diagnosis and school services."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bkagin",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Marilyn C. Agin, Lisa F. Geng and Malcolm J. Nicholl",
+   "title": "The Late Talker: What to Do If Your Child Isn't Talking Yet",
+   "url": "https://us.macmillan.com/books/9780312309244",
+   "match": "book|late talk|apraxia|کتاب",
+   "points": [
+    "Warning signs of a speech disorder and how to get an evaluation and therapy."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bkham",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Patricia McAleer Hamaguchi",
+   "title": "Childhood Speech, Language, and Listening Problems: What Every Parent Should Know",
+   "url": "https://colorincolorado.org/node/40019",
+   "match": "book|listening|کتاب",
+   "points": [
+    "For parents who suspect their child has a communication problem."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bkapel",
+   "topic": "Books for parents",
+   "level": "Book",
+   "org": "Kenn Apel and Julie Masterson",
+   "title": "Beyond Baby Talk: From Sounds to Sentences, A Parent's Complete Guide to Language Development",
+   "url": "https://ldonline.org/ld-topics/early-identification/books/late-talker-what-do-if-your-child-isnt-talking-yet",
+   "match": "book|baby|mileston|کتاب",
+   "points": [
+    "A guide for parents to how language develops from first sounds to sentences."
+   ],
+   "checked_on": "2026-12-31"
+  }
+ ]
+}
