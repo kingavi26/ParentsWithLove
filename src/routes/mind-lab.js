@@ -15,6 +15,7 @@ const VOICE_LANGS = ["en", "fa", "es", "ar", "fr", "pt", "zh", "hi", "ru", "tr"]
 
 const router = express.Router();
 const LAB_DIR = path.join(__dirname, "..", "..", "lab");
+const { problemText } = require("../special-chat");
 const FILES = { "": "mind.html", "mind.js": "mind.js", "mind.css": "mind.css", "mind-library.json": "mind-library.json" };
 const LIB_FILES = { "": "library-preview.html", "library-preview.js": "library-preview.js" };
 
@@ -58,7 +59,7 @@ router.post("/api/lab/mind-practice", requireAdminAuth, mindLimiter, async (req,
   } catch (err) {
     if (err.message === "Empty message" || err.message === "Unknown scenario") return res.status(400).json({ error: "Please pick a situation and type a message." });
     console.error("mind-practice error:", err.message);
-    res.status(500).json({ error: "Something went wrong. Please try again." });
+    res.status(500).json({ error: problemText(err) });
   }
 });
 
@@ -141,7 +142,7 @@ router.post("/api/lab/library-grounded", requireAdminAuth, mindLimiter, async (r
     res.json({ reply: out.reply, studies: out.studies || [], kind: out.kind || "answer", demo: isParentDemo });
   } catch (err) {
     console.error("library-grounded failed:", err.message);
-    res.status(500).json({ error: "Something went wrong. Please try again." });
+    res.status(500).json({ error: problemText(err) });
   }
 });
 
@@ -152,7 +153,7 @@ router.post("/api/lab/mind-chat", requireAdminAuth, mindLimiter, async (req, res
   } catch (err) {
     if (err.message === "Empty message") return res.status(400).json({ error: "Please type a message." });
     console.error("mind-lab error:", err.message);
-    res.status(500).json({ error: "Something went wrong. Please try again." });
+    res.status(500).json({ error: problemText(err) });
   }
 });
 

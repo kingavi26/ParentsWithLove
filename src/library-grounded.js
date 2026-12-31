@@ -45,21 +45,39 @@ function setReview(id, status, reviewer, note) {
 
 const job = { running: false, done: 0, total: 0, saved: 0, kept: 0, failed: 0, startedAt: null, finishedAt: null };
 
-async function rewriteAll({ getReply, force }) {
+// The rewrite shares the AI service's limit with people who are chatting (code
+// 429 on the private pages, 30 Dec 2026), so it goes slowly: one question at a
+// time with a pause between them. When the service says it is busy, it stops
+// for a while, and after a few such stops it ends until the next start.
+const PACE = { between: 45 * 1000, forced: 10 * 1000, busy: 15 * 60 * 1000, maxBusy: 4 };
+const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
+function keptIds() { try { return db.prepare("SELECT id FROM library_kept").all().map((r) => r.id); } catch (e) { return []; } }
+function keepOld(id) { db.prepare("INSERT OR IGNORE INTO library_kept (id) VALUES (?)").run(String(id)); }
+
+async function rewriteAll({ getReply, force, pace = PACE }) {
   if (job.running) return job;
   const items = libraryItems();
-  const have = new Set(savedRows().map((r) => r.id));
+  const have = new Set([...savedRows().map((r) => r.id), ...keptIds()]);
   const todo = items.filter((i) => force || !have.has(i.id));
   Object.assign(job, { running: true, done: 0, total: todo.length, saved: 0, kept: 0, failed: 0, startedAt: new Date().toISOString(), finishedAt: null });
   const save = db.prepare("INSERT INTO library_grounded (id, answer, studies) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET answer = excluded.answer, studies = excluded.studies, review_status = 'published', reviewer = NULL, review_note = NULL, reviewed_at = NULL, created_at = datetime('now')");
-  (async () => {
-    for (const item of todo) {
+  job.finished = (async () => {
+    let busy = 0;
+    for (let n = 0; n < todo.length; n++) {
+      const item = todo[n];
+      if (n) await pause(force ? pace.forced : pace.between);
       try {
         const out = await getReply({ history: [{ role: "user", content: item.q }], familyState: { children: [], topics_discussed: [], notes: [] }, grounding: true });
         const studies = (out.studies || []).filter((s) => s && s.id && s.url);
-        if (out.kind === "health" || !studies.length || !out.reply) job.kept++;
+        if (out.kind === "health" || !studies.length || !out.reply) { keepOld(item.id); job.kept++; }
         else { save.run(item.id, out.reply, JSON.stringify(studies.map((s) => ({ id: s.id, title: s.title, url: s.url, levelLabel: s.levelLabel || "" })))); job.saved++; }
       } catch (err) {
+        if (err && err.status === 429) {
+          if (++busy > pace.maxBusy) { console.error("[pwl7] library rewrite stopped: the AI service is busy"); break; }
+          await pause(pace.busy);
+          n--;
+          continue;
+        }
         console.error("[pwl7] library rewrite failed for", item.id, err.message);
         job.failed++;
       }
@@ -71,11 +89,12 @@ async function rewriteAll({ getReply, force }) {
   return job;
 }
 
-function useOld(id) { db.prepare("DELETE FROM library_grounded WHERE id = ?").run(String(id)); }
+function useOld(id) { db.prepare("DELETE FROM library_grounded WHERE id = ?").run(String(id)); keepOld(id); }
 function status() {
   const rows = savedRows();
   const count = (st) => rows.filter((r) => (r.review_status || "published") === st).length;
-  return { ...job, savedTotal: rows.length - count("rejected"), approved: count("approved"), rejected: count("rejected"), libraryTotal: libraryItems().length };
+  const { finished, ...shown } = job;
+  return { ...shown, savedTotal: rows.length - count("rejected"), approved: count("approved"), rejected: count("rejected"), libraryTotal: libraryItems().length };
 }
 
 module.exports = { mergedLibrary, rewriteAll, useOld, setReview, status };

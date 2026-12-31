@@ -160,6 +160,14 @@ function initDb() {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
+    -- Library questions that keep their old answer (they go to the doctor, no
+    -- source fits, or the admin chose the old one), so the rewrite doesn't ask
+    -- the AI about them again after every restart. No user data.
+    CREATE TABLE IF NOT EXISTS library_kept (
+      id TEXT PRIMARY KEY,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
     -- Answers of the private autism, ADHD and Down syndrome chatbots that a doctor marked correct or
     -- in need of a change (Shahrokh, 30 Dec 2026). No user data.
     CREATE TABLE IF NOT EXISTS autism_reviews (
