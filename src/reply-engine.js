@@ -11,7 +11,8 @@ const hasRealKey = Boolean(process.env.OPENAI_API_KEY);
 let client = null;
 if (hasRealKey) {
   const OpenAI = require("openai");
-  client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+  // A busy moment (code 429) is waited out instead of shown to a parent as an error.
+  client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY, maxRetries: 5, timeout: 90 * 1000 });
 }
 
 const MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";

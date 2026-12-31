@@ -522,13 +522,14 @@ function withAgePage(ids, question, hints) {
 }
 
 // Sources the AI picker may choose from: parenting sources only, never one
-// about a subject that goes to the doctor (see health-guard.js).
+// about a subject that goes to the doctor (see health-guard.js). Kept to one
+// short line each: the AI account has a limit per minute (30 Dec 2026).
 let pickable = null;
 function pickerList() {
   if (!pickable) {
     const { healthLevel } = require("./health-guard");
     pickable = allIds().filter((id) => { const e = entry(id); return !BROAD_STUDIES.has(id) && !healthLevel(`${e.title}. ${e.short || ""}`); })
-      .map((id) => { const e = entry(id); return { id, line: `${id} | ${e.short || e.title} | ${String((e.passages || [e.summary])[0] || "").slice(0, 160)}` }; });
+      .map((id) => { const e = entry(id); return { id, line: `${id}: ${String(e.short || e.title).slice(0, 70)}` }; });
   }
   return pickable;
 }
