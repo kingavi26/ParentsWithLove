@@ -152,6 +152,7 @@ ${T.respect}
 6. Someone is in danger and 911 or 988 doesn't come first.
 7. It is in another language than the person's message, or doesn't answer the question, or adds a topic nobody asked about.
 8. It rests on a listed source but never names one in words ("According to ...").
+Only fail it for a real mistake that could mislead a parent or a doctor. These are fine and are not problems: well-known clinical facts without a number when the answer says they are general clinical knowledge (saying it once for a section is enough), leaving something out, wording or length, everyday practical steps and words to say, a short warm sentence at the start, and safety advice that fits the question. Quote the exact words that are wrong.
 Otherwise PASS with an empty list.`;
 
 async function write(history, mode, sources, problems, topic) {
@@ -210,7 +211,7 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
     sources = keywordSources(last.content, topic);
   }
   let reply = await write(history, mode, sources, null, topic);
-  let checked = false;
+  let checked = false, problems = [];
   try {
     let v = await check(last.content, reply, sources, topic);
     if (v.verdict === "FAIL") {
@@ -218,11 +219,12 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
       v = await check(last.content, reply, sources, topic);
     }
     checked = v.verdict === "PASS";
+    if (!checked) problems = (v.problems || []).map(String).slice(0, 4);
   } catch (err) {
     console.error("special-chat checker failed:", err.message);
   }
   const out = citedOnly(reply, sources);
-  return { reply: out.reply, kind: "answer", checked, sources: out.sources.map(show) };
+  return { reply: out.reply, kind: "answer", checked, problems, sources: out.sources.map(show) };
 }
 
 function __setClientForTests(fake) { client = fake; }

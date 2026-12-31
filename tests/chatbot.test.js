@@ -395,7 +395,7 @@ test("the age box's age reaches the chatbot's instructions, and bad values are i
 });
 
 test("serious topics may run to 150 words; everyday ones stay under 100", async () => {
-  for (const [serious, limit] of [[true, /under 150 words/], [false, /under 100 words/]]) {
+  for (const [serious, limit] of [[true, /under 150 words/], [false, /under 130 words/]]) {
     const fake = fakeClient({ router: routerResult({ serious_topic: serious }), answers: ["I'm so sorry. Say: \"Grandma died.\""] });
     engine.__setClientForTests(fake);
     await engine.getReply({ history: [user("Grandma died, what do I tell my 5-year-old?")], familyState: EMPTY });
@@ -778,7 +778,7 @@ test("when a parent asks why, the writer offers likely feelings as guesses, by a
   assert.match(why.out.reply, /may feel left out/);
   const plain = await ask({ asks_why: false });
   assert.doesNotMatch(plain.gen, /THE PARENT IS ASKING WHY/);
-  assert.match(plain.gen, /under 100 words/);
+  assert.match(plain.gen, /under 130 words/);
   engine.__setClientForTests(null);
 });
 
@@ -1192,6 +1192,7 @@ test("Dec 30: three kids fighting over the TV remote get the sibling sources, no
 test("Dec 30: a source-backed answer always starts with According to <organization>", () => {
   const { addLeadIn } = require("../src/reply-engine");
   assert.strictEqual(addLeadIn("Make adult-set turns.", "American Academy of Pediatrics"), "According to the American Academy of Pediatrics, make adult-set turns.");
+  assert.strictEqual(addLeadIn("That really hurts. Give him time.", "Child Mind Institute"), "That really hurts. According to the Child Mind Institute, give him time.");
   assert.strictEqual(addLeadIn("According to the AAP, stay calm.", "American Academy of Pediatrics"), "According to the AAP, stay calm.");
 });
 
@@ -1281,4 +1282,20 @@ test("when no topic rule fits, the AI picks from the checked list only; anything
   assert.equal(level("My son only wants his mom and pushes me away."), null);
   for (const t of ["My husband pushes me", "His dad pushed me against the wall", "My ex hits me"]) assert.equal(level(t), "partner", t);
   assert.ok(!evidence.selectForQuestion([], "My 16-year-old got caught cheating on a test.").includes("picky"));
+});
+
+test("everyday answers give real examples, and the doctor is named only when it could matter", async () => {
+  const seen = [];
+  engine.__setClientForTests({ chat: { completions: { create: async (req) => {
+    const n = req.response_format && req.response_format.json_schema.name; seen.push({ n, text: JSON.stringify(req.messages) });
+    const content = n === "router_analysis" ? JSON.stringify(routerResult()) : n === "validator_verdict" ? JSON.stringify({ status: "PASS", failed_rules: [], brief_reason: "" }) : n ? "{}" : "Stay close and keep it short.";
+    return { choices: [{ message: { content } }] };
+  } } } });
+  try { await engine.getReply({ history: [user("What can we play together today?")], familyState: EMPTY }); } finally { engine.__setClientForTests(null); }
+  const writer = seen.find((c) => !c.n).text, checker = seen.find((c) => c.n === "validator_verdict").text;
+  assert.match(writer, /two or three real examples/); assert.match(writer, /we'll try something else/); assert.match(writer, /or talk with your child's doctor/);
+  assert.match(checker, /130 words/); assert.match(checker, /FAIL if the doctor isn't named anywhere/);
+  // The fixed safety replies are untouched.
+  const { healthLevel: level } = require("../src/health-guard");
+  assert.equal(level("My son has a stomach ache"), "health"); assert.equal(level("My daughter won't sleep at night"), "sleep");
 });

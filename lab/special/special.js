@@ -74,7 +74,7 @@
       wait.remove();
       if (!x.ok) { history.pop(); input.value = input.value || text; bubble("assistant", x.status === 401 ? "Your login has ended. Please log in to the admin page again." : x.j.error || "Something went wrong.", "error"); return; }
       var b = bubble("assistant", x.j.reply, x.j.kind);
-      if (x.j.kind === "answer" && !x.j.checked) b.insertBefore(el("div", "au-warn", "The automatic check did not fully pass this answer. Please read it with extra care."), b.firstChild);
+      if (x.j.kind === "answer" && !x.j.checked) b.insertBefore(el("div", "au-warn", "The automatic check did not fully pass this answer. Please read it with extra care." + ((x.j.problems || []).length ? " What it found: " + x.j.problems.join("; ") : "")), b.firstChild);
       if (x.j.sources.length) {
         b.appendChild(sourceBox(x.j.sources, x.j.kind === "demo" ? "It would read these sources first:" : "I took this answer from:"));
       } else if (x.j.kind === "answer") b.appendChild(el("div", "mind-sources", "No checked source was used: this is general knowledge from the AI."));
