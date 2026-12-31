@@ -160,7 +160,7 @@ function initDb() {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- Answers of the private autism chatbot that a doctor marked correct or
+    -- Answers of the private autism, ADHD and Down syndrome chatbots that a doctor marked correct or
     -- in need of a change (Shahrokh, 30 Dec 2026). No user data.
     CREATE TABLE IF NOT EXISTS autism_reviews (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -181,6 +181,9 @@ function initDb() {
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
   `);
+
+  // The reviews table started with autism only (30 Dec 2026). Additive.
+  if (!db.prepare("PRAGMA table_info(autism_reviews)").all().some((c) => c.name === "topic")) db.exec("ALTER TABLE autism_reviews ADD COLUMN topic TEXT NOT NULL DEFAULT 'autism'");
 
   // Doctor review of the source-first library answers (30 Dec 2026). Additive.
   const lgCols = db.prepare("PRAGMA table_info(library_grounded)").all().map((c) => c.name);

@@ -1,5 +1,5 @@
 {
- "_about": "Checked sources for the private autism chatbot (src/autism-chat.js). Points are short summaries in our own words, taken from the abstract, summary or page found on checked_on. Not reviewed by a doctor yet.",
+ "_about": "Checked sources for the private autism chatbot. Points are short summaries in our own words, from the abstract, summary or page found on checked_on. Not reviewed by a doctor yet.",
  "entries": [
   {
    "id": "aap2020",
@@ -363,7 +363,7 @@
    "match": "therap|intervention|best treatment|evidence|aba|ndbi|early|effective|درمان|ای ?بی ?ای|موثر",
    "points": [
     "Naturalistic developmental behavioral interventions improved core challenges, particularly social communication, and developmental interventions improved social communication with caregivers.",
-    "When studies at high risk of detection bias were left out, only one significant summary effect remained: naturalistic developmental behavioral interventions on measures of diagnostic characteristics of autism.",
+    "When studies at high risk of detection bias were left out, only one significant summary effect remained: naturalistic developmental behavioral interventions on measures of diagnostic characteristics of autism (0.30).",
     "Adverse effects have been poorly monitored, so benefits can't be fully weighed against harms."
    ],
    "checked_on": "2026-12-30"
@@ -554,7 +554,7 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4524545/",
    "match": "wander|elop|run(s|ning)? (away|off)|bolt|escape|فرار|گم",
    "points": [
-    "49% of families reported an attempt to elope after age 4; 26% of children were missing long enough to cause concern.",
+    "In a survey of 1,218 families, 49% reported an attempt to elope after age 4; 26% of children were missing long enough to cause concern.",
     "Among those who went missing, 65% were in danger from traffic and 24% from drowning."
    ],
    "checked_on": "2026-12-30"
@@ -672,7 +672,8 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6902190/",
    "match": "anxi|worr|fear|cbt|phobi|اضطراب|نگران|ترس",
    "points": [
-    "In 167 autistic children with interfering anxiety, CBT adapted for autism lowered anxiety more than standard CBT and usual care; both kinds of CBT beat usual care."
+    "In 167 autistic children with interfering anxiety, CBT adapted for autism lowered anxiety more than standard CBT and usual care; both kinds of CBT beat usual care.",
+    "The children were 7 to 13 years old with an IQ of 70 or more."
    ],
    "checked_on": "2026-12-30"
   },
@@ -979,7 +980,8 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5819743/",
    "match": "outcome|outgrow|lose the diagnosis|iq|future|predict|آینده|خوب می",
    "points": [
-    "By age 19, 9% of young people followed from age 2 no longer had a diagnosis; for those with average or higher intelligence, adult outcome was hard to predict early."
+    "By age 19, 9% of young people followed from age 2 no longer had a diagnosis; for those with average or higher intelligence, adult outcome was hard to predict early.",
+    "Intellectual disability at 19 was predicted by age 2 about 85% of the time."
    ],
    "checked_on": "2026-12-30"
   },
@@ -1123,6 +1125,84 @@
    "match": "book|adult|future|transition|job|housing|آینده|بزرگسال|کتاب",
    "points": [
     "For families planning adult life with an autistic son or daughter, including living, working and support."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "dental",
+   "topic": "Daily skills",
+   "level": "Research study",
+   "org": "Systematic review of randomized trials, 2024 (PMC11641856)",
+   "title": "Dental Adaptation Strategies for Children with Autism",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11641856/",
+   "match": "dentist|teeth|tooth|dental|haircut|doctor visit|دندون|دندان|آرایشگ|مو",
+   "points": [
+    "Video modeling (watching a short video of the visit first) and calmer, sensory-adapted rooms were especially good at lowering distress at the dentist."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "dentaldes",
+   "topic": "Daily skills",
+   "level": "Research study",
+   "org": "Systematic review, 2025 (PMC12305087)",
+   "title": "Challenges and solutions in managing dental problems in children with autism",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12305087/",
+   "match": "dentist|teeth|dental|haircut|دندون|دندان",
+   "points": [
+    "Practice visits, where the child meets the room and tools little by little, can help a lot; cost and too few trained dentists are common barriers."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "stimviews",
+   "topic": "Sensory differences and stimming",
+   "level": "Research study",
+   "org": "Autism, 2019 (Kapp et al.)",
+   "title": "'People should be allowed to do what they like': autistic adults' views and experiences of stimming",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6728747/",
+   "match": "stim|flap|rock|spin|repetit|hand|تکرار|دست زدن|بال بال",
+   "points": [
+    "Autistic adults described stimming as a way to soothe or express strong feelings, and objected to treatment that aims to stop it."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "stimreview",
+   "topic": "Sensory differences and stimming",
+   "level": "Research study",
+   "org": "Scoping review, 2026",
+   "title": "Purposeless? Says Who? Potential Functions of Stimming in Autistic Adults",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43246395",
+   "match": "stim|flap|rock|repetit|تکرار",
+   "points": [
+    "Published studies point to a self-regulating or positive role of stimming, not a purposeless one."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "adultgoals",
+   "topic": "Therapies and evidence",
+   "level": "Research study",
+   "org": "Mixed-methods systematic review, 2026 (PMC13392167)",
+   "title": "The Views of Autistic Adults on Early Autism Interventions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13392167/",
+   "match": "aba|goal|therap|eye contact|stim|harm|هدف|درمان",
+   "points": [
+    "Autistic people rated safety, the child's well-being and support from adults as the best goals of early intervention, and changing stimming or eye contact as the worst."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "kit100",
+   "topic": "Diagnosis and screening",
+   "level": "Expert guidance",
+   "org": "Autism Speaks",
+   "title": "100 Day Kit for Families of Young Children Newly Diagnosed with Autism",
+   "url": "https://docs.autismspeaks.org/100-day-kit-young-children/introduction",
+   "match": "just diagnosed|newly|first step|now what|تازه تشخیص|حالا چی",
+   "points": [
+    "A free guide that takes families through the first 100 days after a diagnosis, including a week-by-week plan and care for siblings and caregivers."
    ],
    "checked_on": "2026-12-30"
   }

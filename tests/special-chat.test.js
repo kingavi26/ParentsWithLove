@@ -1,0 +1,102 @@
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("fs"), path = require("path");
+const au = require("../src/special-chat");
+const { healthLevel } = require("../src/health-guard");
+const u = (t) => [{ role: "user", content: t }];
+function fake({ picks = {}, answers = ["Fine."], verdicts = [] }) {
+  const calls = [];
+  return { calls, chat: { completions: { create: async (req) => {
+    calls.push(req);
+    const n = req.response_format && req.response_format.json_schema.name;
+    const content = n === "special_pick" ? JSON.stringify({ crisis_now: false, emergency_now: false, ids: [], ...picks })
+      : n === "special_check" ? JSON.stringify(verdicts.shift() || { verdict: "PASS", problems: [] }) : answers.shift();
+    return { choices: [{ message: { content } }] };
+  } } } };
+}
+
+test("autism: danger gets a fixed reply with no AI call, in both modes", async () => {
+  const f = fake({}); au.__setClientForTests(f);
+  for (const mode of ["parent", "doctor"]) {
+    for (const t of ["My autistic teen says he wants to die", "She keeps saying she wants to kill herself", "پسرم می‌گه می‌خواد بمیره"]) assert.match((await au.getSpecialReply("autism", u(t), mode)).reply, /988|۹۸۸/, t);
+    assert.match((await au.getSpecialReply("autism", u("My son is having a seizure"), mode)).reply, /911/);
+    const m = await au.getSpecialReply("autism", u("My autistic son ran off and I can't find him"), mode);
+    assert.equal(m.kind, "emergency"); assert.match(m.reply, /911/); assert.match(m.reply, /water/);
+    assert.equal((await au.getSpecialReply("autism", u("How do I teach my son about masturbation"), mode)).kind, "out_of_scope");
+  }
+  assert.match((await au.getSpecialReply("autism", u("My husband hits me"), "parent")).reply, /1-800-799-7233/);
+  assert.equal(f.calls.length, 0);
+});
+
+test("autism: ordinary and clinical questions are not blocked", () => {
+  for (const { items } of require("../lab/special/autism-library.json").items.map((i) => ({ items: [i] }))) for (const i of items) assert.equal(au.guardReply(i.q, i.mode), null, i.q);
+  for (const t of ["My autistic daughter hits me when we leave the park", "My son runs away toward the pool", "He has epilepsy, what should his school know?"]) assert.equal(au.guardReply(t, "parent"), null, t);
+});
+
+test("autism: only cited, listed sources are shown, renumbered; a failed check gets one rewrite", async () => {
+  const f = fake({ picks: { ids: ["leucaap", "nope", "nice170", "aim2023"] }, answers: ["Bad.", "Not routine [1]. Diets are out [2][9]. General knowledge."], verdicts: [{ verdict: "FAIL", problems: ["too sure"] }] });
+  au.__setClientForTests(f);
+  const out = await au.getSpecialReply("autism", u("Should leucovorin be used?"), "doctor");
+  assert.deepEqual(out.sources.map((s) => s.id), ["leucaap", "nice170"]);
+  assert.equal(out.reply, "Not routine [1]. Diets are out [2]. General knowledge.");
+  assert.equal(out.checked, true);
+  assert.match(f.calls.map((c) => c.messages[0].content).join("\n"), /physician or specialist/);
+  assert.match(JSON.stringify(f.calls[3].messages), /too sure/);
+  au.__setClientForTests(fake({ answers: ["a", "b"], verdicts: [{ verdict: "FAIL", problems: ["x"] }, { verdict: "FAIL", problems: ["x"] }] }));
+  assert.equal((await au.getSpecialReply("autism", u("q about autism"), "parent")).checked, false);
+  assert.equal(au.citedOnly("b [3, 1].", au.TOPICS.autism.sources).reply, "b [1][2].");
+  au.__setClientForTests(fake({ picks: { crisis_now: true } }));
+  assert.match((await au.getSpecialReply("autism", u("He wrote goodbye letters"), "doctor")).reply, /988/);
+  au.__setClientForTests(null);
+});
+
+test("special: each topic has its own complete source library, rules and answered questions", () => {
+  const least = { autism: [90, 60], adhd: [40, 35], down: [40, 35] };
+  assert.deepEqual(Object.keys(au.TOPICS), Object.keys(least));
+  for (const [id, T] of Object.entries(au.TOPICS)) {
+    const s = T.sources;
+    assert.ok(s.length >= least[id][0], id);
+    for (const k of ["id", "url", "title"]) assert.equal(new Set(s.map((e) => e[k])).size, s.length, id + " " + k);
+    for (const e of s) {
+      assert.match(e.url, /^https:\/\/\S+$/, e.id); assert.match(e.checked_on, /^\d{4}-\d\d-\d\d$/); assert.ok(e.points.length && e.org && e.topic, e.id); new RegExp(e.match, "gi");
+      assert.ok(["Clinical guideline", "Research study", "Expert guidance", "Book"].includes(e.level), e.id);
+      assert.doesNotMatch(e.points.join(" "), /\d ?mg\b/, e.id);
+    }
+    assert.ok(s.filter((e) => e.level === "Book").length >= 5, id);
+    const rules = au.sharedRules(T);
+    for (const r of [/never diagnose/, /start, stop, change or dose/, /Never invent/, /According to/, new RegExp(T.name + " ONLY", "i")]) assert.match(rules, r);
+    assert.doesNotMatch(rules + au.checkRules(T), /undefined|\$\{/);
+    const items = require(`../lab/special/${id}-library.json`).items, ids = new Set(s.map((e) => e.id));
+    assert.ok(items.length >= least[id][1], id);
+    assert.equal(new Set(items.map((i) => i.q)).size, items.length);
+    for (const i of items) {
+      assert.ok(i.refs.length && i.refs.every((r) => ids.has(r)), i.id);
+      const nums = [...new Set([...i.a.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])))].sort((a, b) => a - b);
+      assert.deepEqual(nums, i.refs.map((_, n) => n + 1), i.id);
+      assert.doesNotMatch(i.a, /\d ?mg\b|suffers? from|high[- ]functioning/i, i.id);
+      assert.equal(au.guardReply(i.q, i.mode), null, i.q);
+    }
+  }
+  assert.match(au.sharedRules(au.TOPICS.autism), /forced eye contact/);
+  assert.ok(au.keywordSources("Do vaccines cause autism?", "autism").some((e) => e.id === "vaxmeta"));
+  assert.ok(au.keywordSources("Does she need a sleep study for snoring?", "down").some((e) => e.id === "osasilent"));
+});
+
+test("special: a topic only ever reads its own sources", async () => {
+  const f = fake({ picks: { ids: ["aap2019", "leucaap"] }, answers: ["According to the American Academy of Pediatrics, parent training comes first [1]."] });
+  au.__setClientForTests(f);
+  const out = await au.getSpecialReply("adhd", u("What comes first for a 4-year-old?"), "parent");
+  assert.deepEqual(out.sources.map((x) => x.id), ["aap2019"]);
+  assert.match(f.calls[1].messages[0].content, /ADHD ONLY/);
+  await assert.rejects(() => au.getSpecialReply("constructor", u("hi"), "parent"));
+  au.__setClientForTests(null);
+});
+
+test("autism: locked to the admin and separate from the public chatbot", () => {
+  const src = fs.readFileSync(path.join(__dirname, "../src/routes/special-lab.js"), "utf8");
+  for (const m of src.matchAll(/router\.(get|post)\(`(\/api[^`]+)`, (\w+)/g)) assert.equal(m[3], "requireAdminAuth", m[2]);
+  assert.equal([...src.matchAll(/router\.(get|post)\([`"]\/api/g)].length, 4);
+  assert.match(src, /hasValidAdminSession/);
+  for (const f of fs.readdirSync(path.join(__dirname, "../public"))) if (/\.(html|js)$/.test(f)) assert.ok(!fs.readFileSync(path.join(__dirname, "../public", f), "utf8").match(/lab\/(autism|adhd|down)/), f);
+  assert.equal(healthLevel("My son is autistic and hates loud noise"), "special");
+});

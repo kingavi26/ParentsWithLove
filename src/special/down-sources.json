@@ -1,0 +1,610 @@
+{
+ "_about": "Checked sources for the private Down syndrome chatbot. Points are short summaries in our own words, from the abstract, summary or page found on checked_on. Not reviewed by a doctor yet.",
+ "entries": [
+  {
+   "id": "aap2022",
+   "topic": "Health checks",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics (clinical report, 2022)",
+   "title": "Health Supervision for Children and Adolescents With Down Syndrome",
+   "url": "https://publications.aap.org/pediatrics/article/149/5/e2022057010/186778/Health-Supervision-for-Children-and-Adolescents",
+   "match": "health|check|doctor|heart|thyroid|celiac|hearing|vision|eye|behavio|sleep|reflux|constipat|سلامت|دکتر|قلب|تیروئید|چشم",
+   "points": [
+    "Congenital heart defects occur in about 50%, and eye conditions needing glasses in 36 to 80%, so regular checks matter from birth on.",
+    "When behavior changes, look for thyroid problems, celiac disease, sleep-disordered breathing, reflux and constipation.",
+    "The report gives age-by-age guidance from before birth to early adulthood."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "aapnews",
+   "topic": "Health checks",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics News, 2022",
+   "title": "AAP updates guidance for care of children, adolescents with Down syndrome",
+   "url": "https://publications.aap.org/aapnews/news/19951/AAP-updates-guidance-for-care-of-children?autologincheck=redirected",
+   "match": "common|how many|one in|چند نفر|شیوع",
+   "points": [
+    "About one in every 800 live births is a baby with Down syndrome."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "aaplife",
+   "topic": "Health checks",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "AAP Updates Recommendations for Care of Children with Down Syndrome",
+   "url": "https://www.healthychildren.org/English/news/Pages/aap-updates-recommendations-for-care-of-children-with-down-syndrome.aspx",
+   "match": "how long|life expectancy|live|future|عمر|آینده|چقدر زندگی",
+   "points": [
+    "Better care has raised average life expectancy to about 60 years."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "pedsrev",
+   "topic": "Health checks",
+   "level": "Research study",
+   "org": "Pediatrics in Review, 2013",
+   "title": "Down Syndrome (clinical review)",
+   "url": "https://publications.aap.org/pediatricsinreview/article-abstract/34/12/573/32594/Down-Syndrome?redirectedFrom=fulltext",
+   "match": "hearing|cataract|celiac|sleep apnea|bowel|شنوایی|گوش",
+   "points": [
+    "By adulthood up to 75% have hearing problems, 15% cataracts, 50 to 75% obstructive sleep apnea and 5% celiac disease.",
+    "Bowel malformations are the second most common major group of birth differences, so early signs need a prompt check."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "clinprac",
+   "topic": "Health checks",
+   "level": "Research study",
+   "org": "European Journal of Pediatrics, 2010 (PMC2962780)",
+   "title": "Clinical practice: The care of children with Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2962780/",
+   "match": "heart|thyroid|celiac|surgery|قلب|تیروئید",
+   "points": [
+    "Heart defects are found in 44 to 58% of newborns, most often atrioventricular and ventricular septal defects; thyroid disorders in 28 to 40%; celiac disease in 5 to 7%."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "adherence",
+   "topic": "Health checks",
+   "level": "Research study",
+   "org": "Study of 2022 AAP checks, 2025 (PMC12564101)",
+   "title": "Adherence to the AAP Health Supervision Guidelines for Children With Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12564101/",
+   "match": "missed|thyroid|newborn|hearing|check|نوزاد",
+   "points": [
+    "Even in a specialist hospital many follow-up tests were missed: hearing was checked by 6 months in 60% and eyes in 34%, so a parent's own checklist helps."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cdcds",
+   "topic": "What Down syndrome is",
+   "level": "Expert guidance",
+   "org": "Centers for Disease Control and Prevention",
+   "title": "Down Syndrome",
+   "url": "https://www.cdc.gov/birth-defects/about/down-syndrome.html",
+   "match": "what is|type|trisomy|mosaic|translocation|cause|چیه|علت|کروموزوم",
+   "points": [
+    "Down syndrome is the most common chromosomal condition diagnosed in the US, about 5,775 babies a year.",
+    "About 95% have trisomy 21, about 3% the translocation type and about 2% the mosaic type."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ndssabout",
+   "topic": "What Down syndrome is",
+   "level": "Expert guidance",
+   "org": "National Down Syndrome Society",
+   "title": "About Down Syndrome",
+   "url": "https://ndss.org/about",
+   "match": "cause|my fault|age|why|did i|علت|تقصیر|سن",
+   "points": [
+    "Why the extra chromosome appears is not known; the parent's age is the only factor linked with a higher chance for the common type."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ndssbro",
+   "topic": "What Down syndrome is",
+   "level": "Expert guidance",
+   "org": "National Down Syndrome Society",
+   "title": "General brochure",
+   "url": "https://ndss.org/sites/default/files/2022-06/NDSS-GENERAL-BROCHURE.pdf",
+   "match": "another|next (baby|child|pregnan)|again|recur|iq|delay|strength|بچه بعدی|دوباره",
+   "points": [
+    "After one child with trisomy 21, the chance for the next pregnancy is about 1 in 100 up to age 40.",
+    "Cognitive delay is usually mild to moderate and says little about a person's many strengths and talents."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "primer",
+   "topic": "What Down syndrome is",
+   "level": "Research study",
+   "org": "Nature Reviews Disease Primers (PMC8428796)",
+   "title": "Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428796/",
+   "match": "gene|chromosome|translocation|mosaic|biology|ژن|کروموزوم",
+   "points": [
+    "An extra copy of chromosome 21 causes the syndrome; mosaicism occurs in about 2% and translocation in up to about 5%."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cyto",
+   "topic": "What Down syndrome is",
+   "level": "Research study",
+   "org": "Cytogenetic register, England and Wales, 2012",
+   "title": "Cytogenetic and epidemiological findings in Down syndrome 1989-2009",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22438132/",
+   "match": "recur|again|translocation|mother|age|دوباره",
+   "points": [
+    "Among 29,256 cases nearly 97% were free trisomy 21, and 1% of mothers had more than one affected pregnancy."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "osameta",
+   "topic": "Sleep and breathing",
+   "level": "Research study",
+   "org": "Journal of Clinical Sleep Medicine, 2018 (Lee et al.)",
+   "title": "Prevalence of Obstructive Sleep Apnea in Children With Down Syndrome: A Meta-Analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5940439/",
+   "match": "sleep|snor|apnea|breath|tired|خواب|خر ?و ?پف|نفس",
+   "points": [
+    "Obstructive sleep apnea affected 69 to 76% of children who had a sleep study, and about half had a moderate to severe form."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "osasilent",
+   "topic": "Sleep and breathing",
+   "level": "Research study",
+   "org": "Journal of Clinical Sleep Medicine, 2016 (PMC4763351)",
+   "title": "Prevalence of Obstructive Sleep Apnea in Children with Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4763351/",
+   "match": "snor|sleep study|no symptoms|apnea|خر ?و ?پف|خواب",
+   "points": [
+    "In 122 children who had a full sleep study, apnea was found in 53.8% of those whose parents had noticed no snoring or pauses, so not snoring doesn't rule it out."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "osaparents",
+   "topic": "Sleep and breathing",
+   "level": "Research study",
+   "org": "Pediatric sleep study, 2021 (PMC8475480)",
+   "title": "Obstructive sleep apnea in children with Down syndrome: is it possible to predict severe apnea?",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8475480/",
+   "match": "sleep|snor|sign|apnea|خواب",
+   "points": [
+    "Severe apnea could not be predicted from age, sex or examination, and 86% of parents had never been told about sleep breathing problems."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "sleepbeh",
+   "topic": "Sleep and breathing",
+   "level": "Research study",
+   "org": "Cohort study, 2021 (PMC8534090)",
+   "title": "Sleep, Function, Behaviour and Cognition in a Cohort of Children with Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8534090/",
+   "match": "sleep|night|wak|behavio|tonsil|surgery|خواب|شب|لوزه",
+   "points": [
+    "Sleep problems that aren't about breathing were very common too, and apnea was common even after earlier ear, nose and throat surgery."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "langmeta",
+   "topic": "Speech and language",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2020",
+   "title": "Children with Down syndrome can benefit from language interventions",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32445828/",
+   "match": "speech|language|talk|words|therap|حرف|زبان|گفتار",
+   "points": [
+    "Children with Down syndrome can benefit from language intervention, though only a few studies could be pooled."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cochlang",
+   "topic": "Speech and language",
+   "level": "Research study",
+   "org": "Cochrane Review, 2018 (O'Toole et al.)",
+   "title": "Parent-mediated interventions to promote communication and language in young children with Down syndrome",
+   "url": "https://www.cochrane.org/evidence/CD012089_parent-mediated-interventions-promote-communication-and-language-development-young-children-down",
+   "match": "parent.*(speech|language|talk)|at home|evidence|حرف|خونه",
+   "points": [
+    "Only three small studies with 45 children were found, so there isn't enough evidence yet to say how well parent-led language programs work."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "parentlang",
+   "topic": "Speech and language",
+   "level": "Research study",
+   "org": "Feasibility randomized trial, 2026 (PMC13783923)",
+   "title": "Parent-delivered early language intervention for children with Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13783923",
+   "match": "parent.*(speech|language|talk)|read|book|at home|حرف|کتاب",
+   "points": [
+    "A trial with 30 families of children aged 3 to 6 tested whether parents can deliver a language program at home; larger trials are needed to show how much it helps."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "signpilot",
+   "topic": "Speech and language",
+   "level": "Research study",
+   "org": "Pilot study, 2026 (PMC13022060)",
+   "title": "Parent-Child Interaction Therapy with key word signing for Children With Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13022060/",
+   "match": "sign|gesture|makaton|اشاره",
+   "points": [
+    "In a small pilot with four families, coaching parents to follow the child, model words and use key word signs went with more communication for most children; an earlier study found more spoken words."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "readrct",
+   "topic": "Learning and school",
+   "level": "Research study",
+   "org": "Journal of Child Psychology and Psychiatry, 2012 (Burgoyne et al.)",
+   "title": "Efficacy of a reading and language intervention for children with Down syndrome: randomized controlled trial",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3470928/",
+   "match": "read|school|learn|letter|phonic|word|خوندن|مدرسه|یادگیری",
+   "points": [
+    "After 20 weeks of daily reading and language teaching, children gained more than the waiting group in reading words, letter sounds, blending sounds and the words they were taught."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ptearly",
+   "topic": "Movement",
+   "level": "Research study",
+   "org": "Study of early physical therapy, 2022 (PMC9039636)",
+   "title": "Effects of early physical therapy on motor development in children with Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9039636/",
+   "match": "walk|crawl|sit|motor|physical therapy|muscle|tone|راه|حرکت|فیزیوتراپ|عضله",
+   "points": [
+    "Starting physical therapy early, especially before age 1, went with better gross and fine motor development."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ptreview",
+   "topic": "Movement",
+   "level": "Research study",
+   "org": "Systematic review, 2026 (PMC12986505)",
+   "title": "The Effects of Physical Therapy in the Rehabilitation of Motor Delays in Children with Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12986505/",
+   "match": "walk|motor|physical therapy|evidence|راه|فیزیوتراپ",
+   "points": [
+    "Physical therapy seems most useful early on, but six mixed studies don't support firm conclusions, and one found no earlier walking."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "treadcoch",
+   "topic": "Movement",
+   "level": "Research study",
+   "org": "Cochrane Review",
+   "title": "Treadmill interventions in children under six years of age at risk of delay in motor skills",
+   "url": "https://www.cochrane.org/evidence/CD009242_treadmill-interventions-children-under-six-years-age-risk-delay-motor-skills",
+   "match": "treadmill|walk|راه",
+   "points": [
+    "Supported treadmill practice helped 30 children with Down syndrome walk earlier, but did not improve overall motor function."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "puma",
+   "topic": "Movement",
+   "level": "Research study",
+   "org": "Feasibility study, 2026 (PMC13776865)",
+   "title": "PUMA Playtime Intervention for Toddlers with Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13776865/",
+   "match": "walk|crawl|when will|motor|راه|کی راه",
+   "points": [
+    "On average, crawling starts about 7 months and walking about 11 months later than in other children, mainly because of low muscle tone and loose joints."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ndsspt",
+   "topic": "Movement",
+   "level": "Expert guidance",
+   "org": "National Down Syndrome Society",
+   "title": "Physical Therapy, Occupational Therapy, Speech and Down Syndrome",
+   "url": "https://ndss.org/resources/pt-ot-down-syndrome",
+   "match": "therap|walk|motor|occupational|speech|درمان|راه",
+   "points": [
+    "In infancy, physical therapy works on rolling, sitting, crawling, standing and walking, the skills a child needs to explore."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "balance",
+   "topic": "Movement",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2025 (PMC12220196)",
+   "title": "Effects of physical exercises on balance in children with Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12220196/",
+   "match": "exercise|balance|sport|active|weight|ورزش|تعادل",
+   "points": [
+    "Exercise can improve balance; treadmill and core stability training look most promising."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "dsasd",
+   "topic": "Behavior and co-occurring conditions",
+   "level": "Research study",
+   "org": "Journal of Neurodevelopmental Disorders, 2023 (PMC9979529)",
+   "title": "Co-occurring conditions in children with Down syndrome and autism",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9979529/",
+   "match": "autis|social|eye contact|اوتیسم",
+   "points": [
+    "In a clinic group of 562 people with Down syndrome, 13% also had autism; other studies report up to 39%."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "dsadhd",
+   "topic": "Behavior and co-occurring conditions",
+   "level": "Research study",
+   "org": "Diagnostic study, 2026 (PMC13795030)",
+   "title": "Behavioural presentation of children with Down syndrome and rigorous diagnosis of co-occurring ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13795030/",
+   "match": "adhd|attention|hyper|focus|sit still|تمرکز|بیش ?فعال",
+   "points": [
+    "With careful assessment, 34.7% of 121 children aged 6 to 17 met criteria for ADHD, about twice the number already diagnosed."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "dsasdid",
+   "topic": "Behavior and co-occurring conditions",
+   "level": "Research study",
+   "org": "Systematic review, 2022",
+   "title": "Autism and Down syndrome: early identification and diagnosis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35946706/",
+   "match": "autis|diagnos|اوتیسم",
+   "points": [
+    "Autism is harder to recognize in Down syndrome because some traits overlap; reported rates range from 12 to 41%."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "dsrd",
+   "topic": "Behavior and co-occurring conditions",
+   "level": "Clinical guideline",
+   "org": "International Expert Consensus, 2022",
+   "title": "Assessment and Diagnosis of Down Syndrome Regression Disorder",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35911905/",
+   "match": "regress|lost skills|stopped talking|withdraw|suddenly|پسرفت|از دست داد|ساکت",
+   "points": [
+    "Experts agreed on the name Down Syndrome Regression Disorder and on a work-up for people who lose skills they had; this needs prompt specialist evaluation."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "dsrdcase",
+   "topic": "Behavior and co-occurring conditions",
+   "level": "Research study",
+   "org": "Case series, 2023 (PMC9995749)",
+   "title": "Down syndrome regression disorder: clinical characterization and therapeutic approaches",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9995749/",
+   "match": "regress|treat|immuno|پسرفت",
+   "points": [
+    "In a small case series, anti-inflammatory treatment and corticosteroids were followed by partial or good recovery in four people, while psychiatric medicines alone helped little; larger studies are needed."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "selfperc",
+   "topic": "Family and feelings",
+   "level": "Research study",
+   "org": "American Journal of Medical Genetics, 2011 (Skotko et al.)",
+   "title": "Self-perceptions from People with Down Syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3740159/",
+   "match": "happy|life|future|feel|quality|خوشحال|زندگی|آینده",
+   "points": [
+    "Of 284 people with Down syndrome aged 12 and older, nearly 99% said they were happy with their lives, 97% liked who they are and 96% liked how they look; they came from Down syndrome groups, so this may not fit everyone."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "parentsay",
+   "topic": "Family and feelings",
+   "level": "Research study",
+   "org": "American Journal of Medical Genetics, 2011 (Skotko et al.)",
+   "title": "Having a Son or Daughter with Down Syndrome: Perspectives from Mothers and Fathers",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3353148/",
+   "match": "parent|sad|scared|just (found|told|born)|sibling|proud|والد|ناراحت|تازه|خواهر|برادر",
+   "points": [
+    "Of 2,044 parents, 99% said they love their child, 97% were proud, and 79% felt their outlook on life was more positive because of them; 4% had regrets.",
+    "Parents said 95% of brothers and sisters had a good relationship with their sibling with Down syndrome."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "famview",
+   "topic": "Family and feelings",
+   "level": "Research study",
+   "org": "American Journal of Medical Genetics, 2016 (Skotko et al.)",
+   "title": "Family perspectives about Down syndrome",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26692378",
+   "match": "sibling|family|proud|خانواده|خواهر|برادر",
+   "points": [
+    "In 87% of families every member said they feel love for the person with Down syndrome, and in 83% every member was proud."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "sensemake",
+   "topic": "Family and feelings",
+   "level": "Research study",
+   "org": "Qualitative study (PMC7814853)",
+   "title": "Family Sense-Making After a Down Syndrome Diagnosis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7814853/",
+   "match": "just (found|told|born)|grief|shock|diagnos|sad|ناراحت|شوک|تازه",
+   "points": [
+    "Many parents first feel torn apart by the news and then, over time, make the diagnosis part of family life; hopeful stories from other families helped."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "balanced",
+   "topic": "Family and feelings",
+   "level": "Research study",
+   "org": "Parent study (PMC3706329)",
+   "title": "What is a 'balanced' description? Insight from parents of individuals with Down syndrome",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3706329/",
+   "match": "prenatal|pregnan|told|doctor said|diagnos|بارداری|دکتر گفت",
+   "points": [
+    "One of parents' main wishes at diagnosis is balanced information: the challenges and the good parts."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "adultjama",
+   "topic": "Growing up",
+   "level": "Clinical guideline",
+   "org": "JAMA, 2020 (Global Down Syndrome Foundation guideline)",
+   "title": "Medical Care of Adults With Down Syndrome: A Clinical Guideline",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33079159/",
+   "match": "adult|dementia|alzheimer|grow up|old|بزرگسال|آلزایمر|پیر",
+   "points": [
+    "Average life expectancy rose from 25 years in 1983 to 60 in 2020.",
+    "The one strong recommendation is screening for Alzheimer-type dementia from age 40."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "adultcheck",
+   "topic": "Growing up",
+   "level": "Clinical guideline",
+   "org": "Global Down Syndrome Foundation, 2020",
+   "title": "Medical Care Guidelines for Adults with Down Syndrome: checklist",
+   "url": "https://www.globaldownsyndrome.org/wp-content/uploads/2020/10/Global-Down-Syndrome-Foundation-Medical-Care-Guidelines-for-Adults-with-Down-Syndrome-Checklist-v.1-10-20-2020.pdf",
+   "match": "adult|diabetes|weight|check|بزرگسال|دیابت",
+   "points": [
+    "Adults should be screened for type 2 diabetes every 3 years from age 30, or every 2 to 3 years from age 21 if they have obesity."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "dementiacaution",
+   "topic": "Growing up",
+   "level": "Clinical guideline",
+   "org": "Global Down Syndrome Foundation, 2020",
+   "title": "Medical Care Guidelines for Adults with Down Syndrome (full guideline)",
+   "url": "https://www.globaldownsyndrome.org/wp-content/uploads/2020/10/Global-Down-Syndrome-Foundation-Medical-Care-Guidelines-for-Adults-with-Down-Syndrome-v.1-10-20-2020.pdf",
+   "match": "dementia|alzheimer|under 40|memory|آلزایمر|حافظه",
+   "points": [
+    "Alzheimer-type dementia is rare before 40, so a younger adult who declines needs a search for other causes."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "transition",
+   "topic": "Growing up",
+   "level": "Research study",
+   "org": "Review (PMC13585009)",
+   "title": "Not Just a Pediatric Condition: Down Syndrome Across the Lifespan",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13585009/",
+   "match": "transition|adult doctor|18|adult|بزرگسال",
+   "points": [
+    "Young adults should have a planned, structured move from pediatric to adult care."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "adultwants",
+   "topic": "Growing up",
+   "level": "Research study",
+   "org": "Review (PMC11371124)",
+   "title": "Quality of life in adults with Down syndrome (review section)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11371124/",
+   "match": "independent|want|job|live alone|مستقل|شغل",
+   "points": [
+    "In a systematic review, most adults with Down syndrome wanted more independence, relationships and a part in their community."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_babies",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Susan J. Skallerup (editor)",
+   "title": "Babies with Down Syndrome: A New Parents' Guide (3rd edition)",
+   "url": "https://www.nads.org/publications-for-new-parents/",
+   "match": "book|baby|newborn|new parent|نوزاد|کتاب",
+   "points": [
+    "A new-parent guide to the first years: health, daily care, development, family life and rights, with the view that behavior is a form of communication."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_kumin",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Libby Kumin",
+   "title": "Early Communication Skills for Children with Down Syndrome (3rd edition)",
+   "url": "https://www.nads.org/resources/skill-development-resources/",
+   "match": "book|speech|talk|sign|حرف|کتاب",
+   "points": [
+    "A speech-language expert's guide to communication from birth to about age 6."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_winders",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Patricia C. Winders",
+   "title": "Gross Motor Skills for Children with Down Syndrome (2nd edition)",
+   "url": "https://www.nads.org/skill-development-resources/",
+   "match": "book|walk|crawl|motor|راه|کتاب",
+   "points": [
+    "A physical therapist's step-by-step guide to movement skills from birth to age 6."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_bruni",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Maryanne Bruni",
+   "title": "Fine Motor Skills for Children with Down Syndrome (2nd edition)",
+   "url": "https://www.nads.org/?p=7733",
+   "match": "book|hand|dress|spoon|write|button|دست|لباس|کتاب",
+   "points": [
+    "An occupational therapist's guide to hand skills and to learning daily tasks such as dressing and eating."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_stein",
+   "topic": "Books",
+   "level": "Book",
+   "org": "David Stein",
+   "title": "Supporting Positive Behavior in Children and Teens with Down Syndrome: The Respond but Don't React Method",
+   "url": "https://www.meriahnichols.com/best-down-syndrome-book-resources/",
+   "match": "book|behavio|stubborn|refus|run|hit|رفتار|لج|کتاب",
+   "points": [
+    "A psychologist's method: understand how the child's brain works, plan ahead, and respond calmly instead of reacting."
+   ],
+   "checked_on": "2026-12-30"
+  }
+ ]
+}

@@ -1,0 +1,698 @@
+{
+ "items": [
+  {
+   "id": "A001",
+   "topic": "Signs and diagnosis",
+   "mode": "parent",
+   "q": "My son is 20 months old, doesn't point and doesn't answer to his name. What should I do?",
+   "a": "Asking now is a loving thing to do. According to the CDC, parents can ask for a free evaluation without a referral, and before age 3 it comes from the local early intervention system [1]. Call the doctor this week, ask for autism screening and a hearing test, and don't wait and see: some services, such as speech therapy, can start before any diagnosis [2]. Meanwhile, get down to his level, join what he is playing with, and answer every sound or look as if he said something important.",
+   "refs": [
+    "actearly",
+    "aapnews2020"
+   ]
+  },
+  {
+   "id": "A002",
+   "topic": "Signs and diagnosis",
+   "mode": "parent",
+   "q": "What are the early signs of autism?",
+   "a": "According to the CDC, signs can show in the first year or later, and some children lose skills they had [1]. The two areas to watch are social connection (sharing looks, pointing, answering to a name) and repeated or very fixed ways of playing or moving [2]. One sign alone doesn't mean autism. If you are worried, write down what you see, take a short video, and show it to your child's doctor.",
+   "refs": [
+    "cdcabout",
+    "aap2020"
+   ]
+  },
+  {
+   "id": "A003",
+   "topic": "Signs and diagnosis",
+   "mode": "parent",
+   "q": "My daughter was just diagnosed with autism. What do I do first?",
+   "a": "Your daughter is the same child you loved yesterday. According to the American Academy of Pediatrics, you are a partner in choosing her support, and doctors should also check sleep, eating, tummy problems, seizures and anxiety [1]. First steps: ask for early intervention or your school district's evaluation [2], ask about speech and occupational therapy, and choose one or two goals that would make her day easier. A free first-100-days guide can help you plan [3]. You don't have to do it all this week.",
+   "refs": [
+    "aap2020",
+    "actearly",
+    "kit100"
+   ]
+  },
+  {
+   "id": "A004",
+   "topic": "Signs and diagnosis",
+   "mode": "parent",
+   "q": "Is there a blood test or brain scan for autism?",
+   "a": "According to the CDC, no blood test diagnoses autism; an experienced professional looks at behavior and development, and that is generally reliable by age 2 [1]. Genetic tests are different: they look for a cause after the diagnosis, and doctors recommend offering them [2]. Ask the doctor which tests fit your child and what the results would change.",
+   "refs": [
+    "cdcabout",
+    "acmg"
+   ]
+  },
+  {
+   "id": "A005",
+   "topic": "Signs and diagnosis",
+   "mode": "parent",
+   "q": "The screening test was positive. Does that mean my child has autism?",
+   "a": "Not by itself. According to a 2026 review, in the general population about half of children with a positive M-CHAT-R/F are later diagnosed with autism [1]. A positive screen means \"let's look more closely.\" Ask for a full evaluation now, and start help for anything your child finds hard, whatever the result. If a screen is negative but you are still worried, trust that and ask again.",
+   "refs": [
+    "mchatppv"
+   ]
+  },
+  {
+   "id": "A006",
+   "topic": "Signs and diagnosis",
+   "mode": "parent",
+   "q": "Can a child outgrow autism?",
+   "a": "According to a study that followed children from age 2, 9% no longer had a diagnosis at 19 [1], while the AAP report says at least 80% of children diagnosed before age 3 keep it [2]. No one can predict one child's path. A kinder goal than \"losing autism\" is a child who feels safe, can communicate and keeps growing in their own way.",
+   "refs": [
+    "anderson2014",
+    "ajmc2020"
+   ]
+  },
+  {
+   "id": "A007",
+   "topic": "Signs and diagnosis",
+   "mode": "parent",
+   "q": "Why is autism more common now?",
+   "a": "According to the American Academy of Pediatrics, about 1 in 31 US children aged 8 has been identified with autism, and the report's authors link the rise to better understanding and more screening [1]. Many children who were once missed are now seen and can get help.",
+   "refs": [
+    "cdcprev"
+   ]
+  },
+  {
+   "id": "A008",
+   "topic": "Signs and diagnosis",
+   "mode": "parent",
+   "q": "Relatives don't believe my daughter's diagnosis. What can I say?",
+   "a": "You know her best. According to a review of 48 studies, many autistic people hide their traits to fit in, and more hiding goes with poorer mental health [1], so relatives may only see her \"holding it together.\" Try: \"Autism looks different in every child. She works hard to manage, and it costs her energy. Please warn her before changes and don't make her hug.\" A short book written from the child's side can help them listen [2]. Keep doubting talk away from her.",
+   "refs": [
+    "maskmh",
+    "bk_ten"
+   ]
+  },
+  {
+   "id": "A009",
+   "topic": "Signs and diagnosis",
+   "mode": "doctor",
+   "q": "How accurate is the M-CHAT-R/F, and what should follow a positive screen?",
+   "a": "A meta-analysis of 50 studies in JAMA Pediatrics gives a pooled sensitivity of 0.83 and specificity of 0.94, with wide variation [1]. In low-risk populations roughly half of positives are confirmed as autism [2], so the positive predictive value is modest while a negative result is usually right. A positive result after the follow-up interview should lead to diagnostic evaluation, audiology and early intervention referral in parallel, not in sequence. A clinician's or parent's concern outweighs a negative screen.",
+   "refs": [
+    "mchat2023",
+    "mchatppv"
+   ]
+  },
+  {
+   "id": "A010",
+   "topic": "Signs and diagnosis",
+   "mode": "doctor",
+   "q": "How do ADOS, ADI-R and CARS compare in preschool children?",
+   "a": "According to the Cochrane review, ADOS was best at not missing autism, and the three were similar in falsely diagnosing it [1]. A 2024 meta-analysis reports sensitivity and specificity of 87% and 75% for ADOS and 77% and 68% for ADI-R [2]. Most studies come from high-prevalence clinics, so performance in ordinary settings is less certain. Scores support a clinical judgment based on history, observation and more than one setting; they don't replace it.",
+   "refs": [
+    "cochranediag",
+    "adosmeta"
+   ]
+  },
+  {
+   "id": "A011",
+   "topic": "Signs and diagnosis",
+   "mode": "doctor",
+   "q": "What medical and genetic work-up is recommended after an autism diagnosis?",
+   "a": "According to ACMG recommendations, take a three-generation family history and offer chromosomal microarray to all, Fragile X testing in boys and MECP2 testing in girls; a variant or syndrome was found in more than 25% when microarray and exome sequencing were used [1]. The AAP asks clinicians to look for sleep, feeding, gastrointestinal, seizure, ADHD, anxiety and wandering problems [2]. Audiology is standard. EEG and MRI are for clinical indications, not routine. Exome sequencing is increasingly offered early; follow current genetics guidance.",
+   "refs": [
+    "acmg",
+    "aap2020"
+   ]
+  },
+  {
+   "id": "A012",
+   "topic": "Signs and diagnosis",
+   "mode": "doctor",
+   "q": "How stable is an early diagnosis?",
+   "a": "In a cohort of 1,269 toddlers, overall stability of a diagnosis made between 12 and 36 months was 0.84 [1]; the AAP report states that at least 80% diagnosed before age 3 retain it [2]. Instability is mostly late recognition: some children diagnosed at 36 months were not identified at 18 months [1]. Re-evaluate when concerns persist after an early negative assessment.",
+   "refs": [
+    "diagstab",
+    "ajmc2020"
+   ]
+  },
+  {
+   "id": "A013",
+   "topic": "Causes",
+   "mode": "parent",
+   "q": "Did I cause my child's autism?",
+   "a": "No. Nothing you did as a loving parent caused this. According to a review of twin studies, most of the differences between people in the likelihood of autism come from genes: estimates run from 64% to 93% [1]. Many genes are involved, and we can't usually point to one reason. Put the guilt down if you can; your child needs your warmth now, not your blame.",
+   "refs": [
+    "genetic2021"
+   ]
+  },
+  {
+   "id": "A014",
+   "topic": "Causes",
+   "mode": "parent",
+   "q": "Do vaccines cause autism?",
+   "a": "No. According to a meta-analysis covering 1,256,407 children, there was no relationship between vaccines and autism, and none for the MMR vaccine [1]. The American Academy of Pediatrics says hundreds of large studies agree [2]. You may see other wording on some government pages; pediatricians still advise the vaccines because the diseases themselves are dangerous. Bring your questions to your child's doctor.",
+   "refs": [
+    "vaxmeta",
+    "vaxaap"
+   ]
+  },
+  {
+   "id": "A015",
+   "topic": "Causes",
+   "mode": "parent",
+   "q": "Did Tylenol in my pregnancy cause this?",
+   "a": "Please don't carry that. According to a large JAMA study that compared brothers and sisters, acetaminophen in pregnancy was not linked with autism [1], and a second sibling study published in 2026 found the same [2]. Some studies that don't compare siblings show a small link, which seems to come from family factors [3]. If you are pregnant now, ask your doctor before taking any medicine.",
+   "refs": [
+    "apapsib",
+    "apap2026",
+    "apapmeta"
+   ]
+  },
+  {
+   "id": "A016",
+   "topic": "Causes",
+   "mode": "parent",
+   "q": "Will my next child be autistic too?",
+   "a": "According to a genetics study, the chance for a brother or sister has been estimated at about 7 to 19% [1], so most siblings are not autistic. A genetic counselor can look at your own family. Ask for early, regular checks of a new baby's development, so any help starts soon.",
+   "refs": [
+    "gwasrecur"
+   ]
+  },
+  {
+   "id": "A017",
+   "topic": "Causes",
+   "mode": "doctor",
+   "q": "Summarize the evidence on prenatal acetaminophen and autism.",
+   "a": "Conventional observational studies show a small association: a 2026 meta-analysis pooled an 18% higher risk of diagnosis [1]. In sibling-controlled analyses it disappears: hazard ratio 0.98 in the 2024 JAMA cohort [2], and no association in sibling-matched cohorts with 124,333 children for the autism analysis [3]. This pattern suggests confounding by shared genetic and family factors. Limits: exposure is often self-reported or from prescriptions, and dose and indication are poorly captured. A causal link has not been established.",
+   "refs": [
+    "apapmeta",
+    "apapsib",
+    "apap2026"
+   ]
+  },
+  {
+   "id": "A018",
+   "topic": "Causes",
+   "mode": "doctor",
+   "q": "What recurrence risk should I quote to parents planning another pregnancy?",
+   "a": "Published estimates for siblings run from about 7 to 19% [1], depending on design. Give a range and adjust it: general clinical knowledge is that risk is higher when the baby is a boy or when two or more children are already autistic, and different again if a specific genetic variant is found. Offer microarray and Fragile X results first [2], then genetic counseling and close developmental surveillance of the baby.",
+   "refs": [
+    "gwasrecur",
+    "acmg"
+   ]
+  },
+  {
+   "id": "A019",
+   "topic": "Therapies",
+   "mode": "parent",
+   "q": "Which therapy is best for my young autistic child?",
+   "a": "According to a large review in the BMJ, programs that teach through play and daily life (called NDBIs) have the best support for social communication, though much of the research is weak [1]. Look for people who follow your child's lead, include you, and work on what matters to your family. Autistic adults say the best goals are safety and well-being, and the worst are stopping stimming or forcing eye contact [2]. If your child is often distressed in therapy, that is a reason to change it.",
+   "refs": [
+    "aim2023",
+    "adultgoals"
+   ]
+  },
+  {
+   "id": "A020",
+   "topic": "Therapies",
+   "mode": "parent",
+   "q": "How many hours of therapy does my child need?",
+   "a": "There is no magic number. According to a meta-analysis on therapy amount, 20 to 40 hours a week is often recommended, but studies have broadly failed to show that more hours bring better results, and some autistic adults say very intensive programs harmed them [1]. Ask: is my child learning useful things, rested and happy? Time to play, rest and be with you counts too.",
+   "refs": [
+    "aimdose"
+   ]
+  },
+  {
+   "id": "A021",
+   "topic": "Therapies",
+   "mode": "parent",
+   "q": "Is ABA good or bad?",
+   "a": "People disagree honestly here. According to the BMJ review, some behavioral approaches show gains, but few studies are strong, and possible harm has hardly been measured [1]. Autistic adults warn against goals like \"less stimming\" or \"more eye contact\" [2]. Whatever it is called, look for play, choice, kindness, no punishment, and goals your child would thank you for. You may watch any session and stop one that upsets your child.",
+   "refs": [
+    "aim2023",
+    "adultgoals"
+   ]
+  },
+  {
+   "id": "A022",
+   "topic": "Therapies",
+   "mode": "parent",
+   "q": "What can I do at home to help?",
+   "a": "A lot, and it starts with joy. According to a meta-analysis, when parents are coached to support their autistic child at home, children tend to gain in social skills, communication and behavior [1]. Sit face to face, copy what your child does, wait, then add one small thing: roll the car back, say \"go!\" A book by the makers of the Early Start Denver Model shows how to use play, meals and bath time [2]. Ten warm minutes, several times a day, is plenty.",
+   "refs": [
+    "parentimpl",
+    "bk_early"
+   ]
+  },
+  {
+   "id": "A023",
+   "topic": "Therapies",
+   "mode": "parent",
+   "q": "Are there cures or special diets for autism?",
+   "a": "No cure exists, and some \"cures\" are dangerous. According to the NICE guideline, chelation, hyperbaric oxygen and secretin should never be used for autism, and gluten-free or casein-free diets should not be used for its core features [1]. Bleach products (MMS) are poison. Your child needs support and understanding, not curing. If you suspect a food allergy or tummy pain, see the doctor, who can test it safely.",
+   "refs": [
+    "nice170"
+   ]
+  },
+  {
+   "id": "A024",
+   "topic": "Therapies",
+   "mode": "doctor",
+   "q": "How strong is the evidence for early behavioral intervention compared with NDBIs?",
+   "a": "In Project AIM's 2023 update, NDBIs improved social communication and diagnostic characteristics, and developmental interventions improved social communication with caregivers. Once studies at high risk of detection bias were removed, only one significant summary effect remained: NDBIs on diagnostic characteristics (about 0.30) [1]. Dose-response analyses have not shown that greater amount brings larger gains [2]. Adverse events are poorly monitored [1]. A fair reading: moderate support for NDBIs on proximal, context-bound outcomes, and low certainty for generalized or long-term change with intensive programs.",
+   "refs": [
+    "aim2023",
+    "aimdose"
+   ]
+  },
+  {
+   "id": "A025",
+   "topic": "Therapies",
+   "mode": "doctor",
+   "q": "Which focused practices count as evidence-based?",
+   "a": "The National Clearinghouse review synthesized 972 articles and identified 28 focused practices, including visual supports, video modeling, prompting and time delay [1]. The 2020 list added AAC, Ayres Sensory Integration, behavior momentum, direct instruction and music-mediated intervention [2]. Note the threshold: many practices qualify on single-case designs, so \"evidence-based\" here means demonstrated positive effects, not large effects in randomized trials.",
+   "refs": [
+    "ebp28",
+    "ncaepsum"
+   ]
+  },
+  {
+   "id": "A026",
+   "topic": "Therapies",
+   "mode": "doctor",
+   "q": "What did the PACT follow-up show?",
+   "a": "PACT coached parents of children aged 2 to 4 in social communication; in long-term follow-up, treated children still had somewhat lower autism symptom severity than controls [1]. It is one of few early interventions with randomized evidence years later. Effects were modest, not all outcomes such as language or anxiety clearly differed, and the approach fits best as a low-intensity, parent-mediated option.",
+   "refs": [
+    "pact2016"
+   ]
+  },
+  {
+   "id": "A027",
+   "topic": "Communication",
+   "mode": "parent",
+   "q": "My 5-year-old doesn't talk. Will a tablet that speaks stop him from learning to talk?",
+   "a": "No. According to a systematic review, picture systems and speaking devices don't hold speech back, and most studies saw a little more speech [1]. Children who got a device from the start even gained more spoken words than those who got it later [2]. Ask for a speech-language evaluation for AAC. Keep the device near him all day, point to the pictures while you talk, and celebrate every message, however it comes.",
+   "refs": [
+    "aacspeech",
+    "minverbal"
+   ]
+  },
+  {
+   "id": "A028",
+   "topic": "Communication",
+   "mode": "parent",
+   "q": "Will my child ever talk?",
+   "a": "No one can promise, and hope is reasonable. According to one paper, about 25 to 35% of autistic children stay minimally verbal even after early help [1], which means most do gain spoken language. Speech isn't the only way to have a voice: signs, pictures and devices all count, and they don't get in the way of speech [2]. Talk to him as if he understands; he may understand far more than he can show.",
+   "refs": [
+    "everyoneaac",
+    "aacspeech"
+   ]
+  },
+  {
+   "id": "A029",
+   "topic": "Communication",
+   "mode": "parent",
+   "q": "My child repeats lines from shows all day. Should I stop it?",
+   "a": "No, listen to it. According to Barry Prizant's book Uniquely Human, repeated words usually have a purpose: to calm down, to ask, to share joy [1]. That is one expert's view, shared by many speech therapists. Look at when the line comes. If \"to infinity!\" comes at the swing, say, \"You want to go high! Push!\" You are showing that you understand. Tell the speech therapist which lines you hear and when.",
+   "refs": [
+    "bk_unique"
+   ]
+  },
+  {
+   "id": "A030",
+   "topic": "Communication",
+   "mode": "parent",
+   "q": "What about spelling boards and facilitated communication?",
+   "a": "Please be careful. According to the American Speech-Language-Hearing Association, facilitated communication is a discredited technique that should not be used, because of evidence of harm [1], and the Rapid Prompting Method is not recommended either [2]. The words may come from the helper, not your child. Ask a speech-language pathologist for AAC your child can use alone.",
+   "refs": [
+    "ashafc",
+    "asharpm"
+   ]
+  },
+  {
+   "id": "A031",
+   "topic": "Communication",
+   "mode": "doctor",
+   "q": "What is the evidence for AAC in minimally verbal children?",
+   "a": "Systematic review data show AAC does not impede speech and is often followed by modest gains [1]. In preschoolers both PECS and speech-generating devices were effective [2], and introducing a device from the outset was associated with more spontaneous spoken language than delayed introduction [3]. Most studies are small or single-case. There are no prerequisites for a trial of AAC. ASHA states that facilitated communication should not be used [4].",
+   "refs": [
+    "aacspeech",
+    "aacganz",
+    "minverbal",
+    "ashafc"
+   ]
+  },
+  {
+   "id": "A032",
+   "topic": "Meltdowns, behavior and senses",
+   "mode": "parent",
+   "q": "My autistic son has huge meltdowns when we leave the park. What can I do?",
+   "a": "That is hard for both of you. He may feel, \"I was happy, and it ended without warning.\" According to visual-support research, showing what comes next in pictures helps autistic children with changes [1]. Show two pictures: \"First swing, then car.\" Always leave the same way, with something he loves waiting in the car. In the meltdown: keep him safe, few words, stay near. \"I'm here. I love you.\" Later, notice what happened just before, and change that part next time [2].",
+   "refs": [
+    "visual",
+    "bearss"
+   ]
+  },
+  {
+   "id": "A033",
+   "topic": "Meltdowns, behavior and senses",
+   "mode": "parent",
+   "q": "What is the difference between a tantrum and a meltdown?",
+   "a": "A tantrum usually wants something and stops when it works. A meltdown is overload: the child has lost control and can't stop by choice. This is general clinical knowledge, not from a single study. In both, notice what came just before, because changing that is what parent training teaches, and it helped most families in a large trial [1]. In a meltdown, lower noise and light, use few words, and don't punish. Teaching comes later, when everyone is calm and close again.",
+   "refs": [
+    "bearss"
+   ]
+  },
+  {
+   "id": "A034",
+   "topic": "Meltdowns, behavior and senses",
+   "mode": "parent",
+   "q": "My daughter hits me when she is upset. How do I respond?",
+   "a": "Block gently, stay calm, and use few words: \"I love you. I won't let you hit. You're upset.\" She may not have another way to say \"too much.\" According to a JAMA trial, about two thirds of children did well when parents learned practical strategies, more than with information alone [1]. Look for the trigger, and practice another way in calm moments: a \"stop\" card or squeezing a pillow. If hitting is new or worse, have the doctor check for pain or illness [2].",
+   "refs": [
+    "bearss",
+    "crisisdx"
+   ]
+  },
+  {
+   "id": "A035",
+   "topic": "Meltdowns, behavior and senses",
+   "mode": "parent",
+   "q": "He started banging his head this week and never did it before. What does it mean?",
+   "a": "Please call his doctor today. In a study of autistic people in crisis, three in four caregivers thought a medical problem might be part of it [1], and a child who can't say \"it hurts\" may show it this way: ear, tooth, tummy, headache. Go to emergency care for vomiting, unusual sleepiness, a seizure or a hard injury. Until then, put a cushion or your hand between his head and the surface, stay calm and near, and note when it happens.",
+   "refs": [
+    "crisisdx"
+   ]
+  },
+  {
+   "id": "A036",
+   "topic": "Meltdowns, behavior and senses",
+   "mode": "parent",
+   "q": "Should I stop my child from flapping and rocking?",
+   "a": "Not if it isn't hurting anyone. According to interviews with autistic adults, stimming soothes them and helps with strong feelings, and they object to attempts to stop it [1]; a 2026 review also found it has real uses [2]. Say to others, \"That's how he shows he's happy.\" If a movement injures him, talk with his doctor and an occupational therapist about a safer one that gives the same feeling.",
+   "refs": [
+    "stimviews",
+    "stimreview"
+   ]
+  },
+  {
+   "id": "A037",
+   "topic": "Meltdowns, behavior and senses",
+   "mode": "parent",
+   "q": "Noise makes my child panic. How do I help?",
+   "a": "Believe the feeling: for your child, the sound may truly hurt. Offer headphones, warn before loud things, choose quieter hours, and agree on a sign for \"I need out.\" Practice sounds only in small, chosen steps, never by force. A child who trusts that you will leave can often stay longer. This is general clinical knowledge; pictures that show what will happen also have good evidence [1]. An occupational therapist can make a plan with you.",
+   "refs": [
+    "visual"
+   ]
+  },
+  {
+   "id": "A038",
+   "topic": "Meltdowns, behavior and senses",
+   "mode": "parent",
+   "q": "My child only wants to talk about trains. Is that a problem?",
+   "a": "It's a doorway. Temple Grandin, an autistic scientist, writes that parents should build on how a child thinks and what they love [1]. Count trains, read about trains, invite a friend who likes trains, and add one new thing at a time. If the interest stops sleep, meals or school, use a picture schedule that keeps a sure place for it: \"First dinner, then trains.\" Your interest in it tells your child, \"I like who you are.\"",
+   "refs": [
+    "bk_brain"
+   ]
+  },
+  {
+   "id": "A039",
+   "topic": "Meltdowns, behavior and senses",
+   "mode": "doctor",
+   "q": "Outline an approach to new-onset severe irritability in a nonspeaking 8-year-old.",
+   "a": "Assume a medical cause until examined: caregivers of 75.4% of autistic patients in crisis suspected a contributing medical condition [1]. Check teeth, ears, throat, abdomen (constipation, reflux), skin, fractures, seizures, sleep, medicine changes and possible maltreatment. Then do a functional assessment: antecedents, consequences, communication access, sensory load, school changes. First-line care is parent training [2] and working AAC. Medication (risperidone or aripiprazole) is reserved for severe, persistent irritability that puts safety at risk, with metabolic and movement monitoring [3].",
+   "refs": [
+    "crisisdx",
+    "bearss",
+    "cochraneaap"
+   ]
+  },
+  {
+   "id": "A040",
+   "topic": "Safety",
+   "mode": "parent",
+   "q": "My daughter runs out of the house toward the neighbor's pool. How do I keep her safe?",
+   "a": "Treat this as urgent. According to the American Academy of Pediatrics, almost half of autistic children in one study had wandered off, and water is the greatest danger [1]. Today: locks or alarms up high on doors, a talk with the neighbor about a pool fence, and an ID bracelet. Soon: swimming lessons, and a plan with school. Tell neighbors and local police about her. If she is ever missing, call 911 and check water first. Then ask what she is running to, and take her there safely.",
+   "refs": [
+    "wandertips"
+   ]
+  },
+  {
+   "id": "A041",
+   "topic": "Safety",
+   "mode": "parent",
+   "q": "How do I make a safety plan with school for running away?",
+   "a": "According to the CDC, classrooms and schools are among the places children wander from most, so school needs a plan too [1]. Ask for a meeting and put it in writing (in the IEP or 504 plan): who watches at transitions, which doors are alarmed, what draws your child, who calls you and 911, and a photo on file. Share what calms your child. Ask for a review after any attempt.",
+   "refs": [
+    "cdcwander"
+   ]
+  },
+  {
+   "id": "A042",
+   "topic": "Safety",
+   "mode": "doctor",
+   "q": "What do we know about drowning risk in autism?",
+   "a": "Among fatal drownings studied, wandering preceded 73.9%, usually in water near the home and in the afternoon [1]. In a survey of 1,218 families, 49% reported elopement attempts after age 4, and of those who went missing, 24% were at risk of drowning and 65% of traffic injury [2]. Ask about wandering at every visit, record it as a problem, and advise barriers, alarms, swimming instruction and a community response plan.",
+   "refs": [
+    "drown",
+    "wander2012"
+   ]
+  },
+  {
+   "id": "A043",
+   "topic": "Medicines",
+   "mode": "parent",
+   "q": "The doctor suggested risperidone. What should I ask?",
+   "a": "According to a 2025 Cochrane review, risperidone and aripiprazole may lower severe irritability for a short time, and effects on weight and movements are uncertain [1]. They don't treat autism itself [2]. Ask: What exactly are we treating? Have we ruled out pain and tried behavior support first? How will we measure if it helps? How will you check weight, blood sugar and movements? When will we review it? Never start, stop or change it without the doctor.",
+   "refs": [
+    "cochraneaap",
+    "nice170"
+   ]
+  },
+  {
+   "id": "A044",
+   "topic": "Medicines",
+   "mode": "parent",
+   "q": "Is leucovorin a treatment for autism?",
+   "a": "According to the American Academy of Pediatrics, leucovorin is not recommended as a routine treatment for autistic children, because the evidence is still too limited [1]. Small early studies are interesting, above all for children with proven low folate in the brain, and larger trials are needed. If you have read hopeful stories, bring them to your child's doctor. Don't buy it online.",
+   "refs": [
+    "leucaap"
+   ]
+  },
+  {
+   "id": "A045",
+   "topic": "Medicines",
+   "mode": "doctor",
+   "q": "Compare risperidone and aripiprazole for irritability in autism.",
+   "a": "Both reduce irritability in the short term; certainty in the 2025 Cochrane network meta-analysis is low, and effects on aggression, weight and movement are very uncertain [1]. A 46-trial meta-analysis ranks both as the strongest options [2]. Risperidone carries the greater metabolic burden [3]; with aripiprazole, children gained a mean 1.13 kg more than with placebo and sedation was more common [4]. Monitor weight, BMI, glucose, lipids, prolactin symptoms with risperidone, and abnormal movements. Reassess need regularly.",
+   "refs": [
+    "cochraneaap",
+    "fung2016",
+    "med2026",
+    "aripcochrane"
+   ]
+  },
+  {
+   "id": "A046",
+   "topic": "Medicines",
+   "mode": "doctor",
+   "q": "Should leucovorin be prescribed for autism?",
+   "a": "The AAP does not recommend routine use and has no prescribing guideline for autism [1]. The American College of Medical Toxicology also advises against broad use, citing limited data and possible shortages for patients who depend on it [2]. The clearest rationale is documented cerebral folate deficiency. If a family still asks: discuss uncertainty, avoid unregulated products, set a defined outcome and stop date, and involve a specialist.",
+   "refs": [
+    "leucaap",
+    "leucacmt"
+   ]
+  },
+  {
+   "id": "A047",
+   "topic": "Sleep, food and daily skills",
+   "mode": "parent",
+   "q": "My autistic son wakes up at 3 every night. What helps?",
+   "a": "You must be exhausted. According to the American Academy of Neurology, the first step is to have the doctor look for causes such as medicines or another condition, and then to use behavior strategies: a steady routine, the same bed and wake time, and a bedtime close to when he really gets sleepy [1][2]. Melatonin comes only after that, and the dose belongs to his doctor. At 3 a.m.: dim light, few words, the same calm steps back to bed. \"It's night. I love you. Sleep.\"",
+   "refs": [
+    "aansleep",
+    "aanrelease"
+   ]
+  },
+  {
+   "id": "A048",
+   "topic": "Sleep, food and daily skills",
+   "mode": "parent",
+   "q": "My daughter eats only five foods. Should I worry?",
+   "a": "Take it seriously and stay gentle. According to a review, autistic children often take in too little calcium, vitamin D, protein and other nutrients [1], and food refusal is often about how food feels, smells or looks [2]. See the doctor for growth and nutrients, soon if she loses weight, chokes, gags or drops foods. At the table: always one safe food, a tiny new one nearby, no pressure, no tricks. Ask about a feeding therapist.",
+   "refs": [
+    "foodguide",
+    "foodsens"
+   ]
+  },
+  {
+   "id": "A049",
+   "topic": "Sleep, food and daily skills",
+   "mode": "parent",
+   "q": "How do I teach my autistic 5-year-old to use the toilet?",
+   "a": "Slowly, with pictures and praise. A review of 28 studies found that structured training with small steps works for autistic children [1]. Ask the doctor about constipation first; it is a common hidden reason. Then: a picture for each step, sitting at the same times each day, feet on a stool, a favorite thing only for the bathroom. Celebrate sitting, not only success. After an accident, just \"Wet. Let's change.\" Never shame.",
+   "refs": [
+    "toilet"
+   ]
+  },
+  {
+   "id": "A050",
+   "topic": "Sleep, food and daily skills",
+   "mode": "parent",
+   "q": "Dentist and haircut visits are a nightmare. Any ideas?",
+   "a": "Yes: practice before the real thing. According to a review of randomized trials, watching a short video of the visit and calmer rooms lowered distress at the dentist [1]; practice visits that go little by little also help [2]. For a haircut: watch a video, touch the clippers while off, cut one lock at home, stop while it still goes well. Book the quietest hour, bring headphones, and agree on a \"stop\" sign that you always respect.",
+   "refs": [
+    "dental",
+    "dentaldes"
+   ]
+  },
+  {
+   "id": "A051",
+   "topic": "Sleep, food and daily skills",
+   "mode": "doctor",
+   "q": "What is the stepwise approach to insomnia in autistic children?",
+   "a": "According to the AAN guideline: assess medicines and co-occurring conditions first; offer behavioral strategies as first line, alone or combined; offer melatonin if these have not helped, starting low and using pharmaceutical-grade product (see the guideline for dosing) [1]. Screen for sleep apnea, restless legs with ferritin, reflux, epilepsy and anxiety. Evidence for behavioral strategies is less robust than their first-line place suggests. Review melatonin periodically and discuss limited long-term data.",
+   "refs": [
+    "aansleep"
+   ]
+  },
+  {
+   "id": "A052",
+   "topic": "Feelings, girls and teens",
+   "mode": "parent",
+   "q": "My daughter is fine at school but falls apart at home. Could it be masking?",
+   "a": "It could be. According to a review of 48 studies, hiding autistic traits goes with poorer mental health [1], and girls are more often missed because their signs are subtler [2]. She may hold everything in all day and let go where she feels safest: with you. Give her a quiet, no-questions hour after school with food and a favorite thing. Say, \"You don't have to hold it together here.\" Tell the school what you see at home, and ask for breaks during the day.",
+   "refs": [
+    "maskmh",
+    "womendx"
+   ]
+  },
+  {
+   "id": "A053",
+   "topic": "Feelings, girls and teens",
+   "mode": "parent",
+   "q": "My autistic teen worries all the time. What helps?",
+   "a": "According to a JAMA Psychiatry trial with 167 autistic children, talk therapy (CBT) adapted for autism lowered anxiety more than ordinary CBT or usual care [1]. Ask for a therapist who knows autism. At home, name it without judging: \"Your worry alarm is loud today,\" use pictures or a 1-to-5 scale, and face fears in tiny steps your teen helps choose. If your teen eats or sleeps very differently or drops favorite things, see the doctor [2]. For thoughts of suicide, call or text 988.",
+   "refs": [
+    "woodcbt",
+    "teenmood"
+   ]
+  },
+  {
+   "id": "A054",
+   "topic": "Feelings, girls and teens",
+   "mode": "parent",
+   "q": "How do I tell my child that they are autistic?",
+   "a": "Simply, warmly, and before they fill the gap with \"something is wrong with me.\" You could say: \"Your brain works in its own way. It's called autism. It's why sounds feel loud and why you know so much about planets. Many people are autistic. Nothing is wrong with you, and I love you exactly as you are.\" Then follow their questions over time. Many autistic people see autism as part of human variety [1]. This wording is general guidance, not from a study.",
+   "refs": [
+    "bk_neuro"
+   ]
+  },
+  {
+   "id": "A055",
+   "topic": "Feelings, girls and teens",
+   "mode": "parent",
+   "q": "My autistic child has no friends. How can I help?",
+   "a": "Ask first what your child wants: some want one friend, some want time alone. Start from a shared interest, one child at a time, short and planned, with a quiet place to rest. When a parent follows the child's lead in play, preschoolers connect more [1]. Programs that teach social skills, such as PEERS, have evidence too [2]. If another child is being mean, tell the school the same day. One kind friend is enough.",
+   "refs": [
+    "parentplay",
+    "ncaepsum"
+   ]
+  },
+  {
+   "id": "A056",
+   "topic": "Feelings, girls and teens",
+   "mode": "doctor",
+   "q": "How should CBT for anxiety be adapted for autistic youth, and how large is the effect?",
+   "a": "In a trial of 167 children, autism-adapted CBT outperformed standard CBT, and both outperformed usual care [1]. A meta-analysis found a large effect on clinician ratings (g = 0.88) and smaller on parent ratings (g = 0.40) [2]. Usual adaptations: visual and concrete material, use of special interests, more parent involvement, graded exposure with predictable steps, longer course, attention to social and adaptive skills. Most trials enrolled children with IQ of 70 or above, so evidence for minimally verbal youth is thin.",
+   "refs": [
+    "woodcbt",
+    "cbtmeta"
+   ]
+  },
+  {
+   "id": "A057",
+   "topic": "Feelings, girls and teens",
+   "mode": "doctor",
+   "q": "What are the risk markers for suicidality in autistic people?",
+   "a": "In a survey, 72% of autistic adults scored above the clinical cut-off for suicide risk versus 33% of other adults; camouflaging, non-suicidal self-injury and unmet support needs each predicted risk [1]. Later evidence links camouflaging with poorer mental health, chiefly through trying to assimilate [2]. The sample was self-selected and used self-report. Ask directly, in concrete words, allow writing or AAC, include caregivers, and make an adapted safety plan.",
+   "refs": [
+    "suicidality",
+    "maskmh"
+   ]
+  },
+  {
+   "id": "A058",
+   "topic": "Feelings, girls and teens",
+   "mode": "doctor",
+   "q": "Why are autistic girls missed, and what are they misdiagnosed with?",
+   "a": "On standard instruments males show more social difficulties, while females show more cognitive and behavioral ones, and females are more likely to be missed or misdiagnosed [1]. Subtler social differences, peer-like interests and camouflaging lower the sensitivity of screening tools [2]. Borderline personality disorder is one described misdiagnosis [3]. Take a developmental history, ask about effort and exhaustion after social contact, and gather information from more than one setting.",
+   "refs": [
+    "girlsbias",
+    "womendx",
+    "bpdmis"
+   ]
+  },
+  {
+   "id": "A059",
+   "topic": "Family and future",
+   "mode": "parent",
+   "q": "I am exhausted. How do other parents cope?",
+   "a": "What you feel is common, and it isn't a failure. According to research, parents of autistic children report more stress than other parents, even parents of children with other disabilities [1]. In a trial, both a support-and-information group and mindfulness training lowered stress, and mindfulness helped longest [2]. Today, ask one person for one concrete hour. Tell your own doctor if you feel low most days. If you ever fear hurting yourself or your child, call or text 988.",
+   "refs": [
+    "parentstress",
+    "mindparents"
+   ]
+  },
+  {
+   "id": "A060",
+   "topic": "Family and future",
+   "mode": "parent",
+   "q": "How do I help my other children?",
+   "a": "Give them truth, time and permission to have feelings. \"His brain gets overloaded. It isn't your fault, and it's not your job to fix it.\" Keep ten minutes a day that belong only to them. According to the American Academy of Pediatrics, you can prompt siblings to play as a team, and agree beforehand where each can rest when play gets heated [1]. Being angry sometimes doesn't make them bad siblings.",
+   "refs": [
+    "sibplay"
+   ]
+  },
+  {
+   "id": "A061",
+   "topic": "Family and future",
+   "mode": "parent",
+   "q": "Will my son be able to live on his own one day?",
+   "a": "No one can know yet, and there are many good lives between \"alone\" and \"at home.\" According to a review, earlier help and milder early signs go with better adult outcomes, and many adults in older studies still needed support [1]. For children with average or higher ability, the future was hard to predict early [2]. Teach one daily skill at a time: pouring, dressing, paying. In the US, start planning for adulthood with the school by age 16 at the latest.",
+   "refs": [
+    "adultout",
+    "anderson2014"
+   ]
+  },
+  {
+   "id": "A062",
+   "topic": "Family and future",
+   "mode": "parent",
+   "q": "How do I get help at school?",
+   "a": "In the US, ask in writing for a special education evaluation; from age 3 it is free through the public school [1]. Go to the meeting with three things: what your child does well, what is hardest, and what helps. Ask for supports with good evidence, such as visual schedules [2], quiet breaks and AAC. You are an equal member of the team, and you don't have to sign that day. Send a thank-you when something works; it builds the team your child needs.",
+   "refs": [
+    "actearly",
+    "visual"
+   ]
+  },
+  {
+   "id": "A063",
+   "topic": "Family and future",
+   "mode": "doctor",
+   "q": "What do longitudinal studies show about adult outcomes?",
+   "a": "In a cohort followed from age 2, early IQ predicted intellectual disability at 19 about 85% of the time, while 9% no longer met criteria; prediction was weaker for those with average or higher ability [1]. A review names early diagnosis, early engagement in intervention, milder early symptoms and quick response as the best predictors, with many older cohorts showing high dependence [2]. These are associations, cohorts reflect older services, and outcome scales often undervalue quality of life.",
+   "refs": [
+    "anderson2014",
+    "adultout"
+   ]
+  },
+  {
+   "id": "A064",
+   "topic": "Family and future",
+   "mode": "doctor",
+   "q": "What is \"profound autism\", and why is the term debated?",
+   "a": "The Lancet Commission proposed it as an administrative term for people needing round-the-clock care; 18% to 48% met criteria across three cohorts [1]. Supporters say it makes a neglected group visible in research and services. Critics answer that the label doesn't predict strengths or help plan support [2]. It is not a DSM-5 diagnosis. Describe actual support needs, communication and co-occurring conditions, and use the term only where it helps access to services.",
+   "refs": [
+    "lancetcom",
+    "profcritic"
+   ]
+  }
+ ]
+}

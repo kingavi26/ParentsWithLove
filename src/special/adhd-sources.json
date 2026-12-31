@@ -1,0 +1,589 @@
+{
+ "_about": "Checked sources for the private ADHD chatbot. Points are short summaries in our own words, from the abstract, summary or page found on checked_on. Not reviewed by a doctor yet.",
+ "entries": [
+  {
+   "id": "aap2019",
+   "topic": "Diagnosis",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics (clinical practice guideline, 2019)",
+   "title": "Clinical Practice Guideline for the Diagnosis, Evaluation, and Treatment of ADHD in Children and Adolescents",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7067282/",
+   "match": "diagnos|evaluat|sign|treat|medic|preschool|teacher|تشخیص|درمان|دارو",
+   "points": [
+    "A clinician should evaluate for ADHD any child or teen aged 4 to 18 who has school or behavior problems along with inattention, hyperactivity or impulsivity.",
+    "The diagnosis needs DSM-5 criteria with symptoms and real difficulty in more than one main setting, using reports from parents, teachers and others.",
+    "From age 4 to the sixth birthday, parent training in behavior management and/or behavioral classroom support comes first.",
+    "From age 6 to 12, FDA-approved medicine together with parent training and/or behavioral classroom support is recommended, preferably both kinds of support, plus school support."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "aapfam",
+   "topic": "Diagnosis",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "AAP Updates Guidelines on ADHD with Latest Research",
+   "url": "https://www.healthychildren.org/English/news/Pages/Practice-Guideline-for-the-Diagnosis-Evaluation-and-Treatment-of-ADHD.aspx",
+   "match": "diagnos|rule out|other cause|preschool|تشخیص",
+   "points": [
+    "Other causes of the symptoms need to be ruled out, and parent training in behavior management is the first treatment for preschoolers."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cdctreat",
+   "topic": "Treatment",
+   "level": "Expert guidance",
+   "org": "Centers for Disease Control and Prevention",
+   "title": "Treatment of ADHD",
+   "url": "https://www.cdc.gov/adhd/treatment/index.html",
+   "match": "treat|therap|under 6|behavior|organiz|درمان|رفتار",
+   "points": [
+    "Treatment includes behavior therapy and medicines, and what is recommended depends on age.",
+    "Under age 6, behavior therapy, above all training for parents, comes before medicine is tried."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cdcschool",
+   "topic": "School",
+   "level": "Expert guidance",
+   "org": "Centers for Disease Control and Prevention",
+   "title": "ADHD in the Classroom",
+   "url": "https://www.cdc.gov/adhd/treatment/classroom.html",
+   "match": "school|class|teacher|504|iep|homework|grade|report card|مدرسه|معلم|کلاس",
+   "points": [
+    "Behavioral classroom management uses rewards or a daily report card, lowers disruptive behavior and raises engagement in learning.",
+    "Students may qualify for help through an IEP or a Section 504 Plan."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "wfadhd",
+   "topic": "What ADHD is",
+   "level": "Clinical guideline",
+   "org": "World Federation of ADHD, 2021 (international consensus)",
+   "title": "International Consensus Statement: 208 Evidence-based Conclusions about the Disorder",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8328933/",
+   "match": "what is|real|common|cause|prevalen|adult|neurofeedback|excuse|واقعی|چیه|علت",
+   "points": [
+    "When a licensed clinician makes the diagnosis, ADHD is well defined and valid at all ages.",
+    "ADHD occurs in about 5.9% of young people and 2.5% of adults, more often in males, and has been described in the medical literature since 1775.",
+    "Neurofeedback gave a small reduction in inattention, but no significant change in hyperactivity-impulsivity or overall symptoms.",
+    "Restricting synthetic food colors was linked with a small reduction in symptoms."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "wf2026",
+   "topic": "What ADHD is",
+   "level": "Clinical guideline",
+   "org": "World Federation of ADHD (2026 update)",
+   "title": "International Consensus Statement: 2026 update",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43044899/",
+   "match": "latest|new|update|cause|gene|جدید",
+   "points": [
+    "The update draws 252 evidence-based statements from large cohorts and meta-analyses published from 2021 to 2025, on prevalence, genes and environment, co-occurring conditions and treatment."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "genes",
+   "topic": "What ADHD is",
+   "level": "Research study",
+   "org": "Journal of Child Psychology and Psychiatry (annual research review; PMC10023337)",
+   "title": "Perspectives on Progress in ADHD Science: from characterisation to cause",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10023337/",
+   "match": "cause|gene|inherit|herit|my fault|parenting|why|علت|ارثی|تقصیر",
+   "points": [
+    "Twin studies put the heritability of ADHD at about 74%, similar in children and adults.",
+    "ADHD is best seen as the far end of a trait that everyone has to some degree; each single gene adds only a very small risk."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "rising",
+   "topic": "What ADHD is",
+   "level": "Research study",
+   "org": "Structured narrative review, 2026 (PMC13806136)",
+   "title": "The ADHD Paradox: Why Are Recorded Diagnoses Rising?",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13806136/",
+   "match": "overdiagnos|more kids|rising|increase|everyone has|زیاد شده|همه دارن",
+   "points": [
+    "Diagnoses are rising, but the underlying rate of ADHD has not clearly increased; missed cases and overdiagnosis exist side by side."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cortese",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Lancet Psychiatry, 2018 (Cortese et al.)",
+   "title": "Comparative efficacy and tolerability of medications for ADHD: network meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6109107/",
+   "match": "medic|stimulant|ritalin|methylphenidate|adderall|amphetamine|vyvanse|atomoxetine|guanfacine|دارو|ریتالین",
+   "points": [
+    "All medicines studied beat placebo at about 12 weeks on clinicians' ratings in children and teens, with larger effects for amphetamines (SMD -1.02) and methylphenidate (SMD -0.78).",
+    "Weighing benefit and safety, methylphenidate is supported as the first choice for children and teens in the short term; long-term evidence is limited."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "doseresp",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Dose-response network meta-analysis, 2026",
+   "title": "Dose-response, net clinical benefit and optimal dose ranges of stimulants in children and adolescents with ADHD",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41961095/",
+   "match": "dose|higher|increase|stimulant|دوز|مقدار",
+   "points": [
+    "In 48 trials with 4,964 young people, benefit from stimulants rose with dose and then levelled off, while stopping because of side effects kept rising."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "catala",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "PLoS One, 2017 (Catala-Lopez et al.)",
+   "title": "Pharmacological and non-pharmacological treatment of ADHD in children and adolescents: network meta-analyses",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28700715/",
+   "match": "medic|therap|combin|compare|versus|دارو|رفتار درمان",
+   "points": [
+    "Stimulants seemed better than behavioral therapy, cognitive training or non-stimulants for symptoms; behavioral therapy, stimulants and both together were the best accepted."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "prestim",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2023 (PMC10501696)",
+   "title": "Efficacy of stimulants for preschool ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501696/",
+   "match": "preschool|under 6|4-year|5-year|young|medic|کوچیک|پیش دبستان",
+   "points": [
+    "Stimulants reduced symptoms in preschoolers; amphetamines raised diastolic blood pressure and were less well tolerated than placebo."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "height",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Journal of Child Psychology and Psychiatry, 2017 (MTA follow-up)",
+   "title": "Young adult outcomes in the follow-up of the MTA study: symptom persistence and height suppression",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28295312/",
+   "match": "height|grow|short|long-?term|years|side effect|قد|رشد|عوارض",
+   "points": [
+    "In the long MTA follow-up, extended medicine use went with somewhat shorter adult height and not with milder adult symptoms; families chose their own treatment, so cause can't be proven."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "tourettemed",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Network meta-analysis, 2024 (PMC11807863)",
+   "title": "Pharmacological Interventions for ADHD in Children with Tourette Disorder",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11807863/",
+   "match": "tic|tourette|تیک",
+   "points": [
+    "ADHD with tics has its own trial evidence, so medicine choices there deserve a specialist's review."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "asdmph",
+   "topic": "Medicines (for the doctor)",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2013",
+   "title": "Pharmacological treatment of ADHD symptoms in children with pervasive developmental disorders",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23468071/",
+   "match": "autis|both|اوتیسم",
+   "points": [
+    "In autistic children, methylphenidate helped ADHD symptoms (effect size 0.67), but several side effects were more common than with placebo."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "daley",
+   "topic": "Parent training and behavior",
+   "level": "Research study",
+   "org": "Journal of the American Academy of Child and Adolescent Psychiatry, 2014 (Daley et al.)",
+   "title": "Behavioral interventions in ADHD: a meta-analysis of randomized controlled trials",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25062591/",
+   "match": "parent train|behavio|therap|discipline|conduct|defian|listen|رفتار|حرف گوش|لج",
+   "points": [
+    "Even with probably blinded ratings, behavioral programs improved positive parenting (SMD 0.63), lowered harsh parenting (0.43) and reduced conduct problems (0.31).",
+    "An earlier meta-analysis found no clear effect on core ADHD symptoms when raters were probably blinded."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "doffer",
+   "topic": "Parent training and behavior",
+   "level": "Research study",
+   "org": "JCPP Advances, 2023 (Doffer et al.)",
+   "title": "Sustained improvements by behavioural parent training for children with ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501699/",
+   "match": "parent train|behavio|last|long|competen|والد|رفتار",
+   "points": [
+    "Across 27 studies, gains from behavioral parent training in the child's symptoms and behavior and in parents' confidence were still there more than 2 months later."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ipd",
+   "topic": "Parent training and behavior",
+   "level": "Research study",
+   "org": "Individual participant data meta-analysis, 2025 (PMC12350818)",
+   "title": "Mechanisms of change in parenting interventions for children with ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12350818/",
+   "match": "parent train|praise|harsh|punish|yell|positive|تشویق|تنبیه|داد",
+   "points": [
+    "Data from 19 trials with 1,720 children were used to study how changes in parenting carry improvements in children's behavior."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "parentmeta",
+   "topic": "Parent training and behavior",
+   "level": "Research study",
+   "org": "Meta-analysis, 2025",
+   "title": "Parenting Children and Adolescents With ADHD Compared to Healthy Controls",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41478455/",
+   "match": "yell|harsh|guilt|warm|frustrat|parenting|داد|عصبان|تقصیر",
+   "points": [
+    "Parents of children with ADHD show less positive and more negative parenting on average, but these studies can't show what causes what; the authors recommend structured, warm, non-coercive parenting."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cochrpt",
+   "topic": "Parent training and behavior",
+   "level": "Research study",
+   "org": "Cochrane Review, 2011",
+   "title": "Parent training interventions for ADHD in children aged 5 to 18 years",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6544776/",
+   "match": "parent train|evidence|cochrane",
+   "points": [
+    "The trials available then were few and mixed: parent training may help children's inner distress and some behavior, but the evidence was weak."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "schoolrct",
+   "topic": "School",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2025 (PMC12318974)",
+   "title": "School-based randomized controlled trials for ADHD and accompanying impairments",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12318974/",
+   "match": "school|class|teacher|seat|مدرسه|معلم",
+   "points": [
+    "School programs often combine daily report cards, seating near the teacher, praise and parent training."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "drc",
+   "topic": "School",
+   "level": "Research study",
+   "org": "Exceptional Children, 2017 (Pyle & Fabiano)",
+   "title": "Daily Report Card Intervention and ADHD: A Meta-Analysis of Single-Case Studies",
+   "url": "https://files.eric.ed.gov/fulltext/ED583708.pdf",
+   "match": "report card|school|teacher|class|کارنامه|معلم",
+   "points": [
+    "Single-case studies support the daily report card as an effective stand-alone help for students with ADHD."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "drchow",
+   "topic": "School",
+   "level": "Research study",
+   "org": "Psychiatry review (PMC2998237)",
+   "title": "Psychosocial Interventions to Improve the School Performance of Students with ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2998237/",
+   "match": "report card|school|teacher|note|goal|مدرسه|معلم",
+   "points": [
+    "A daily report card usually has three to five goals chosen by parents and teachers together, worded positively so the child knows exactly what to do."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "smh",
+   "topic": "School",
+   "level": "Research study",
+   "org": "School mental health review (ERIC ED598322)",
+   "title": "School Mental Health for ADHD",
+   "url": "https://files.eric.ed.gov/fulltext/ED598322.pdf",
+   "match": "school|organiz|homework|tier|مدرسه|مشق",
+   "points": [
+    "The strongest evidence is for classroom behavior strategies, with growing evidence for training in organization and homework support."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "teenschool",
+   "topic": "School",
+   "level": "Research study",
+   "org": "Middle and high school review (PMC4167775)",
+   "title": "Middle and High School Based Interventions for Adolescents with ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4167775/",
+   "match": "teen|high school|middle school|organiz|homework|extra time|نوجوان|دبیرستان|مشق",
+   "points": [
+    "Common accommodations are extra time, copies of notes and shorter assignments; the HOPS program teaches homework, organization and planning skills."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "cls",
+   "topic": "School",
+   "level": "Research study",
+   "org": "School Psychology Review (PMC4091627)",
+   "title": "Educational Outcomes of a Collaborative School-Home Behavioral Intervention for ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4091627/",
+   "match": "homework|organiz|home and school|مشق|خونه",
+   "points": [
+    "A 12-week program joining parent groups, a school-home report card, a homework plan and child skills groups went with better organization, homework and grades."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "nonpharm",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Translational Pediatrics, 2020 (PMC7082245)",
+   "title": "Non-pharmacologic management of ADHD in children and adolescents: a review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082245/",
+   "match": "without medic|non-?drug|natural|quiet|homework|بدون دارو",
+   "points": [
+    "Helpful school adjustments include fewer homework problems with the same content, a quiet place to study, and simple, clear directions."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "comorb",
+   "topic": "Co-occurring conditions",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2025",
+   "title": "Psychiatric comorbidity in children and adolescents with ADHD",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40245462/",
+   "match": "anxi|odd|defian|depress|bedwet|also|conduct|اضطراب|لجباز|همراه",
+   "points": [
+    "The most common co-occurring conditions were oppositional defiant disorder (34.7%), anxiety disorders (18.4%), bedwetting (10.8%) and conduct disorder (10.7%)."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ldoverlap",
+   "topic": "Co-occurring conditions",
+   "level": "Research study",
+   "org": "Clinical review, 2020 (PMC7508636)",
+   "title": "ADHD: Current Concepts and Treatments in Children and Adolescents",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7508636/",
+   "match": "dyslex|reading|math|learning|emotion|anger|outburst|frustrat|خوندن|ریاضی|عصبان|احساس",
+   "points": [
+    "Reading disorders occur in about 15 to 50% and math disorder in 5 to 30% of children with ADHD.",
+    "An estimated 50 to 75% also struggle with emotion regulation: anger, low tolerance for frustration and outbursts."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "emodys",
+   "topic": "Co-occurring conditions",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2026 (PMC13695614)",
+   "title": "Emotion dysregulation in children and adolescents with externalizing disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13695614",
+   "match": "emotion|anger|outburst|meltdown|cry|mood|احساس|عصبان|گریه",
+   "points": [
+    "Across 75 studies with 11,913 children, trouble regulating emotions went moderately together with ADHD and behavior symptoms (r = 0.35)."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "girls",
+   "topic": "Girls",
+   "level": "Research study",
+   "org": "Literature review, 2025 (PMC12222223)",
+   "title": "Sex differences in children and adolescents with ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12222223/",
+   "match": "girl|daughter|quiet|daydream|inattent|دختر|خیال",
+   "points": [
+    "Girls with ADHD symptoms are significantly more likely than boys to go undiagnosed."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "girlsint",
+   "topic": "Girls",
+   "level": "Research study",
+   "org": "Clinical study, 2022 (PMC8777610)",
+   "title": "Gender-Related Clinical Characteristics in Children and Adolescents with ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8777610",
+   "match": "girl|daughter|anxi|دختر|اضطراب",
+   "points": [
+    "Boys more often show outward behavior problems, and girls more often inner ones such as anxiety."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "nigg",
+   "topic": "Food, supplements and other treatments",
+   "level": "Research study",
+   "org": "Journal of the American Academy of Child and Adolescent Psychiatry, 2012 (Nigg et al.)",
+   "title": "Meta-Analysis of ADHD Symptoms, Restriction Diet, and Synthetic Food Color Additives",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4321798/",
+   "match": "food|diet|color|dye|sugar|eat|غذا|رژیم|رنگ|شکر|قند",
+   "points": [
+    "An estimated 8% of children with ADHD may have symptoms related to synthetic food colors, and a restriction diet helps some children; possible publication bias makes the size uncertain."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "nutri",
+   "topic": "Food, supplements and other treatments",
+   "level": "Research study",
+   "org": "Review, 2023 (PMC10444659)",
+   "title": "Nutrition in the Management of ADHD: A Review of Recent Research",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10444659/",
+   "match": "food|diet|omega|supplement|vitamin|sugar|eat|غذا|امگا|ویتامین|مکمل",
+   "points": [
+    "There is no convincing evidence that removing food colors treats ADHD; a healthy overall diet goes together with fewer symptoms, which doesn't prove cause."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "ffa",
+   "topic": "Food, supplements and other treatments",
+   "level": "Research study",
+   "org": "American Journal of Psychiatry, 2013 (Sonuga-Barke et al.)",
+   "title": "Nonpharmacological interventions for ADHD: meta-analyses of dietary and psychological treatments",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23360949/",
+   "match": "omega|fish oil|neurofeedback|brain train|cognitive train|diet|supplement|امگا|نوروفیدبک",
+   "points": [
+    "With the best probably blinded ratings, omega fatty acid supplements still showed a small effect, while the evidence for the other non-drug treatments was uncertain."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "remission",
+   "topic": "Growing up with ADHD",
+   "level": "Research study",
+   "org": "American Journal of Psychiatry, 2022 (Sibley et al., MTA study)",
+   "title": "Variable Patterns of Remission From ADHD in the Multimodal Treatment Study of ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8810708/",
+   "match": "outgrow|grow out|adult|future|go away|remission|خوب می|بزرگ|آینده",
+   "points": [
+    "Following 558 children for up to 16 years, about 30% had a full remission at some point, but in 60% of those ADHD came back; for most, symptoms went up and down over the years."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "adultimp",
+   "topic": "Growing up with ADHD",
+   "level": "Research study",
+   "org": "Review, 2023 (PMC10173356)",
+   "title": "Functional Impairments Associated With ADHD in Adulthood and the Impact of Pharmacological Treatment",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10173356/",
+   "match": "substance|drug|alcohol|addict|adult|teen|مواد|اعتیاد|نوجوان",
+   "points": [
+    "Substance-related incidents fell by about 30 to 35% during periods of active ADHD medicine treatment, and treatment did not raise the risk of substance problems."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "impacts",
+   "topic": "Growing up with ADHD",
+   "level": "Research study",
+   "org": "Umbrella review, 2024 (PMC11151783)",
+   "title": "The impacts associated with having ADHD",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11151783/",
+   "match": "future|risk|addict|outcome|adult|آینده|خطر",
+   "points": [
+    "ADHD can touch many parts of life, and treatment with methylphenidate is linked with a lower risk of substance misuse."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "adhdstudents",
+   "topic": "School",
+   "level": "Research study",
+   "org": "Review, 2024 (PMC11331420)",
+   "title": "Reconceptualizing the approach to supporting students with ADHD in school settings",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11331420/",
+   "match": "school|504|iep|grades|fail|مدرسه|نمره",
+   "points": [
+    "Long-term school results for many students with ADHD are poor; one approach is to set up basic classroom supports, such as a daily report card, before starting medicine."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_barkley",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Russell A. Barkley",
+   "title": "Taking Charge of ADHD: The Complete, Authoritative Guide for Parents (4th edition)",
+   "url": "https://www.guilford.com/books/Taking-Charge-of-ADHD/Russell-Barkley/9781462542673/reviews",
+   "match": "book|step|behavio|problem|home|کتاب|قدم",
+   "points": [
+    "A guide by a clinical psychologist: understanding ADHD, deciding on an evaluation, eight steps to better behavior, problem solving at home, friends, school, teens and looking after yourself."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_smart",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Peg Dawson & Richard Guare",
+   "title": "Smart but Scattered",
+   "url": "https://kegecenter.freshdesk.com/support/solutions/articles/73000626284-adhd-books-for-parents-and-children",
+   "match": "book|organiz|forget|lose|plan|messy|executive|کتاب|فراموش|شلخته|برنامه",
+   "points": [
+    "Helps parents see which executive skills (planning, starting, remembering, staying calm) are weak, and build them step by step."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_explosive",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Ross W. Greene",
+   "title": "The Explosive Child",
+   "url": "https://www.additudemag.com/slideshows/9-parenting-books-about-adhd-and-ld/",
+   "match": "book|explo|outburst|anger|inflexib|refus|کتاب|عصبان|لج",
+   "points": [
+    "Sees outbursts as a sign of missing skills in easily frustrated children, and has parent and child solve problems together ahead of time."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_driven",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Edward M. Hallowell & John J. Ratey",
+   "title": "Driven to Distraction",
+   "url": "https://depts.washington.edu/dbpeds/BooksADHD.doc",
+   "match": "book|adult|strength|parent has|کتاب|استعداد",
+   "points": [
+    "Two psychiatrists describe recognizing and living with attention deficit from childhood to adulthood."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "bk_mindful",
+   "topic": "Books",
+   "level": "Book",
+   "org": "Mark Bertin",
+   "title": "Mindful Parenting for ADHD",
+   "url": "https://www.choc.org/files/mental_health_toolkit/parent/recommended_books/ADHD_Recommended_Books.pdf",
+   "match": "book|stress|calm|tired|exhaust|کتاب|خسته|آرام",
+   "points": [
+    "A pediatrician's guide to staying calmer and less stressed as a parent of a child with ADHD."
+   ],
+   "checked_on": "2026-12-30"
+  }
+ ]
+}
