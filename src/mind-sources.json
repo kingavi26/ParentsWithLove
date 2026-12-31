@@ -406,6 +406,165 @@
    "points": [
     "Changes at work, such as workload, schedules and involving staff in solutions, reduced exhaustion, and combining them with personal coping support worked best."
    ]
+  },
+  {
+   "level": "Expert guidance",
+   "checked_on": "2026-12-30",
+   "id": "apakidsstress",
+   "title": "Talking with your children about stress",
+   "org": "American Psychological Association",
+   "url": "https://www.apa.org/topics/stress/talking",
+   "match": "stress|worr|short-tempered|snap|overwhelm|استرس|نگران",
+   "points": [
+    "Shielding children from serious stress, like a parent's marital problems or an illness in the family, can worsen their anxiety, because children often assume the worst; calm, honest words help.",
+    "Be available at the times children tend to talk, like bedtime or in the car, and listen."
+   ],
+   "family": true
+  },
+  {
+   "level": "Expert guidance",
+   "checked_on": "2026-12-30",
+   "id": "childminddep",
+   "title": "Parenting Through Depression",
+   "org": "Child Mind Institute",
+   "url": "https://childmind.org/article/parenting-through-depression/",
+   "match": "(depress|sad|low mood|hopeless|افسرد)[\\s\\S]{0,80}\\b(kid|kids|child|children|son|daughter|بچه)|\\b(kid|kids|child|children|son|daughter|بچه)[\\s\\S]{0,80}(depress|sad|low mood|افسرد)",
+   "points": [
+    "Talking to children about a parent's depression in age-appropriate ways helps them avoid blaming themselves, and explaining how you're coping reassures them.",
+    "Treatment and a support network are crucial for both the parent and the children; depression is treatable."
+   ],
+   "family": true,
+   "weight": 3
+  },
+  {
+   "level": "Expert guidance",
+   "checked_on": "2026-12-30",
+   "id": "kmhfparent",
+   "title": "Talking to your child about your mental health challenges",
+   "org": "Kids Mental Health Foundation (Nationwide Children's)",
+   "url": "https://www.kidsmentalhealthfoundation.org/mental-health-resources/starting-conversations/talking-to-your-child-about-your-mental-health-challenges",
+   "match": "i'?m a (single |new |working )?(mom|mum|dad|parent|mother|father)|as a (mom|mum|dad|parent)|\\bmy (son|daughter|kid|kids|child|children|toddler|baby|boys|girls|\\d+[- ]year[- ]old)|the kids|our kids|in front of (the |our )?(kids|children)|tell (the|my|our) (kids|children)|بچه‌هام|بچه‌ام|بچه هام|پسرم|دخترم|good enough (parent|mom|mum|dad|mother|father)|bad (parent|mom|mum|dad|mother|father)|parent guilt|mom guilt|\\bparenting\\b",
+   "points": [
+    "Children are usually aware of a parent's mental health struggles whether or not it's talked about, so parents can explain it in age-appropriate words and reassure them they are not to blame.",
+    "Modeling help-seeking and healthy coping teaches children healthy ways to manage stress."
+   ],
+   "family": true
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "id": "goodman2011",
+   "title": "Maternal depression and child psychopathology: a meta-analytic review",
+   "org": "Clinical Child and Family Psychology Review, 2011 (Goodman et al.)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21052833/",
+   "match": "(depress|sad|low mood|hopeless|افسرد)[\\s\\S]{0,80}\\b(kid|kids|child|children|son|daughter|بچه)|\\b(kid|kids|child|children|son|daughter|بچه)[\\s\\S]{0,80}(depress|sad|low mood|افسرد)",
+   "points": [
+    "A review of 193 studies found that a mother's depression is linked with more behavioral and emotional difficulties in children, which is one reason getting help for the parent matters for the whole family."
+   ],
+   "family": true,
+   "weight": 3
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "id": "cooklin2013",
+   "title": "Promoting children's resilience to parental mental illness",
+   "org": "Advances in Psychiatric Treatment, Royal College of Psychiatrists, 2013 (Cooklin)",
+   "url": "https://www.cambridge.org/core/journals/advances-in-psychiatric-treatment/article/promoting-childrens-resilience-to-parental-mental-illness-engaging-the-childs-thinking/9DE262F5FCF908BE8F7308EF9C460DF6",
+   "match": "i'?m a (single |new |working )?(mom|mum|dad|parent|mother|father)|as a (mom|mum|dad|parent)|\\bmy (son|daughter|kid|kids|child|children|toddler|baby|boys|girls|\\d+[- ]year[- ]old)|the kids|our kids|in front of (the |our )?(kids|children)|tell (the|my|our) (kids|children)|بچه‌هام|بچه‌ام|بچه هام|پسرم|دخترم|good enough (parent|mom|mum|dad|mother|father)|bad (parent|mom|mum|dad|mother|father)|parent guilt|mom guilt|\\bparenting\\b",
+   "points": [
+    "How a parent's mental health affects a child depends less on the diagnosis and more on the parent's behavior and how other caring adults respond; helping children understand what's happening protects them.",
+    "Children often fear they will be blamed for causing a parent's illness, so telling them clearly that it isn't their fault matters."
+   ],
+   "family": true
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "id": "nasparents",
+   "title": "Depression in Parents, Parenting, and Children",
+   "org": "National Research Council and Institute of Medicine (US), 2009",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK215128/",
+   "match": "(depress|sad|low mood|hopeless|افسرد)[\\s\\S]{0,80}\\b(kid|kids|child|children|son|daughter|بچه)|\\b(kid|kids|child|children|son|daughter|بچه)[\\s\\S]{0,80}(depress|sad|low mood|افسرد)",
+   "points": [
+    "Some health and emotional difficulties in children occur more often when a parent is depressed, though many factors play a part, so identifying and treating a parent's depression supports the child too."
+   ],
+   "family": true,
+   "weight": 3
+  },
+  {
+   "level": "Research study",
+   "checked_on": "2026-12-30",
+   "family": true,
+   "id": "vaneldik2020",
+   "title": "The interparental relationship and children's adjustment: meta-analysis",
+   "org": "Psychological Bulletin, 2020 (van Eldik et al.)",
+   "url": "https://repub.eur.nl/pub/128604",
+   "match": "(fight|fighting|argu|yell|scream|shout)[\\s\\S]{0,60}(in front of|the kids|our kids|children|kid)|in front of (the |our )?(kids|children)|دعوا[\\s\\S]{0,40}(بچه|جلوی)|divorc|separat|splitting up|split up|co-?parent|custody|طلاق|جدا شد|جدایی",
+   "points": [
+    "The overall quality of the parents' relationship, and how often and how they argue (hostile, withdrawn or unresolved conflict), is linked with children's emotional and behavior problems, and these links tend to last over time.",
+    "Helping parents improve their relationship is a promising way to support children's mental health."
+   ],
+   "weight": 3
+  },
+  {
+   "level": "Expert guidance",
+   "checked_on": "2026-12-30",
+   "family": true,
+   "id": "greatergoodfight",
+   "title": "What happens to kids when parents fight",
+   "org": "Greater Good Science Center, UC Berkeley",
+   "url": "https://greatergood.berkeley.edu/article/item/what_happens_to_kids_when_parents_fight",
+   "match": "(fight|fighting|argu|yell|scream|shout)[\\s\\S]{0,60}(in front of|the kids|our kids|children|kid)|in front of (the |our )?(kids|children)|دعوا[\\s\\S]{0,40}(بچه|جلوی)",
+   "points": [
+    "When children see their parents work through a disagreement and resolve it, they can grow up better off; it's hostile or unresolved conflict that harms them.",
+    "Shutting down or giving in just to end an argument can be more unsettling to children over time than calm, open disagreement."
+   ],
+   "weight": 3
+  },
+  {
+   "level": "Expert guidance",
+   "checked_on": "2026-12-30",
+   "family": true,
+   "id": "aapdivorce",
+   "title": "Divorce and Separation: How to Help Your Child Adjust",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "url": "https://www.healthychildren.org/English/family-life/family-dynamics/types-of-families/Pages/Adjusting-to-Divorce.aspx",
+   "match": "divorc|separat|splitting up|split up|co-?parent|custody|طلاق|جدا شد|جدایی",
+   "points": [
+    "Children usually do better with clear, simple information; plan together what to say so they hear one message, without every detail.",
+    "Don't share the specific reasons for the separation unless there is a safety issue; most children adjust well over time when they feel safe, loved and supported."
+   ],
+   "weight": 3
+  },
+  {
+   "level": "Expert guidance",
+   "checked_on": "2026-12-30",
+   "family": true,
+   "id": "aaptalkdivorce",
+   "title": "How to Talk to Your Children About Divorce",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "url": "https://www.healthychildren.org/English/healthy-living/emotional-wellness/Building-Resilience/Pages/How-to-Talk-to-Your-Children-About-Divorce.aspx",
+   "match": "divorc|separat|splitting up|split up|co-?parent|custody|طلاق|جدا شد|جدایی",
+   "points": [
+    "Most children worry that they caused the divorce but few ask, so tell them it isn't their fault and let them share any feelings.",
+    "Children mostly want to know they will stay safe and how daily life will change, so tell them what will stay the same."
+   ],
+   "weight": 3
+  },
+  {
+   "level": "Expert guidance",
+   "checked_on": "2026-12-30",
+   "family": true,
+   "id": "childminddivorce",
+   "title": "How to Tell Kids About a Divorce",
+   "org": "Child Mind Institute",
+   "url": "https://childmind.org/article/how-to-tell-kids-about-a-divorce/",
+   "match": "divorc|separat|splitting up|split up|co-?parent|custody|طلاق|جدا شد|جدایی",
+   "points": [
+    "If possible, both parents tell the children together and calmly, agree on what to say ahead of time, avoid too much detail and don't blame anyone, then give children time to react and ask questions."
+   ],
+   "weight": 3
   }
  ]
 }

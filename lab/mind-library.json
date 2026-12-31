@@ -1004,8 +1004,8 @@
    "q": "I'm a mom and I've been feeling depressed. How do I explain it to my kids?",
    "a": "I'm sorry you're carrying this while caring for your kids. First, please take care of you: see a doctor or therapist, because depression is treatable. With your children, keep it simple and calm: \"Mommy has been feeling sad and tired lately. It's not because of anything you did, and I love you so much. I'm getting help so I can feel better.\" Keep their routines as steady as you can. Another option is to ask a trusted adult to help with the kids on hard days. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
-    "nimhdep",
-    "cuijpers2023"
+    "childminddep",
+    "goodman2011"
    ]
   },
   {
@@ -1014,8 +1014,8 @@
    "q": "My partner and I fight in front of the kids. How do I fix it?",
    "a": "Lots of couples argue, and children can handle disagreements when they see them settled kindly. Agree with your partner on a pause word, and take heated talks somewhere private. When the kids have seen a fight, let them see you make up, and tell them: \"Mom and Dad disagreed and we talked it out. It's never your fault when we argue.\" Another option is couples therapy if the fights keep repeating. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
-    "gottmansoft",
-    "doss2020"
+    "greatergoodfight",
+    "vaneldik2020"
    ]
   },
   {
@@ -1024,8 +1024,8 @@
    "q": "I'm so stressed I keep snapping at my children.",
    "a": "Snapping when you're overwhelmed happens to loving parents, and noticing it matters. When you feel it rising, pause and breathe slowly for a few breaths, or step into another room for a minute. Afterwards, repair: \"I'm sorry I yelled. I was stressed, and that's not your fault. I love you.\" Look for one thing you can take off your plate this week. If you ever worry you might hurt your child, please call 988 or a trusted adult right away. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
-    "nhsstress",
-    "nhsbreath"
+    "apakidsstress",
+    "cooklin2013"
    ]
   },
   {
@@ -1034,8 +1034,8 @@
    "q": "We're getting divorced. What do I tell the kids?",
    "a": "I'm sorry, this is such a hard time. If you can, tell the children together with your partner, calmly and simply: \"Mom and Dad have decided to live in different homes. This is a grown-up decision, it's not your fault, and we will both always love you.\" Tell them what will stay the same, like school and seeing both of you. Avoid blaming the other parent in front of them. Another option is a family therapist to help everyone adjust. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
-    "nhsgrief",
-    "gottman4"
+    "aaptalkdivorce",
+    "childminddivorce"
    ]
   },
   {
@@ -1044,8 +1044,8 @@
    "q": "I feel guilty for not being a good enough parent.",
    "a": "That guilt often comes from caring deeply. No parent is perfect, and children don't need perfect; they need warmth and repair. Tonight, write down three moments this week when you showed your child love, even small ones. When you get it wrong, a simple \"I'm sorry, I love you\" goes a long way. Another option is to share how you feel with another parent you trust. If the guilt comes with low mood for two weeks or more, please see a doctor. If it doesn't help, tell me what happened and we'll try something else.",
    "refs": [
-    "nhscbt",
-    "nhslowmood"
+    "kmhfparent",
+    "cooklin2013"
    ]
   }
  ]

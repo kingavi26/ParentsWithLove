@@ -119,3 +119,12 @@ test("parent bridge: rules tell the child it's not their fault, never make the c
   assert.equal(lib.length, 5);
   for (const i of lib) assert.match(i.a, /(not|never) (because of anything you did|your fault)|love/i, i.id);
 });
+
+test("Family Bridge sources: depression, arguing in front of kids and divorce each get their own checked source", () => {
+  const ids = (t) => mind.sourcesFor(t, "answer").map((s) => s.id);
+  assert.deepEqual(ids("I'm a mom and I have been depressed. How do I tell my kids?"), ["childminddep", "goodman2011"]);
+  assert.deepEqual(ids("My husband and I fight in front of the kids. Is it hurting them?"), ["greatergoodfight", "vaneldik2020"]);
+  assert.equal(ids("We are getting divorced. What do we tell our kids?")[0], "aapdivorce");
+  assert.ok(ids("I feel guilty for not being a good enough parent.").length > 0);
+  assert.deepEqual(ids("My partner and I keep fighting about chores"), ["gottman4", "rathgeber2019"]);
+});
