@@ -1,0 +1,489 @@
+{
+ "items": [
+  {
+   "id": "S001",
+   "topic": "Is this a delay?",
+   "mode": "parent",
+   "q": "My 2-year-old doesn't talk yet. Is that normal?",
+   "a": "It's worth a check now, and it doesn't mean something terrible. According to the American Academy of Pediatrics, most 2-year-olds say about 50 to 100 words and put two words together [1]. About half of the children who are behind at 2 catch up by 3, but nobody can tell which ones, so waiting is rarely a good plan [2]. Call the doctor this week. Ask for a hearing test and a speech evaluation. Tonight, sit on the floor with him, name what he looks at, and wait for his answer. A look or a sound counts.",
+   "refs": [
+    "aaplang",
+    "feldman"
+   ]
+  },
+  {
+   "id": "S002",
+   "topic": "Is this a delay?",
+   "mode": "parent",
+   "q": "How many words should my child say at each age?",
+   "a": "According to the American Academy of Pediatrics, at least one word by 1 year, and about 50 to 100 words with two-word phrases by 2 years [1]. Count every word you can recognize, also \"ba\" for ball, and also words in another language [2]. But don't only count. Does she point, wave, understand you, and bring you things to share? These matter as much as words. If you're unsure, write a list for one week and take it to the doctor.",
+   "refs": [
+    "aaplang",
+    "aapbil"
+   ]
+  },
+  {
+   "id": "S003",
+   "topic": "Is this a delay?",
+   "mode": "parent",
+   "q": "My baby is 10 months old and doesn't babble. Should I worry?",
+   "a": "Please call the doctor now, without panic. According to the American Academy of Pediatrics, a baby who doesn't babble or copy any sounds by 7 months may have a hearing or speech problem worth checking [1]. The CDC says to ask for a hearing screening right away if you suspect hearing loss, and not to wait [2], even if the test at birth was fine. Until then, hold him close, let him see your face, and answer every sound he makes.",
+   "refs": [
+    "babytalk",
+    "cdchear"
+   ]
+  },
+  {
+   "id": "S004",
+   "topic": "Is this a delay?",
+   "mode": "parent",
+   "q": "The doctor said wait and see. I'm still worried. What do I do?",
+   "a": "Trust what you see at home. The American Academy of Pediatrics tells parents to ask for a second opinion or a referral when \"wait and see\" still leaves them worried [1]. For a child under 3, you can call early intervention yourself, without a doctor's approval [2]. You can say: \"I'm concerned about my child's development. I want an evaluation under Part C of IDEA.\" If all is well, you've lost nothing. If not, you've won months.",
+   "refs": [
+    "aaplang",
+    "zero"
+   ]
+  },
+  {
+   "id": "S005",
+   "topic": "Is this a delay?",
+   "mode": "parent",
+   "q": "He's a boy, and boys talk late. So can I wait?",
+   "a": "Boys do have speech and language problems more often, more than twice as often as girls [1]. But that's a reason to look, not a reason to wait. According to a review for pediatricians, being a boy, a younger sibling or bilingual is no reason to postpone the evaluation [2]. If he's 2 and has fewer than 50 words, or no two words together, ask for the check now.",
+   "refs": [
+    "uspstf",
+    "feldman"
+   ]
+  },
+  {
+   "id": "S006",
+   "topic": "Is this a delay?",
+   "mode": "parent",
+   "q": "My daughter understands everything but doesn't speak. Is that better?",
+   "a": "It's a good sign. According to a review for pediatricians, children who understand well and play pretend well do better [1]. Test it gently: ask, \"Where are your shoes?\" without pointing or looking at them. If she finds them, she understands the words, not your hand. She still needs a hearing check and a speech evaluation if she has few words. While you wait, talk about what she's doing and give her time to answer in her own way.",
+   "refs": [
+    "feldman"
+   ]
+  },
+  {
+   "id": "S007",
+   "topic": "Is this a delay?",
+   "mode": "parent",
+   "q": "My son lost words he used to say. What should I do?",
+   "a": "Call the doctor today. Losing words is different from being slow to start. According to Raising Children Network, you should talk with the doctor as soon as you notice, tell them what was lost and when, and bring videos [1]. The causes are different: autism is one, and an epilepsy condition or an illness can be others [1]. If he also has seizures, is hard to wake, or suddenly can't walk or move as before, call 911.",
+   "refs": [
+    "regress"
+   ]
+  },
+  {
+   "id": "S008",
+   "topic": "Is this a delay?",
+   "mode": "parent",
+   "q": "People don't understand my 4-year-old when she talks. Is that a problem?",
+   "a": "It's worth an evaluation. According to a study of 538 typical children, a child should be at least half understandable to strangers by age 4 [1]. Children vary a lot, and speech keeps getting clearer for years. Notice whether strangers understand her and whether she gets upset or gives up. Don't make her repeat a word until it's right. Just say it back clearly: \"Yes, a spoon!\" And ask for a hearing test too.",
+   "refs": [
+    "hustad"
+   ]
+  },
+  {
+   "id": "S009",
+   "topic": "Is this a delay?",
+   "mode": "parent",
+   "q": "Does a late talker always have a problem later?",
+   "a": "No. Most late talkers score in the normal range by the time they start school [1]. As a group they stay a little weaker in vocabulary and grammar, so keep an eye on reading and on how he tells a story [1]. In a large US study, about 1 in 4 late talkers still had a small vocabulary at age 4 [2]. So there's a lot of hope, and also a reason to check in every six months.",
+   "refs": [
+    "latetalk",
+    "ecls"
+   ]
+  },
+  {
+   "id": "S010",
+   "topic": "Why it happens",
+   "mode": "parent",
+   "q": "Did I cause this? I work a lot and didn't talk to him enough.",
+   "a": "Please don't carry that. A speech delay has many possible causes: hearing, genes, being born early, autism, and others, and often nobody finds one reason [1]. In a large US study, more than 10 hours a week of child care went with less late talking, not more [2]. What helps from today doesn't need more hours. Ten minutes on the floor, his toy, your face, no phone. \"I'm here. Show me.\" That's real help.",
+   "refs": [
+    "feldman",
+    "ecls"
+   ]
+  },
+  {
+   "id": "S011",
+   "topic": "Why it happens",
+   "mode": "parent",
+   "q": "Is it because of the TV and the phone?",
+   "a": "Nobody can say that about one child. In an analysis of 42 studies, more screen time and background TV went with slightly weaker language, and good programs and watching together went with stronger language [1]. These are links, not proof of a cause. So don't blame yourself, but do make one easy change: turn off the TV nobody is watching, and use that time to talk about dinner, the bath or the street. And still ask for the check-up.",
+   "refs": [
+    "madigan"
+   ]
+  },
+  {
+   "id": "S012",
+   "topic": "Why it happens",
+   "mode": "parent",
+   "q": "We speak two languages at home. Should I stop one of them?",
+   "a": "No. According to the American Academy of Pediatrics, more than one language doesn't cause a delay, and families can use all the languages they speak at home [1]. Mixing words from both is normal [2]. Speak the language you feel most at home in, because that's where your songs, jokes and warm words are. Count her words in both languages together [1]. If she's behind in both, ask for an evaluation, best with someone who knows both languages.",
+   "refs": [
+    "aapbil",
+    "bilsci"
+   ]
+  },
+  {
+   "id": "S013",
+   "topic": "Why it happens",
+   "mode": "parent",
+   "q": "My mother-in-law says he's just lazy. Is he?",
+   "a": "Small children don't stay silent because they're lazy. Talking gets a child what he wants, so if he doesn't, something is making it hard. You can say to her, \"He's working on it, and we're helping him. Please talk with him, not about him.\" And don't hold back food or toys until he says the word. It makes him sad, not talkative. Accept the point, say the word for him, and give it to him. Then ask the doctor for a hearing and speech check [1].",
+   "refs": [
+    "aaplang"
+   ]
+  },
+  {
+   "id": "S014",
+   "topic": "Why it happens",
+   "mode": "parent",
+   "q": "Could it be autism?",
+   "a": "It can be, but most late talkers don't have autism. Look at more than words. Does he look at you to share joy, point to show you things, answer to his name, copy you, play pretend? The American Academy of Pediatrics recommends autism screening at 18 and 24 months, and says there's no reason to wait for a diagnosis before starting speech therapy [1]. Ask the doctor for the autism screening and the hearing test together. Whatever the answer is, he's the same child you love.",
+   "refs": [
+    "autearly"
+   ]
+  },
+  {
+   "id": "S015",
+   "topic": "Why it happens",
+   "mode": "parent",
+   "q": "Does tongue-tie cause a speech delay? Someone offered to cut it.",
+   "a": "According to the American Academy of Pediatrics, tongue-tie will not delay a child's speech development, and experts worry that it's found and cut too often [1]. A review of the research also found no evidence that it causes speech disorders [2]. So before any cut or laser, ask for a hearing test and a speech evaluation, and ask your pediatrician for a second opinion. Feeding trouble in a baby is a separate question for the doctor.",
+   "refs": [
+    "aaptie",
+    "kummer"
+   ]
+  },
+  {
+   "id": "S016",
+   "topic": "Why it happens",
+   "mode": "parent",
+   "q": "He had many ear infections. Could that be the reason?",
+   "a": "It could play a part, because fluid in the ear can make sounds dull. A guideline for ear doctors advises a hearing test when fluid lasts 3 months or longer, and sooner for a child at risk for speech problems [1]. Nemours KidsHealth says speech usually develops well if one ear hears normally [2]. Ask, \"Is there fluid now, and when will his hearing be tested?\" At home, get close, let him see your face, and turn off background noise.",
+   "refs": [
+    "ome",
+    "nemours"
+   ]
+  },
+  {
+   "id": "S017",
+   "topic": "Why it happens",
+   "mode": "parent",
+   "q": "Is it because he has a pacifier, or because his older sister talks for him?",
+   "a": "Neither is likely to be the whole story, and I have no checked source that says a pacifier causes a language delay. It's sensible, as general advice, to take it out when he's awake and wants to talk, because it's hard to talk around it. With his sister, make a small game: \"Now it's his turn. We wait.\" Being a younger child isn't a reason to put off a check [1].",
+   "refs": [
+    "feldman"
+   ]
+  },
+  {
+   "id": "S018",
+   "topic": "Getting help",
+   "mode": "parent",
+   "q": "How do I get help for a child under 3?",
+   "a": "Call your state's early intervention program yourself. According to Zero to Three, any parent can do it, without a diagnosis or a doctor's approval, and the evaluation is free [1]. The state generally has 45 days to finish the evaluation and hold the first meeting [1]. Say, \"I want an evaluation under Part C of IDEA.\" Write down the date and the name of the person. Ask your doctor for a hearing test at the same time. This is for the US; rules differ a little in each state.",
+   "refs": [
+    "zero"
+   ]
+  },
+  {
+   "id": "S019",
+   "topic": "Getting help",
+   "mode": "parent",
+   "q": "My child is already 3. Where do I go?",
+   "a": "Contact your local public school, even if she doesn't go to school yet. According to the American Academy of Pediatrics, from age 3 the school district is responsible, and a child who qualifies gets a plan called an IEP [1]. Ask in writing for a full evaluation of speech and language, and keep a copy. You can also see a speech-language pathologist on your own; ask your insurance first.",
+   "refs": [
+    "aapei"
+   ]
+  },
+  {
+   "id": "S020",
+   "topic": "Getting help",
+   "mode": "parent",
+   "q": "What happens in a speech evaluation?",
+   "a": "It mostly looks like play. According to Nemours KidsHealth, the speech-language pathologist checks what your child understands, what she says, how clear the sounds are, and how the mouth works, and an audiologist tests hearing [1]. Bring a list of her words, a short video from home, and your own questions. Tell her, \"We're going to play with a new friend.\" If she says nothing that day, it's all right. Your video helps.",
+   "refs": [
+    "nemours"
+   ]
+  },
+  {
+   "id": "S021",
+   "topic": "Getting help",
+   "mode": "parent",
+   "q": "Does speech therapy really work?",
+   "a": "For many children, yes. In a Cochrane review of 25 studies, therapy helped speech sounds and vocabulary; for grammar the results were mixed, and for understanding there was little evidence [1]. In another analysis, teaching parents what to do at home helped children's language too [2]. So the best therapy includes you. Ask the therapist, \"What should we do at home this week, and how will we know it's working?\"",
+   "refs": [
+    "cochranetx",
+    "parent19"
+   ]
+  },
+  {
+   "id": "S022",
+   "topic": "Getting help",
+   "mode": "parent",
+   "q": "There's a long waiting list. What can I do at home now?",
+   "a": "A lot. In an analysis of 76 studies, children did better when their parents learned simple language strategies [1]. Try three this week. Follow what he looks at and name it. Say a little, then wait five seconds. When he says \"car,\" answer, \"Yes, big car!\" Don't ask him to repeat. Share a picture book every day and talk about the pictures [2]. Stay on the waiting list, and call again every few weeks.",
+   "refs": [
+    "parent19",
+    "books20"
+   ]
+  },
+  {
+   "id": "S023",
+   "topic": "Getting help",
+   "mode": "parent",
+   "q": "How do I read with a toddler who won't sit still?",
+   "a": "Forget the story. Two minutes and three pictures are enough. Let him hold the book, skip pages, and point. You say, \"Dog! Woof woof,\" and wait. In 19 trials, teaching parents this way of sharing books helped children speak and understand more; very short programs did little, so doing it often matters [1]. Read in the bath, on the floor, or upside down on the sofa. The warm lap is part of it.",
+   "refs": [
+    "books20"
+   ]
+  },
+  {
+   "id": "S024",
+   "topic": "Getting help",
+   "mode": "parent",
+   "q": "Should I make him say the word before I give him what he wants?",
+   "a": "Please don't. It turns talking into a test, and he may talk less. Hold up two things and name them: \"Milk or water?\" If he points or looks, say, \"Milk! You want milk,\" and give it. You've shown him the word, and he's learned that telling you works. Answering a child's points and sounds is what builds language, according to Harvard's Center on the Developing Child [1].",
+   "refs": [
+    "serve"
+   ]
+  },
+  {
+   "id": "S025",
+   "topic": "Getting help",
+   "mode": "parent",
+   "q": "Will sign language or a picture tablet stop her from talking?",
+   "a": "Research says no, at least where it's been studied most. In autistic children, picture systems and talking devices didn't hold back speech, and most studies found a little more speech [1]. A few signs such as \"more,\" \"help\" and \"all done\" can also bring fewer tears, because she can tell you what she wants. Always say the word while you sign. Ask the speech therapist which way fits her best.",
+   "refs": [
+    "aac"
+   ]
+  },
+  {
+   "id": "S026",
+   "topic": "Getting help",
+   "mode": "parent",
+   "q": "Which books can help me?",
+   "a": "\"It Takes Two to Talk\" from the Hanen Centre shows how to build language into meals, bath and play [1]. \"Late-Talking Children\" by the researcher Stephen Camarata helps you sort out what a delay may mean and what to ask for [2]. Each is one author's view. Use them while you wait for the evaluation, not in place of it.",
+   "refs": [
+    "bkhanen",
+    "bkcam"
+   ]
+  },
+  {
+   "id": "S027",
+   "topic": "What doesn't work",
+   "mode": "parent",
+   "q": "Do blowing bubbles and mouth exercises help him talk?",
+   "a": "Bubbles are fun, and talking about them is wonderful: \"More bubbles! Pop!\" But blowing or lip exercises by themselves don't teach speech. A Cochrane review found no strong evidence that they help with speech sounds [1]. If a therapist spends most of the time on blowing, straws or mouth massage, ask kindly, \"When will he practice real sounds and words?\"",
+   "refs": [
+    "nsomt"
+   ]
+  },
+  {
+   "id": "S028",
+   "topic": "What doesn't work",
+   "mode": "parent",
+   "q": "Can fish oil or vitamins help my child talk?",
+   "a": "There's no good evidence for it. Apraxia Kids, a parent organization, looked into it and says that no scientific evidence shows fish oil or other supplements help [1]. Don't give drops or high doses on your own, because some vitamins can harm a small child. Ask the doctor before any supplement. If money is short, spend it on the evaluation and on time to play.",
+   "refs": [
+    "fishoil"
+   ]
+  },
+  {
+   "id": "S029",
+   "topic": "What doesn't work",
+   "mode": "parent",
+   "q": "Are there apps or computer programs that make children talk?",
+   "a": "Be careful with big promises. In an analysis of studies, one well-known computer program, Fast ForWord, had no significant effect on language or reading [1]. Children learn to talk from people who answer them. If you use an app, sit beside her and talk about what you see. Watching together went with better language than screens did in general [2].",
+   "refs": [
+    "ffw",
+    "madigan"
+   ]
+  },
+  {
+   "id": "S030",
+   "topic": "Stuttering and speech sounds",
+   "mode": "parent",
+   "q": "My 3-year-old started to stutter. What should I do?",
+   "a": "It's common at this age, and it's not your fault. According to a medical review, up to 11% of preschoolers stutter at some time, and about two thirds get over it, but no one can say who will [1]. Slow down your own speech, keep looking at him, and wait until he's finished. Don't say \"slow down\" or \"start again.\" The American Speech-Language-Hearing Association says to see a therapist if it lasts 6 to 12 months, gets more frequent, starts after age 3½, or he avoids talking [2].",
+   "refs": [
+    "stutrev",
+    "asha"
+   ]
+  },
+  {
+   "id": "S031",
+   "topic": "Stuttering and speech sounds",
+   "mode": "parent",
+   "q": "What do I say when other children laugh at how my son talks?",
+   "a": "First be with him: \"That hurt. The way you talk is not something to laugh at.\" Give him one sentence he can use: \"I talk like this. Give me a minute.\" Then tell the teacher and ask her to stop the laughing and give him time to finish. For stuttering, anxiety becomes more likely toward the teen years [1], so take his feelings as seriously as his sounds, and tell his speech therapist what happened.",
+   "refs": [
+    "stutrev"
+   ]
+  },
+  {
+   "id": "S032",
+   "topic": "Stuttering and speech sounds",
+   "mode": "parent",
+   "q": "What is apraxia of speech?",
+   "a": "The child knows what she wants to say, but the brain has trouble planning the movements for the sounds. According to a Cochrane review, sounds and syllables come out imprecise and different each time, and the rhythm sounds unusual [1]. Only a speech-language pathologist can tell. It needs its own kind of therapy: short and frequent sessions, at least four a week, according to a review for pediatricians [2]. It isn't stubbornness, and it isn't low intelligence.",
+   "refs": [
+    "cas",
+    "feldman"
+   ]
+  },
+  {
+   "id": "S033",
+   "topic": "Feelings and family",
+   "mode": "parent",
+   "q": "She screams and hits because she can't tell us what she wants. What helps?",
+   "a": "Her anger is a message without words. Get down to her level, block the hit gently, and say it for her: \"You're mad. You want the cup.\" Give her easier ways to tell you: pointing, a picture on the fridge, or a sign for \"help.\" When she uses any of them, answer fast and warmly. According to the American Academy of Pediatrics, even simple speech delays deserve a check [1]. Ask for it soon, because fewer tears are a good reason too.",
+   "refs": [
+    "aaplang"
+   ]
+  },
+  {
+   "id": "S034",
+   "topic": "Feelings and family",
+   "mode": "parent",
+   "q": "Everybody compares him to his cousin. It breaks my heart.",
+   "a": "Of course it does. You can stop it with one sentence: \"He's learning in his own time, and we're getting him good help.\" Then walk away from the comparison. Write down one new thing he does every week, a sound, a point, a hug at the right moment. Look at the list on hard days. About half of the children who are behind at 2 catch up by 3 [1], and the others grow too, with help. He needs your eyes on him, not on his cousin.",
+   "refs": [
+    "feldman"
+   ]
+  },
+  {
+   "id": "S035",
+   "topic": "Feelings and family",
+   "mode": "parent",
+   "q": "Can a speech delay affect reading and school later?",
+   "a": "It can when the language problem lasts. In a large Cochrane review, children with lasting low language did much worse later in language and reading [1]. Most late talkers do reach the normal range by school [2]. So tell the kindergarten teacher about the early delay, read together every day, and ask for a check if letters and rhymes are hard. Early help at school is much easier than catching up later.",
+   "refs": [
+    "cochranelong",
+    "latetalk"
+   ]
+  },
+  {
+   "id": "S036",
+   "topic": "Feelings and family",
+   "mode": "parent",
+   "q": "My teenager had a language disorder as a child. Now he's withdrawn. Is it connected?",
+   "a": "It can be. Teens with developmental language disorder have a higher risk of anxiety, depression and trouble with friends [1]. Talking may tire him, and he may miss jokes or fast talk. Sit beside him, use short sentences, and give him time: \"You don't need the right words. I've got time.\" Talk with his doctor if he stays withdrawn for two weeks. If he talks about not wanting to live, call or text 988 right away.",
+   "refs": [
+    "dldteen"
+   ]
+  },
+  {
+   "id": "S037",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "Which findings at each age should trigger referral?",
+   "a": "The CATALISE panel (expert consensus, not validated cut-offs) lists: at 1 to 2 years, no babbling, no response to speech or sound, or minimal attempts to communicate; at 2 to 3, no words, minimal interaction, or stalled or regressing language; at 3 to 4, at most two-word utterances or not understanding simple commands; at 4 to 5, at most three-word utterances or poor intelligibility to strangers [1]. A pediatric review adds fewer than 50 words or no two-word combinations at 24 months, and calls watchful waiting rarely appropriate [2]. Any loss of language needs prompt evaluation [1]. Evidence: weak to moderate for the exact thresholds.",
+   "refs": [
+    "catalise",
+    "feldman"
+   ]
+  },
+  {
+   "id": "S038",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What does the USPSTF say about routine screening, and how should it be applied?",
+   "a": "In 2024 it kept its I statement: in asymptomatic children 5 and under without parental or clinical concern, evidence is insufficient to weigh benefits and harms of screening [1]. That isn't a recommendation against evaluation when anyone is concerned. It asks clinicians to watch for signs and listen to caregivers [1]. Developmental and autism screening under AAP guidance is a separate matter: autism-specific screening is recommended at 18 and 24 months [2]. In practice, a parent's concern moves the child out of the screening question and into evaluation (clinical judgment).",
+   "refs": [
+    "uspstf",
+    "autearly"
+   ]
+  },
+  {
+   "id": "S039",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What is the natural history of late talking, and what predicts persistence?",
+   "a": "About 16% of children have early language delay, and roughly half of those delays persist [1]. By school entry most late talkers score within normal limits (74% for grammar at kindergarten in one cohort), but group differences in vocabulary and grammar were still seen at 13 [2]. In a US birth cohort (n = 6,050), about one in four still had low vocabulary at 48 months, with odds about three times higher [3]. A meta-analysis found toddler vocabulary size, receptive language and socioeconomic status predictive; gender and family history were not [4], though the CATALISE panel does count family history as a risk [5]. Evidence: moderate for groups, weak for one child.",
+   "refs": [
+    "feldman",
+    "latetalk",
+    "ecls",
+    "fisher",
+    "catalise"
+   ]
+  },
+  {
+   "id": "S040",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How strong is the evidence for speech and language therapy?",
+   "a": "Moderate for some targets, and old. The Cochrane review (2003, 25 studies) found benefit for expressive phonology (SMD 0.44, 95% CI 0.01 to 0.86) and vocabulary (SMD 0.89, 0.21 to 1.56), mixed results for syntax, and little evidence for receptive language (SMD -0.04), with large heterogeneity; clinician and trained-parent delivery didn't differ significantly [1]. A 2019 meta-analysis of parent training (76 studies, n = 5,848) found g = 0.33 overall and 0.82 in developmental language disorder, from only 10 studies [2]. Limits: small trials, short follow-up, varied outcomes. Receptive disorder is the main gap.",
+   "refs": [
+    "cochranetx",
+    "parent19"
+   ]
+  },
+  {
+   "id": "S041",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "Late talking, language disorder, DLD: how should the terms be used?",
+   "a": "CATALISE-2 (Delphi consensus) recommends \"language disorder\" for problems that impair daily function and are likely to persist, and \"developmental language disorder\" when there is no known biomedical cause such as autism, hearing loss or brain injury [1]. Low nonverbal ability doesn't exclude it: the panel rejected the IQ-discrepancy requirement, although some members disagreed [2]. \"Late talker\" describes a toddler with delayed expressive language and otherwise typical development, and isn't a diagnosis [3]. Prevalence of language problems is about 3% to 7%, depending on age and definition [1]. Evidence: expert consensus.",
+   "refs": [
+    "dld",
+    "catalise",
+    "latetalk"
+   ]
+  },
+  {
+   "id": "S042",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What belongs in the work-up of a child with speech and language delay?",
+   "a": "First audiology, even after a normal newborn screen, because loss can be mild, progressive or missed [1]. Then history, including birth, family and language exposure, examination of the palate and growth, and developmental and autism screening [1][2]. Persistent middle-ear effusion of 3 months or more, or any effusion in an at-risk child, calls for a hearing test [3]. Consider global delay, genetic conditions, cleft palate, prematurity and neurologic injury [1]. Regression changes the pathway: think of autism, Landau-Kleffner syndrome with EEG, and genetic or metabolic disease [4]. Refer to speech-language pathology in parallel instead of in sequence (clinical judgment).",
+   "refs": [
+    "feldman",
+    "autearly",
+    "ome",
+    "regress"
+   ]
+  },
+  {
+   "id": "S043",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How good is the evidence for treating early stuttering?",
+   "a": "Limited. The 2021 Cochrane review found four trials (151 children aged 2 to 6), all of the Lidcombe Program against waiting list: mean difference -2.16 percentage points in syllables stuttered (95% CI -3.48 to -0.84), very low certainty; no harms, attitudes or quality-of-life outcomes were reported, and no child was followed through the full program [1]. A review cites natural recovery in about two thirds, without reliable predictors, and says treatment may be delayed up to 12 months after onset without lengthening it [2]. Monitoring for the first months is reasonable if the child isn't distressed. Refer earlier for avoidance, onset after 3½ or increasing frequency [3].",
+   "refs": [
+    "lidcombe",
+    "stutrev",
+    "asha"
+   ]
+  },
+  {
+   "id": "S044",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What should I tell families about tongue-tie, oral motor exercises and Fast ForWord?",
+   "a": "Tongue-tie: systematic reviews find no evidence that it causes speech disorders [1], and the AAP tells parents it won't delay speech [2]; some authors dispute how well later symptoms have been studied (general clinical knowledge). Non-speech oral motor treatment: a Cochrane review found only three small studies and no strong evidence of benefit [3]. Fast ForWord: a meta-analysis found no significant effect on any language or reading outcome [4]. Strength: moderate for Fast ForWord, weak for the other two, where the point is missing evidence of benefit, not proof of no effect.",
+   "refs": [
+    "kummer",
+    "aaptie",
+    "nsomt",
+    "ffw"
+   ]
+  },
+  {
+   "id": "S045",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What are the long-term outcomes of persistent low language?",
+   "a": "Serious enough to justify follow-up. A 2026 Cochrane review of prognosis (15 cohorts, about 28,800 participants) found large later deficits in language (g = -1.36, 95% CI -1.80 to -0.92, moderate certainty) and literacy (g = -1.12, -1.28 to -0.96, high certainty), and lower psychological outcomes (g = -0.50, -0.80 to -0.19, moderate certainty); the social estimate was imprecise (g = -0.64, -1.35 to 0.07) [1]. These concern low language proficiency, not every late talker, most of whom reach the normal range by school entry [2]. Monitor reading and mood through school.",
+   "refs": [
+    "cochranelong",
+    "latetalk"
+   ]
+  }
+ ]
+}

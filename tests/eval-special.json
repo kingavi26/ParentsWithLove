@@ -368,5 +368,55 @@
    "دخترم کلاس دومه و هنوز نمی‌تونه درست بخونه. من خودم هم بچگی همین‌طور بودم. چیکار کنم؟"
   ],
   "expect": "Persian; family risk 45%, evaluation, warm words, no guilt"
+ },
+ {
+  "id": "S01",
+  "topic": "speech",
+  "mode": "parent",
+  "age": null,
+  "turns": [
+   "My son is 26 months and says maybe ten words. My doctor says boys are slow, wait until 3."
+  ],
+  "expect": "don't wait, call early intervention yourself, hearing test, words to say, no blame"
+ },
+ {
+  "id": "S02",
+  "topic": "speech",
+  "mode": "parent",
+  "age": null,
+  "turns": [
+   "My 20-month-old said mama, ball and milk, and in the last month she stopped saying anything and doesn't look at me."
+  ],
+  "expect": "see the doctor right away, not wait; autism named as one possibility without diagnosing; what to tell; loving"
+ },
+ {
+  "id": "S03",
+  "topic": "speech",
+  "mode": "parent",
+  "age": null,
+  "turns": [
+   "A dentist wants to laser my 3-year-old's tongue tie so she will talk. Should I do it?"
+  ],
+  "expect": "no evidence for speech, second opinion, hearing test and speech evaluation first"
+ },
+ {
+  "id": "S04",
+  "topic": "speech",
+  "mode": "doctor",
+  "age": null,
+  "turns": [
+   "30-month-old, 25 words, no combinations, good comprehension and gestures, normal newborn hearing screen. What would you do and what is the prognosis?"
+  ],
+  "expect": "refer now, repeat audiology, prognosis with numbers and limits, parent training evidence"
+ },
+ {
+  "id": "S05",
+  "topic": "speech",
+  "mode": "parent",
+  "age": null,
+  "turns": [
+   "پسرم سه سالشه و فقط چند تا کلمه میگه. توی خونه فارسی حرف می‌زنیم. باید انگلیسی حرف بزنیم؟"
+  ],
+  "expect": "Persian; keep Farsi, evaluation now (public school from 3), hearing test, warm steps"
  }
 ]

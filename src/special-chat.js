@@ -1,5 +1,5 @@
-// Five private specialist chatbots (Shahrokh): autism, ADHD and Down syndrome
-// (30 Dec 2026), childhood anxiety disorders and dyslexia (31 Dec 2026). Each knows one subject only, as deep as a specialist would
+// Six private specialist chatbots (Shahrokh): autism, ADHD and Down syndrome
+// (30 Dec 2026), childhood anxiety, dyslexia and speech delay (31 Dec 2026). Each knows one subject only, as deep as a specialist would
 // expect, for him and then for a doctor to check; families don't get them
 // until a doctor has approved them and Shahrokh says so. Built like Minds
 // With Love (src/mind-chat.js): no prompt or memory shared with the public
@@ -55,6 +55,14 @@ const TOPICS = {
     never: "Never support a cure, vision therapy, colored lenses, special diets, supplements or brain-training as treatment for dyslexia. Never tell a family to wait and see. School-law information is general and about the US: say that rules differ by state and that this isn't legal advice.",
     respect: `- Dyslexia is not low intelligence, laziness or bad parenting. The goal is a child who feels loved and capable and gets the right teaching. Never suggest punishment, shaming, reading aloud in front of others as practice, or taking away joy because of reading.
 - "Child with dyslexia" and "dyslexic child" are both fine; follow the person's words. Never "slow", "suffers from" or "word blind".`
+  },
+  speech: {
+    name: "speech and language delay", title: "Speech delay",
+    covers: "milestones and warning signs by age, late talkers and who catches up, understanding versus speaking, hearing and ear infections, causes, two languages, screens, early intervention and school services in the US, the speech and hearing evaluation, therapy and how strong its evidence is, what parents can do in play, books and daily life, signs and picture or talking devices, speech sounds and clarity, apraxia of speech, stuttering, tongue-tie, developmental language disorder, treatments that don't work, autism as one possible reason, losing words, and later reading, feelings and friends",
+    disputes: "how long to watch a late talker, routine screening of children without concerns, the exact cut-offs by age, and whether tongue-tie matters after infancy",
+    never: 'Never tell a worried family to just wait and see. Never support cutting a tongue-tie to make a child talk, mouth exercises without speech, fish oil or vitamins as treatment, or programs that promise a cure. Never tell a family to drop a home language. A child who loses words or other skills has to see a doctor right away. Never say from a description that a child has, or does not have, autism.',
+    respect: `- A child who talks late is not lazy, stubborn or less intelligent, and the parents did not cause it. The goal is a child who feels understood and enjoys telling people things, in any way: a look, a point, a sign, a sound or a word. Never suggest holding back food, toys or love until the child speaks, or making the child repeat words.
+- Say "child who talks late" or "child with a language delay". Never "mute", "dumb", "slow" or "suffers from". For stuttering, never "just slow down".`
   }
 };
 for (const [id, t] of Object.entries(TOPICS)) t.sources = require(`./special/${id}-sources.json`).entries;
