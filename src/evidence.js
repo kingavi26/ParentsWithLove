@@ -331,6 +331,24 @@ const STUDY_RULES = [
   [/parenting (program|programme|class|course|group)s?\b|positive parenting (skills|program)/i, ["whoparenting", "triplepmeta"]],
   [/family media plan|(screen|phone|tablet|tv|media) (rules|limits)\b|(\btv\b|screens?|phone|tablet|video games?)[^.?!]{0,40}homework|homework[^.?!]{0,40}(\btv\b|screens?|phone|tablet|video games?)/i, ["mediaschoolage"]],
   [/(teen\w*|\b1[3-9][- ]?(year|yo)\b|\b1[3-9]\b)[^.?!]{0,60}(always (thinks|says) (she|he)'?s? (is )?right|(terrible|rude|mean|awful|disrespectful) to (her|his|me|us)|get through to (her|him))|(granddaughter|grandson)[^.?!]{0,30}(terrible|rude|mean) to (her|his) (mother|father|mom|dad)/i, ["teenpositive", "teendisclosure", "yellteens"]],
+  // Sources from organizations other than the AAP (Shahrokh, 30 Dec 2026:
+  // "add more, and stronger"). selectForQuestion puts one of these first in
+  // place of an AAP parent page, so answers name a variety of organizations
+  // without pushing out a study.
+  [/\b(siblings?|brothers?|sisters?|twins)\b[^.?!]{0,50}\b(fight\w*|argu\w*|bicker\w*|squabbl\w*)|\b(fight\w*|argu\w*|bicker\w*)\b[^.?!]{0,40}\b(brothers?|sisters?|siblings?)\b|\b(kids|children|boys|girls)\b (fight|argue|bicker)\w* (with each other|all the time|constantly|every day|nonstop)|\d+[- ]year[- ]old and (a |my |our )?\d+[- ]year[- ]old\b[^.?!]{0,30}\b(fight|argue|bicker)/i, ["rcnsiblings"]],
+  [/\btantrums?\b|\bmeltdowns?\b/i, ["nhstantrums"], /\b(toddler|preschool\w*|[1-4][- ]?(year|yr)s?[- ]?old|[1-4]-year)\b|\b(1[0-9]|2[0-9]|[1-9])[- ]?month/i],
+  [/\btime[- ]?outs?\b/i, ["cdctimeout"]],
+  [/(doesn'?t|don'?t|won'?t|never|not) (listen|follow (directions|instructions)|do what (i|we) (say|ask))|ignores? (me|us) when (i|we) (ask|tell)|have to (ask|tell) (him|her|them) (ten|10|a hundred|100|five|5) times/i, ["cdcdirections"]],
+  [/\b(lie|lies|lying|lied|liar|fibs?|fibbing)\b(?! down)/i, ["rcnlies", "cmilies"]],
+  [/talk(s|ing)? back|back[- ]?talk|disrespect\w*|\brude\b|roll(s|ing)? (her|his|their) eyes|\bsass\w*/i, ["rcnteenrespect"], /\bteen\w*|\b1[2-9][- ]?(year|yo)\b|\b1[2-9]\b|adolescen/i],
+  [/\b(teen\w*|adolescen\w*)\b[^.?!]{0,60}\b(talk\w*|tell\w*|open up|communicat\w*|trust\w*|shuts? me out)/i, ["unicefteen"]],
+  [/divorc\w*|separat(ed|ing) parents|(we|parents) (are|have) separated|co-?parent\w*|\bcustody\b/i, ["apadivorce"]],
+  [/\b(died|dying|death|passed away|funeral|griev\w*|grief)\b/i, ["cmigrief"]],
+  [/\bhomework\b/i, ["understoodhw"]],
+  [/\bchores?\b|clean (up )?(his|her|their) rooms?|help(ing)? (out )?around the house/i, ["rcnchores"]],
+  [/\broutines?\b|mornings? (are|is) (chaos|chaotic|a battle|hard|stressful)|getting (out the door|ready for school)/i, ["rcnroutines"]],
+  [/\b(behaviou?r (problems?|issues)|misbehav\w*|disobe\w*|defian\w*|won'?t obey)\b|parenting (program|programme|class|course|group)s?\b/i, ["cochraneparenting"]],
+  [/\b(baby|babies|infant|toddler)\b[^.?!]{0,50}\b(talk\w*|language|words|babbl\w*)\b|talk(ing)? (to|with) (my|our) (baby|infant)/i, ["harvardserve"]],
 ];
 
 // Which registry entries a piece of text is about (used both to pick and
@@ -389,6 +407,7 @@ function idsForText(text) {
       const i = ids.indexOf(k); if (i >= 0) ids.splice(i, 1);
       if (entry(k)) ids.unshift(k);
     }
+    if (!ids.includes("rcnsiblings") && entry("rcnsiblings")) ids.push("rcnsiblings");
   }
   if (ids.some((k) => SCREEN_IDS.has(k)) && ids.some((k) => !SCREEN_IDS.has(k)) && !SCREEN_IS_TOPIC.test(text)) {
     ids.sort((x, y) => SCREEN_IDS.has(x) - SCREEN_IDS.has(y));
@@ -448,7 +467,33 @@ function selectForQuestion(hints, question, childAge) {
   // one to a question that already has its own sources (26 Dec 2026: "giving
   // children a say" showed under an ADHD dinner question).
   const fromHints = idsForText((hints || []).filter(Boolean).join(" ")).filter((id) => !own.length || !BROAD_STUDIES.has(id));
-  return [...own, ...fromHints.filter((id) => !own.includes(id))].slice(0, MAX_STUDIES);
+  return varyOrganizations([...own, ...fromHints.filter((id) => !own.includes(id))]);
+}
+
+// Most parent pages are the AAP's, so most answers said "According to the
+// American Academy of Pediatrics" (Shahrokh, 30 Dec 2026). When a source from
+// another organization fits the question, it goes first in place of the last
+// AAP parent page among the top ones; studies and guidelines are never pushed
+// out, and if no AAP parent page is there the list stays as it is.
+const OTHER_ORG = new Set(["rcnsiblings", "nhstantrums", "cdctimeout", "cdcdirections", "rcnlies", "cmilies", "rcnteenrespect", "unicefteen", "apadivorce", "cmigrief", "understoodhw", "rcnchores", "rcnroutines", "cochraneparenting", "harvardserve"]);
+function varyOrganizations(ids) {
+  const other = ids.find((id) => OTHER_ORG.has(id));
+  if (!other) return ids.slice(0, MAX_STUDIES);
+  const rest = ids.filter((id) => !OTHER_ORG.has(id));
+  const top = rest.slice(0, MAX_STUDIES);
+  const isAapPage = (id) => { const e = entry(id); return e && /^American Academy of Pediatrics/.test(e.organization || "") && e.type === "guidance"; };
+  if (top.length < MAX_STUDIES) {
+    if (!top.length || isAapPage(top[0])) return [other, ...top];
+    return [top[0], other, ...top.slice(1)];
+  }
+  const k = top.map(isAapPage).lastIndexOf(true);
+  if (k < 0) return top;
+  // An AAP page leads: the other organization's page leads instead. A more
+  // specific source leads (a study, AACAP, CDC...): it keeps its place, and
+  // the other page only takes the AAP page's spot.
+  if (isAapPage(top[0])) { top.splice(k, 1); return [other, ...top]; }
+  top[k] = other;
+  return top;
 }
 
 function selectEvidence(hints, replyText) {
