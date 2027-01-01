@@ -126,6 +126,7 @@ Rejected along the way: alloy, coral (authoritative), sage (too quiet), 0.88x (t
 
 ## Speed (31 Dec 2026)
 - After the writer, the quality check and the source check run side by side; the source picker starts together with the router; a rewrite isn't judged a second time (that verdict never changed anything). The checkers and the router's analysis use `reasoning_effort: "low"`; the writer and the separate safety decision (`checkReferral`, side by side with the router; the more serious of the two counts) keep the default. If answers get worse, that is the first thing to undo.
+- The writer starts as soon as the router's analysis is in, while `checkReferral` is still deciding; nothing is shown before that decision, and a doctor/911/988 result throws the written answer away (`realReply` / `writeAnswer`, tests check this). Measured before this: 21 s on average (9.4 understanding, 3.4 writing, 5.8 checking). The `quickWriter` was not faster (20.6 s), so there is no reason to use it.
 - `/lab/test` has a "Compare" button: 12 questions to today's writer and to one with `reasoning_effort: "low"` (`quickWriter`), side by side with the seconds of each step. Families never get the quicker writer until Shahrokh says so.
 
 ## Environment variables (names only; values live in Render)

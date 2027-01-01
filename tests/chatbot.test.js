@@ -1392,3 +1392,42 @@ test("the quicker writer is only for the test page: families keep today's writer
   assert.ok(trace.some((s) => s.step === "writing"));
   for (const f of ["other-issue", "chat"]) assert.doesNotMatch(require("fs").readFileSync(require("path").join(__dirname, "..", "src", "routes", f + ".js"), "utf8"), /quickWriter/);
 });
+
+// 31 Dec 2026: the writer no longer waits for the careful safety decision,
+// but the parent never sees an answer before that decision is in.
+test("the writer starts early, and a late safety decision still wins over the written answer", async () => {
+  for (const [late, writerFails] of [["crisis", false], ["health", true], ["none", false]]) {
+    const order = [];
+    const fake = fakeClient({ router: routerResult({ referral: "none" }), answers: ["Get down low and say: I hear you. If it doesn't help, tell me what happened and we'll try something else."] });
+    const create = fake.chat.completions.create;
+    fake.chat.completions.create = async (r) => {
+      const n = (r.response_format && r.response_format.json_schema.name) || "writer";
+      if (n === "referral_check") { await new Promise((ok) => setTimeout(ok, 60)); order.push("safety"); return { choices: [{ message: { content: JSON.stringify({ referral: late }) } }] }; }
+      order.push(n);
+      if (n === "writer" && writerFails) throw new Error("writer down");
+      return create(r);
+    };
+    engine.__setClientForTests(fake);
+    const out = await engine.getReply({ history: [user("He said something odd after school today")], familyState: EMPTY });
+    assert.ok(order.indexOf("writer") < order.indexOf("safety"), order.join());
+    assert.ok(order.includes("safety"));
+    if (late === "none") assert.match(out.reply, /I hear you/);
+    else { assert.equal(out.kind, "health"); assert.doesNotMatch(out.reply, /I hear you/); assert.match(out.reply, late === "crisis" ? /988/ : /doctor|911/); }
+  }
+});
+
+test("when the analysis already says doctor, no answer is written; a careful 'none' still opens it", async () => {
+  for (const careful of ["sleep", "none"]) {
+    const fake = fakeClient({ router: routerResult({ referral: "sleep" }), answers: ["Say: I hear you. If it doesn't help, tell me what happened and we'll try something else."] });
+    const create = fake.chat.completions.create, calls = [];
+    fake.chat.completions.create = async (r) => {
+      const n = (r.response_format && r.response_format.json_schema.name) || "writer"; calls.push([n, r]);
+      return n === "referral_check" ? { choices: [{ message: { content: JSON.stringify({ referral: careful }) } }] } : create(r);
+    };
+    engine.__setClientForTests(fake);
+    const out = await engine.getReply({ history: [user("He argues every evening about his toys")], familyState: EMPTY });
+    const w = calls.find(([n]) => n === "writer");
+    if (careful === "sleep") { assert.equal(out.kind, "health"); assert.equal(w, undefined); }
+    else { assert.match(out.reply, /I hear you/); assert.match(JSON.stringify(w[1].messages), /referral\\+": \\+"none/); }
+  }
+});
