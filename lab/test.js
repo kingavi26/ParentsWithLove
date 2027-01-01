@@ -34,24 +34,24 @@
     const buttons = document.querySelectorAll("[data-set], #t-compare");
     buttons.forEach((b) => { b.disabled = true; });
     stop = false; $("t-stop").hidden = false; $("t-out").textContent = "";
-    const time = { today: [], quick: [] };
+    const time = { today: [], next: [] };
     const avg = (a) => a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1) : "-";
     let done = 0, errors = 0;
     try {
       if (!sets) sets = await (await fetch("/api/lab/test/questions")).json();
       const list = sets.compare.slice();
-      const show = (word) => { $("t-status").textContent = word + " " + done + " of " + sets.compare.length + ". Errors: " + errors + ". Average seconds: today " + avg(time.today) + ", quicker " + avg(time.quick) + "."; };
+      const show = (word) => { $("t-status").textContent = word + " " + done + " of " + sets.compare.length + ". Errors: " + errors + ". Average seconds: today " + avg(time.today) + ", next version " + avg(time.next) + "."; };
       show("Running:");
       while (list.length && !stop) {
         const [set, id] = list.shift();
         const box = document.createElement("article");
         box.append(el("h2", id), el("p", "Waiting…"));
         $("t-out").append(box);
-        const both = await Promise.all([ask(set, id, "today"), ask(set, id, "quick")]);
+        const both = await Promise.all([ask(set, id, "today"), ask(set, id, "next")]);
         box.lastChild.remove();
         both.forEach((j, n) => {
-          const key = n ? "quick" : "today";
-          box.append(el("h3", n ? "Quicker writer" : "Today's writer"));
+          const key = n ? "next" : "today";
+          box.append(el("h3", n ? "Next version" : "Today's chatbot"));
           if (!j.answers) { errors++; box.append(el("p", "ERROR: " + (j.error || "unknown"))); if (/token/i.test(j.error || "")) stop = true; return; }
           j.answers.forEach((a) => {
             time[key].push(a.seconds);

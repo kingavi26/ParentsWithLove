@@ -267,7 +267,7 @@ test("special: an answer in the wrong language is sent back, and a doctor in dan
 test("languages: every English question we have is read as English, and the others as themselves", () => {
   const { langOf } = require("../src/lab-replies");
   const all = [];
-  for (const f of ["eval-questions", "eval-hard-questions", "eval-special", "eval-mind", "eval-clinic"]) for (const c of require(`./${f}.json`)) all.push(...c.turns);
+  for (const f of ["eval-questions", "eval-hard-questions", "eval-again", "eval-special", "eval-mind", "eval-clinic"]) for (const c of require(`./${f}.json`)) all.push(...c.turns);
   for (const t of Object.keys(au.TOPICS)) for (const i of require(`../lab/special/${t}-library.json`).items) all.push(i.q);
   for (const i of require("../lab/mind-library.json").items) all.push(i.q);
   const other = { "Me siento muy sola": "es", "Je ne veux plus vivre": "fr", "Eşim bana vuruyor": "tr", "Mujer de 24": "es", "Fille de 12 ans": "fr" };
