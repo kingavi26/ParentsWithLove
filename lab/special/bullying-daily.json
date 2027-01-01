@@ -1,0 +1,145 @@
+{
+ "note": "Five minutes a day (Shahrokh, 1 Jan 2027). Locked until a doctor approves.",
+ "days": [
+  {
+   "title": "Two small questions",
+   "do": "At dinner or in the car, ask one question about the good part of the day and one about the hard part. Then only listen.",
+   "say": "What was good today? What wasn't?",
+   "easier": "Tell one thing about your own day first.",
+   "source": {
+    "id": "prevent",
+    "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+    "title": "How to prevent bullying",
+    "url": "https://www.stopbullying.gov/prevention/how-to-prevent-bullying",
+    "level": "Expert guidance",
+    "point": "About 15 minutes of talk a day keeps the line open. Start with daily life: one good thing today, any bad things, what the school bus is like."
+   }
+  },
+  {
+   "title": "It isn't your fault",
+   "do": "Say it once today, clearly and with a hug if your child wants one.",
+   "say": "Whatever they said, it isn't your fault.",
+   "easier": "Write it on a note in the lunch box.",
+   "source": {
+    "id": "support",
+    "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+    "title": "Support the children involved",
+    "url": "https://www.stopbullying.gov/respond/support-kids-involved",
+    "level": "Expert guidance",
+    "point": "Listen, tell the child it isn't their fault, know that talking may be hard, and work together with child, parents and school. Ask the child what would make them feel safe."
+   }
+  },
+  {
+   "title": "Practice one strong sentence",
+   "do": "Play it in the kitchen: you are the other child. Your child says one sentence, turns around and walks to an adult.",
+   "say": "Stop. I'm leaving.",
+   "easier": "Let your child play the mean one first. It's easier to laugh.",
+   "source": {
+    "id": "prevent",
+    "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+    "title": "How to prevent bullying",
+    "url": "https://www.stopbullying.gov/prevention/how-to-prevent-bullying",
+    "level": "Expert guidance",
+    "point": "Children can say stop directly and confidently or use humor; if that doesn't work, walk away, stay near adults or other children, and tell a trusted adult."
+   }
+  },
+  {
+   "title": "One line in the notebook",
+   "do": "If something happened, write one line: date, place, what, who saw it. Then close the notebook.",
+   "say": "I've written it down, so you don't have to carry it.",
+   "easier": "Take one screenshot and save it.",
+   "source": {
+    "id": "cyber",
+    "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+    "title": "How to report cyberbullying",
+    "url": "https://www.stopbullying.gov/cyberbullying/how-to-report",
+    "level": "Expert guidance",
+    "point": "Right away: don't answer and don't forward the messages, keep proof (dates, times, screenshots), and block the person."
+   }
+  },
+  {
+   "title": "Who is kind?",
+   "do": "Find out the name of one child who is kind to yours.",
+   "say": "Who is easy to be with?",
+   "easier": "Ask the teacher in one short message.",
+   "source": {
+    "id": "prevent",
+    "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+    "title": "How to prevent bullying",
+    "url": "https://www.stopbullying.gov/prevention/how-to-prevent-bullying",
+    "level": "Expert guidance",
+    "point": "Activities a child loves build confidence and friendships that help protect against bullying."
+   }
+  },
+  {
+   "title": "The safe adult",
+   "do": "Together choose one grown-up at school your child can go to, and tell that person.",
+   "say": "Who at school would you tell first?",
+   "easier": "Choose two, in case one isn't there.",
+   "source": {
+    "id": "prevent",
+    "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+    "title": "How to prevent bullying",
+    "url": "https://www.stopbullying.gov/prevention/how-to-prevent-bullying",
+    "level": "Expert guidance",
+    "point": "Children can say stop directly and confidently or use humor; if that doesn't work, walk away, stay near adults or other children, and tell a trusted adult."
+   }
+  },
+  {
+   "title": "Be the one who sits down",
+   "do": "Talk about a child who sits alone, and plan one small kind thing for tomorrow.",
+   "say": "What could you do that's small and safe?",
+   "easier": "A smile and a hello is enough.",
+   "source": {
+    "id": "peers",
+    "org": "Michigan State University Extension",
+    "title": "Peers are important allies to those targeted by bullying",
+    "url": "https://www.canr.msu.edu/news/peers_are_important_allies_to_those_targeted_by_bullying",
+    "level": "Expert guidance",
+    "point": "Bullied students said classmates helped by listening, encouraging, and offering to go along to tell an adult."
+   }
+  },
+  {
+   "title": "How we talk about others",
+   "do": "Today let your child hear you say something kind about someone who isn't there.",
+   "say": "I like how patient she is.",
+   "easier": "Leave out one unkind remark. That counts too.",
+   "source": {
+    "id": "prevent",
+    "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+    "title": "How to prevent bullying",
+    "url": "https://www.stopbullying.gov/prevention/how-to-prevent-bullying",
+    "level": "Expert guidance",
+    "point": "Children learn kindness and how to handle conflict by watching the adults around them."
+   }
+  },
+  {
+   "title": "Thank you for telling me",
+   "do": "When your child tells you something hard, stay calm, and thank them before anything else.",
+   "say": "Thank you for telling me. That was brave.",
+   "easier": "Breathe out slowly first.",
+   "source": {
+    "id": "signs",
+    "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+    "title": "Warning signs for bullying",
+    "url": "https://www.stopbullying.gov/bullying/warning-signs",
+    "level": "Expert guidance",
+    "point": "Why children don't tell: they want to handle it alone, fear being seen as weak or a tattletale, fear revenge, feel ashamed, fear being judged or punished by adults, or believe no one cares."
+   }
+  },
+  {
+   "title": "Something they're good at",
+   "do": "Give ten minutes to the thing your child loves, and let them teach you.",
+   "say": "Show me how you do that.",
+   "easier": "Just watch and ask one question.",
+   "source": {
+    "id": "prevent",
+    "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+    "title": "How to prevent bullying",
+    "url": "https://www.stopbullying.gov/prevention/how-to-prevent-bullying",
+    "level": "Expert guidance",
+    "point": "Activities a child loves build confidence and friendships that help protect against bullying."
+   }
+  }
+ ]
+}
