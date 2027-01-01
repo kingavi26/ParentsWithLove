@@ -548,6 +548,27 @@
     "xiao",
     "ncmec"
    ]
+  },
+  {
+   "id": "M051",
+   "topic": "Why is it so hard to stop?",
+   "mode": "parent",
+   "q": "Why does he have so many friends online and nobody to spend time with?",
+   "a": "He's not the only one. According to surveys of 8.2 million US teens, 52% of 12th graders met friends almost every day in the late 1970s, and 28% in 2017 [1]. Loneliness went up in most of 37 countries after 2012 [2]. Nobody has proven that phones are the cause, but they make it easy to be in touch without ever meeting. And many children have fewer places to go on their own. So don't say \"Your friends aren't real.\" Say: \"Who would you like to have here, on this sofa?\" Then make that one meeting easy: a ride, food, and you in the other room.",
+   "refs": [
+    "twenge19",
+    "twenge21"
+   ]
+  },
+  {
+   "id": "M052",
+   "topic": "How to cut down or stop",
+   "mode": "parent",
+   "q": "How do I help her find real friends again?",
+   "a": "Friendship grows from seeing the same people again and again. So look for something with the same small group every week: a team, a choir, a drama club, a class, a volunteer shift. Choose it by what she likes, not by what looks good. Go along the first time if she wants, and agree on a small goal: \"Go three times. After that you decide.\" That's general advice; I don't have a study that proves which activity works best. Loneliness and problem use of social media do go together [1], so a real afternoon with someone is worth more than a rule about hours. If she pulls away from everyone for weeks, tell her doctor.",
+   "refs": [
+    "lonelymeta"
+   ]
   }
  ]
 }

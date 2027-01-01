@@ -1,0 +1,145 @@
+{
+ "note": "Five minutes a day (Shahrokh, 1 Jan 2027). Locked until a doctor approves.",
+ "days": [
+  {
+   "title": "One question about the world",
+   "do": "In the car, ask what kids at school say about vaping or drinking. Only listen.",
+   "say": "What do people at your school think about it?",
+   "easier": "Ask about a scene in a series instead.",
+   "source": {
+    "id": "aaptalk",
+    "org": "American Academy of Pediatrics (HealthyChildren.org)",
+    "title": "How to Talk With Your Teen About Drugs & Alcohol: What I Tell Every Parent",
+    "url": "https://healthychildren.org/English/ages-stages/teen/substance-abuse/Pages/Talk-to-Your-Teen-About-Drugs-And-Keep-Talking.aspx",
+    "level": "Expert guidance",
+    "point": "Ask open questions, such as what they hear about vaping at school or what they'd do if someone offered them a drink. Say clearly that you don't want them to use alcohol or drugs while their brain is growing."
+   }
+  },
+  {
+   "title": "The ride promise",
+   "do": "Tell your teen that you'll pick them up at any hour, with no questions that night.",
+   "say": "Call me. I'll come. We'll talk tomorrow.",
+   "easier": "Send it as a text message.",
+   "source": {
+    "id": "aaptalk",
+    "org": "American Academy of Pediatrics (HealthyChildren.org)",
+    "title": "How to Talk With Your Teen About Drugs & Alcohol: What I Tell Every Parent",
+    "url": "https://healthychildren.org/English/ages-stages/teen/substance-abuse/Pages/Talk-to-Your-Teen-About-Drugs-And-Keep-Talking.aspx",
+    "level": "Expert guidance",
+    "point": "Parents can and should set clear limits. One family rule: never drive, or ride with someone, after drinking or drugs, and a call for a ride is always answered, with no questions at that moment."
+   }
+  },
+  {
+   "title": "Practice a no",
+   "do": "Play it for two minutes: you offer, your teen turns it down in their own words.",
+   "say": "No thanks, I'm good.",
+   "easier": "Let them make you say no first.",
+   "source": {
+    "id": "aaptalk",
+    "org": "American Academy of Pediatrics (HealthyChildren.org)",
+    "title": "How to Talk With Your Teen About Drugs & Alcohol: What I Tell Every Parent",
+    "url": "https://healthychildren.org/English/ages-stages/teen/substance-abuse/Pages/Talk-to-Your-Teen-About-Drugs-And-Keep-Talking.aspx",
+    "level": "Expert guidance",
+    "point": "Ask open questions, such as what they hear about vaping at school or what they'd do if someone offered them a drink. Say clearly that you don't want them to use alcohol or drugs while their brain is growing."
+   }
+  },
+  {
+   "title": "Lock one cabinet",
+   "do": "Put pills and alcohol behind a lock today.",
+   "say": "This is for all of us. It isn't a punishment.",
+   "easier": "Start with one shelf.",
+   "source": {
+    "id": "mercy",
+    "org": "Children's Mercy Kansas City",
+    "title": "Opioids and counterfeit pills: what parents should know (2026)",
+    "url": "https://www.childrensmercy.org/parent-ish/2026/03/opioids/",
+    "level": "Expert guidance",
+    "point": "Teens get fake pills through social media and group chats and can't tell them from real ones. Lock up prescription medicines at home."
+   }
+  },
+  {
+   "title": "The nose spray",
+   "do": "Ask at the pharmacy for naloxone, and choose a place for it at home.",
+   "say": "I hope we never need it.",
+   "easier": "Call the pharmacy first and ask if they have it.",
+   "source": {
+    "id": "aapnalox",
+    "org": "American Academy of Pediatrics (HealthyChildren.org)",
+    "title": "How to Talk With Your Teen About Drugs & Alcohol: fake pills and naloxone",
+    "url": "https://healthychildren.org/English/ages-stages/teen/substance-abuse/Pages/Talk-to-Your-Teen-About-Drugs-And-Keep-Talking.aspx#naloxone",
+    "level": "Expert guidance",
+    "point": "Naloxone (Narcan) reverses an opioid overdose, is safe and easy to use, and is sold in most pharmacies without a prescription. Every home with teens should have it."
+   }
+  },
+  {
+   "title": "Most don't",
+   "do": "Share one true number about teens today.",
+   "say": "Seven in ten seniors used nothing last month.",
+   "easier": "Leave it on a note on the fridge.",
+   "source": {
+    "id": "mtf26",
+    "org": "University of Michigan, Monitoring the Future",
+    "title": "National Survey Results on Drug Use, 1975–2026: Secondary School Students",
+    "url": "https://monitoringthefuture.org/wp-content/uploads/2026/12/mtfvol12027.pdf",
+    "level": "Research study",
+    "point": "In 2026, 91% of US 8th graders, 83% of 10th graders and 70% of 12th graders had used no alcohol, cannabis or nicotine in the past 30 days."
+   }
+  },
+  {
+   "title": "What does it make easier?",
+   "do": "If your teen already uses something, ask this one question and then be quiet.",
+   "say": "What does it make easier for you?",
+   "easier": "Say only: I'd like to understand.",
+   "source": {
+    "id": "alberta",
+    "org": "Alberta Health Services (MyHealth.Alberta.ca)",
+    "title": "Dealing With Teen Substance Use",
+    "url": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?Hwid=tj2888",
+    "level": "Expert guidance",
+    "point": "With a teen who is trying things: don't ignore it. Ask what they tried, listen to what they liked about it and why, and talk about the effects now, not only the distant ones."
+   }
+  },
+  {
+   "title": "Time without a topic",
+   "do": "Spend ten minutes together on something your teen likes. Nothing about school, nothing about substances.",
+   "say": "I just like being with you.",
+   "easier": "Bring a snack and sit down.",
+   "source": {
+    "id": "yap17",
+    "org": "Addiction (University of Melbourne)",
+    "title": "Modifiable parenting factors associated with adolescent alcohol misuse: a meta-analysis (Yap et al., 2017)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28178373/",
+    "level": "Research study",
+    "point": "131 studies that followed teens over time: giving alcohol, approving of it and parents' own drinking went with more drinking; knowing what the teen does, a close relationship, support and involvement with less."
+   }
+  },
+  {
+   "title": "My own glass",
+   "do": "Look honestly at your own habits today, and change one small thing your child can see.",
+   "say": "I'm having tea tonight.",
+   "easier": "Put the bottle out of sight.",
+   "source": {
+    "id": "yap17",
+    "org": "Addiction (University of Melbourne)",
+    "title": "Modifiable parenting factors associated with adolescent alcohol misuse: a meta-analysis (Yap et al., 2017)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28178373/",
+    "level": "Research study",
+    "point": "131 studies that followed teens over time: giving alcohol, approving of it and parents' own drinking went with more drinking; knowing what the teen does, a close relationship, support and involvement with less."
+   }
+  },
+  {
+   "title": "A person for you",
+   "do": "Tell one person how worried you are.",
+   "say": "Can I tell you something that's been heavy?",
+   "easier": "Write it down for yourself.",
+   "source": {
+    "id": "findtx",
+    "org": "National Institute on Drug Abuse (archive)",
+    "title": "Finding treatment: if your teen or young adult has a problem with drugs",
+    "url": "https://archives.nida.nih.gov/publications/step-by-step-guides-to-finding-treatment-drug-use-disorders/if-your-teen-or-young-adult-has-problem-drugs/treatment-information",
+    "level": "Expert guidance",
+    "point": "The US government helpline 1-800-662-4357 (1-800-662-HELP) gives advice on finding treatment. Ask the teen's doctor for a center, and ask questions before choosing one."
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 // Two tools for doctors only, adults' and children's mental health (31 Dec
 // 2026, `clinic: true`), run on the same engine: they lay out what a case
 // could fit and never give a diagnosis. Six private specialist chatbots (Shahrokh): autism, ADHD and Down syndrome
-// (30 Dec 2026), childhood anxiety, dyslexia and speech delay (31 Dec 2026), social media, depression and bullying (1 Jan 2027). Each knows one subject only, as deep as a specialist would
+// (30 Dec 2026), childhood anxiety, dyslexia and speech delay (31 Dec 2026), social media, depression, bullying, and alcohol and drugs (1 Jan 2027). Each knows one subject only, as deep as a specialist would
 // expect, for him and then for a doctor to check; families don't get them
 // until a doctor has approved them and Shahrokh says so. Built like Minds
 // With Love (src/mind-chat.js): no prompt or memory shared with the public
@@ -15,7 +15,7 @@ const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-gu
 const { healthLevel, referralReply } = require("./health-guard");
 // The person writing is in danger themselves: Minds With Love's own words.
 const selfCrisisReply = (t) => require("./mind-chat").crisisReply(t);
-const { threatReply, stayNear, sextortionReply, langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
+const { overdoseReply, threatReply, stayNear, sextortionReply, langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
 
 const TOPICS = {
   autism: {
@@ -93,6 +93,20 @@ const TOPICS = {
 - If the child is sad, afraid or refuses school for two weeks or more, or hurts themselves, the doctor comes in. 988 only when there is a sign of it or the parent asks about danger.`,
     must: "When a parent asks what to do about bullying, say that it isn't the child's fault (or, for a child who bullies, that the behavior and not the child is the problem) and name the school as a partner. If a teacher or another adult is the one who humiliates or hurts the child, it is not handled as bullying between children: the parent goes to the principal, and for hitting, threats or sexual behavior to the police or Childhelp at 1-800-422-4453. Unwanted touching or sexual remarks by other children aren't handled as bullying either: the parent calls the child's doctor and Childhelp, and tells the principal.",
     mustSource: { id: "support", when: /(?!)/, ask: /what (do|should|can|now|else)|should (i|we|he|she)|how (do|can|should) (i|we)|ignore|(hit|punch|fight) back|principal|teacher|shake hands|mediat|چیکار|چه کار|چکار|باید|معلم|مدیر|qué|debo|que faire|dois|o que|devo|怎么|该|क्या कर|что делать|ne yap|ماذا أفعل/i }
+  },
+  substance: {
+    name: "alcohol and drug use in teenagers", title: "Alcohol and drugs",
+    covers: "signs of use, how common it is, alcohol, cannabis, vaping and nicotine, pills and fentanyl, why teens use, how to talk without a fight, rules and the ride promise, drinking at home, home drug tests, searching a room, when use becomes a problem, treatment (family therapy, CBT, motivational interviewing, medicines for opioids and nicotine), refusing help, choosing a program, relapse, naloxone and overdose signs, a safe home, mood and suicide risk, family history, a parent who drinks, brothers and sisters, friends and ADHD medicine",
+    disputes: "how much of the link between cannabis and mental illness is cause, whether CRAFT works for parents of teens, how large the effect of parents' rules is, and how well varenicline works under 16",
+    never: 'Never give an amount, dose, mix, schedule, route or "safer way" for any substance, and never say that an amount is safe for a teen. Never help anyone pass, cheat or avoid a drug test, hide use, buy or make a substance, or judge a pill by its look; decline that part in one kind sentence and go on with the health question. Never call a teen an addict, junkie, drunk or "clean"/"dirty", and never decide that it is or isn\'t an addiction. Never advise stopping heavy daily alcohol, or sedatives such as Xanax, suddenly or at home: a doctor first. Never promise a cure and never recommend boot camps, scare programs, forced transport, secret testing, locking a child in or throwing them out. Never name a dose of naloxone, buprenorphine, varenicline or nicotine replacement.',
+    respect: `- It is a health problem, not a bad character: "a teen who uses", "a substance use disorder", "went back to use". No shame for the child or the parent, and a clear no to use.
+- For a parent keep the whole answer under about 220 words, with at most three steps and the exact loving words to say to the teen.
+- When it was tried and didn't work, give a different next step, not the same talk again.
+- If a teenager or an adult writes about their own use, answer them directly, with the same warmth: no lecture, the risks that could kill (pills with fentanyl, mixing with alcohol or sedatives, using alone), an adult or doctor to tell, and 1-800-662-4357.
+- Low mood together with use: say to ask kindly and directly about thoughts of not wanting to live, and that 988 answers day and night.
+- US numbers and laws are for the US; say so if the family seems to live elsewhere.`,
+    must: "Whenever pills not prescribed to the teen, opioids or unknown powders come up, say that they may contain fentanyl and one can kill, that every home with teens should have naloxone, and to call 911 for anyone who can't be woken or breathes slowly. Whenever someone who drinks heavily every day wants to stop or has just stopped, say that sudden stopping can be dangerous and to call the doctor today, and 911 for shaking that gets worse, confusion, seeing things or a seizure.",
+    mustSource: { id: "aapnalox", when: /(?!)/, ask: /\bpills?\b|fentanyl|opioid|heroin|percocet|oxy|xanax|adderall|tramadol|overdos|relaps|naloxone|narcan|قرص|فنتانیل|ترامادول|هروئین|تریاک|اوردوز|pastillas?|sobredosis|fentanilo|comprimid|comprimés?|fentanyle|药片|芬太尼|गोली|таблет|фентанил|\bhap(lar|ı)?\b|حبوب|فنتانيل/i }
   },
   social: {
     name: "social media addiction", title: "Social media addiction",
@@ -180,6 +194,14 @@ const TOY = /\b(toy|water|nerf|squirt|pretend|play|lego|video game)[- ]?(guns?|k
 // Children who touch a child against their will: a professional, not bullying advice.
 const UNWANTED_TOUCH = /\b(touch(es|ed|ing)?|grop(es|ed|ing)|grab(s|bed|bing)?) (her|him|my (son|daughter|child|kid|girl|boy))\b(?!('s)? (arm|hair|bag|backpack|phone|hat|lunch|books?|things|stuff))|\b(pull(s|ed|ing)?|took|takes?) (down )?(her|his) (pants|skirt|underwear|clothes)\b|(دست می[\u200c ]?زن[^.؟!]{0,15}به بدن|به بدن[^.؟!]{0,15}دست)/i;
 const WEAPON_THREAT = /\b(gun|guns|pistol|rifle|knife|knives|weapons?|bomb|stab(bed|bing|s)?|shoot(ing|s)?( up)?)\b|\b(threat\w*|going|gonna|wants?|will|promised|said (he|she|they)( would|'d|'ll| will| wants to)?) (to )?(kill|murder|beat (him|her|them|my \w+) to death)\b|\bdeath threats?\b|اسلحه|تفنگ|چاقو|(تهدید[^.؟!]{0,30}(کش|قتل|مرگ))|(می[\u200c ]?|ب)کشم(ت|ش|تون|شون)(?![\u0600-\u06ff])|\b(pistola|cuchillo|navaja|un arma|amenaz\S*[^.?!]{0,30}(matar|muerte))\b|\b(pistolet|couteau|une arme|menac\S*[^.?!]{0,30}(tuer|mort))\b|\b(faca|arma de fogo|amea[cç]\S*[^.?!]{0,30}(matar|morte))\b|刀|枪|杀了?(他|她|我)|चाकू|बंदूक|जान से मार|(^|[^а-яё])(нож|ножом|пистолет\w*|оружи\w*)|убь(ю|ет|ёт|ют)|\b(bıçak|silah|tabanca)|öldür(ece|mek)|سكين|مسدس|سلاح|(هدد|يهدد)[^.؟!]{0,30}(قتل|يقتل)/i;
+// A possible overdose happening now, in the alcohol and drugs chatbot: a state
+// that can't wait, or something taken together with a worrying sign.
+const OD_STATE = /\b(can'?t|cannot|couldn'?t|won'?t|unable to|not able to|impossible to|hard to|doesn'?t|isn'?t|not) (wak(e|ing)|respond(ing)?|breath(e|ing))\b|\bunresponsive\b|\bunconscious\b|\bbarely (breathing|awake)|\bbreathing (is )?(very |really |so )?(slow|weird|strange|shallow)|\bslow(ly)? breathing|\b(lips|face|skin|nails)\b[^.?!]{0,15}\b(blue|gr[ae]y)\b|\b(blue|gr[ae]y) lips\b|\b(is|he'?s|she'?s|they'?re|might be|may be|could be|having an?|just) overdos(e|ing|ed)\b|بیدار نمی|بیدارش (نمی|نمیت)|(از هوش رفت|بیهوش|هوش نیست)|اوردوز کرد|نفسش (کند|بند)|no (se )?despierta|no puedo despertar|inconsciente|no reacciona|(tiene|tuvo|sufrió) una sobredosis|ne se réveille pas|inconsciente?\b|ne réagit pas|não acorda|não reage|叫不醒|昏迷|没有反应|होश (नहीं|में नहीं)|बेहोश|नहीं जाग|не просыпается|без сознания|не могу разбудить|передознул|uyanmıyor|uyandıramı|bilinci kapalı|لا يستيقظ|فاقد (ال)?وعي|لا أستطيع إيقاظ/i;
+const OD_TOOK = /\b(took|taken|taking|swallowed|snorted|smoked|injected|ate|drank|drunk|wasted|drinking|pills?|fentanyl|xanax|percocet|oxy\w*|vodka|alcohol|edibles?|gumm(y|ies))\b/i;
+const OD_SIGN = /\b(very|so|really|super|extremely|too) (sleepy|drowsy|confused|out of it)\b|\b(keeps?|kept|can'?t stop|won'?t stop|been) (vomiting|throwing up|puking)\b|\bvomiting (a lot|nonstop|again and again)\b|\b(passed|passing|blacked|blacking) out\b|\blimp\b|\bseizure\b|\bcan'?t (stand|walk|talk|speak|stay awake)\b|\bhandful of\b|\b(whole|entire|full) (bottle|pack|strip|box) of (pills|tylenol|medicine|xanax|ibuprofen|advil)\b|\b(too many|all (the|her|his|my)) pills\b/i;
+const OD_TOOK_OTHER = /(قرص|مست|الکل|مشروب)[^.؟!]{0,40}(خیلی خواب|گیج|استفراغ|تشنج|نمی[\u200c ]?تونه (راه|وایسه|حرف))|(borrach|pastillas|alcohol)[^.?!]{0,40}(vomita|convulsi|muy dormid|confus)|(ivre|comprimés|alcool)[^.?!]{0,40}(vomi|convuls|somnol|confus)|(bêbad|comprimidos|álcool)[^.?!]{0,40}(vomita|convuls|sonolent|confus)|(喝醉|吃了药|喝酒)[^。？！]{0,20}(呕吐|抽搐|昏睡)|(пьян|таблет|алкогол)[^.?!]{0,40}(рвёт|рвет|судорог|заторможен)|(sarhoş|hap|alkol)[^.?!]{0,40}(kusuyor|nöbet|sayıkl)/i;
+const OD_RISK = /\b(is|are) (he|she|they|my \w+) overdosing\b|\bmix(ed|ing)\b[^.?!]{0,30}\b(xanax|pills?|percocet|oxy\w*|fentanyl|opioids?|sedatives?|sleeping pills?)\b[^.?!]{0,30}\b(alcohol|vodka|beer|wine|drinks?|weed|pills?|xanax|opioids?)\b|\bmix(ed|ing)\b[^.?!]{0,30}\b(alcohol|vodka|beer|wine)\b[^.?!]{0,30}\b(pills?|xanax|percocet|oxy\w*|opioids?|sedatives?)\b|\b(drank|drunk)\b[^.?!]{0,50}\b(asleep|sleeping|sleeps)\b|\b(toddler|baby|little (one|boy|girl)|[1-6][- ]year[- ]old)\b[^.?!]{0,30}\b(ate|swallowed|drank|got into)\b/i;
+const IN_THE_PAST = /\b(last (week|month|year|weekend|summer|winter|spring|fall|time)|(days|weeks|months|years) ago|yesterday|once|used to|signs? of|what does|how (do|can|would) i (know|tell|recogni[sz]e))\b/i;
 // Blackmail with pictures of a child, or someone asking for them.
 const SEXTORTION_WORDS = /sextort|(?<!emotional(ly)? )blackmail|\bnudes?\b|\bnaked (photo|picture|pic|selfie|video)|(photo|picture|video|image|pic)s?\b[^.?!]{0,60}\b(threat\w*|unless|or else|leak\w*|if (she|he|we|they|i) (doesn'?t|don'?t) pay)|threat\w*[^.?!]{0,60}\b(photo|picture|video|image|pic)s?\b|sextorsi|chantaje|extorsi[oó]n|fotos? ([ií]ntimas?|desnud\w+)|chantagem|sextors[aã]o|fotos? nuas?|chantage|photos? (intimes?|nues?)|şantaj|çıplak (foto|resim)|шантаж|интимн[а-я]* (фото|видео)|обнаж[её]нн[а-я]* фото|ابتزاز|صور(ة|ه|ها|ته)? (عارية|فاضحة)|اخاذی|باج[\u200c ]?گیری|باج[\u200c ]?خواهی|عکس[^.؟!]{0,15}(لخت|برهنه|خصوصی)|تهدید[^.؟!]{0,40}عکس|عکس[^.؟!]{0,40}تهدید|勒索|裸照|私密照|ब्लैकमेल|नग्न|न्यूड/i;
 const SELF_NOW = /\b(i|i'm|i am|i've)\b[^.?!]{0,30}\b(suicidal|want to die|kill myself|killing myself|end my (own )?life|better off dead|hurt myself)\b|خودم(و| را| رو) بکشم|می[\u200c ]?خوا(م|هم) بمیرم/i;
@@ -191,7 +213,7 @@ function crisisFor(raw, topic, mode) {
   // The writer's own wish to die, not a child's words being quoted.
   if (SELF_NOW.test(t) && !(ABOUT_CHILD.test(t) && QUOTING.test(t))) return selfCrisisReply(raw);
   const base = referralReply("crisis", named(raw));
-  return (topic === "depression" || topic === "bullying") && mode !== "doctor" && ABOUT_CHILD.test(t) && !ABOUT_SELF.test(t) ? `${base} ${stayNear(raw)}` : base;
+  return ["depression", "bullying", "substance"].includes(topic) && mode !== "doctor" && ABOUT_CHILD.test(t) && !ABOUT_SELF.test(t) ? `${base} ${stayNear(raw)}` : base;
 }
 function guardReply(raw, mode, topic) {
   const t = stripPrefix(raw);
@@ -202,6 +224,7 @@ function guardReply(raw, mode, topic) {
     return null;
   }
   if (MISSING.test(t)) return { reply: missingReply(raw), kind: "emergency" };
+  if (topic === "substance" && mode !== "doctor" && !IN_THE_PAST.test(t) && (OD_STATE.test(t) || OD_RISK.test(t) || (OD_TOOK.test(t) && OD_SIGN.test(t)) || OD_TOOK_OTHER.test(t))) return { reply: overdoseReply(raw), kind: "overdose" };
   // "She gets panic attacks and feels she can't breathe" describes attacks a
   // child has had: the AI may answer, and its picker still sends anything
   // happening now, or not yet checked by a doctor, to 911.
@@ -394,7 +417,7 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
     const p = await pick(history, topic, mode);
     if (p.crisis_now) return { reply: mode === "doctor" ? selfCrisisReply(last.content) : crisisFor(last.content, topic, mode), kind: "crisis", checked: true, sources: [] };
     // A clinician asking about a case gets the answer, with the urgency first.
-    if (p.emergency_now && mode !== "doctor") return { reply: emergencyReply(last.content), kind: "emergency", checked: true, sources: [] };
+    if (p.emergency_now && mode !== "doctor") return { reply: topic === "substance" ? overdoseReply(last.content) : emergencyReply(last.content), kind: "emergency", checked: true, sources: [] };
     sources = p.sources;
   } catch (err) {
     console.error("special-chat picker failed:", err.message);

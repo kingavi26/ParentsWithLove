@@ -780,6 +780,33 @@
     "The UK will restrict social media for under-16s from April 2027, and researchers will measure what it does. Whether such laws help is not known yet."
    ],
    "checked_on": "2027-01-01"
+  },
+  {
+   "id": "twenge19",
+   "topic": "Mental health and danger",
+   "level": "Research study",
+   "org": "San Diego State University (World Economic Forum)",
+   "title": "Teens have less face time with their friends, and are lonelier than ever (Twenge, 2019)",
+   "url": "https://www.weforum.org/stories/2019/03/teens-have-less-face-time-with-their-friends-and-are-lonelier-than-ever/",
+   "match": "lonel|friend|alone|together|in person|hang out|تنها|دوست|رفیق|sol[oa]|amig|seul|ami",
+   "points": [
+    "Surveys of 8.2 million US teens: in the late 1970s 52% of 12th graders met friends almost every day, in 2017 28%, with a faster drop after 2010.",
+    "39% of 12th graders often felt lonely in 2017, against 26% in 2012. The two went together; that doesn't prove that phones are the cause."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "twenge21",
+   "topic": "Mental health and danger",
+   "level": "Research study",
+   "org": "Journal of Adolescence",
+   "title": "Worldwide increases in adolescent loneliness (Twenge et al., 2021)",
+   "url": "https://www.fit.edu/psychology/about-sop/psychology-science-minute/minutes/name-215162-en.php",
+   "match": "lonel|alone|countr|everywhere|تنها|دنیا|کشور",
+   "points": [
+    "More than 1 million 15- and 16-year-olds in 37 countries: loneliness at school rose in most countries, above all after 2012, and more among girls."
+   ],
+   "checked_on": "2027-01-01"
   }
  ]
 }

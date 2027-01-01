@@ -1,0 +1,620 @@
+{
+ "_about": "Checked sources of the chatbot about alcohol and drugs in the teen years (Shahrokh, 1 Jan 2027). The AAP talk page and the CDC cannabis page were read as full-page summaries; most others as abstracts or excerpts. No book was read.",
+ "entries": [
+  {
+   "id": "aaptalk",
+   "topic": "Talking and rules",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "How to Talk With Your Teen About Drugs & Alcohol: What I Tell Every Parent",
+   "url": "https://healthychildren.org/English/ages-stages/teen/substance-abuse/Pages/Talk-to-Your-Teen-About-Drugs-And-Keep-Talking.aspx",
+   "match": "talk|say|tell|start|found|caught|drunk|party|ride|rule|limit|friend|punish|phone|what (do|should|can)|حرف|بگم|پیدا کرد|مست|مهمونی|قانون|تنبیه|چیکار|qué hago|que faire|o que fa",
+   "points": [
+    "Connection matters more than control. Talk early and often, calmly and outside the heat of the moment; scare tactics can backfire, and shame makes a teen hide it rather than change.",
+    "Ask open questions, such as what they hear about vaping at school or what they'd do if someone offered them a drink. Say clearly that you don't want them to use alcohol or drugs while their brain is growing.",
+    "Parents can and should set clear limits. One family rule: never drive, or ride with someone, after drinking or drugs, and a call for a ride is always answered, with no questions at that moment.",
+    "Delay is a main goal: the earlier a teen starts, the more likely a substance use disorder later. Starting cannabis before 18 goes with about twice the risk of a problem."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aapsigns2",
+   "topic": "Signs",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "How to Talk With Your Teen About Drugs & Alcohol: signs and mental health",
+   "url": "https://healthychildren.org/English/ages-stages/teen/substance-abuse/Pages/Talk-to-Your-Teen-About-Drugs-And-Keep-Talking.aspx#signs",
+   "match": "sign|know|notice|smell|eyes|mood|grades|anxi|depress|adhd|نشانه|بفهم|بو|چشم|نمره|افسرد|اضطراب",
+   "points": [
+    "Watch for changes in mood, sleep, appetite, school work or friends, and bring them up with the pediatrician.",
+    "Teens with addiction often also have anxiety, depression, ADHD or trauma; both problems should be treated together."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aapnalox",
+   "topic": "Danger",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "How to Talk With Your Teen About Drugs & Alcohol: fake pills and naloxone",
+   "url": "https://healthychildren.org/English/ages-stages/teen/substance-abuse/Pages/Talk-to-Your-Teen-About-Drugs-And-Keep-Talking.aspx#naloxone",
+   "match": "pill|fentanyl|opioid|percocet|xanax|adderall|oxy|naloxone|narcan|overdos|قرص|فنتانیل|نالوکسان|ترامادول|pastilla|comprimé|comprimid",
+   "points": [
+    "Pills sold as Xanax, Percocet or Adderall may contain fentanyl, and even one can kill.",
+    "Naloxone (Narcan) reverses an opioid overdose, is safe and easy to use, and is sold in most pharmacies without a prescription. Every home with teens should have it."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aapopioid",
+   "topic": "Danger",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Opioids, Fentanyl & Teens: What Parents Need to Know",
+   "url": "https://www.healthychildren.org/English/ages-stages/teen/substance-abuse/Pages/The-Opioid-Epidemic.aspx",
+   "match": "opioid|fentanyl|painkiller|overdos|breath|wake|قرص|مسکن|اوردوز|نفس",
+   "points": [
+    "Signs of an opioid overdose: slow or shallow breathing, great sleepiness, and not being able to wake up. Always call 911, even after giving naloxone."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aaptest",
+   "topic": "Talking and rules",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Why Drug Testing Teens Often Backfires and What to Do Instead",
+   "url": "https://healthychildren.org/English/ages-stages/teen/substance-abuse/Pages/why-drug-testing-teens-often-backfires-and-what-to-do-instead.aspx",
+   "match": "drug test|test (him|her|my)|urine|kit|آزمایش|تست",
+   "points": [
+    "Routine home drug testing usually does more harm than good: it tells a teen that they aren't trusted, and trust is what lets a parent guide them.",
+    "A test can miss fentanyl and depends on timing, so a negative result doesn't prove that a teen isn't using."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aaptest2",
+   "topic": "Talking and rules",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Drug Testing Your Teen: Information for Parents",
+   "url": "https://www.healthychildren.org/English/ages-stages/teen/substance-abuse/Pages/Drug-Testing-Your-Teen-Information-for-Parents.aspx",
+   "match": "drug test|secret|without (him|her)|آزمایش|مخفی",
+   "points": [
+    "The American Academy of Pediatrics opposes testing a teen without their knowledge and consent. If a test is needed, the pediatrician should guide it."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "mtf26",
+   "topic": "How common and how harmful",
+   "level": "Research study",
+   "org": "University of Michigan, Monitoring the Future",
+   "title": "National Survey Results on Drug Use, 1975–2026: Secondary School Students",
+   "url": "https://monitoringthefuture.org/wp-content/uploads/2026/12/mtfvol12027.pdf",
+   "match": "how many|everyone|common|normal|percent|everybody|چند درصد|همه|شایع|طبیعی",
+   "points": [
+    "In 2026, 91% of US 8th graders, 83% of 10th graders and 70% of 12th graders had used no alcohol, cannabis or nicotine in the past 30 days.",
+    "Alcohol in the past 12 months: 10% of 8th, 20% of 10th and 38% of 12th graders. Cannabis: 8%, 14% and 21%. Use has been falling or flat in recent years."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aacap3",
+   "topic": "Signs",
+   "level": "Expert guidance",
+   "org": "American Academy of Child and Adolescent Psychiatry",
+   "title": "Teens: Alcohol and Other Drugs (Facts for Families No. 3)",
+   "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Teens-Alcohol-And-Other-Drugs-003",
+   "match": "experiment|once|tried|risk|phase|family history|امتحان|یک بار|ارث",
+   "points": [
+    "Some teens try and stop or use now and then; others develop a serious problem, and it's hard to know in advance who will.",
+    "Teens with a family history of substance use disorders are at higher risk of serious problems."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aacap17",
+   "topic": "Family",
+   "level": "Expert guidance",
+   "org": "American Academy of Child and Adolescent Psychiatry",
+   "title": "Alcohol Use in Families (Facts for Families No. 17)",
+   "url": "https://www.aacap.org/aacap/Families_and_Youth/Facts_for_Families/FFF-Guide/Children-Of-Alcoholics-17.aspx",
+   "match": "(his|her|my) (father|dad|mother|husband|wife|parent)|i drink|alcoholic|inherit|پدرش|شوهرم|مادرش|خودم مشروب|ارث",
+   "points": [
+    "A child of a parent who drinks too much often feels guilt, worry and shame, and may believe it's their own fault.",
+    "Help early for the child, also in groups such as Alateen, lowers the risk of serious problems later, even if the parent doesn't stop."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "yoon",
+   "topic": "Family",
+   "level": "Research study",
+   "org": "Journal of Clinical Psychiatry",
+   "title": "Impact of the Number of Parents With Alcohol Use Disorder on Offspring (Yoon et al., 2013)",
+   "url": "https://psychiatrist.com/?p=8624",
+   "match": "inherit|gene|family history|runs in|ارث|ژن|خانوادگی",
+   "points": [
+    "Twin studies put the inherited part of alcohol dependence at about 50 to 60%; the rest is life and surroundings."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "lacounty",
+   "topic": "Family",
+   "level": "Expert guidance",
+   "org": "Los Angeles County Department of Mental Health",
+   "title": "Family History of Alcoholism: Are You at Risk?",
+   "url": "https://dmh.lacounty.gov/our-services/employment-education/education/alcohol-abuse-faq/family-history/",
+   "match": "inherit|family history|father|mother|gene|ارث|پدر|ژن",
+   "points": [
+    "Children of parents with alcoholism are about four times as likely to develop alcohol problems, yet more than half of them never do."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "alberta",
+   "topic": "Talking and rules",
+   "level": "Expert guidance",
+   "org": "Alberta Health Services (MyHealth.Alberta.ca)",
+   "title": "Dealing With Teen Substance Use",
+   "url": "https://myhealth.alberta.ca/Health/pages/conditions.aspx?Hwid=tj2888",
+   "match": "found|caught|tried|experiment|why|friends who|پیدا کرد|گرفتم|امتحان|چرا",
+   "points": [
+    "Look for a pattern or several changes, not just one or two. Early use raises the risk of anxiety, depression, suicide and a later disorder.",
+    "With a teen who is trying things: don't ignore it. Ask what they tried, listen to what they liked about it and why, and talk about the effects now, not only the distant ones.",
+    "Regular use is serious: act and get professional help."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "mayo",
+   "topic": "How common and how harmful",
+   "level": "Expert guidance",
+   "org": "Mayo Clinic",
+   "title": "Teen drug abuse: help your teen avoid drugs",
+   "url": "https://mayoclinic.org/healthy-lifestyle/tween-and-teen-health/in-depth/teen-drug-abuse/art-20045921",
+   "match": "why|stress|lonely|fit in|reason|چرا|استرس|تنها",
+   "points": [
+    "Teens may use to fit in or feel more confident, or to cope with stress, anxiety, loneliness or trauma."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "medline",
+   "topic": "Talking and rules",
+   "level": "Expert guidance",
+   "org": "MedlinePlus (U.S. National Library of Medicine)",
+   "title": "Talking with your teen about drugs",
+   "url": "https://medlineplus.gov/ency/article/001975.htm",
+   "match": "why|change|divorce|move|pain|چرا|طلاق|درد",
+   "points": [
+    "Some teens turn to drugs in hard times such as a move, a new school or their parents' divorce, or to ease pain and anxiety."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "mattick",
+   "topic": "Talking and rules",
+   "level": "Research study",
+   "org": "The Lancet Public Health",
+   "title": "Parental supply of alcohol and adolescent drinking and harms: six-year cohort (Mattick et al., 2018)",
+   "url": "https://www.eurekalert.org/news-releases/597298",
+   "match": "at home|sip|with us|let (him|her)|give (him|her)|supervis|european|wine|beer|تو خونه|یه ذره|جلوی خودم|شراب|آبجو",
+   "points": [
+    "1,927 teenagers followed for six years: getting alcohol from parents brought no protection, and went with more access to alcohol from others and with more risk than getting none."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "yap17",
+   "topic": "Talking and rules",
+   "level": "Research study",
+   "org": "Addiction (University of Melbourne)",
+   "title": "Modifiable parenting factors associated with adolescent alcohol misuse: a meta-analysis (Yap et al., 2017)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28178373/",
+   "match": "prevent|protect|parent|my own|i drink|example|پیشگیری|محافظت|خودم|الگو",
+   "points": [
+    "131 studies that followed teens over time: giving alcohol, approving of it and parents' own drinking went with more drinking; knowing what the teen does, a close relationship, support and involvement with less."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "rules",
+   "topic": "Talking and rules",
+   "level": "Research study",
+   "org": "Drug and Alcohol Dependence",
+   "title": "Effects of parental alcohol rules on risky drinking: a systematic review and meta-analysis (Sharmin et al., 2017)",
+   "url": "https://opus.lib.uts.edu.au/handle/10453/123781",
+   "match": "rule|limit|strict|allow|forbid|قانون|اجازه|سخت|ممنوع",
+   "points": [
+    "When parents set rules about alcohol, children were less likely to develop risky drinking (odds ratio 0.64). Few studies, so the size is uncertain."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "niaaa",
+   "topic": "Danger",
+   "level": "Expert guidance",
+   "org": "National Institute on Alcohol Abuse and Alcoholism",
+   "title": "Understanding the Dangers of Alcohol Overdose",
+   "url": "https://webharvest.gov/congress115th/20181204002130/https://pubs.niaaa.nih.gov/publications/AlcoholOverdoseFactsheet/overdoseFact.pdf",
+   "match": "drunk|vomit|pass(ed)? out|sleep it off|alcohol poison|مست|استفراغ|بیهوش|بخوابه",
+   "points": [
+    "Danger signs: confusion, vomiting, seizures, slow or irregular breathing, can't be woken. Don't wait for all of them: call 911. A person who has passed out can die.",
+    "Sleeping it off isn't safe, and cold showers, coffee or walking don't help and can make it worse."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "withdraw",
+   "topic": "Danger",
+   "level": "Expert guidance",
+   "org": "Partnership to End Addiction",
+   "title": "Alcohol withdrawal in teens and young adults",
+   "url": "https://drugfree.org/print/article.php?id=189438",
+   "match": "cold turkey|stop(ped)? drinking|withdraw|shak|detox|every day|ترک|لرز|یهو|هر روز",
+   "points": [
+    "After heavy drinking for a long time, stopping suddenly can bring seizures and confusion, a medical emergency. Don't let a teen stop cold turkey alone, and don't manage it at home: ask a doctor first."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "cdcfent",
+   "topic": "Danger",
+   "level": "Expert guidance",
+   "org": "Centers for Disease Control and Prevention",
+   "title": "National Fentanyl Prevention and Awareness Day Toolkit",
+   "url": "https://cdc.gov/overdose-prevention/php/toolkits/fentanyl-prevention-awareness-day.html",
+   "match": "fentanyl|fake|counterfeit|mix|فنتانیل|تقلبی|قاطی",
+   "points": [
+    "Fake pills can look like real ones and often contain fentanyl, benzodiazepines or other drugs; a deadly amount can't be seen, and mixing drugs adds to the danger."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "mercy",
+   "topic": "Danger",
+   "level": "Expert guidance",
+   "org": "Children's Mercy Kansas City",
+   "title": "Opioids and counterfeit pills: what parents should know (2026)",
+   "url": "https://www.childrensmercy.org/parent-ish/2026/03/opioids/",
+   "match": "online|snapchat|buy|lock|cabinet|اینترنت|خرید|قفل|کمد",
+   "points": [
+    "Teens get fake pills through social media and group chats and can't tell them from real ones. Lock up prescription medicines at home."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "cdccan",
+   "topic": "Cannabis",
+   "level": "Expert guidance",
+   "org": "Centers for Disease Control and Prevention",
+   "title": "Cannabis and Teens",
+   "url": "https://cdc.gov/cannabis/health-effects/cannabis-and-teens.html",
+   "match": "cannabis|weed|marijuana|pot|joint|thc|edible|gummies|brain|natural|ماریجوانا|گل|حشیش|علف|مغز|طبیعی|marihuana|maconha",
+   "points": [
+    "The brain grows until about 25. Cannabis in the teen years may harm thinking, memory, learning and attention.",
+    "It's linked with depression and social anxiety, and with psychosis, more strongly with an early start and frequent use.",
+    "About 3 in 10 people who use cannabis have cannabis use disorder; the risk is higher when they start young and use often."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "gobbi",
+   "topic": "Cannabis",
+   "level": "Research study",
+   "org": "JAMA Psychiatry",
+   "title": "Cannabis use in adolescence and risk of depression, anxiety and suicidality in young adulthood: a meta-analysis (Gobbi et al., 2019)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6450286",
+   "match": "cannabis|weed|marijuana|depress|suicid|ماریجوانا|گل|افسرد",
+   "points": [
+    "11 studies with 23,317 people: cannabis in the teen years went with more depression (odds 1.4 times) and suicidal thoughts (1.5 times) later; no clear link with anxiety."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "kaiser",
+   "topic": "Cannabis",
+   "level": "Research study",
+   "org": "Cohort study of 463,396 adolescents (Kaiser Permanente, 2026)",
+   "title": "Adolescent Cannabis Use and Risk of Psychotic, Bipolar, Depressive and Anxiety Disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12924094",
+   "match": "cannabis|weed|psychos|bipolar|schizo|voices|ماریجوانا|گل|روان‌پریش|دوقطبی",
+   "points": [
+    "463,396 teens aged 13 to 17 were asked about cannabis and followed: those who used had about twice the risk of a psychotic or bipolar disorder by young adulthood. A link; most users don't get one."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "sultan",
+   "topic": "Cannabis",
+   "level": "Research study",
+   "org": "Columbia University",
+   "title": "For teens, any cannabis use may have impact on emotional health and school",
+   "url": "https://www.cuimc.columbia.edu/node/30086",
+   "match": "once|twice a month|sometimes|little|school|grades|گاهی|یک بار|نمره",
+   "points": [
+    "In a large US survey even using cannabis once or twice a month went with worse school results and more distress. It can't show which came first."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "vapetext",
+   "topic": "Vaping and nicotine",
+   "level": "Research study",
+   "org": "JAMA (Truth Initiative)",
+   "title": "A Vaping Cessation Text Message Program for Adolescent E-Cigarette Users: randomized trial (Graham et al., 2024)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39110436/",
+   "match": "vap|e-cig|juul|nicotine|smok|cigar|quit|ویپ|سیگار|نیکوتین|قلیان|vaper|cigarr",
+   "points": [
+    "1,503 teens aged 13 to 17: with the free text-message program This is Quitting 37.8% were not vaping after seven months, against 28% without it."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "varen",
+   "topic": "Vaping and nicotine",
+   "level": "Research study",
+   "org": "JAMA (Massachusetts General Hospital)",
+   "title": "Varenicline for Youth Nicotine Vaping Cessation: randomized trial (2025)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12019676",
+   "match": "vap|nicotine|medicine|pill|patch|ویپ|نیکوتین|دارو",
+   "points": [
+    "261 people aged 16 to 25 (average 21): with the prescription medicine varenicline plus counseling 51% weren't vaping at the end of 12 weeks, against 14% with a dummy pill; at 24 weeks 28% against 7%."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "hogue",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Journal of Clinical Child & Adolescent Psychology",
+   "title": "Evidence Base on Outpatient Behavioral Treatments for Adolescent Substance Use (Hogue et al., 2018)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29893607/",
+   "match": "treat|therapy|help|counsel|works|family|درمان|ترک|مشاور|کمک",
+   "points": [
+    "Best supported for teens: family therapy that works with home, school and friends, and cognitive behavioral therapy, one to one or in a group. Motivational interviewing is probably effective."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "fadus",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Current Psychiatry Reports",
+   "title": "Adolescent Substance Use Disorder Treatment: An Update on Evidence-Based Strategies (Fadus et al., 2019)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7241222",
+   "match": "treat|therapy|medicine|reward|درمان|دارو|پاداش",
+   "points": [
+    "Treatment for teens is mainly psychological: family therapy, cognitive behavioral therapy and combinations of several approaches, also with rewards for staying off substances."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "ojjdp",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "U.S. Department of Justice (meta-analysis)",
+   "title": "Adolescent Substance Use Treatment Effectiveness: A Systematic Review and Meta-Analysis",
+   "url": "https://www.ojp.gov/pdffiles1/ojjdp/grants/250440.pdf",
+   "match": "treat|effective|program|درمان|اثر|برنامه",
+   "points": [
+    "Continuing care after treatment, behavioral and cognitive behavioral therapy, motivational therapy and family therapy did better than the comparison treatments; results for mixed group counseling were unclear."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "nidaprin",
+   "topic": "Treatment",
+   "level": "Expert guidance",
+   "org": "National Institute on Drug Abuse",
+   "title": "Principles of Adolescent Substance Use Disorder Treatment: A Research-Based Guide",
+   "url": "https://archives.drugabuse.gov/sites/default/files/podat-guide-adolescents-508.pdf",
+   "match": "treat|early|rehab|force|درمان|کمپ|بازپروری|زود",
+   "points": [
+    "Substance use in a teen should be noticed and dealt with as early as possible, and treatment should fit the teen's own needs, family and school."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "findtx",
+   "topic": "Treatment",
+   "level": "Expert guidance",
+   "org": "National Institute on Drug Abuse (archive)",
+   "title": "Finding treatment: if your teen or young adult has a problem with drugs",
+   "url": "https://archives.nida.nih.gov/publications/step-by-step-guides-to-finding-treatment-drug-use-disorders/if-your-teen-or-young-adult-has-problem-drugs/treatment-information",
+   "match": "find|where|helpline|center|rehab|cost|کجا|مرکز|شماره|پیدا کن",
+   "points": [
+    "The US government helpline 1-800-662-4357 (1-800-662-HELP) gives advice on finding treatment. Ask the teen's doctor for a center, and ask questions before choosing one."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "choose",
+   "topic": "Treatment",
+   "level": "Expert guidance",
+   "org": "University of Michigan Health",
+   "title": "Teen Substance Use Disorder: Choosing a Treatment Program",
+   "url": "https://uofmhealth.org/health-library/uq2564",
+   "match": "choose|rehab|center|program|relapse|cost|انتخاب|مرکز|کمپ|عود",
+   "points": [
+    "Look for a full assessment first, methods that are backed by research, help for mental health, a plan for cravings and relapse, and care after the program. Relapse is common."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "contcare",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Review of continuing care for adolescents (PMC5018300)",
+   "title": "Continuing care for adolescents after substance use treatment: a review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5018300",
+   "match": "relapse|again|after|slip|went back|عود|دوباره|لغزش|برگشت",
+   "points": [
+    "More than 60% of teens go back to some use within a year after treatment. Starting follow-up care quickly, with someone who reaches out to the teen, made a difference."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "rhs",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Study of recovery high schools (PMC5930236)",
+   "title": "Recovery high schools for students with substance use disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5930236",
+   "match": "school|after treatment|friends who use|مدرسه|بعد از درمان|دوستان",
+   "points": [
+    "Recovery high schools are schools for teens after treatment, with support for staying off substances built in; they mostly serve students with the most serious problems."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "craft07",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "University of New Mexico and others (PMC2175207)",
+   "title": "CRAFT for families of treatment-refusing adolescents: a first study (Waldron et al., 2007)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2175207",
+   "match": "refus|won't go|doesn't want|denies|نمیاد|قبول نمی|نمی‌خواد بره|انکار",
+   "points": [
+    "CRAFT teaches parents how to talk, reward sober time and step back at the right moment so that a teen who refuses agrees to treatment. It was tried with 42 families, without a comparison group."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "craft24",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Addiction (randomized trial in Sweden, 2024)",
+   "title": "CRAFT versus counselling for parents of treatment-refusing young adults",
+   "url": "https://ifp.nyu.edu/2024/journal-article-abstracts/add-16429/",
+   "match": "refus|young adult|18|20|نمیاد|قبول نمی",
+   "points": [
+    "With parents of 18- to 24-year-olds who refused help, CRAFT did no better than ordinary counseling for the parents at getting them into treatment."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aapmat",
+   "topic": "Treatment",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics",
+   "title": "Medication-Assisted Treatment of Adolescents With Opioid Use Disorders (2016)",
+   "url": "https://typeset.io/pdf/medication-assisted-treatment-of-adolescents-with-opioid-use-1hgreebx54.pdf",
+   "match": "opioid|heroin|percocet|fentanyl|buprenorphine|suboxone|medicine|تریاک|هروئین|دارو|شیره",
+   "points": [
+    "Pediatricians should offer medicines such as buprenorphine to teens with a serious opioid use disorder, or refer them to someone who does."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "bupdur",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Cohort study of youth with opioid use disorder (PMC12662019)",
+   "title": "Buprenorphine duration and adherence in young people with opioid use disorder",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12662019/",
+   "match": "buprenorphine|suboxone|how long|opioid|چه مدت|دارو",
+   "points": [
+    "Taking buprenorphine regularly for more than 12 months went with a low risk of overdose and hospital stays in young people."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "cano",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Health Affairs (2025)",
+   "title": "Fewer Than 1 in 3 Adolescents With Opioid Use Disorder Received Treatment, 2022–23",
+   "url": "https://www.healthaffairs.org/doi/pdf/10.1377/hlthaff.2025.00240",
+   "match": "opioid|access|treatment|few|دسترسی|درمان",
+   "points": [
+    "Only 30.8% of US teens aged 12 to 17 with an opioid use disorder said they had received any treatment."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "sbirt",
+   "topic": "How common and how harmful",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics",
+   "title": "Substance Use Screening, Brief Intervention, and Referral to Treatment (2016)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27325634/",
+   "match": "doctor|screen|check-?up|confiden|دکتر|معاینه|محرمانه",
+   "points": [
+    "Pediatricians are advised to ask every teen about substance use at visits, talk briefly with those who use, and refer those who need treatment."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aapscreen",
+   "topic": "How common and how harmful",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (aap.org)",
+   "title": "Substance use screening: tools for practice",
+   "url": "https://aap.org/en/patient-care/substance-use-and-prevention/substance-use-screening-brief-intervention-and-referral-to-treatment-sbirt/substance-use-screening",
+   "match": "doctor|screen|crafft|s2bi|tool|دکتر|پرسشنامه",
+   "points": [
+    "Doctors who rely on their impression alone miss much of teen substance use; short validated tools such as S2BI or BSTAD, and the CRAFFT, are recommended."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "bmjrisk",
+   "topic": "Family",
+   "level": "Research study",
+   "org": "BMJ, 2025 (Zhang et al., Swedish national data)",
+   "title": "ADHD drug treatment and risk of suicidal behaviours, substance misuse, accidental injuries, transport accidents and criminality",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12344785/",
+   "match": "adhd|stimulant|ritalin|adderall|بیش‌فعال|ریتالین",
+   "points": [
+    "Over two years, medicine went together with lower first-time rates of suicidal behavior, substance misuse, transport accidents and crime, but not of accidental injuries.",
+    "The link was stronger in people who had had such events before. This is observational evidence built to imitate a trial, not a trial."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "life988",
+   "topic": "Danger",
+   "level": "Expert guidance",
+   "org": "988 Suicide & Crisis Lifeline",
+   "title": "988 Suicide & Crisis Lifeline",
+   "url": "https://988lifeline.org/",
+   "match": "988|suicid|die|crisis|بمیر|خودکشی",
+   "points": [
+    "The 988 Suicide & Crisis Lifeline can be reached 24/7 by call, text or chat, free and confidential.",
+    "It is for anyone needing emotional support, including mental health struggles, emotional distress, alcohol or drug concerns, or worry about a loved one."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "askmeta",
+   "topic": "Danger",
+   "level": "Research study",
+   "org": "Suicide and Life-Threatening Behavior",
+   "title": "On the Iatrogenic Risk of Assessing Suicidality: A Meta-Analysis (DeCou & Schumann, 2018)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28678380/",
+   "match": "ask|dark|idea|بپرس",
+   "points": [
+    "13 studies together found no harm from asking people directly about suicidal thoughts."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aapsafe",
+   "topic": "Danger",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Childhood Depression: What Parents Can Do to Help: a safe home and a safety plan",
+   "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Childhood-Depression-What-Parents-Can-Do-To-Help.aspx#safety",
+   "match": "safe|lock|cabinet|قفل|ایمن",
+   "points": [
+    "When a child is depressed, remove guns and other weapons, alcohol, medicines and harmful household chemicals from the home, or lock them away.",
+    "A safety plan: the child writes down the thoughts or situations that lead to the darkest moments, what helps them feel better, and the people and numbers to call; ask the pediatrician for a form."
+   ],
+   "checked_on": "2027-01-01"
+  }
+ ]
+}
