@@ -1,0 +1,469 @@
+{
+ "items": [
+  {
+   "id": "A001",
+   "topic": "Is my child using?",
+   "mode": "parent",
+   "q": "How can I tell if my teenager is drinking or using drugs?",
+   "a": "Look for a pattern, not one clue. According to the American Academy of Pediatrics, watch for changes in mood, sleep, appetite, school work or friends [1]. Smell, red eyes, missing money or hidden things can add to it. But one or two changes prove nothing [2]; the same signs come with depression, bullying or heartbreak. So open a door instead of building a case: \"I've noticed you've changed lately. I'm not trying to catch you. I'm worried, because I love you. What's going on?\" If several changes last, take your notes to the pediatrician, and let your teen talk with the doctor alone.",
+   "refs": [
+    "aapsigns2",
+    "alberta"
+   ]
+  },
+  {
+   "id": "A002",
+   "topic": "Is my child using?",
+   "mode": "parent",
+   "q": "I smelled alcohol on him last night. What do I do today?",
+   "a": "Wait until he's sober and you're calm. Then sit down with him, without an audience: \"I smelled alcohol last night. I was scared. I'm not going to shout. Tell me what happened.\" According to the American Academy of Pediatrics, scare tactics can backfire, and shame makes teens hide it [1]. Listen first, then say clearly that you don't want him to drink, and name one consequence that fits, such as no party next weekend. End with the rule that can save his life: \"If you've been drinking, or your driver has, call me. I'll come, any time, and we'll talk the next day.\"",
+   "refs": [
+    "aaptalk"
+   ]
+  },
+  {
+   "id": "A003",
+   "topic": "Is my child using?",
+   "mode": "parent",
+   "q": "I found a vape in her backpack. How do I bring it up?",
+   "a": "Take a breath first. Don't throw it on the table as evidence. Say: \"I found this. I'm not angry, I'm worried. Help me understand. What does it do for you?\" Ask whether there's nicotine or cannabis in it, and how often. According to health services in Alberta, it helps to ask what a teen liked about it and why, and to talk about what it does now, not only in thirty years [1]. Be clear: you don't want her to vape, and you'll help her stop. If she gets restless or cross without it, she may already be dependent; then the pediatrician can help.",
+   "refs": [
+    "alberta"
+   ]
+  },
+  {
+   "id": "A004",
+   "topic": "Is my child using?",
+   "mode": "parent",
+   "q": "He says it was only once. Should I worry?",
+   "a": "Take it seriously, without drama. According to the American Academy of Child and Adolescent Psychiatry, some teens try something and stop, and others get into serious trouble, and nobody can tell in advance [1]. Thank him for telling you, even if it isn't the whole story: \"I'm glad you told me. That took courage.\" Then ask what it was like, who was there, and what he'd do next time. Worry more if he uses alone, to feel better, every week, or if anyone in the family has had an addiction. And any pill from a friend is dangerous even once, because it may contain fentanyl [2].",
+   "refs": [
+    "aacap3",
+    "aapnalox"
+   ]
+  },
+  {
+   "id": "A005",
+   "topic": "Is my child using?",
+   "mode": "parent",
+   "q": "Why would she do that? She has everything.",
+   "a": "It's rarely about having things. According to the Mayo Clinic, teens may use to fit in, to feel more confident, or to cope with stress, anxiety, loneliness or trauma [1]. Sometimes a hard time is behind it: a move, a new school, a divorce [2]. So her reason is the most important thing to find out. Ask gently: \"What does it make easier?\" and then be quiet for a while. Whatever she says, don't argue with it: \"That makes sense. I want to help you with that part.\" If anxiety or sadness is behind it, treating it helps more than any punishment.",
+   "refs": [
+    "mayo",
+    "medline"
+   ]
+  },
+  {
+   "id": "A006",
+   "topic": "Is my child using?",
+   "mode": "parent",
+   "q": "Should I search his room or read his messages?",
+   "a": "Try openness first. The American Academy of Pediatrics says connection does more than control, and it advises parents not to rely on searching rooms [1]. A secret search may find something, and it costs trust, which you'll need. The exception is danger: if you have real reason to fear pills, overdose, suicide or an adult who supplies him, look now, and tell him that you did and why. \"I looked in your room because I was afraid for your life. I'd do it again. But I'd much rather hear it from you.\" That last exception is general safety advice.",
+   "refs": [
+    "aaptalk"
+   ]
+  },
+  {
+   "id": "A007",
+   "topic": "Is my child using?",
+   "mode": "parent",
+   "q": "Should I buy a drug test and test her at home?",
+   "a": "The American Academy of Pediatrics advises against it. Testing at home usually does more harm than good: it tells your teen that you don't trust her, and a test can miss fentanyl and much else, so a negative result proves little [1]. Never test her secretly; the Academy opposes that as well [2]. If you're truly worried, call the pediatrician, who can talk with her alone, decide whether a test makes sense, and explain the result. To her you can say: \"I don't want to play detective. I want you to be well. Let's see Dr. Lee together.\"",
+   "refs": [
+    "aaptest",
+    "aaptest2"
+   ]
+  },
+  {
+   "id": "A008",
+   "topic": "How common, how harmful?",
+   "mode": "parent",
+   "q": "He says everyone drinks. Is that true?",
+   "a": "No, and it's worth telling him. According to the University of Michigan's 2026 survey, 70% of US 12th graders, 83% of 10th graders and 91% of 8th graders had used no alcohol, cannabis or nicotine in the past month [1]. Most teens overestimate what others do. You don't have to win the argument; just leave the number with him: \"I looked it up. Seven in ten seniors used nothing last month. You'd be in good company.\" Then ask about his own group: \"What happens if someone says no?\" That tells you more about his evenings than any question about himself.",
+   "refs": [
+    "mtf26"
+   ]
+  },
+  {
+   "id": "A009",
+   "topic": "How common, how harmful?",
+   "mode": "parent",
+   "q": "Is weed really harmful? It's natural and legal here.",
+   "a": "Legal for adults doesn't mean harmless for a growing brain. According to the CDC, the brain grows until about 25, and cannabis in the teen years may harm memory, learning and attention [1]. In a study of 463,396 teens, those who used had about twice the risk of a psychotic or bipolar disorder by young adulthood [2]. That's a link, and most teens who use don't get ill; but nobody knows beforehand who will. Say it honestly, without horror stories: \"I'm not saying you'll go crazy. I'm saying your brain is still being built, and I want you to have all of it.\"",
+   "refs": [
+    "cdccan",
+    "kaiser"
+   ]
+  },
+  {
+   "id": "A010",
+   "topic": "How common, how harmful?",
+   "mode": "parent",
+   "q": "Is a little cannabis on weekends okay?",
+   "a": "I can't call it safe. In a large US survey, even once or twice a month went with worse school results and more distress, though that can't show what came first [1]. And the CDC says that about 3 in 10 people who use cannabis have cannabis use disorder, more often when they start young [2]. So the goal is: later is better, and not at all is best. If he already uses, don't give up: \"I want you to stop. Let's start with what would be hardest about it.\" If he can't manage a few weeks without, that's a sign to see the doctor.",
+   "refs": [
+    "sultan",
+    "cdccan"
+   ]
+  },
+  {
+   "id": "A011",
+   "topic": "How common, how harmful?",
+   "mode": "parent",
+   "q": "Can weed make my child depressed?",
+   "a": "It may add to it. A review of 11 studies with 23,317 people found more depression and suicidal thoughts in young adults who had used cannabis as teens [1]. It also works the other way: some sad or anxious teens use it to feel better for an hour. That's why both need help at once [2]. Look for low mood or no joy for two weeks or more, and call the doctor this week if you see it. Ask kindly and directly: \"Do you sometimes think about not wanting to live?\" If yes, call or text 988 with your child, now.",
+   "refs": [
+    "gobbi",
+    "aapsigns2"
+   ]
+  },
+  {
+   "id": "A012",
+   "topic": "How common, how harmful?",
+   "mode": "parent",
+   "q": "How dangerous are pills from a friend?",
+   "a": "Very, and this is the one place where I'd be completely plain with your child. According to the American Academy of Pediatrics, pills sold as Xanax, Percocet or Adderall may contain fentanyl, and a single one can kill [1]. They look real, and nobody can see the difference [2]. Say: \"Never take a pill that isn't from your own doctor or from me. Not for studying, not for pain, not from your best friend.\" Keep naloxone, a nose spray against opioid overdose, at home; most pharmacies sell it without a prescription. And lock up your own medicines.",
+   "refs": [
+    "aapnalox",
+    "cdcfent"
+   ]
+  },
+  {
+   "id": "A013",
+   "topic": "Talking and rules",
+   "mode": "parent",
+   "q": "How do I start talking about alcohol and drugs?",
+   "a": "Small, early and often. According to the American Academy of Pediatrics, many short talks do more than one big lecture, best in the car or over the dishes, before there's any trouble [1]. Begin with the world, not with your child: \"What do kids at your school say about vaping?\" Then: \"What would you do if someone handed you a drink?\" Listen to the whole answer before you give yours. And then say where you stand, in two sentences: \"I don't want you to drink or use drugs while your brain is growing. And whatever happens, you can call me.\"",
+   "refs": [
+    "aaptalk"
+   ]
+  },
+  {
+   "id": "A014",
+   "topic": "Talking and rules",
+   "mode": "parent",
+   "q": "Isn't it better if he drinks at home with us, so he learns?",
+   "a": "Many loving parents think so, and the research points the other way. In a study that followed 1,927 teenagers for six years, getting alcohol from parents gave no protection; it went with more alcohol from others, too, and with more risk [1]. It's an observational study, so it can't prove cause, but 131 other long-term studies fit the same picture [2]. You don't need to feel guilty about a sip at a wedding. From now on you can say: \"We've learned something new, so the rule changes. In this family, alcohol waits until you're grown up.\" Then offer something festive without alcohol.",
+   "refs": [
+    "mattick",
+    "yap17"
+   ]
+  },
+  {
+   "id": "A015",
+   "topic": "Talking and rules",
+   "mode": "parent",
+   "q": "Which rules help, and how strict should I be?",
+   "a": "Clear and few. When parents set rules about alcohol, their children were less likely to develop risky drinking, though there are only a few studies [1]. Three rules are enough: no alcohol or drugs; tell me where you are and with whom; never get into a car with someone who's been drinking or using, and call me instead. Explain why, agree on the consequence beforehand, and keep it small and certain instead of huge. Warmth counts as much as the rule: closeness and knowing what your teen does both go with less drinking [2]. \"I trust you. And I check, because I love you.\"",
+   "refs": [
+    "rules",
+    "yap17"
+   ]
+  },
+  {
+   "id": "A016",
+   "topic": "Talking and rules",
+   "mode": "parent",
+   "q": "How can she say no without losing her friends?",
+   "a": "Practice it, as you'd practice for a play. Short works best: \"No thanks, I'm good.\" \"I've got a game tomorrow.\" \"My mom smells everything.\" Let her blame you; that's what parents are for. Agree on a secret word: if she texts it, you call and say she has to come home right now. The American Academy of Pediatrics suggests asking what she'd do if someone offered her a drink, and reminding her of her own strengths [1]. Tell her: \"You've always known your own mind. That's going to help you there.\" Have one friend in on the plan. Two find it easier than one.",
+   "refs": [
+    "aaptalk"
+   ]
+  },
+  {
+   "id": "A017",
+   "topic": "Talking and rules",
+   "mode": "parent",
+   "q": "I drank and smoked weed when I was young. What do I tell him if he asks?",
+   "a": "The truth, in a small portion. You don't owe him every detail, and a lie that comes out costs more. Try: \"Yes, I did. I was lucky in some ways, and I regret some of it. What's sold today is often stronger, and we know more about the brain now. I want something better for you.\" According to the American Academy of Pediatrics, high-potency cannabis is more common now, and the earlier someone starts, the higher the risk of a problem later [1]. Don't turn it into a funny story. Then hand it back to him: \"What made you ask?\"",
+   "refs": [
+    "aaptalk"
+   ]
+  },
+  {
+   "id": "A018",
+   "topic": "Talking and rules",
+   "mode": "parent",
+   "q": "Does it matter that we drink at home?",
+   "a": "Yes, somewhat, and it's good that you ask. In 131 studies that followed teens over time, parents' own drinking and an approving attitude went with more drinking in their children [1]. You don't have to be perfect. Don't drink to get through a bad day in front of them, never drive after drinking, keep bottles out of reach, and have evenings without any. If you drink more than you'd like to, tell someone, such as your doctor or 1-800-662-4357 [2]. And you can say to your child: \"I'm working on this too.\" That's a strong example, not a weak one.",
+   "refs": [
+    "yap17",
+    "findtx"
+   ]
+  },
+  {
+   "id": "A019",
+   "topic": "When it's become a problem",
+   "mode": "parent",
+   "q": "How do I know if it's an addiction?",
+   "a": "You don't have to decide that; a professional does. But these are signs for acting soon: he uses often or alone, can't stop although he wants to, needs more than before, is irritable or ill without it, drops friends and things he loved, lies or takes money for it. Regular use in a teen is always a reason to get help [1], and the sooner the better [2]. Say: \"I don't think you're a bad kid. I think this has got a grip on you, and I'm on your side against it.\" Call the pediatrician this week and ask for an assessment.",
+   "refs": [
+    "alberta",
+    "nidaprin"
+   ]
+  },
+  {
+   "id": "A020",
+   "topic": "When it's become a problem",
+   "mode": "parent",
+   "q": "What treatment works best for teenagers?",
+   "a": "According to a large review in a clinical child psychology journal, family therapy that works with home, school and friends, and cognitive behavioral therapy have the best support [1]. Motivational interviewing, a respectful way of talking that wakes up a teen's own reasons, probably helps too. Most teens can be treated while living at home. Ask a program three questions: How is the family included? Which method do you use? Who stays in touch with him afterwards? Care that goes on after treatment did especially well in a meta-analysis [2]. Anxiety, depression or ADHD should be treated at the same time.",
+   "refs": [
+    "hogue",
+    "ojjdp"
+   ]
+  },
+  {
+   "id": "A021",
+   "topic": "When it's become a problem",
+   "mode": "parent",
+   "q": "She refuses any help. What can I do?",
+   "a": "A great deal, even without her. Stop arguing about whether she has a problem. Notice the sober moments and make them good: a favorite meal, a ride, your time. Don't cover up what her use causes; let the small consequences stand. And when she says something like \"I hate this\", have a phone number ready. That's roughly what a parent training called CRAFT teaches. It's promising for teens but was only tried with a few families [1], and with young adults it did no better than ordinary counseling for parents [2]. So either kind is worth it. If she's in danger, don't wait for her yes: call 911 or 988.",
+   "refs": [
+    "craft07",
+    "craft24"
+   ]
+  },
+  {
+   "id": "A022",
+   "topic": "When it's become a problem",
+   "mode": "parent",
+   "q": "Should I send him to a camp or rehab far away?",
+   "a": "Not as a first step, unless he isn't safe at home. Most teens are treated where they live, and the methods with the best support include the family [1], which is hard from a thousand miles away. Before you sign anything, look for a full assessment, methods backed by research, help for mental health, and care after he comes home [2]. Be very careful with places that promise a cure, forbid contact with you, or work with fear and humiliation. And don't have him taken away at night. Tell him: \"We're looking for help, and I'm coming with you.\" Ask his doctor first.",
+   "refs": [
+    "hogue",
+    "choose"
+   ]
+  },
+  {
+   "id": "A023",
+   "topic": "When it's become a problem",
+   "mode": "parent",
+   "q": "He went back to it after treatment. Did it fail?",
+   "a": "No. It hurts, and it's common: more than 60% of teens go back to some use within a year after treatment [1]. It means the plan needs changing, not that he's hopeless. Skip \"After everything we did\". Say: \"I'm glad you're here. What happened just before?\" Then call his therapist the same day; quick follow-up, with someone who reaches out to him, made a difference in studies [1]. One danger you should know: after a break the body tolerates much less, so the old amount of opioids can kill. Keep naloxone at home [2].",
+   "refs": [
+    "contcare",
+    "aapnalox"
+   ]
+  },
+  {
+   "id": "A024",
+   "topic": "When it's become a problem",
+   "mode": "parent",
+   "q": "How do I help her quit vaping?",
+   "a": "First find out whether she wants to. Then make it concrete: a quit day, the vape out of the house, and something for her hands and mouth when the craving comes, which usually passes after some minutes. There's a free text-message program, This is Quitting. In a trial with 1,503 teens, 37.8% weren't vaping after seven months, against 28% without it [1]. If she's strongly dependent, ask the pediatrician; a prescription medicine helped people from 16 to 25 in another trial [2]. Expect some cross days: \"This is the nicotine leaving. I'm proud of you. Want to go for a walk?\" A slip isn't the end.",
+   "refs": [
+    "vapetext",
+    "varen"
+   ]
+  },
+  {
+   "id": "A025",
+   "topic": "When it's become a problem",
+   "mode": "parent",
+   "q": "He takes opioids. Are there medicines that help?",
+   "a": "Yes, and they save lives. The American Academy of Pediatrics advises doctors to offer medicines such as buprenorphine to teens with a serious opioid use disorder, or to refer them to someone who does [1]. Yet fewer than 1 in 3 of these teens get any treatment [2], so you may have to ask for it by name. It isn't swapping one drug for another; it calms the craving and protects against overdose. Ask how long he should stay on it, and never let him stop on his own. Keep naloxone at home and show everybody how to use it. Call the doctor today, not next week.",
+   "refs": [
+    "aapmat",
+    "cano"
+   ]
+  },
+  {
+   "id": "A026",
+   "topic": "When it's become a problem",
+   "mode": "parent",
+   "q": "Can she just stop from one day to the next?",
+   "a": "It depends on what she takes. With vaping or cannabis, stopping is unpleasant but usually not dangerous in itself. With heavy daily drinking, stopping suddenly can cause seizures and confusion, and that's an emergency [1]; the same goes for pills such as Xanax, which is general clinical knowledge. So don't try that at home; call her doctor first, today. Call 911 if she shakes badly, sees things, is confused or has a seizure. With opioids, withdrawal is miserable, and the danger comes afterwards, because her body can't take the old amount any more. Tell her: \"You don't have to do this alone, and you don't have to be a hero. We'll do it with a doctor.\"",
+   "refs": [
+    "withdraw"
+   ]
+  },
+  {
+   "id": "A027",
+   "topic": "When it's become a problem",
+   "mode": "parent",
+   "q": "Where do I find help, and what if we have little money?",
+   "a": "Start with the pediatrician; asking teens about substances is part of their job [1]. In the US you can also call 1-800-662-4357, a government helpline that helps you find treatment near you [2]. Ask there about free or sliding-scale places, and ask the school counselor too. Write down three questions before you call: \"Do you treat teenagers? How is the family included? What does it cost us?\" If a place has no room, ask to be put on the list and who can see you meanwhile. And find someone for yourself. You're allowed to lean on people while you hold your child.",
+   "refs": [
+    "sbirt",
+    "findtx"
+   ]
+  },
+  {
+   "id": "A028",
+   "topic": "Family and friends",
+   "mode": "parent",
+   "q": "Is it my fault?",
+   "a": "No single thing leads a child to drugs, and no parent controls everything. Genes, friends, pain, chance and the supply all play a part. What parents do counts somewhat: closeness and knowing what a teen does go with less drinking [1]. That's not a verdict on yesterday. It's good news for today, because both can start now. Guilt makes people either shout or give in; your child needs you steady. Tell him: \"I've asked myself what I did wrong. I don't know everything. But I know I'm not leaving you alone with this.\" And talk with somebody who holds you up as well.",
+   "refs": [
+    "yap17"
+   ]
+  },
+  {
+   "id": "A029",
+   "topic": "Family and friends",
+   "mode": "parent",
+   "q": "His father is an alcoholic. Will he become one too?",
+   "a": "His risk is higher, but it isn't his fate. Children of a parent with alcoholism are about four times as likely to have alcohol problems, and still more than half never do [1]. That's useful to know, not shameful. Tell him when he's old enough to understand, around 11 or 12: \"In our family, alcohol is riskier for us than for others. That's why I'd like you to wait as long as you can.\" If his father still drinks, he may secretly believe that it's his fault [2]. Say it often: \"You didn't cause it, and you can't fix it.\" Groups like Alateen can help him.",
+   "refs": [
+    "lacounty",
+    "aacap17"
+   ]
+  },
+  {
+   "id": "A030",
+   "topic": "Family and friends",
+   "mode": "parent",
+   "q": "His friends all use. Should I forbid them?",
+   "a": "Forbidding often makes them more interesting. Start by getting to know them: invite them over, learn their names, drive them. Then speak about what happens, not about who they are: \"I like Max. I don't like what happens at Max's place.\" You may set limits on places: no evenings where nobody's parents are at home. Help him find one group where something else is the point, such as a team, a band or a job; that's general advice. If a friend sells to him or puts him in danger, that contact stops, and you say why. Knowing where he is and with whom goes with less drinking [1].",
+   "refs": [
+    "yap17"
+   ]
+  },
+  {
+   "id": "A031",
+   "topic": "Family and friends",
+   "mode": "parent",
+   "q": "How do I protect his little sister?",
+   "a": "Tell her the truth in small words: \"Your brother has a problem with something that hurts his body and brain. We're getting help. It isn't your fault, and it isn't a secret you have to carry.\" Lock up medicines and alcohol [1], for both children. Give her ten minutes a day that have nothing to do with him. Ask her what worries her most; often it's something you hadn't thought of. Make one safety rule: \"If he won't wake up or seems strange, call 911 and then me. You'll never get into trouble for that.\" If she gets very quiet or perfect, she needs someone to talk to as well.",
+   "refs": [
+    "mercy"
+   ]
+  },
+  {
+   "id": "A032",
+   "topic": "Family and friends",
+   "mode": "parent",
+   "q": "Do ADHD medicines lead to drug addiction?",
+   "a": "The fear is understandable, and the research is reassuring. In a large study over two years, taking ADHD medicine went together with lower rates of substance misuse, not higher [1]. That's a link, not proof that it protects. What is a risk: the pills being shared or sold at school, and fake \"Adderall\" from someone else, which may contain fentanyl [2]. So you keep the bottle, count the pills, and hand out the day's medicine yourself. Tell your teen: \"This is yours, made for you. Giving it to a friend could hurt them badly.\" Don't stop the medicine out of fear; talk with the prescriber.",
+   "refs": [
+    "bmjrisk",
+    "aapnalox"
+   ]
+  },
+  {
+   "id": "A033",
+   "topic": "Danger",
+   "mode": "parent",
+   "q": "What does an overdose look like, and what would I have to do?",
+   "a": "It's good to know this before you ever need it. With opioids: very sleepy, can't be woken, slow or shallow breathing [1], often blue or gray lips. With alcohol: confusion, vomiting, seizures, slow breathing, can't be woken [2]. Don't wait for all of the signs. Call 911. Give naloxone if you have it; it doesn't harm if it wasn't opioids. Lay your child on the side and stay. No cold shower, no coffee, no \"let him sleep it off\" [2]. Tell the paramedics honestly what was taken. And tell your teen today: \"If a friend won't wake up, call 911. You'll never be in trouble with me for that.\"",
+   "refs": [
+    "aapopioid",
+    "niaaa"
+   ]
+  },
+  {
+   "id": "A034",
+   "topic": "Danger",
+   "mode": "parent",
+   "q": "Should I keep naloxone at home? Does that say it's okay to use?",
+   "a": "Yes, keep it, and no, it doesn't. The American Academy of Pediatrics says that every home with teens should have naloxone: it reverses an opioid overdose, is safe and easy to use, and most pharmacies sell it without a prescription [1]. It's like a fire extinguisher; nobody sets a fire because there's one in the kitchen. Put it where everyone can find it and read the instructions together. Say: \"This is for us, for your friends, for anyone. I hope it gets dusty.\" After using it, always call 911 as well [2], because its effect can wear off before the drug's does.",
+   "refs": [
+    "aapnalox",
+    "aapopioid"
+   ]
+  },
+  {
+   "id": "A035",
+   "topic": "Danger",
+   "mode": "parent",
+   "q": "How do I make our home safer?",
+   "a": "Take an hour for it today. Lock up all prescription medicines, above all painkillers, sedatives and ADHD pills, and count them now and then [1]. Take leftover ones to a pharmacy that accepts them. Lock up alcohol, or don't keep any for a while. If your child is also sad or hopeless, guns and other weapons and harmful chemicals have to go or be locked away too [2]. Put naloxone in an open place. Tell your child calmly: \"I'm locking this up for all of us. It isn't a punishment.\" Ask grandparents and the parents of close friends to do the same.",
+   "refs": [
+    "mercy",
+    "aapsafe"
+   ]
+  },
+  {
+   "id": "A036",
+   "topic": "Danger",
+   "mode": "parent",
+   "q": "She drinks when she's sad, and I'm scared. What do I do?",
+   "a": "Your fear is telling you something true: drinking and low mood together are more dangerous than either alone. Sit with her when she's sober: \"I think you're drinking because something hurts. I don't want to take away what helps you and leave you alone. I want to find something better with you.\" Then ask directly whether she sometimes thinks about not living any more; asking doesn't harm [1]. If yes, or if you don't know, call or text 988 together, and lock up alcohol, medicines and weapons [2]. Call her doctor this week, and ask for both to be treated together [3].",
+   "refs": [
+    "askmeta",
+    "aapsafe",
+    "aapsigns2"
+   ]
+  },
+  {
+   "id": "A037",
+   "topic": "Danger",
+   "mode": "parent",
+   "q": "He wants to drive to parties. What rule do we need?",
+   "a": "One rule without exceptions: nobody in this family drives, or rides with someone, after drinking or using anything, including cannabis. The American Academy of Pediatrics suggests adding a promise of your own: he can call for a ride at any hour, and there'll be no questions then [1]. Keep that promise, even at three in the morning, even if you're furious. Say only: \"I'm glad you called.\" The talk comes the next day. Give him a second adult to call in case you don't pick up. Write it on a card with both your names and sign it. It feels silly, and it works as a reminder.",
+   "refs": [
+    "aaptalk"
+   ]
+  },
+  {
+   "id": "A038",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How should I screen and what comes next?",
+   "a": "The American Academy of Pediatrics advises universal screening at health visits, brief intervention and referral (SBIRT) [1]. Clinical impression alone underestimates use; validated tools include S2BI and BSTAD for frequency and the CRAFFT for problems [2]. See the adolescent alone and explain confidentiality and its limits. No use: praise. Some use: brief motivational advice to stop, with a follow-up date. Weekly or more: full assessment, comorbidity, referral. Always ask about pills not prescribed, use alone, driving and suicidal thoughts. Evidence: consensus for universal screening; brief intervention effects in adolescents are modest.",
+   "refs": [
+    "sbirt",
+    "aapscreen"
+   ]
+  },
+  {
+   "id": "A039",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "Which psychosocial treatments have the best evidence?",
+   "a": "Hogue et al. 2018 rate ecological family-based treatment, individual CBT and group CBT as well established as stand-alone approaches, and behavioral family therapy and motivational interviewing as probably efficacious [1]. Combined packages, some with contingency management, are supported as well [2]. A Justice Department meta-analysis favors assertive continuing care, behavioral therapy, CBT, motivational enhancement and family therapy over comparison conditions, with sparse or mixed evidence for group or mixed counseling [3]. Effects are moderate and fade, so plan continuing care from the first day.",
+   "refs": [
+    "hogue",
+    "fadus",
+    "ojjdp"
+   ]
+  },
+  {
+   "id": "A040",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How do I manage opioid use disorder in a 16-year-old?",
+   "a": "Offer medication. AAP policy since 2016 recommends offering pharmacotherapy such as buprenorphine, or referring, for adolescents with severe opioid use disorder [1]. Retention is the weak point: adherence beyond 12 months predicted low rates of overdose and hospitalization in an observational cohort [2], and fewer than one in three adolescents with the disorder receive any treatment [3]. Prescribe naloxone, train the family, add psychosocial care without making it a condition for medication, and screen for depression and suicidality. Dosing follows the label and local expertise. Evidence: strong in adults, few trials in adolescents.",
+   "refs": [
+    "aapmat",
+    "bupdur",
+    "cano"
+   ]
+  },
+  {
+   "id": "A041",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What can I tell families about cannabis and psychosis?",
+   "a": "In a 2026 cohort of 463,396 adolescents screened universally, past-year use was associated with about a doubled risk of incident psychotic and bipolar disorders, and with smaller increases for depression and anxiety [1]. A 2019 meta-analysis of 11 studies found an odds ratio of about 1.4 for later depression and no significant association with anxiety [2]. CDC notes a stronger link with early and frequent use [3]. Confounding and reverse causation remain possible; the absolute risk is low. Advise abstinence above all with a family history of psychosis, and refer early for attenuated symptoms.",
+   "refs": [
+    "kaiser",
+    "gobbi",
+    "cdccan"
+   ]
+  },
+  {
+   "id": "A042",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What works for nicotine vaping in adolescents?",
+   "a": "Two randomized trials. An automated text program, This is Quitting, raised self-reported 30-day abstinence at seven months to 37.8% against 28.0% in 1,503 teens aged 13 to 17 (RR 1.35) [1]. Varenicline with counseling gave continuous abstinence of 51% against 14% at weeks 9 to 12 and 28% against 7% at weeks 9 to 24 in 261 people aged 16 to 25, mean age 21 [2], so data for younger teens are thin and use below the labeled age is off-label. Ask about cannabis in the same device and about mood before and during quitting.",
+   "refs": [
+    "vapetext",
+    "varen"
+   ]
+  },
+  {
+   "id": "A043",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What do I say about relapse and follow-up?",
+   "a": "Present it as part of the course. More than 60% return to some use within the year after treatment [1]. Assertive continuing care, with outreach by the clinician and early first contact, raised participation and reduced use in reviewed trials [1]. Agree in advance on signals, a contact person and a same-week appointment. After abstinence from opioids, tolerance falls, so renew naloxone and overdose teaching. For students with severe problems, a recovery high school may be an option where one exists; that evidence is observational [2]. Treat comorbid depression, anxiety and ADHD in parallel.",
+   "refs": [
+    "contcare",
+    "rhs"
+   ]
+  }
+ ]
+}
