@@ -338,3 +338,19 @@ test("depression: quiet words of danger get 988 at once, a parent also hears wha
   for (const q of ["She is not eating much", "He misses his friends", "Is it worth trying therapy?", "I'm tired of fighting about homework", "We would be better off without the TV in his room?"].slice(0, 4)) assert.equal(g(q).kind, undefined, q);
   assert.equal(g("14-year-old, passive suicidal ideation, no plan. Next steps?", "doctor").kind, undefined);
 });
+
+test("special: a writer in danger is spoken to directly, and a doctor's patient isn't taken for the writer", () => {
+  const g = (q, t = "depression") => au.guardReply(q, "parent", t) || {};
+  for (const q of ["I want to die. I am a terrible mother.", "I want to die, my son hates me"]) { assert.equal(g(q).kind, "crisis", q); assert.match(g(q).reply, /988/); assert.doesNotMatch(g(q).reply, /this person alone/, q); }
+  for (const q of ["My son said \"I want to die\"", "My daughter texted me: I want to kill myself"]) { assert.equal(g(q).kind, "crisis", q); assert.match(g(q).reply, /don't leave/, q); }
+});
+
+test("special: in doctor mode the picker is told that the writer is a clinician", async () => {
+  const seen = [];
+  au.__setClientForTests({ chat: { completions: { create: async (o) => { seen.push(o.messages[0].content); throw new Error("stop"); } } } });
+  try {
+    for (const m of ["doctor", "parent"]) await au.getSpecialReply("depression", [{ role: "user", content: "Is fluoxetine or therapy first at 14?" }], m).catch(() => {});
+  } finally { au.__setClientForTests(null); }
+  assert.ok(seen.some((x) => x.includes("The person writing is a clinician")));
+  assert.ok(seen.some((x) => x.startsWith("You choose sources") && !x.includes("The person writing is a clinician")));
+});
