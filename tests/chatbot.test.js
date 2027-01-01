@@ -1375,22 +1375,41 @@ test("two safety opinions: the more serious one counts, and a mild doubt doesn't
   assert.equal(s(null, "emergency"), "emergency");
 });
 
-test("the quicker writer is only for the test page: families keep today's writer", async () => {
+test("the next version is only for the test page: families keep today's chatbot", async () => {
   const run = async (extra) => {
-    const calls = [];
-    const fake = fakeClient({ router: routerResult(), answers: ["Offer two choices. If it doesn't help, tell me what happened and we'll try something else."] });
+    const calls = [], full = routerResult({ extracted_facts: { children: [{ name: "Sam", age: 4 }], topics: [], notes: [] } });
+    const fake = fakeClient({ router: full, answers: ["Offer two choices. If it doesn't help, tell me what happened and we'll try something else."] });
     const create = fake.chat.completions.create;
-    fake.chat.completions.create = (r) => { calls.push(r); return create(r); };
+    fake.chat.completions.create = async (r) => {
+      calls.push(r);
+      const sc = r.response_format && r.response_format.json_schema;
+      // like the real API: only the fields the schema asks for
+      if (sc && /^router_/.test(sc.name)) return { choices: [{ message: { content: JSON.stringify(Object.fromEntries(sc.schema.required.map((k) => [k, full[k]]))) } }] };
+      return create(r);
+    };
     engine.__setClientForTests(fake);
-    await engine.getReply({ history: [user("My kids fight over toys")], familyState: EMPTY, ...extra });
+    const out = await engine.getReply({ history: [user("My kids fight over toys")], familyState: EMPTY, ...extra });
     engine.__setClientForTests(null);
-    return calls.find((c) => !c.response_format).reasoning_effort;
+    return { out, calls, names: calls.map((c) => c.response_format && c.response_format.json_schema.name).filter((n) => /^router_/.test(n)).sort(), schemas: calls.map((c) => c.response_format && c.response_format.json_schema).filter((s) => s && /^router_/.test(s.name)), writer: JSON.stringify(calls.find((c) => !c.response_format).messages) };
   };
-  const trace = [];
-  assert.equal(await run({}), undefined);
-  assert.equal(await run({ quickWriter: true, trace }), "low");
-  assert.ok(trace.some((s) => s.step === "writing"));
-  for (const f of ["other-issue", "chat"]) assert.doesNotMatch(require("fs").readFileSync(require("path").join(__dirname, "..", "src", "routes", f + ".js"), "utf8"), /quickWriter/);
+  const today = await run({}), next = await run({ next: true, trace: [] });
+  assert.deepEqual(today.names, ["router_analysis"]);
+  assert.deepEqual(next.names, ["router_analysis", "router_details", "router_facts"]);
+  // together the three ask for exactly the same fields, and the writer sees the same ones
+  const fields = (x) => x.schemas.flatMap((s) => s.schema.required).sort();
+  assert.deepEqual(fields(next), fields(today));
+  for (const k of fields(today)) assert.equal(next.writer.includes(k), today.writer.includes(k), k);
+  assert.deepEqual(next.out.extracted, today.out.extracted);
+  for (const f of ["other-issue", "chat"]) assert.doesNotMatch(require("fs").readFileSync(require("path").join(__dirname, "..", "src", "routes", f + ".js"), "utf8"), /\bnext: /);
+});
+
+test("a second answer's repeated phrases are found, also words to say", () => {
+  const first = "According to the American Academy of Pediatrics, tantrums are common at 3. Say: \u201cI love you. You\u2019re mad to leave. Walk or I carry you.\u201d If it doesn't help, tell me what happened and we'll try something else.";
+  assert.deepEqual(engine.repeatedPhrases("According to the American Academy of Pediatrics, a snack first can help. Let him choose the song for the ride. If it doesn't help, tell me what happened and we'll try something else.", [first]), []);
+  assert.deepEqual(engine.repeatedPhrases("Use a soft voice: \u201cWalk or I carry you to the car.\u201d", [first]), ["walk or i carry you"]);
+  const note = engine.alreadySaid([user("a"), bot(first), user("It didn't work")]);
+  assert.match(note, /- "I love you\. You\u2019re mad to leave\. Walk or I carry you\."/);
+  assert.equal(engine.alreadySaid([user("a")]), "");
 });
 
 // 31 Dec 2026: the writer no longer waits for the careful safety decision,

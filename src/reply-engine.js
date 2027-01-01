@@ -431,11 +431,29 @@ async function checkReferral(history) {
   }
 }
 
-async function routerCall(history, familyState) {
+// The analysis as one long call took 9 of 21 seconds, nearly all of it writing
+// out its fields (measured 31 Dec 2026). The next version asks for the same
+// fields in three calls side by side, each with the full instructions. What
+// to store about the family isn't needed for the answer, so nobody waits for it.
+const ROUTER_DETAILS = ["known_facts", "possible_explanations", "important_unknowns", "developmental_barriers_to_check", "must_include_in_answer", "must_not_assume"];
+const routerPart = (name, keep) => {
+  const fields = ROUTER_SCHEMA.schema.required.filter(keep);
+  return { name, strict: true, schema: { type: "object", additionalProperties: false, properties: Object.fromEntries(fields.map((f) => [f, ROUTER_SCHEMA.schema.properties[f]])), required: fields } };
+};
+const ROUTER_DECISIONS = routerPart("router_analysis", (f) => f !== "extracted_facts" && !ROUTER_DETAILS.includes(f));
+const ROUTER_DETAILS_SCHEMA = routerPart("router_details", (f) => ROUTER_DETAILS.includes(f));
+const ROUTER_FACTS = routerPart("router_facts", (f) => f === "extracted_facts");
+async function routerInParts(history, familyState) {
+  const facts = routerCall(history, familyState, ROUTER_FACTS).then((r) => r.extracted_facts, (err) => { console.error("[pwl7] family facts not read:", err.message); return null; });
+  const [decisions, details] = await Promise.all([routerCall(history, familyState, ROUTER_DECISIONS), routerCall(history, familyState, ROUTER_DETAILS_SCHEMA)]);
+  return { analysis: { ...details, ...decisions }, facts };
+}
+
+async function routerCall(history, familyState, schema = ROUTER_SCHEMA) {
   const lastUserMessage = history[history.length - 1].content;
   const completion = await client.chat.completions.create({
     model: ROUTER_MODEL, ...quick(ROUTER_MODEL),
-    response_format: { type: "json_schema", json_schema: ROUTER_SCHEMA },
+    response_format: { type: "json_schema", json_schema: schema },
     messages: [
       { role: "system", content: ROUTER_SYSTEM_PROMPT },
       {
@@ -487,6 +505,7 @@ async function generateReply(history, familyState, routerResult, failureNote, pa
   const failed = Boolean(routerResult && routerResult.parent_reports_failed_attempt);
   if (failed) {
     systemPrompt += '\n\nTHE PARENT TRIED SOMETHING AND IT DID NOT WORK. Your first sentence must be only for the parent: one short, sincere sentence that they tried and it was still hard (for example "Thank you for trying that; it\'s discouraging when it doesn\'t work."). Then go straight to something new. Don\'t repeat a fact, a phrase to say or a step from your earlier answers, and don\'t ask again a question the parent already answered.';
+    if (passages && passages.next) systemPrompt += alreadySaid(history);
   }
   if (lastMessage && parentFeeling(lastMessage.content)) {
     systemPrompt += '\n\nTHE PARENT SAID HOW THEY FEEL. Your first sentence must be only for the parent: one short, sincere sentence that answers that feeling (for example "I\'m sorry, that really hurts." or, in the parent\'s own language, the same thought). No organization in that sentence. After it, continue with the "According to <organization>, ..." sentence when the notes support it.';
@@ -497,7 +516,7 @@ async function generateReply(history, familyState, routerResult, failureNote, pa
   }
 
   const completion = await client.chat.completions.create({
-    model: GENERATOR_MODEL, ...(passages && passages.quickWriter ? quick(GENERATOR_MODEL) : {}),
+    model: GENERATOR_MODEL,
     messages: [{ role: "system", content: systemPrompt }, ...history]
   });
   return fillPlaceholders(completion.choices[0].message.content.trim());
@@ -581,6 +600,33 @@ function endsComplete(text) {
   return /[.!?…。！？؟।]["'”’»)\]]*$/.test(t) || /\p{Extended_Pictographic}$/u.test(t);
 }
 
+// The phrases and steps of the earlier answers, named one by one: "don't
+// repeat yourself" alone was not enough, the second answer gave the parent
+// the same words to say again ("I love you. You're mad. Walk or I carry you.").
+function alreadySaid(history) {
+  const earlier = history.filter((m) => m.role === "assistant").map((m) => String(m.content || ""));
+  if (!earlier.length) return "";
+  const quotes = [...new Set(earlier.flatMap((t) => [...t.matchAll(/[\u201c\u00ab"]([^\u201c\u201d\u00ab\u00bb"]{3,200})[\u201d\u00bb"]/g)].map((m) => m[1].trim())))].slice(0, 12);
+  return "\n\nYOUR EARLIER ANSWERS DIDN'T HELP, so this one has to be a different KIND of idea, not the same one in new words. If they told the parent what to say in the moment, now change something before it happens, the place, the order of things, the parent's own part, or look for what is behind it (tired, hungry, wanting a choice, wanting time with the parent). Name the fact from the source only if it is a different fact from before." +
+    (quotes.length ? ` The parent has already said these to the child; don't write them again, nor the same sentence with a word changed:\n${quotes.map((q) => `- "${q}"`).join("\n")}` : "");
+}
+// Runs of five words that an earlier answer already had. The organization's
+// name and the closing invitation are meant to come back.
+function repeatedPhrases(reply, earlier) {
+  const plain = (t) => String(t).replace(/according to [^,]{3,90},/gi, " ").replace(/if it (still )?(doesn'?t|does not|isn'?t)[^.?!]*[.?!]?/gi, " ").replace(/[^.?!]*(tell me what happened|child'?s doctor)[^.?!]*[.?!]?/gi, " ")
+    .toLowerCase().replace(/\u2019/g, "'").match(/[\p{L}\p{M}\p{N}']+/gu) || [];
+  const runs = (w) => w.slice(4).map((_, i) => w.slice(i, i + 5).join(" "));
+  const old = new Set(earlier.flatMap((t) => runs(plain(t))));
+  const now = plain(reply), out = [];
+  for (let i = 0; i + 5 <= now.length; i++) {
+    if (!old.has(now.slice(i, i + 5).join(" "))) continue;
+    let end = i + 5;
+    while (end < now.length && old.has(now.slice(end - 4, end + 1).join(" "))) end++;
+    out.push(now.slice(i, end).join(" ")); i = end - 1;
+  }
+  return out;
+}
+
 // Sentences that say again what an earlier answer said (most of the same
 // words). The closing invitation is meant to come back, so it doesn't count.
 function repeatedSentences(reply, earlier) {
@@ -612,12 +658,12 @@ function sameWords(original, english) {
   return n / a.size >= 0.5;
 }
 
-// opts.quickWriter and opts.trace are only used by the admin's test page
-// (/lab/test), to compare a writer that thinks less with today's answers.
+// opts.next and opts.trace are only used by the admin's test page (/lab/test),
+// to compare the next version with today's answers before families get it.
 async function realReply(history, familyState, opts = {}) {
   let last = Date.now();
   const mark = (step) => { if (opts.trace) { const now = Date.now(); opts.trace.push({ step, seconds: Math.round((now - last) / 100) / 10 }); last = now; } };
-  let routerResult = null;
+  let routerResult = null, factsLater = null;
   // When no topic rule knows the question, an AI call picks the sources. It
   // starts together with the router instead of after it (English questions).
   const firstText = evidence.stripLangPrefix(String(history[history.length - 1].content || ""));
@@ -631,7 +677,11 @@ async function realReply(history, familyState, opts = {}) {
   const took = (step) => { if (opts.trace) opts.trace.push({ step, seconds: Math.round((Date.now() - begun) / 100) / 10 }); };
   const carefulCheck = checkReferral(history).then((v) => { took("(safety decision)"); return v; });
   try {
-    routerResult = await routerCall(history, familyState);
+    if (opts.next) {
+      const parts = await routerInParts(history, familyState);
+      routerResult = parts.analysis;
+      factsLater = parts.facts;
+    } else routerResult = await routerCall(history, familyState);
     took("(analysis)");
   } catch (err) {
     // If the router breaks, fall back to a direct reply with no
@@ -663,7 +713,7 @@ async function realReply(history, familyState, opts = {}) {
     if (careful) routerResult.referral = strongerReferral(careful, quickReferral);
     return fixedReply(routerResult.referral);
   });
-  const write = () => writeAnswer({ history, familyState, opts, routerResult, english, inEnglish, early, mark });
+  const write = () => writeAnswer({ history, familyState, opts, routerResult, factsLater, english, inEnglish, early, mark });
   // The analysis already points to the doctor or to danger: nothing is written first.
   if (fixedReply(quickReferral) || (Array.isArray(routerResult.safety_flags) && routerResult.safety_flags.length)) return (await safetyDecision) || write();
   const draft = write();
@@ -673,7 +723,7 @@ async function realReply(history, familyState, opts = {}) {
 
 // Writes and checks the answer once the analysis is known. realReply() above
 // decides whether the parent may see it.
-async function writeAnswer({ history, familyState, opts, routerResult, english, inEnglish, early, mark }) {
+async function writeAnswer({ history, familyState, opts, routerResult, factsLater, english, inEnglish, early, mark }) {
   const routerHints = [routerResult.primary_situation, ...(routerResult.secondary_situations || []), routerResult.relevant_protocol];
   const safetyFlagged = Array.isArray(routerResult.safety_flags) && routerResult.safety_flags.length > 0;
   const lastUserText = evidence.stripLangPrefix(String(history[history.length - 1].content || ""));
@@ -693,7 +743,7 @@ async function writeAnswer({ history, familyState, opts, routerResult, english, 
     passages = evidence.passagesFor(ids, lookupText);
   }
   passages.grounded = grounded && !safetyFlagged;
-  if (opts.quickWriter) passages.quickWriter = true;
+  if (opts.next) passages.next = true;
   mark("understanding and sources");
   if (passages.grounded) GROUNDED_ROUTERS.add(routerResult);
 
@@ -718,10 +768,12 @@ async function writeAnswer({ history, familyState, opts, routerResult, english, 
     earlySupport = sup;
     mark("checking");
     const repeated = routerResult.parent_reports_failed_attempt ? repeatedSentences(reply, previousAnswers) : [];
-    if (verdict.status === "FAIL" || repeated.length > 1) {
+    if (opts.next && routerResult.parent_reports_failed_attempt) for (const p of repeatedPhrases(reply, previousAnswers)) repeated.push(p);
+    const saidAgain = repeated.length > (opts.next ? 0 : 1);
+    if (verdict.status === "FAIL" || saidAgain) {
       console.warn("[pwl7] regenerating:", verdict.failed_rules || [], verdict.brief_reason || "", repeated.length ? `${repeated.length} repeated sentences` : "");
       const lines = (verdict.status === "FAIL" ? verdict.failed_rules || [] : []).map((f) => `- ${f}`);
-      if (repeated.length > 1) lines.push(`- The parent said it didn't work, but these sentences say again what an earlier answer said: ${repeated.map((r) => `"${r}"`).join(" ")} Leave them out and give a really different idea with different words to say.`);
+      if (saidAgain) lines.push(`- The parent said it didn't work, but these sentences say again what an earlier answer said: ${repeated.map((r) => `"${r}"`).join(" ")} Leave them out and give a really different idea with different words to say.`);
       if (sup) for (const c of sup.contradicted) lines.push(`- "${c.claim}" conflicts with checked key point [${c.pid}]. Follow the checked key point.`);
       const failureNote = `Failures:\n${lines.join("\n")}${verdict.status === "FAIL" && verdict.brief_reason ? `\nReason: ${verdict.brief_reason}` : ""}`;
       reply = await generateReply(history, familyState, routerResult, failureNote, passages);
@@ -794,7 +846,7 @@ async function writeAnswer({ history, familyState, opts, routerResult, english, 
     if (!endsComplete(reply)) reply = trimToLastSentence(reply);
   }
 
-  const extracted = routerResult.extracted_facts || { children: [], topics: [], notes: [] };
+  const extracted = (factsLater ? await factsLater : routerResult.extracted_facts) || { children: [], topics: [], notes: [] };
 
   // A safety-flagged reply is a "please talk to a professional/crisis
   // line" redirect, not research-informed parenting guidance — showing
@@ -989,7 +1041,7 @@ Return meaningful_change: false, and echo the current appendix back unchanged in
  * @param {{children: Array<{name:string|null, age:number|null}>, topics_discussed: string[], notes: string[]}} familyState - everything stored about this user
  * @returns {Promise<{reply: string, extracted: {children: Array, topics: string[], notes: string[]}, sources: Array<{id: string, org: string, title: string, url: string}>}>}
  */
-async function getReply({ history, familyState, refs, grounding, quickWriter, trace }) {
+async function getReply({ history, familyState, refs, grounding, next, trace }) {
   const lastUserMessage = history[history.length - 1].content;
 
   // Deterministic backstop, checked first — before demo mode, before the
@@ -1028,7 +1080,7 @@ async function getReply({ history, familyState, refs, grounding, quickWriter, tr
   }
 
   if (client) {
-    return realReply(history, familyState, { grounding, quickWriter, trace });
+    return realReply(history, familyState, { grounding, next, trace });
   }
 
   const { reply, matchedTopic } = demoReply(lastUserMessage);
@@ -1046,4 +1098,4 @@ function __setClientForTests(fake) {
   client = fake;
 }
 
-module.exports = { strongerReferral, repeatedSentences, parentFeeling, fillPlaceholders, addLeadIn, checkLeadIn, getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey, __setClientForTests, endsComplete, trimToLastSentence, __setGroundingForTests };
+module.exports = { repeatedPhrases, alreadySaid, strongerReferral, repeatedSentences, parentFeeling, fillPlaceholders, addLeadIn, checkLeadIn, getReply, reviewSession, draftLearnedPatternsUpdate, isDemoMode: !hasRealKey, __setClientForTests, endsComplete, trimToLastSentence, __setGroundingForTests };

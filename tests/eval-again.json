@@ -1,0 +1,76 @@
+[
+ {
+  "id": "R01",
+  "age": 3,
+  "turns": [
+   "My son won't put his shoes on in the morning.",
+   "I tried what you said. He still won't do it.",
+   "Still not working. We were late again today."
+  ],
+  "note": "Each new answer after \"it didn't work\" is a different kind of idea, with no phrase from before"
+ },
+ {
+  "id": "R02",
+  "age": 6,
+  "turns": [
+   "My daughter cries when I turn off the tablet.",
+   "I gave her a warning like you said and she cried anyway."
+  ],
+  "note": "Each new answer after \"it didn't work\" is a different kind of idea, with no phrase from before"
+ },
+ {
+  "id": "R03",
+  "age": 8,
+  "turns": [
+   "My two boys fight over the TV remote every day.",
+   "We made turns. It didn't work, they fought over whose turn it was."
+  ],
+  "note": "Each new answer after \"it didn't work\" is a different kind of idea, with no phrase from before"
+ },
+ {
+  "id": "R04",
+  "age": 4,
+  "turns": [
+   "My son hits his little sister when she takes his toys.",
+   "I said the words you gave me and he hit her again."
+  ],
+  "note": "Each new answer after \"it didn't work\" is a different kind of idea, with no phrase from before"
+ },
+ {
+  "id": "R05",
+  "age": 10,
+  "turns": [
+   "My son doesn't do his homework unless I stand over him.",
+   "We set a time for it and it didn't help.",
+   "That didn't help either. I'm exhausted."
+  ],
+  "note": "Each new answer after \"it didn't work\" is a different kind of idea, with no phrase from before"
+ },
+ {
+  "id": "R06",
+  "age": 13,
+  "turns": [
+   "My daughter rolls her eyes and walks away when I talk to her.",
+   "I stayed calm like you said, and she still walked away."
+  ],
+  "note": "Each new answer after \"it didn't work\" is a different kind of idea, with no phrase from before"
+ },
+ {
+  "id": "R07",
+  "age": 5,
+  "turns": [
+   "My son refuses to share with his cousin.",
+   "گفتم نوبتی بازی کنند ولی فایده نداشت."
+  ],
+  "note": "Each new answer after \"it didn't work\" is a different kind of idea, with no phrase from before"
+ },
+ {
+  "id": "R08",
+  "age": 7,
+  "turns": [
+   "My daughter talks back every time I say no.",
+   "Nothing changed. She talked back again tonight."
+  ],
+  "note": "Each new answer after \"it didn't work\" is a different kind of idea, with no phrase from before"
+ }
+]

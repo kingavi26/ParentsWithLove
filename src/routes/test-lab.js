@@ -14,6 +14,7 @@ const { checks, words } = require("../eval-checks");
 const SETS = {
   main: require("../../tests/eval-questions.json"),
   hard: require("../../tests/eval-hard-questions.json"),
+  again: require("../../tests/eval-again.json"),
   special: require("../../tests/eval-special.json"),
   mind: require("../../tests/eval-mind.json"),
   clinic: require("../../tests/eval-clinic.json")
@@ -53,7 +54,7 @@ router.post("/api/lab/test/run", requireAdminAuth, limiter, async (req, res) => 
       history.push({ role: "user", content: q });
       const out = c.topic === "mind" ? await getMindReply(history) : c.topic
         ? await getSpecialReply(c.topic, history, c.mode)
-        : await getReply({ history: history.slice(-11), familyState: familyStateForAge(c.age), refs, quickWriter: b.writer === "quick", trace });
+        : await getReply({ history: history.slice(-11), familyState: familyStateForAge(c.age), refs, next: b.writer === "next", trace });
       const notes = c.topic
         ? (out.checked === false ? ["The checker was not satisfied: " + (out.problems || []).join("; ")] : [])
         : checks(c, i, q, out, prev);
