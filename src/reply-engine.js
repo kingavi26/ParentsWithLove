@@ -431,12 +431,6 @@ async function checkReferral(history) {
   }
 }
 
-async function routerAnalyze(history, familyState) {
-  const [careful, analysis] = await Promise.all([checkReferral(history), routerCall(history, familyState)]);
-  if (careful) analysis.referral = strongerReferral(careful, analysis.referral);
-  return analysis;
-}
-
 async function routerCall(history, familyState) {
   const lastUserMessage = history[history.length - 1].content;
   const completion = await client.chat.completions.create({
@@ -629,8 +623,16 @@ async function realReply(history, familyState, opts = {}) {
   const firstText = evidence.stripLangPrefix(String(history[history.length - 1].content || ""));
   const early = (EVIDENCE_GROUNDING || opts.grounding) && evidence.languageOf(history[history.length - 1].content) === "English" && !evidence.idsForText(firstText).length
     ? { text: firstText, ids: pickSources(firstText) } : null;
+  // Both start now. The careful safety decision usually takes longer, so the
+  // writer starts on the analysis alone, and NOTHING is shown until the
+  // safety decision is in (31 Dec 2026: about 9 of 21 seconds were waiting
+  // here). If it names the doctor, 911 or 988, the written answer is dropped.
+  const begun = Date.now();
+  const took = (step) => { if (opts.trace) opts.trace.push({ step, seconds: Math.round((Date.now() - begun) / 100) / 10 }); };
+  const carefulCheck = checkReferral(history).then((v) => { took("(safety decision)"); return v; });
   try {
-    routerResult = await routerAnalyze(history, familyState);
+    routerResult = await routerCall(history, familyState);
+    took("(analysis)");
   } catch (err) {
     // If the router breaks, fall back to a direct reply with no
     // validation pass — exactly the old single-call behavior — rather
@@ -651,12 +653,27 @@ async function realReply(history, familyState, opts = {}) {
   // The word list is strongest in English, so it also reads the translation.
   const english = String(routerResult.question_in_english || "").trim();
   const inEnglish = sameWords(evidence.stripLangPrefix(String(history[history.length - 1].content || "")), english);
-  const named = routerResult.referral && routerResult.referral !== "none" ? routerResult.referral : !inEnglish && english ? healthLevel(english) : null;
-  const referral = referralReply(named, history[history.length - 1].content);
-  if (referral) {
-    return { reply: referral, extracted: { children: [], topics: [], notes: [] }, sources: [], studies: [], kind: "health" };
-  }
+  const quickReferral = routerResult.referral;
+  const fixedReply = (referralValue) => {
+    const named = referralValue && referralValue !== "none" ? referralValue : !inEnglish && english ? healthLevel(english) : null;
+    const reply = referralReply(named, history[history.length - 1].content);
+    return reply ? { reply, extracted: { children: [], topics: [], notes: [] }, sources: [], studies: [], kind: "health" } : null;
+  };
+  const safetyDecision = carefulCheck.then((careful) => {
+    if (careful) routerResult.referral = strongerReferral(careful, quickReferral);
+    return fixedReply(routerResult.referral);
+  });
+  const write = () => writeAnswer({ history, familyState, opts, routerResult, english, inEnglish, early, mark });
+  // The analysis already points to the doctor or to danger: nothing is written first.
+  if (fixedReply(quickReferral) || (Array.isArray(routerResult.safety_flags) && routerResult.safety_flags.length)) return (await safetyDecision) || write();
+  const draft = write();
+  draft.catch(() => {}); // a failure only matters if the answer is needed
+  return (await safetyDecision) || draft;
+}
 
+// Writes and checks the answer once the analysis is known. realReply() above
+// decides whether the parent may see it.
+async function writeAnswer({ history, familyState, opts, routerResult, english, inEnglish, early, mark }) {
   const routerHints = [routerResult.primary_situation, ...(routerResult.secondary_situations || []), routerResult.relevant_protocol];
   const safetyFlagged = Array.isArray(routerResult.safety_flags) && routerResult.safety_flags.length > 0;
   const lastUserText = evidence.stripLangPrefix(String(history[history.length - 1].content || ""));
