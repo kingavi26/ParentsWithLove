@@ -1,0 +1,524 @@
+{
+ "items": [
+  {
+   "id": "P001",
+   "topic": "Is it depression?",
+   "mode": "parent",
+   "q": "How do I know if my teenager is depressed or just moody?",
+   "a": "Look at how long, how much and what has changed. According to the American Academy of Pediatrics, the two most common signs are a sadder or more irritable mood for most of the day, and no joy in things they used to like [1]. Add changes in sleep, eating, energy, school or friends. One bad week after a bad day is life. Several signs nearly every day for more than two weeks are a reason to call the doctor [1]. You don't have to be sure first. Tonight you can say: \"I've noticed you don't laugh much lately. I love you. I'm not angry. I'd like to understand.\"",
+   "refs": [
+    "aapsigns"
+   ]
+  },
+  {
+   "id": "P002",
+   "topic": "Is it depression?",
+   "mode": "parent",
+   "q": "She isn't sad, she's angry all the time. Can that be depression?",
+   "a": "Yes, it can. According to the American Academy of Child and Adolescent Psychiatry, the lasting mood change in a young person may be irritability and not sadness [1]. It isn't always depression, though: irritability is also part of anxiety, ADHD and other conditions, and sometimes of a hard time at school [2]. So don't decide alone. Write down for a week when she gets angry, how she sleeps and what she has stopped enjoying, and take it to her doctor. At home, try: \"You seem to be carrying something heavy. I can take the anger. I'm here.\"",
+   "refs": [
+    "aacapdep",
+    "irrit"
+   ]
+  },
+  {
+   "id": "P003",
+   "topic": "Is it depression?",
+   "mode": "parent",
+   "q": "Can a small child have depression?",
+   "a": "Yes, though it's rare. According to researchers at Washington University, depression can be found in children as young as 3, and about 1 to 2% of young children have it [1]. In a small child it may look like little joy in play, much guilt, tears, tiredness or being cross, more than talk about sadness. Most sad days in small children are not depression. If it lasts more than two weeks or your child has stopped playing, see the pediatrician. And there's good news: coaching parents to help with feelings has worked well at this age [1].",
+   "refs": [
+    "presch"
+   ]
+  },
+  {
+   "id": "P004",
+   "topic": "Is it depression?",
+   "mode": "parent",
+   "q": "Is he lazy or is he depressed? He does nothing at all.",
+   "a": "I understand how frustrating it is to watch. But the American Academy of Pediatrics says it clearly: what looks like laziness can be a symptom of depression [1]. The difference is often joy. A lazy afternoon still has fun in it; in depression even the nice things feel empty and heavy. Ask him: \"Is it that you don't want to, or that you can't get started?\" If he has lost interest in most things and it has lasted more than two weeks, call his doctor. Until then, ask for one tiny thing, and do it with him.",
+   "refs": [
+    "aapsigns"
+   ]
+  },
+  {
+   "id": "P005",
+   "topic": "Is it depression?",
+   "mode": "parent",
+   "q": "How does the doctor find out if it is depression?",
+   "a": "Mostly by talking. According to the American Academy of Pediatrics, the doctor uses a questionnaire and also talks with the young person and with you [1]. A questionnaire helps, but it doesn't replace the conversation. Ask for some time for your child alone with the doctor, because teens say more then. The doctor may also check for illness, such as thyroid trouble or anemia, which can make a child tired and low; that part is general clinical knowledge. Take along your notes: since when, how often, sleep, eating, school, and who in the family has had depression.",
+   "refs": [
+    "gladpc"
+   ]
+  },
+  {
+   "id": "P006",
+   "topic": "Is it depression?",
+   "mode": "parent",
+   "q": "Should my child be tested for depression even if I see no signs?",
+   "a": "From 12 on, yes. The US Preventive Services Task Force recommends that all teenagers from 12 to 18 are screened for depression, even without signs [1]. It's usually a short questionnaire at the yearly visit, and a high score isn't a diagnosis; it means the doctor looks more closely. For younger children there isn't enough evidence to do it for everyone. If you're worried about a younger child, don't wait for a screening. Just tell the doctor what you see.",
+   "refs": [
+    "uspstf"
+   ]
+  },
+  {
+   "id": "P007",
+   "topic": "Is it depression?",
+   "mode": "parent",
+   "q": "Could it be bipolar disorder?",
+   "a": "Sometimes parents worry about this when moods swing within a day. According to a review for clinicians, bipolar disorder in young people means clear episodes: days of an unusually high or irritable mood together with changed thinking and behavior, different from how the child usually is [1]. Anger every day for months is something else. Tell the doctor if your child ever had days with very little need for sleep and no tiredness, racing talk or risky plans, or if bipolar disorder is in the family. That matters before any antidepressant is started.",
+   "refs": [
+    "bpchild"
+   ]
+  },
+  {
+   "id": "P008",
+   "topic": "Is it depression?",
+   "mode": "parent",
+   "q": "How bad is it? What do mild and severe mean?",
+   "a": "According to NICE, the British guideline, the number of signs and how much they get in the way decide between mild, moderate and severe [1]. Roughly: in mild depression your child still manages school and friends, with effort. In severe depression most things have stopped. The doctor decides this together with your child, because the treatment differs. Any thought of dying makes it urgent, whatever the number of signs. Then call or text 988, day or night, and don't leave your child alone.",
+   "refs": [
+    "nicectx"
+   ]
+  },
+  {
+   "id": "P009",
+   "topic": "Why did this happen?",
+   "mode": "parent",
+   "q": "Is it my fault that my child is depressed?",
+   "a": "No single thing causes depression, and certainly not one parent. It grows from many things together: genes, hard experiences, friends, the body and home. Research does show that warmth helps and that much conflict or harshness goes with more depression [1]. But these are links across thousands of families; they don't say what happened in yours. What counts now is that you noticed and you're here. Say to your child: \"You didn't do anything wrong. And we'll get help together.\" Then be as kind to yourself as you are to them.",
+   "refs": [
+    "yap"
+   ]
+  },
+  {
+   "id": "P010",
+   "topic": "Why did this happen?",
+   "mode": "parent",
+   "q": "I had depression too. Did I pass it on?",
+   "a": "The risk is higher in families with depression, but it's a risk, not a fate; most of it is not in your hands. And here is something hopeful. In a large study, when mothers recovered from their depression, their children's symptoms went down too [1]. Later research couldn't prove that the treatment alone did it [2], but nobody loses when you're well. You also know this from inside. You can tell your child: \"I've been in that dark place. It lied to me too. I came out, and I'll walk with you.\"",
+   "refs": [
+    "stard",
+    "parentrct"
+   ]
+  },
+  {
+   "id": "P011",
+   "topic": "Why did this happen?",
+   "mode": "parent",
+   "q": "Can bullying make my child depressed?",
+   "a": "Yes, it can play a big part. According to the American Academy of Pediatrics, bullied children have more anxiety and depression later on [1]. Ask calmly: \"Is there anyone at school who makes you feel small?\" Write down what, when and who, and tell the school in writing; ask who will act and by when. British guidelines also ask doctors and schools to work on bullying as part of the treatment [2]. And tell your child the most important sentence: \"This isn't your fault, and you're not alone with it any more.\"",
+   "refs": [
+    "bully",
+    "nicelife"
+   ]
+  },
+  {
+   "id": "P012",
+   "topic": "Why did this happen?",
+   "mode": "parent",
+   "q": "Are our fights at home making her worse?",
+   "a": "They may weigh on her, and that's something you can change. Research with teenagers finds that conflict between parents, and between parent and child, goes with more depression, and closeness with less [1][2]. You don't need a perfect home. Move the big arguments away from her ears. After a fight, repair it where she can see: \"We were loud. That wasn't about you. We're sorting it out.\" With her, choose one thing to stop fighting about this week, such as the messy room, and spend those ten minutes side by side instead.",
+   "refs": [
+    "yap",
+    "closeness"
+   ]
+  },
+  {
+   "id": "P013",
+   "topic": "Why did this happen?",
+   "mode": "parent",
+   "q": "Is it because of the phone and social media?",
+   "a": "Perhaps partly, but rarely only that. In a meta-analysis of 10 randomized trials, using less social media lowered depression symptoms a little [1]. So it's worth cutting down, and it isn't a treatment by itself. Depression can also send a child to the phone, because it's easier than people. Start small: the phone sleeps in the kitchen, and one evening a week is for a real friend. Don't take it away as a punishment, and keep the friends who help. If the low mood lasts more than two weeks, see the doctor anyway.",
+   "refs": [
+    "socialcut"
+   ]
+  },
+  {
+   "id": "P014",
+   "topic": "What can I do at home?",
+   "mode": "parent",
+   "q": "What can I do for him today?",
+   "a": "Sit near him. That's a real beginning. According to the American Academy of Pediatrics, listening without judging helps, and so does telling him that the hopelessness is a symptom, not the truth about his life [1]. So: knock, sit down, and say, \"You don't have to talk. I love you, and I'm staying a while.\" Then offer one small thing with you: a walk to the corner, toast, a shower and a clean shirt. Tomorrow, call his doctor. You can't argue depression away, but you can make sure he isn't alone in it.",
+   "refs": [
+    "aaphelp"
+   ]
+  },
+  {
+   "id": "P015",
+   "topic": "What can I do at home?",
+   "mode": "parent",
+   "q": "What should I say, and what should I not say?",
+   "a": "Short and warm is best. Good sentences: \"I believe you.\" \"It makes sense that you're tired.\" \"This is an illness, and it can get better.\" \"I'm not going anywhere.\" Ask open questions and then be quiet for a while. The American Academy of Pediatrics reminds parents that children may answer honestly when asked directly [1]. Better leave out: \"Others have it worse\", \"Just think positive\", \"After all I've done for you\". If one slips out, come back: \"That came out wrong. I want to listen.\" Your child will remember that you came back.",
+   "refs": [
+    "aaphelp"
+   ]
+  },
+  {
+   "id": "P016",
+   "topic": "What can I do at home?",
+   "mode": "parent",
+   "q": "She won't come out of her room. What do I do?",
+   "a": "Don't pull her out; go a little way in. Knock twice a day at the same times, bring tea or fruit, sit for five minutes and leave without a lecture. Then plan one tiny activity. This comes from a therapy called behavioral activation: small things that bring a bit of pleasure or the feeling of having managed something [1]. Studies with young people are promising but still few. For example: \"Come and choose the music while I cook. Ten minutes.\" If she hasn't left the room for days, doesn't eat or wash, or says life isn't worth it, don't wait: call the doctor today, and 988 if she speaks of dying.",
+   "refs": [
+    "ba24"
+   ]
+  },
+  {
+   "id": "P017",
+   "topic": "What can I do at home?",
+   "mode": "parent",
+   "q": "Does exercise really help depression?",
+   "a": "Yes, it can help, next to treatment and not instead of it. A meta-analysis found less depression in young people who exercised, most clearly with aerobic exercise three times a week [1]. Another review saw the effect last for months, though some studies found only a small one [2]. The hard part is starting, because depression takes the energy. So don't send him; go with him. Ten minutes around the block after dinner counts. Let him choose the music or the route. Never make it about weight or looks.",
+   "refs": [
+    "exnma",
+    "exteen"
+   ]
+  },
+  {
+   "id": "P018",
+   "topic": "What can I do at home?",
+   "mode": "parent",
+   "q": "She sleeps all day and is awake all night. Should I wake her?",
+   "a": "Gently, yes, with the doctor's help. Changed sleep is one of the signs of depression [1], so it isn't stubbornness. Small steps are kinder than a big rule: open the curtains at the same time each morning, bring breakfast, and get daylight together for ten minutes. In the evening, phones sleep outside the bedroom, yours too. British guidelines also make sleep habits a part of the care [2]. Because sleep problems can have other causes, tell her doctor how she sleeps. Please don't give sleeping pills or melatonin without asking.",
+   "refs": [
+    "aapsigns",
+    "nicelife"
+   ]
+  },
+  {
+   "id": "P019",
+   "topic": "What can I do at home?",
+   "mode": "parent",
+   "q": "Should I make him go to school?",
+   "a": "Aim for some school, without force and without giving up. Long absence makes the way back harder [1]. Talk with the school and the doctor about a smaller start: two lessons, a quiet room, one teacher he trusts. In the morning, keep it short: \"I know it's heavy. We'll do the first hour, and I'll be at the door at ten.\" In the US, a student whose depression gets in the way of learning can have a right to support under a 504 plan [2]. If he isn't safe or can't get out of bed at all, school can wait and the doctor can't.",
+   "refs": [
+    "refusal",
+    "sec504"
+   ]
+  },
+  {
+   "id": "P020",
+   "topic": "What can I do at home?",
+   "mode": "parent",
+   "q": "Should I still give chores and rules?",
+   "a": "Yes, fewer and smaller. Rules tell a child: you belong here, and I believe you can. But depression makes everything heavier, so choose what matters: safety, respect, a little sleep, one small task a day. Say: \"Your job today is to feed the cat. I'll do the rest.\" Notice it when it's done: \"Thank you. That helped me.\" The American Academy of Pediatrics suggests naming strengths out loud [1]. Don't use the one thing that still gives joy, such as the guitar or a good friend, as a punishment.",
+   "refs": [
+    "aaphelp"
+   ]
+  },
+  {
+   "id": "P021",
+   "topic": "What can I do at home?",
+   "mode": "parent",
+   "q": "How do I take care of myself while she is ill?",
+   "a": "Thank you for asking; many parents don't dare to. You're allowed to be tired and scared. Research shows that parents' and children's moods pull on each other in both directions [1], so looking after yourself is part of helping her. Choose one person you can tell the truth. Sleep when someone else can be with her. Eat. If you've been low for two weeks yourself, see your own doctor; guidelines say a parent's depression should be treated at the same time [2]. You don't have to be strong all the time, just near.",
+   "refs": [
+    "recip",
+    "nicelife"
+   ]
+  },
+  {
+   "id": "P022",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "What is the best treatment?",
+   "a": "It depends on how severe it is. According to the American Academy of Child and Adolescent Psychiatry, the treatments with the most support are cognitive behavioral therapy, interpersonal therapy, a medicine called an SSRI, above all fluoxetine, or therapy and medicine together [1]. For mild depression, support and therapy come first. British guidelines give teens with moderate or severe depression individual cognitive behavioral therapy for at least three months [2]. If a medicine is talked about, ask the doctor about the FDA's boxed warning on suicidal thoughts and about close follow-up in the first weeks [3]. Ask too: \"What do we do if this doesn't help in two months?\"",
+   "refs": [
+    "aacap23",
+    "nicesev",
+    "boxed"
+   ]
+  },
+  {
+   "id": "P023",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "What happens in cognitive behavioral therapy?",
+   "a": "Your child learns to notice how thoughts, feelings and actions pull on each other, and to change small things in that circle. That description is general clinical knowledge. There's usually a meeting each week and something small to try at home. According to NICE, teens with moderate or severe depression should have at least three months of it [1]. The first meetings may feel strange. If it doesn't click after a few, ask for another therapist; the fit matters. You can help by asking what you should do at home, and by not asking for a report after each session.",
+   "refs": [
+    "nicesev"
+   ]
+  },
+  {
+   "id": "P024",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "Are antidepressants safe for my daughter?",
+   "a": "They help some young people, and they need care. According to Cochrane, most newer antidepressants lower symptoms only a little more than a dummy pill [1]. The FDA has a boxed warning: in its studies about 4 in 100 young people on antidepressants had suicidal thoughts or behavior, against about 2 in 100 on a dummy pill [2]. That's why British guidelines want therapy alongside and weekly contact in the first four weeks [3]. Call the doctor the same day if she becomes restless, very irritable, sleepless or darker. Never start, change or stop it on your own. Severe depression left untreated has dangers too, so weigh it with her psychiatrist.",
+   "refs": [
+    "cochrane",
+    "boxed",
+    "nicemeds"
+   ]
+  },
+  {
+   "id": "P025",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "He feels better. Can he stop the medicine?",
+   "a": "I'm so glad he's better. Please don't stop it suddenly. According to British guidelines, the medicine is continued for at least six months after recovery and then lowered slowly over 6 to 12 weeks, with the doctor [1]. Stopping too soon or too fast can bring the depression back or cause withdrawal. Antidepressants for young people carry the FDA's boxed warning about suicidal thoughts [2], so changes in the plan also need close watching. Call the prescriber and say: \"He's well. When and how do we come down?\" Keep the therapy going if you can.",
+   "refs": [
+    "nicemeds",
+    "boxed"
+   ]
+  },
+  {
+   "id": "P026",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "The first treatment didn't help. What now?",
+   "a": "That's discouraging, and it's common. It doesn't mean your child can't get better. British guidelines say the team should look at the plan again if therapy hasn't helped after four to six sessions [1]. Ask four things: is the diagnosis right, is something else in the way (anxiety, ADHD, bullying, alcohol, poor sleep), is the therapy the right kind, and is it time to add something? In one large study the teenagers whose first medicine hadn't helped got a changed plan and were followed on [2]. Tell your child: \"The treatment failed, not you. We'll try the next one.\"",
+   "refs": [
+    "nicesev",
+    "tordia"
+   ]
+  },
+  {
+   "id": "P027",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "Do vitamins, omega-3 or herbs help?",
+   "a": "I understand the wish for something gentle. For young people there's no good proof. According to Cochrane, about 50 of 100 recovered with omega-3 and 48 with a dummy pill [1]. St John's wort isn't reliable and can react dangerously with other medicines [2], and British guidelines say it shouldn't be used for children's depression [3]. \"Natural\" doesn't mean safe. If your child already takes something, don't stop or mix it on your own; take the box to the doctor. Good food, movement and sleep are always worth it, next to the treatment.",
+   "refs": [
+    "omega",
+    "nccih",
+    "nicemeds"
+   ]
+  },
+  {
+   "id": "P028",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "We can't get an appointment for months. What can I do?",
+   "a": "The waiting is hard. Start with the pediatrician; they can assess depression and begin care, and they can often get a faster referral [1]. Ask to be put on the cancellation list, ask the school counselor to check in with your child each week, and ask about online or group cognitive behavioral therapy, which British guidelines use for mild depression [2]. At home: one small activity a day, a walk, and dangerous things locked away. If it gets worse, call the pediatrician again the same day. And 988 is there at any hour, for you too.",
+   "refs": [
+    "gladpc",
+    "nicemild"
+   ]
+  },
+  {
+   "id": "P029",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "My son refuses therapy. What do I do?",
+   "a": "It's his inner world, so no wonder he's careful. Ask what he fears: being judged, being sent away, you hearing everything? Then offer choices: this therapist or that one, in person or by video, you in the room or outside. Try: \"Go three times. If it's no use, we'll look for something else together.\" Some teens want privacy, and that's fine [1]. If he still says no, begin with the doctor he already knows, and get advice for yourself; there's much a parent can do. If he's in danger, it's not his decision alone: call 988 or 911.",
+   "refs": [
+    "childmind"
+   ]
+  },
+  {
+   "id": "P030",
+   "topic": "Treatment",
+   "mode": "parent",
+   "q": "What is the treatment for a four-year-old?",
+   "a": "At this age the help goes through you. In a randomized trial with 229 families, parents were coached to play warmly with their child and to help name and calm strong feelings, and far fewer children were still depressed afterwards than in the group that waited [1]. It's called PCIT with emotion development. Ask the pediatrician for a therapist who works with parent and child together. At home, ten minutes of play a day where your child leads, and simple words: \"You look sad. Sad is okay. I'm with you.\"",
+   "refs": [
+    "presch"
+   ]
+  },
+  {
+   "id": "P031",
+   "topic": "Safety",
+   "mode": "parent",
+   "q": "Can I ask about her darkest thoughts, or will that give her ideas?",
+   "a": "You can ask, and it's a loving thing to do. Together, 13 studies found no harm from asking directly [1], and in a study with more than 2,000 high school students asking caused no more distress, also not in those with depression [2]. Choose a quiet moment and use clear words: \"Sometimes when people hurt this much, they think about not living any more. Is that so for you?\" Then listen, without shouting or making her promise. If the answer is yes, or you aren't sure, stay with her and call or text 988 together, now. In danger, call 911.",
+   "refs": [
+    "askmeta",
+    "askteen"
+   ]
+  },
+  {
+   "id": "P032",
+   "topic": "Safety",
+   "mode": "parent",
+   "q": "How do I make our home safer?",
+   "a": "This is one of the strongest things a parent can do. According to the American Academy of Pediatrics, when a child is depressed, take guns and other weapons, alcohol, medicines and harmful household chemicals out of the home, or lock them away [1]. A crisis often comes within minutes, and time and distance give your child a chance to reach out [2]. Do it today and do it quietly, also at grandparents' homes. You may say: \"I'm putting these away because I love you, not because I don't trust you.\" If your child speaks of dying, don't stay alone with it: call or text 988, or 911 in danger.",
+   "refs": [
+    "aapsafe",
+    "lethal"
+   ]
+  },
+  {
+   "id": "P033",
+   "topic": "Safety",
+   "mode": "parent",
+   "q": "What is a safety plan?",
+   "a": "It's a short page your child writes on a good day for the worst moments. According to the American Academy of Pediatrics, it holds three things: what usually leads to the dark moments, what helps to get through them, and the people and numbers to call [1]. Write 988 on it, which answers day and night by call or text [2]. Your child keeps one copy, and one hangs where you can see it. Ask the pediatrician or therapist to help fill it in. It isn't a promise to be fine. It's a path to someone.",
+   "refs": [
+    "aapsafe",
+    "life988"
+   ]
+  },
+  {
+   "id": "P034",
+   "topic": "Safety",
+   "mode": "parent",
+   "q": "I found marks on her arm. What do I do?",
+   "a": "Breathe first. Then go to her gently: \"I saw your arm. I'm not angry. I'm so sorry you've been hurting this much.\" Take care of the wound; if it's deep or won't stop bleeding, go to the emergency room. It's more common than parents think, about 18% of teens at some time [1], and it isn't attention-seeking. Ask quietly whether she also thinks about dying. If yes, or if you don't know, call or text 988 with her now. Call her doctor the same day. There's a therapy for teens and parents together, DBT-A, that teaches other ways to get through strong feelings [2].",
+   "refs": [
+    "nsside",
+    "ng225"
+   ]
+  },
+  {
+   "id": "P035",
+   "topic": "Safety",
+   "mode": "parent",
+   "q": "When should we go to the hospital or call 911?",
+   "a": "Call 911 or go to the emergency room when your child has a plan or is about to hurt themselves, has taken something or is hurt, can't promise to stay safe with you for the next hours, hears voices, or has stopped eating and drinking. Don't leave them alone for a moment. British guidelines see hospital care for a high risk of suicide, serious self-harm or self-neglect [1]. If you aren't sure, call or text 988 and describe it; they answer day and night, for worried parents too [2]. You're never bothering anyone.",
+   "refs": [
+    "nicesev",
+    "life988"
+   ]
+  },
+  {
+   "id": "P036",
+   "topic": "School, friends and family",
+   "mode": "parent",
+   "q": "What can the school do?",
+   "a": "More than many parents know. In the US, a student whose depression gets in the way of daily life or learning can have a right to support under Section 504, such as a counselor to check in with during the day [1]. Any parent can ask for an evaluation; do it in writing [2]. Useful things: extra time, fewer homework pages, a quiet place, and a plan for missed work. Choose with your child who should know and how much. One kind teacher is often worth more than ten rules. Rules differ by state, and this isn't legal advice.",
+   "refs": [
+    "sec504",
+    "kh504"
+   ]
+  },
+  {
+   "id": "P037",
+   "topic": "School, friends and family",
+   "mode": "parent",
+   "q": "How do I tell his brother and sister?",
+   "a": "Simply and truly, at their age. \"Your brother has an illness called depression. It makes him very tired and sad. It isn't catching, and nobody caused it. Doctors are helping him, and we are too.\" Ask what they've noticed and what worries them. Let them be angry sometimes. Give each child ten minutes of your own each day. Don't make them watch over him; that's a job for grown-ups. But tell them: \"If he ever says he wants to die, come to me right away. That's never telling tales.\" Warmth in the family helps all of them [1].",
+   "refs": [
+    "closeness"
+   ]
+  },
+  {
+   "id": "P038",
+   "topic": "School, friends and family",
+   "mode": "parent",
+   "q": "Her friend is depressed and she carries it all. What do I say?",
+   "a": "You've raised a child with a big heart. Tell her so, and then take the weight off: \"You can be her friend. You can't be her doctor.\" Agree on one rule without exception: if the friend talks about dying, she tells you or another adult at once, even if she promised not to. A friend who's angry is better than a friend who's gone. You can both call or text 988; it's there for people who are worried about someone else too [1]. Then help her do something light with other friends. She's allowed to be happy.",
+   "refs": [
+    "life988"
+   ]
+  },
+  {
+   "id": "P039",
+   "topic": "School, friends and family",
+   "mode": "parent",
+   "q": "My child has autism. Does depression look different?",
+   "a": "It can. According to the American Academy of Pediatrics, in autistic teens watch for eating or sleeping more or less than usual, more time alone, or losing interest in favorite things [1]. So compare your child with your child: has the special interest lost its shine, are there more meltdowns, have skills slipped? Some don't have words for feelings, so offer pictures, numbers from 1 to 5, or writing. Ask for a doctor who knows both autism and depression. Losing skills or a sudden change always needs the doctor soon, because pain or illness can be behind it.",
+   "refs": [
+    "teenmood"
+   ]
+  },
+  {
+   "id": "P040",
+   "topic": "Will it get better?",
+   "mode": "parent",
+   "q": "Will my child be depressed forever?",
+   "a": "Almost certainly not this episode. In a study that followed 196 teenagers for five years after treatment, 96% recovered [1]. In another, an episode lasted about six to seven months [2]. I won't hide the other half: about half had another one later, which is why follow-up and knowing the early signs matter. But by then you both know what helps and whom to call. You can tell your child something true: \"This feels like forever. It isn't. Most people come out of it, and I'll be here the whole way.\"",
+   "refs": [
+    "tads5",
+    "kovacs"
+   ]
+  },
+  {
+   "id": "P041",
+   "topic": "Will it get better?",
+   "mode": "parent",
+   "q": "How can we stop it from coming back?",
+   "a": "You can't promise it away, but you can be ready. British guidelines suggest that the young person and the family learn the early warning signs, and that the doctor keeps looking for 12 months after a first episode [1]. Sit down on a good day and write: \"How did it begin last time?\" Perhaps she stopped answering friends, or slept badly. Agree on what you'll do when two of these come back, and whom you'll call. Keep what helped: therapy skills, movement, sleep, people. And keep the medicine as long as the doctor says.",
+   "refs": [
+    "nicerel"
+   ]
+  },
+  {
+   "id": "P042",
+   "topic": "Will it get better?",
+   "mode": "parent",
+   "q": "How long until the treatment works?",
+   "a": "Usually weeks, not days, and with ups and downs. Ask the doctor when you should see a first change and what you'll do if it doesn't come. British guidelines look at the plan again if therapy hasn't helped after four to six sessions [1]. Don't measure by happiness at first. Look for small things: she answered a friend, he ate at the table, she laughed once. Write one such thing down each evening. In bad weeks that list will show you both that something is moving. If it gets worse instead of better, call the same day.",
+   "refs": [
+    "nicesev"
+   ]
+  },
+  {
+   "id": "P043",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How should I assess a depressed adolescent in primary care?",
+   "a": "According to GLAD-PC and the US Preventive Services Task Force: screen all 12- to 18-year-olds, and follow a positive screen with an interview of the young person alone and of caregivers [1][2]. Irritability may replace sadness, and failure to gain weight counts as a weight change [3]. Ask directly about suicidal thoughts, plan, past attempts and access to means; the ASQ takes about 20 seconds and, in the NIMH study, identified 97% of youth at risk [4]. Look for anxiety, ADHD, trauma, bullying, substance use, past mania, psychosis and medical causes. Evidence: moderate for depression screening, insufficient for universal suicide-risk screening.",
+   "refs": [
+    "gladpc",
+    "uspstf",
+    "cmajdep",
+    "asq"
+   ]
+  },
+  {
+   "id": "P044",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What do the guidelines recommend by severity?",
+   "a": "Mild: support and review within two weeks, then digital or group CBT, group IPT or supportive therapy; no first-line antidepressant (NICE) [1]. Moderate to severe, 12 to 18: individual CBT for at least three months, with fluoxetine plus therapy as an option from the start; 5 to 11: family-based IPT, family therapy, psychodynamic therapy or CBT [2]. AACAP 2023 suggests CBT or IPT, an SSRI (preferably fluoxetine, not paroxetine), or the combination, all as conditional recommendations [3]. With any antidepressant, discuss the FDA boxed warning and monitor closely, above all in the first weeks [4]. The evidence is thinnest below age 12.",
+   "refs": [
+    "nicemild",
+    "nicesev",
+    "aacap23",
+    "boxed"
+   ]
+  },
+  {
+   "id": "P045",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How strong is the evidence for antidepressants in youth?",
+   "a": "Modest. A 2021 Cochrane network meta-analysis of 26 trials found that most newer agents probably reduce symptoms more than placebo, but by a small amount that patients may not find important; sertraline, escitalopram, duloxetine and fluoxetine could be considered [1]. Youth at risk of suicide were often excluded, which limits transfer to clinic patients. The FDA analysis of 24 trials, about 4,400 young people, found suicidal thoughts or behavior in about 4% on drug and 2% on placebo; hence the boxed warning [2]. NICE requires concurrent therapy, specialist assessment and weekly contact in the first four weeks [3].",
+   "refs": [
+    "cochrane",
+    "boxed",
+    "nicemeds"
+   ]
+  },
+  {
+   "id": "P046",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What comes after a positive suicide screen?",
+   "a": "According to the NIMH pathway: a brief safety assessment of about ten minutes, ideally with the young person alone first, then a full psychiatric evaluation if indicated; imminent risk means constant observation and emergency care [1]. A non-acute positive still gets a safety plan, means-safety counseling with the caregivers and early follow-up. After such counseling in an emergency department, 76% of the parents reached had locked up all medicines, against under 10% before (uncontrolled) [2]. Meta-analysis shows no harm from asking [3]. No tool predicts suicide in one person, so clinical judgment decides.",
+   "refs": [
+    "nimhpath",
+    "edlock",
+    "askmeta"
+   ]
+  },
+  {
+   "id": "P047",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What is the prognosis, and how long should follow-up last?",
+   "a": "Good for the episode, guarded for recurrence. In the five-year TADS follow-up (n=196, 44.6% of the original sample) 96.4% recovered and about half had a recurrence [1]. In a clinical cohort from childhood, recovery per episode was 96 to 100%, with a length of about six to seven months, and up to 72% had a further episode [2]. NICE advises review for 12 months after remission of a first episode and 24 months for recurrent depression, with teaching of early warning signs [3]. Loss to follow-up in TADS limits certainty.",
+   "refs": [
+    "tads5",
+    "kovacs",
+    "nicerel"
+   ]
+  },
+  {
+   "id": "P048",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "Which non-drug additions have evidence?",
+   "a": "Exercise: several meta-analyses favor it; one in adolescents reports a moderate effect with benefit at 40 weeks in three studies, others find it small, with much heterogeneity [1]. Behavioral activation: promising, few trials, not yet in national guidelines for youth [2]. Omega-3: insufficient evidence, remission about 50 against 48 per 100 [3]. Limiting social media: a small effect, mostly in young adults [4]. Treating parental depression: associated with fewer child symptoms; the single randomized trial is equivocal [5]. Use these beside, not instead of, guideline treatment.",
+   "refs": [
+    "exteen",
+    "ba24",
+    "omega",
+    "socialcut",
+    "parentrct"
+   ]
+  }
+ ]
+}

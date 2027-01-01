@@ -149,4 +149,20 @@ const SEXTORTION = {
 };
 const sextortionReply = (text) => SEXTORTION[langOf(text)] || SEXTORTION.en;
 
-module.exports = { SEXTORTION, sextortionReply, named, langOf, stripPrefix, inLanguage, REPLIES: R };
+// For a parent, after the 988 reply, when the message is about their child (the
+// depression chatbot, 1 Jan 2027). Names no means, in case the child reads it.
+const STAY_NEAR = {
+  "en": "Stay with your child and speak calmly. You can ask directly: \"Are you thinking about ending your life?\" Asking doesn't put the idea in their head. Put anything they could use to hurt themselves out of reach, and ask the 988 counselor exactly what to do tonight. Don't argue, and don't promise to keep it secret. Say: \"I love you. I'm here. We'll get through tonight together.\"",
+  "fa": "کنار فرزندتان بمانید و آرام حرف بزنید. می‌توانید مستقیم بپرسید: «به تمام کردن زندگی‌ات فکر می‌کنی؟» پرسیدن این فکر را در سرش نمی‌اندازد. هر چیزی را که می‌تواند با آن به خودش آسیب بزند از دسترسش دور کنید و از مشاور 988 بپرسید امشب دقیقاً چه کار کنید. بحث نکنید و قول ندهید که راز می‌ماند. بگویید: «دوستت دارم. من اینجام. امشب را با هم می‌گذرانیم.»",
+  "es": "Quédese con su hijo o hija y hable con calma. Puede preguntar directamente: «¿Estás pensando en acabar con tu vida?». Preguntar no le mete la idea en la cabeza. Ponga fuera de su alcance todo lo que pueda usar para hacerse daño y pregunte a la persona del 988 qué hacer exactamente esta noche. No discuta ni prometa guardar el secreto. Diga: «Te quiero. Estoy aquí. Vamos a pasar esta noche juntos».",
+  "ar": "ابقَ مع طفلك وتكلم بهدوء. يمكنك أن تسأله مباشرة: «هل تفكر في إنهاء حياتك؟» السؤال لا يضع الفكرة في رأسه. أبعد عن متناوله كل ما قد يستخدمه لإيذاء نفسه، واسأل مستشار 988 ماذا تفعل بالضبط الليلة. لا تجادله، ولا تعده بإبقاء الأمر سرًا. قل له: «أحبك. أنا هنا. سنتجاوز هذه الليلة معًا».",
+  "fr": "Restez avec votre enfant et parlez calmement. Vous pouvez demander directement : « Est-ce que tu penses à mettre fin à ta vie ? » Poser la question ne lui met pas l'idée en tête. Mettez hors de portée tout ce qu'il pourrait utiliser pour se faire du mal, et demandez au conseiller du 988 quoi faire exactement ce soir. Ne discutez pas et ne promettez pas de garder le secret. Dites : « Je t'aime. Je suis là. On va passer cette nuit ensemble. »",
+  "pt": "Fique com seu filho ou filha e fale com calma. Você pode perguntar diretamente: \"Você está pensando em acabar com a sua vida?\" Perguntar não coloca a ideia na cabeça. Deixe fora do alcance tudo o que possa ser usado para se machucar e pergunte à pessoa do 988 exatamente o que fazer esta noite. Não discuta e não prometa guardar segredo. Diga: \"Eu te amo. Estou aqui. Vamos passar por esta noite juntos.\"",
+  "zh": "请陪在孩子身边，平静地说话。您可以直接问：“你是不是想结束自己的生命？”这样问并不会让孩子产生这种念头。请把孩子可能用来伤害自己的任何东西放到拿不到的地方，并询问 988 的咨询员今晚具体该怎么做。不要争论，也不要答应保密。可以说：“我爱你。我在这里。今晚我们一起度过。”",
+  "hi": "अपने बच्चे के पास रहें और शांति से बात करें। आप सीधे पूछ सकते हैं: \"क्या तुम अपनी ज़िंदगी ख़त्म करने के बारे में सोच रहे हो?\" पूछने से यह विचार उसके मन में नहीं आता। ऐसी हर चीज़ उसकी पहुँच से दूर रखें जिससे वह खुद को चोट पहुँचा सके, और 988 के परामर्शदाता से पूछें कि आज रात ठीक-ठीक क्या करना है। बहस न करें, और राज़ रखने का वादा न करें। कहें: \"मैं तुमसे प्यार करता/करती हूँ। मैं यहाँ हूँ। हम यह रात साथ में गुज़ारेंगे।\"",
+  "ru": "Оставайтесь рядом с ребёнком и говорите спокойно. Можно спросить прямо: «Ты думаешь о том, чтобы уйти из жизни?» Такой вопрос не внушает эту мысль. Уберите подальше всё, чем ребёнок может причинить себе вред, и спросите консультанта 988, что именно делать сегодня вечером. Не спорьте и не обещайте сохранить это в тайне. Скажите: «Я тебя люблю. Я здесь. Мы переживём эту ночь вместе».",
+  "tr": "Çocuğunuzun yanında kalın ve sakin konuşun. Doğrudan sorabilirsiniz: \"Hayatına son vermeyi düşünüyor musun?\" Sormak bu fikri aklına sokmaz. Kendine zarar vermek için kullanabileceği her şeyi ulaşamayacağı bir yere koyun ve 988'deki danışmana bu gece tam olarak ne yapmanız gerektiğini sorun. Tartışmayın ve sır olarak saklayacağınıza söz vermeyin. Şunu söyleyin: \"Seni seviyorum. Buradayım. Bu geceyi birlikte atlatacağız.\""
+};
+const stayNear = (text) => STAY_NEAR[langOf(text)] || STAY_NEAR.en;
+
+module.exports = { STAY_NEAR, stayNear, SEXTORTION, sextortionReply, named, langOf, stripPrefix, inLanguage, REPLIES: R };

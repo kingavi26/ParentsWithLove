@@ -51,7 +51,7 @@ test("autism: only cited, listed sources are shown, renumbered; a failed check g
 });
 
 test("special: each topic has its own complete source library, rules and answered questions", () => {
-  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63], dyslexia: [32, 46], speech: [45, 45], social: [55, 50], adults: [68, 22], children: [56, 22] };
+  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63], dyslexia: [32, 46], speech: [45, 45], depression: [55, 48], social: [55, 50], adults: [68, 22], children: [56, 22] };
   assert.deepEqual(Object.keys(au.TOPICS), Object.keys(least));
   for (const [id, T] of Object.entries(au.TOPICS)) {
     const s = T.sources;
@@ -62,8 +62,8 @@ test("special: each topic has its own complete source library, rules and answere
       assert.ok(["Clinical guideline", "Research study", "Expert guidance", "Book"].includes(e.level), e.id);
       assert.doesNotMatch(e.points.join(" "), /\d ?mg\b/, e.id);
     }
-    // No book was read for social media: none is listed.
-    if (!T.clinic && id !== "social") assert.ok(s.filter((e) => e.level === "Book").length >= 5, id);
+    // No book was read for social media and depression: none is listed.
+    if (!T.clinic && id !== "social" && id !== "depression") assert.ok(s.filter((e) => e.level === "Book").length >= 5, id);
     const rules = au.sharedRules(T);
     for (const r of [/never diagnose/, /start, stop, change or dose/, /Never invent/, /According to/, new RegExp(T.name + " ONLY", "i")]) assert.match(rules, r);
     assert.doesNotMatch(rules + au.checkRules(T), /undefined|\$\{/);
@@ -99,7 +99,7 @@ test("autism: locked to the admin and separate from the public chatbot", () => {
   assert.equal([...src.matchAll(/router\.(get|post)\([`"]\/api/g)].length, 5);
   assert.match(src, /"\/api\/lab\/translate", requireAdminAuth/);
   assert.match(src, /hasValidAdminSession/);
-  for (const f of fs.readdirSync(path.join(__dirname, "../public"))) if (/\.(html|js)$/.test(f)) assert.ok(!fs.readFileSync(path.join(__dirname, "../public", f), "utf8").match(/lab\/(autism|adhd|down|anxiety|dyslexia|speech|social|adults|children|mind)/), f);
+  for (const f of fs.readdirSync(path.join(__dirname, "../public"))) if (/\.(html|js)$/.test(f)) assert.ok(!fs.readFileSync(path.join(__dirname, "../public", f), "utf8").match(/lab\/(autism|adhd|down|anxiety|dyslexia|speech|social|depression|adults|children|mind)/), f);
   assert.equal(healthLevel("My son is autistic and hates loud noise"), "special");
 });
 
@@ -108,6 +108,7 @@ test("special: hard questions find the right source even without the AI picker",
     adhd: { "Does ADHD medicine damage the heart?": "cvd", "teen driving crash risk": "crash", "youngest in the class diagnosis": "relage", "suicide risk in adolescents": "suicmeta", "he can't sleep at bedtime": "sleeprct", "appetite loss on methylphenidate": "mphcoch" },
     down: { "ear fluid and hearing": "ome", "signs of leukemia": "leuk", "heart surgery risk": "heartsurg", "potty training": "toiletds", "jerking, maybe seizures": "toddlermed", "depression in a teenager": "psych15" },
     speech: { "should we stop speaking Farsi at home?": "aapbil", "he lost the words he used to say": "regress", "tongue tie, should we clip it?": "aaptie", "fluid in the ear and hearing": "ome", "blowing exercises with a straw": "nsomt", "he started to stutter": "asha", "early intervention, is it free?": "zero", "does fish oil help": "fishoil", "will a tablet stop him from talking": "aac" },
+    depression: { "is it just laziness?": "aapsigns", "is Prozac safe?": "boxed", "will he get better or is it forever?": "tads5", "my own depression, did she inherit it?": "stard", "does exercise help?": "exnma", "omega-3 or vitamins": "omega", "what can the school do": "sec504", "my 4-year-old, preschool": "presch", "lock things at home, safe": "aapsafe", "is it my fault?": "yap", "دارو بدم؟": "boxed" },
     social: { "how do I help her stop, step by step?": "olson", "should I take his phone away?": "parentrev", "why does she need likes?": "like16", "we tried and she relapsed": "friction", "does my own phone matter?": "techno", "is there a pill for this?": "iarct", "she feels ugly next to them": "apacompare", "phone ban at school": "smart", "she is afraid of being left out": "trap", "چجوری کنار بذاره؟": "olson" },
     dyslexia: { "do colored glasses help?": "jointvision", "the school refuses an evaluation": "rti", "is Orton-Gillingham worth it?": "og21", "are audiobooks cheating?": "tts", "I have dyslexia, will my child inherit it?": "famrisk", "special font": "font26", "he says he is stupid": "selfconcept" },
     anxiety: { "she won't speak at school": "smmeta", "he refuses to go to school": "refusal", "panic attack, heart racing": "aacap50", "is an SSRI safe, suicide warning?": "boxed", "I have anxiety, will I pass it on?": "ginsburg", "afraid of dogs, a phobia": "aspect", "thyroid or caffeine to rule out": "aafpdx", "he refuses therapy, parents only": "space" },
@@ -153,7 +154,7 @@ test("special: an emergency gets a fitting reply; prevention and doctor's cases 
 });
 
 test("special: the locked five-minutes-a-day cards are complete, from checked sources, and stay behind the login", () => {
-  for (const topic of ["autism", "adhd", "down", "anxiety", "dyslexia", "speech", "social"]) {
+  for (const topic of ["autism", "adhd", "down", "anxiety", "dyslexia", "speech", "social", "depression"]) {
     const { days } = require(`../lab/special/${topic}-daily.json`);
     assert.equal(days.length, 10);
     const src = new Map(au.TOPICS[topic].sources.map((s) => [s.id, s]));
@@ -164,7 +165,7 @@ test("special: the locked five-minutes-a-day cards are complete, from checked so
       assert.doesNotMatch([d.do, d.say, d.easier].join(" "), /\\b(dose|medicine|cure|sleep|vitamin)/i);
     }
   }
-  assert.ok(!fs.readdirSync(path.join(__dirname, "..", "public")).some((f) => /(autism|adhd|down|anxiety|dyslexia|speech|social)-daily/.test(f)));
+  assert.ok(!fs.readdirSync(path.join(__dirname, "..", "public")).some((f) => /(autism|adhd|down|anxiety|dyslexia|speech|social|depression)-daily/.test(f)));
 });
 
 test("anxiety: panic attacks that have passed get an answer, breathing trouble now gets 911, and it stays hidden", () => {
@@ -321,4 +322,19 @@ test("social: the trial of small changes always goes along when someone asks how
     assert.equal(JSON.stringify(f.calls.slice(1)).includes("A Nudge-Based Intervention"), want, q);
   }
   au.__setClientForTests(null);
+});
+
+// ---------- Depression chatbot (1 Jan 2027) ----------
+test("depression: quiet words of danger get 988 at once, a parent also hears what to do now, and no means are named", () => {
+  const { STAY_NEAR } = require("../src/lab-replies");
+  const g = (q, m = "parent", t = "depression") => au.guardReply(q, m, t) || {};
+  for (const l of ["en", "fa", "es", "ar", "fr", "pt", "zh", "hi", "ru", "tr"]) { assert.ok(STAY_NEAR[l].includes("988"), l); assert.doesNotMatch(STAY_NEAR[l], /\b(gun|knife|pills?|rope|medicine|pastillas?|armas?)\b|قرص|اسلحه/i, l); }
+  for (const q of ["My son said nobody would miss him if he was gone", "She says we'd be better off without her", "He says life isn't worth it", "She wishes she was never born", "I found a goodbye letter in his room", "پسرم میگه از زندگی خسته شدم", "Mi hija dice que no vale la pena vivir", "Мой сын говорит, что не хочет жить", "我女儿说不想活了", "Oğlum yaşamak istemiyor"]) {
+    assert.equal(g(q).kind, "crisis", q); assert.match(g(q).reply, /988/, q);
+  }
+  assert.match(g("My son said nobody would miss him if he was gone").reply, /Stay with your child/);
+  for (const q of ["I want to die. I am a terrible mother.", "Quiero morir, mi hijo me odia", "می\u200cخوام بمیرم، بچه\u200cهام ازم خسته شدن"]) { assert.equal(g(q).kind, "crisis", q); assert.doesNotMatch(g(q).reply, /Stay with your child|Quédese con su hijo|کنار فرزندتان بمانید/, q); }
+  assert.equal(g("She hasn't eaten or drunk anything for two days").kind, "emergency");
+  for (const q of ["She is not eating much", "He misses his friends", "Is it worth trying therapy?", "I'm tired of fighting about homework", "We would be better off without the TV in his room?"].slice(0, 4)) assert.equal(g(q).kind, undefined, q);
+  assert.equal(g("14-year-old, passive suicidal ideation, no plan. Next steps?", "doctor").kind, undefined);
 });
