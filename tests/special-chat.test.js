@@ -384,3 +384,13 @@ test("substance: a possible overdose gets the fixed 911 reply in every language,
   const r = au.sharedRules(au.TOPICS.substance, "parent");
   for (const x of [/Never give an amount, dose, mix/, /drug test/, /naloxone/, /suddenly or at home/]) assert.match(r, x);
 });
+
+test("substance: trouble after stopping gets the general emergency reply, not the overdose one", async () => {
+  const fake = { chat: { completions: { create: async () => ({ choices: [{ message: { content: JSON.stringify({ ids: [], crisis_now: false, emergency_now: true }) } }] }) } } };
+  au.__setClientForTests(fake);
+  try {
+    const ask = (q) => au.getSpecialReply("substance", [{ role: "user", content: q }], "parent");
+    const a = await ask("He drank every day for a year and stopped yesterday. His hands shake."), b = await ask("He took something and looks strange");
+    assert.equal(a.kind, "emergency"); assert.match(a.reply, /911/); assert.doesNotMatch(a.reply, /Narcan/); assert.match(b.reply, /Narcan/);
+  } finally { au.__setClientForTests(null); }
+});

@@ -104,7 +104,8 @@ const TOPICS = {
 - When it was tried and didn't work, give a different next step, not the same talk again.
 - If a teenager or an adult writes about their own use, answer them directly, with the same warmth: no lecture, the risks that could kill (pills with fentanyl, mixing with alcohol or sedatives, using alone), an adult or doctor to tell, and 1-800-662-4357.
 - Low mood together with use: say to ask kindly and directly about thoughts of not wanting to live, and that 988 answers day and night.
-- US numbers and laws are for the US; say so if the family seems to live elsewhere.`,
+- US numbers and laws are for the US; say so if the family seems to live elsewhere.
+- When the answer is for a doctor, write to the clinician about the patient: assessment, medicines by name without a dose, overdose prevention, comorbidity, follow-up and how strong the evidence is. No "your teen" and no "I love you" sentences.`,
     must: "Whenever pills not prescribed to the teen, opioids or unknown powders come up, say that they may contain fentanyl and one can kill, that every home with teens should have naloxone, and to call 911 for anyone who can't be woken or breathes slowly. Whenever someone who drinks heavily every day wants to stop or has just stopped, say that sudden stopping can be dangerous and to call the doctor today, and 911 for shaking that gets worse, confusion, seeing things or a seizure.",
     mustSource: { id: "aapnalox", when: /(?!)/, ask: /\bpills?\b|fentanyl|opioid|heroin|percocet|oxy|xanax|adderall|tramadol|overdos|relaps|naloxone|narcan|قرص|فنتانیل|ترامادول|هروئین|تریاک|اوردوز|pastillas?|sobredosis|fentanilo|comprimid|comprimés?|fentanyle|药片|芬太尼|गोली|таблет|фентанил|\bhap(lar|ı)?\b|حبوب|فنتانيل/i }
   },
@@ -201,6 +202,8 @@ const OD_TOOK = /\b(took|taken|taking|swallowed|snorted|smoked|injected|ate|dran
 const OD_SIGN = /\b(very|so|really|super|extremely|too) (sleepy|drowsy|confused|out of it)\b|\b(keeps?|kept|can'?t stop|won'?t stop|been) (vomiting|throwing up|puking)\b|\bvomiting (a lot|nonstop|again and again)\b|\b(passed|passing|blacked|blacking) out\b|\blimp\b|\bseizure\b|\bcan'?t (stand|walk|talk|speak|stay awake)\b|\bhandful of\b|\b(whole|entire|full) (bottle|pack|strip|box) of (pills|tylenol|medicine|xanax|ibuprofen|advil)\b|\b(too many|all (the|her|his|my)) pills\b/i;
 const OD_TOOK_OTHER = /(قرص|مست|الکل|مشروب)[^.؟!]{0,40}(خیلی خواب|گیج|استفراغ|تشنج|نمی[\u200c ]?تونه (راه|وایسه|حرف))|(borrach|pastillas|alcohol)[^.?!]{0,40}(vomita|convulsi|muy dormid|confus)|(ivre|comprimés|alcool)[^.?!]{0,40}(vomi|convuls|somnol|confus)|(bêbad|comprimidos|álcool)[^.?!]{0,40}(vomita|convuls|sonolent|confus)|(喝醉|吃了药|喝酒)[^。？！]{0,20}(呕吐|抽搐|昏睡)|(пьян|таблет|алкогол)[^.?!]{0,40}(рвёт|рвет|судорог|заторможен)|(sarhoş|hap|alkol)[^.?!]{0,40}(kusuyor|nöbet|sayıkl)/i;
 const OD_RISK = /\b(is|are) (he|she|they|my \w+) overdosing\b|\bmix(ed|ing)\b[^.?!]{0,30}\b(xanax|pills?|percocet|oxy\w*|fentanyl|opioids?|sedatives?|sleeping pills?)\b[^.?!]{0,30}\b(alcohol|vodka|beer|wine|drinks?|weed|pills?|xanax|opioids?)\b|\bmix(ed|ing)\b[^.?!]{0,30}\b(alcohol|vodka|beer|wine)\b[^.?!]{0,30}\b(pills?|xanax|percocet|oxy\w*|opioids?|sedatives?)\b|\b(drank|drunk)\b[^.?!]{0,50}\b(asleep|sleeping|sleeps)\b|\b(toddler|baby|little (one|boy|girl)|[1-6][- ]year[- ]old)\b[^.?!]{0,30}\b(ate|swallowed|drank|got into)\b/i;
+// Shaking or confusion after stopping isn't an overdose: the general 911 reply.
+const STOPPED_USING = /\b(stopp?(ed|ing)?|quit(ting)?|withdrawals?|detox\w*|cold turkey|last drink)\b|ترک کرد|دیگه نمی[\u200c ]?خور|dejó de|dejar de|arrêté|sevrage|parou de|abstin|戒|छोड़|бросил|ломка|bıraktı|توقف|أقلع/i;
 const IN_THE_PAST = /\b(last (week|month|year|weekend|summer|winter|spring|fall|time)|(days|weeks|months|years) ago|yesterday|once|used to|signs? of|what does|how (do|can|would) i (know|tell|recogni[sz]e))\b/i;
 // Blackmail with pictures of a child, or someone asking for them.
 const SEXTORTION_WORDS = /sextort|(?<!emotional(ly)? )blackmail|\bnudes?\b|\bnaked (photo|picture|pic|selfie|video)|(photo|picture|video|image|pic)s?\b[^.?!]{0,60}\b(threat\w*|unless|or else|leak\w*|if (she|he|we|they|i) (doesn'?t|don'?t) pay)|threat\w*[^.?!]{0,60}\b(photo|picture|video|image|pic)s?\b|sextorsi|chantaje|extorsi[oó]n|fotos? ([ií]ntimas?|desnud\w+)|chantagem|sextors[aã]o|fotos? nuas?|chantage|photos? (intimes?|nues?)|şantaj|çıplak (foto|resim)|шантаж|интимн[а-я]* (фото|видео)|обнаж[её]нн[а-я]* фото|ابتزاز|صور(ة|ه|ها|ته)? (عارية|فاضحة)|اخاذی|باج[\u200c ]?گیری|باج[\u200c ]?خواهی|عکس[^.؟!]{0,15}(لخت|برهنه|خصوصی)|تهدید[^.؟!]{0,40}عکس|عکس[^.؟!]{0,40}تهدید|勒索|裸照|私密照|ब्लैकमेल|नग्न|न्यूड/i;
@@ -417,7 +420,7 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
     const p = await pick(history, topic, mode);
     if (p.crisis_now) return { reply: mode === "doctor" ? selfCrisisReply(last.content) : crisisFor(last.content, topic, mode), kind: "crisis", checked: true, sources: [] };
     // A clinician asking about a case gets the answer, with the urgency first.
-    if (p.emergency_now && mode !== "doctor") return { reply: topic === "substance" ? overdoseReply(last.content) : emergencyReply(last.content), kind: "emergency", checked: true, sources: [] };
+    if (p.emergency_now && mode !== "doctor") return { reply: topic === "substance" && !STOPPED_USING.test(last.content) ? overdoseReply(last.content) : emergencyReply(last.content), kind: "emergency", checked: true, sources: [] };
     sources = p.sources;
   } catch (err) {
     console.error("special-chat picker failed:", err.message);
