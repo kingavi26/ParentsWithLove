@@ -278,3 +278,21 @@ test("languages: every English question we have is read as English, and the othe
   }
   for (const [q, l] of [["Meu filho não fala ainda. O que eu faço?", "pt"], ["Mi hijo no habla todavía. ¿Qué hago?", "es"], ["Mon fils ne parle pas encore.", "fr"], ["Oğlum henüz konuşmuyor, ne yapmalıyım?", "tr"], ["Do vitamins or special supplements improve intelligence in Down syndrome?", "en"]]) assert.equal(langOf(q), l, q);
 });
+
+// ---------- The signs to tick in the doctor tools (31 Dec 2026) ----------
+test("signs list: every word in all ten languages, and nothing in it is blocked", () => {
+  const { guardReply } = require("../src/special-chat");
+  const S = require("../lab/special/signs.json"), langs = ["en", "fa", "es", "ar", "fr", "pt", "zh", "hi", "ru", "tr"];
+  const all = [...Object.values(S.ui), ...S.groups.flatMap((g) => [g.name, ...g.signs.map((s) => s.t)])];
+  for (const t of all) for (const l of langs) assert.ok(t[l] && t[l].trim(), `${t.en} (${l})`);
+  const ids = S.groups.flatMap((g) => g.signs.map((s) => s.id));
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(S.groups[0].id, "safety");
+  for (const topic of ["adults", "children"]) {
+    const lines = S.groups.map((g) => g.name.en + ": " + g.signs.filter((s) => !s.only || s.only === topic).map((s) => s.t.en + " (moderate)").join("; "));
+    const whole = "My patient is an adult. These signs were ticked on the signs checklist.\n" + lines.join("\n");
+    // room for the 1,000 characters the doctor may add, within the 4,000 the chatbot reads
+    assert.ok(whole.length < 2850, `${topic}: ${whole.length}`);
+    for (const t of [whole, ...lines.map((l) => "My patient is an adult. " + l)]) assert.equal(guardReply("(Please reply in Spanish.) " + t, "doctor", topic), null, t.slice(0, 80));
+  }
+});

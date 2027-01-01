@@ -70,32 +70,37 @@
     return box;
   }
 
-  function ask(text) {
+  // `shown` is set when the signs list asks: the chatbot gets English, the page shows its own language.
+  function ask(text, shown) {
     if (send.disabled) return;
     var m = mode(), mine = round, asked = L.code();
-    bubble("user", text); history.push({ role: "user", content: L.prefix() + text });
+    bubble("user", shown || text); history.push({ role: "user", content: L.prefix() + text });
     send.disabled = true;
     var wait = bubble("assistant", L.t("reading", "Reading the sources…"));
     getJson(API + "chat", { history: history, mode: m }).then(function (x) {
       if (mine !== round) return;
       wait.remove();
-      if (!x.ok) { history.pop(); input.value = input.value || text; bubble("assistant", x.status === 401 ? "Your login has ended. Please log in to the admin page again." : x.j.error || "Something went wrong.", "error"); return; }
+      if (!x.ok) { history.pop(); if (!shown) input.value = input.value || text; bubble("assistant", x.status === 401 ? "Your login has ended. Please log in to the admin page again." : x.j.error || "Something went wrong.", "error"); return; }
       var b = bubble("assistant", x.j.reply, x.j.kind);
       if (x.j.kind === "answer" && !x.j.checked) b.insertBefore(el("div", "au-warn", L.t("warn", "The automatic check did not fully pass this answer. Please read it with extra care.") + ((x.j.problems || []).length ? " What it found: " + x.j.problems.join("; ") : "")), b.firstChild);
       if (x.j.sources.length) {
         b.appendChild(sourceBox(x.j.sources, x.j.kind === "demo" ? "It would read these sources first:" : L.t("from", "I took this answer from:")));
       } else if (x.j.kind === "answer") b.appendChild(el("div", "mind-sources", L.t("noSource", "No checked source was used: this is general knowledge from the AI.")));
-      if (x.j.kind === "answer") { b.appendChild(L.translate(x.j.reply, asked, repaint(b.words))); b.appendChild(reviewBox(text, m, x.j)); }
+      if (x.j.kind === "answer") { var now = x.j.reply, paint = repaint(b.words); b.appendChild(L.translate(x.j.reply, asked, function (t) { now = t; paint(t); }));
+        var pr = clinic && window.LAB_CLINIC.printButton(rich, shown || text, function () { return now; }, !x.j.checked, x.j.sources); if (pr) b.appendChild(pr);
+        b.appendChild(reviewBox(text, m, x.j)); }
       history.push({ role: "assistant", content: x.j.reply });
     }).catch(function () {
       if (mine !== round) return;
-      wait.remove(); history.pop(); input.value = input.value || text; bubble("assistant", L.t("error", "Couldn't reach the server. Please try again."), "error");
+      wait.remove(); history.pop(); if (!shown) input.value = input.value || text; bubble("assistant", L.t("error", "Couldn't reach the server. Please try again."), "error");
     }).then(function () { if (mine === round) send.disabled = false; });
   }
   form.addEventListener("submit", function (e) { e.preventDefault(); var t = input.value.trim(); if (!t || send.disabled) return; input.value = ""; ask(t); });
   input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
   function reset() { round++; history = []; log.textContent = ""; send.disabled = false; }
   $("au-clear").addEventListener("click", function () { reset(); input.focus(); });
+
+  if (clinic) window.LAB_CLINIC.ask = function (text, shown) { reset(); ask(text, shown); };
 
   var loaded = {};
   function view(v) {

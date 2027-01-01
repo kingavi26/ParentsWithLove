@@ -34,3 +34,38 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
 .au-switch a[aria-current] { background: #1f8a84; color: #fff; border-bottom: 1px solid #1f8a84; }
 h2.au-now { font-size: 22px; margin: 18px 0 4px; }
 .au-lead { text-transform: uppercase; font-weight: 800; font-size: 19px; line-height: 1.35; letter-spacing: .02em; color: #23302f; margin: 6px 0 8px; }
+/* The doctor tools: the signs to tick, and the printed summary. */
+.sg { background: #fff; border: 1px solid #e3ddd3; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; }
+.sg > summary { font-weight: 700; font-size: 18px; color: #1f6f6b; cursor: pointer; }
+.sg > .mind-sub { margin: 6px 0 12px; }
+.sg-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.sg-field { display: grid; gap: 4px; font-size: 14px; font-weight: 600; align-content: end; }
+.sg input[type="number"], .sg select, .sg-extra { width: 100%; font: inherit; font-size: 16px; font-weight: 400; padding: 8px 10px; border: 1px solid #d6cfc3; border-radius: 8px; background: #fff; color: inherit; min-height: 42px; }
+.sg-group { border-top: 1px solid #e3ddd3; padding: 4px 0; }
+.sg-group > summary { font-weight: 600; cursor: pointer; padding: 9px 0; }
+.sg-group .au-tag { margin-inline: 8px 0; }
+.sg-group.is-safety > summary { color: #9b2c2c; }
+.sg-grid { display: grid; grid-template-columns: 1fr; gap: 2px 20px; padding-bottom: 8px; }
+.sg-sign { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.sg-sign label { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; min-height: 44px; cursor: pointer; line-height: 1.35; overflow-wrap: anywhere; }
+.sg-sign input { width: 20px; height: 20px; flex: none; accent-color: #1f8a84; }
+.sg-sign select { width: auto; max-width: 45%; flex: none; }
+.sg-danger { border: 2px solid #c0392b; border-radius: 10px; padding: 10px 12px; margin: 4px 0 10px; font-weight: 600; line-height: 1.5; }
+.sg-extra { margin-top: 8px; resize: vertical; }
+.sg-row { align-items: center; flex-wrap: wrap; }
+.sg-go { background: #1f8a84; color: #fff; }
+@media (min-width: 722px) { .sg-grid { grid-template-columns: 1fr 1fr; } }
+#sg-print { display: none; }
+@media print {
+  body:has(> #sg-print) > main { display: none; }
+  body { background: #fff; }
+  @page { margin: 14mm; }
+  #sg-print { display: block; color: #000; font-size: 11pt; line-height: 1.35; }
+  #sg-print h1 { font-size: 16pt; margin: 0 0 4px; color: #000; }
+  #sg-print h2 { font-size: 12pt; margin: 10px 0 3px; color: #000; break-after: avoid; }
+  #sg-print p { margin: 0 0 4px; white-space: pre-wrap; }
+  #sg-print .sg-answer { margin-top: 10px; }
+  #sg-print .sg-small { font-size: 10pt; }
+  #sg-print .sg-warned { border: 1px solid #000; padding: 4px 6px; font-weight: 600; }
+  #sg-print .sg-notes { border: 1px solid #888; height: 30mm; break-inside: avoid; }
+}

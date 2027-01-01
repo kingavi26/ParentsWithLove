@@ -15,7 +15,7 @@ const { TOPICS, getSpecialReply, translateText, problemText } = require("../spec
 const router = express.Router();
 const LAB_DIR = path.join(__dirname, "..", "..", "lab");
 const PATHS = Object.keys(TOPICS).join("|");
-const fileFor = (topic, name) => ({ "": TOPICS[topic].clinic ? "special/clinic.html" : "special/special.html", "special.js": "special/special.js", "special.css": "special/special.css", "mind.css": "mind.css", "lang.js": "lang.js", "library.json": `special/${topic}-library.json`, "daily.json": TOPICS[topic].clinic ? undefined : `special/${topic}-daily.json` })[name];
+const fileFor = (topic, name) => ({ "": TOPICS[topic].clinic ? "special/clinic.html" : "special/special.html", "special.js": "special/special.js", "special.css": "special/special.css", "mind.css": "mind.css", "lang.js": "lang.js", "signs.js": TOPICS[topic].clinic ? "special/signs.js" : undefined, "signs.json": TOPICS[topic].clinic ? "special/signs.json" : undefined, "library.json": `special/${topic}-library.json`, "daily.json": TOPICS[topic].clinic ? undefined : `special/${topic}-daily.json` })[name];
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 40, keyFn: (req) => req.ip, message: "Too many messages in a short time. Please wait a few minutes." });
 
 router.get([`/lab/:topic(${PATHS})`, `/lab/:topic(${PATHS})/:file`], (req, res) => {

@@ -15,6 +15,33 @@
    "checked_on": "2026-12-30"
   },
   {
+   "id": "mlpstopmeds",
+   "title": "Depression - stopping your medicines",
+   "org": "MedlinePlus",
+   "url": "https://medlineplus.gov/ency/patientinstructions/000570.htm",
+   "level": "Expert guidance",
+   "match": "antidepress|(stop\\w*|quit\\w*|come off|off) (taking )?(my |the )?(meds?|medicines?|medications?|pills|ssri)|ضدافسردگی|ضد افسردگی|(دارو|قرص)[^.؟!]{0,20}(قطع|نخور|ول کرد|کنار)",
+   "points": [
+    "Antidepressants should not be stopped suddenly. Talk with the health care provider first; the safe way to stop is to lower the dose over time with them.",
+    "Stopping suddenly can bring depression back, raise the risk of suicide for some people, and cause withdrawal symptoms such as flu-like feelings, sleep problems, dizziness, headache, anxiety or irritability.",
+    "Feeling better can be partly because the medicine is working."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nhsstopmeds",
+   "title": "Stopping or coming off antidepressants",
+   "org": "National Health Service (NHS)",
+   "url": "https://www.nhs.uk/chq/Pages/869.aspx",
+   "level": "Expert guidance",
+   "match": "antidepress|ضدافسردگی|ضد افسردگی",
+   "points": [
+    "Talk to the doctor before stopping antidepressants, and do not stop them suddenly; the dose is usually reduced slowly over several weeks or longer, with a plan made by the doctor.",
+    "Withdrawal symptoms usually begin within 5 days of stopping and often last 1 to 2 weeks, though some people have severe ones for months. They include unsteadiness, trouble sleeping, restlessness and feeling low, irritable or anxious."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
    "id": "nimhdep",
    "title": "Depression",
    "org": "National Institute of Mental Health (NIMH)",
