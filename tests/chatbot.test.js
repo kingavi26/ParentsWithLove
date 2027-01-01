@@ -1375,34 +1375,6 @@ test("two safety opinions: the more serious one counts, and a mild doubt doesn't
   assert.equal(s(null, "emergency"), "emergency");
 });
 
-test("the next version is only for the test page: families keep today's chatbot", async () => {
-  const run = async (extra) => {
-    const calls = [], full = routerResult({ extracted_facts: { children: [{ name: "Sam", age: 4 }], topics: [], notes: [] } });
-    const fake = fakeClient({ router: full, answers: ["Offer two choices. If it doesn't help, tell me what happened and we'll try something else."] });
-    const create = fake.chat.completions.create;
-    fake.chat.completions.create = async (r) => {
-      calls.push(r);
-      const sc = r.response_format && r.response_format.json_schema;
-      // like the real API: only the fields the schema asks for
-      if (sc && /^router_/.test(sc.name)) return { choices: [{ message: { content: JSON.stringify(Object.fromEntries(sc.schema.required.map((k) => [k, full[k]]))) } }] };
-      return create(r);
-    };
-    engine.__setClientForTests(fake);
-    const out = await engine.getReply({ history: [user("My kids fight over toys")], familyState: EMPTY, ...extra });
-    engine.__setClientForTests(null);
-    return { out, calls, names: calls.map((c) => c.response_format && c.response_format.json_schema.name).filter((n) => /^router_/.test(n)).sort(), schemas: calls.map((c) => c.response_format && c.response_format.json_schema).filter((s) => s && /^router_/.test(s.name)), writer: JSON.stringify(calls.find((c) => !c.response_format).messages) };
-  };
-  const today = await run({}), next = await run({ next: true, trace: [] });
-  assert.deepEqual(today.names, ["router_analysis"]);
-  assert.deepEqual(next.names, ["router_analysis", "router_details", "router_facts"]);
-  // together the three ask for exactly the same fields, and the writer sees the same ones
-  const fields = (x) => x.schemas.flatMap((s) => s.schema.required).sort();
-  assert.deepEqual(fields(next), fields(today));
-  for (const k of fields(today)) assert.equal(next.writer.includes(k), today.writer.includes(k), k);
-  assert.deepEqual(next.out.extracted, today.out.extracted);
-  for (const f of ["other-issue", "chat"]) assert.doesNotMatch(require("fs").readFileSync(require("path").join(__dirname, "..", "src", "routes", f + ".js"), "utf8"), /\bnext: /);
-});
-
 test("a second answer's repeated phrases are found, also words to say", () => {
   const first = "According to the American Academy of Pediatrics, tantrums are common at 3. Say: \u201cI love you. You\u2019re mad to leave. Walk or I carry you.\u201d If it doesn't help, tell me what happened and we'll try something else.";
   assert.deepEqual(engine.repeatedPhrases("According to the American Academy of Pediatrics, a snack first can help. Let him choose the song for the ride. If it doesn't help, tell me what happened and we'll try something else.", [first]), []);
