@@ -1,5 +1,5 @@
-// Admin-only autism, ADHD, Down syndrome, childhood anxiety, dyslexia, speech delay and social media chatbots
-// (src/special-chat.js), at /lab/autism, /lab/adhd, /lab/down, /lab/anxiety, /lab/dyslexia, /lab/speech and /lab/social, for Shahrokh and, after him, a
+// Admin-only autism, ADHD, Down syndrome, childhood anxiety, dyslexia, speech delay, social media and depression chatbots
+// (src/special-chat.js), at /lab/autism, /lab/adhd, /lab/down, /lab/anxiety, /lab/dyslexia, /lab/speech, /lab/social and /lab/depression, for Shahrokh and, after him, a
 // doctor to check. Same lock as /lab/mind: needs the admin login, not
 // linked from the site, noindex. Conversations are not stored; only an
 // answer someone marks Correct / Needs a change is saved (autism_reviews,

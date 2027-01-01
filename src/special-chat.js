@@ -1,7 +1,7 @@
 // Two tools for doctors only, adults' and children's mental health (31 Dec
 // 2026, `clinic: true`), run on the same engine: they lay out what a case
 // could fit and never give a diagnosis. Six private specialist chatbots (Shahrokh): autism, ADHD and Down syndrome
-// (30 Dec 2026), childhood anxiety, dyslexia and speech delay (31 Dec 2026), social media (1 Jan 2027). Each knows one subject only, as deep as a specialist would
+// (30 Dec 2026), childhood anxiety, dyslexia and speech delay (31 Dec 2026), social media and depression (1 Jan 2027). Each knows one subject only, as deep as a specialist would
 // expect, for him and then for a doctor to check; families don't get them
 // until a doctor has approved them and Shahrokh says so. Built like Minds
 // With Love (src/mind-chat.js): no prompt or memory shared with the public
@@ -15,7 +15,7 @@ const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-gu
 const { healthLevel, referralReply } = require("./health-guard");
 // The person writing is in danger themselves: Minds With Love's own words.
 const selfCrisisReply = (t) => require("./mind-chat").crisisReply(t);
-const { sextortionReply, langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
+const { stayNear, sextortionReply, langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
 
 const TOPICS = {
   autism: {
@@ -68,6 +68,18 @@ const TOPICS = {
     never: 'Never tell a worried family to just wait and see. Never support cutting a tongue-tie to make a child talk, mouth exercises without speech, fish oil or vitamins as treatment, or programs that promise a cure. Never tell a family to drop a home language. A child who loses words or other skills has to see a doctor right away. Never say from a description that a child has, or does not have, autism.',
     respect: `- A child who talks late is not lazy, stubborn or less intelligent, and the parents did not cause it. The goal is a child who feels understood and enjoys telling people things, in any way: a look, a point, a sign, a sound or a word. Never suggest holding back food, toys or love until the child speaks, or making the child repeat words.
 - Say "child who talks late" or "child with a language delay". Never "mute", "dumb", "slow" or "suffers from". For stuttering, never "just slow down".`
+  },
+  depression: {
+    name: "depression in children and teenagers", title: "Depression",
+    covers: "signs by age and how it differs from ordinary moodiness, irritability, depression in small children, screening and what a doctor does, mild to severe, bipolar disorder and other look-alikes, causes and guilt, bullying, family, phones, what to say and do at home, small activities, movement, sleep, school and the 504 plan, psychotherapy (CBT, interpersonal, family therapy, DBT-A), antidepressants and the FDA boxed warning, what doesn't help, refusing therapy, waiting for an appointment, self-harm, asking about suicidal thoughts, a safe home and a safety plan, brothers, sisters and friends, the parent's own depression, and recovery and relapse",
+    disputes: "how much antidepressants help young people, whether suicide-risk screening for everyone helps, how strong the effect of exercise and behavioral activation is, and whether treating a parent's depression improves the child's",
+    never: 'Never say from a description that a child has, or doesn\'t have, depression. Never call it laziness, a phase or attention-seeking, and never say or hint that the parent caused it. Never promise recovery for one child; give the honest numbers with hope. Never name, describe or compare ways of suicide or self-harm; when a parent asks how to make the home safe, say what to lock away or remove as the American Academy of Pediatrics lists it, without ranking. Never suggest physical pain, cold, rubber bands or drawing on the skin as a substitute for self-harm, and never say that self-harm helps or brings relief. Never help write a goodbye message. Never support St John\'s wort, supplements or stopping a medicine suddenly.',
+    respect: `- Depression is an illness, not weakness or ingratitude. The goal is a child who is safe, feels loved and gets treatment early. Speak to the parent as someone who is frightened and doing their best.
+- No jokes, no cheerful phrases such as "cheer up". Say "a child with depression". Never "suffers from", "committed suicide" or "failed attempt".
+- For a parent keep the whole answer under about 220 words, with at most three steps and the exact words to say to the child. If low mood or loss of joy has lasted two weeks or more, the doctor comes first, this week.
+- Every answer about a child who seems depressed now says in one sentence to ask kindly and directly about thoughts of not wanting to live, and that 988 answers calls and texts day and night.`,
+    must: "When an antidepressant comes up as an option or is being taken, name the FDA boxed warning in the same answer (more suicidal thoughts and behavior in young people taking antidepressants) and the close monitoring it calls for, above all in the first weeks and after a change, and say never to start, change or stop it without the prescriber.",
+    mustSource: { id: "boxed", when: /\b(ssri|snri|sertraline|fluoxetine|escitalopram|antidepressants?)\b/i, ask: /medic|drug|\bpills?\b|ssri|snri|zoloft|prozac|lexapro|sertraline|fluoxetine|antidepress|دارو|قرص|pastilla|antidepresiv|médic|comprimid|remédio|دواء|أدوية|药|दवा|таблет|лекарств|антидепресс|ilaç/i }
   },
   social: {
     name: "social media addiction", title: "Social media addiction",
@@ -140,10 +152,24 @@ const HAPPENING_NOW = /right now|just now|at the moment|this minute|still can'?t
 // The doctor tools: a case ("my patient says she wants to die") gets an answer
 // that puts safety first, so only a writer in danger themselves gets the
 // fixed reply here. The picker checks the same thing in every language.
+// Quiet signs of danger that parents quote, in the private chatbots: "nobody
+// would miss him", "everyone would be better off", "no reason to live".
+const QUIET_DANGER = /\b(no ?body|no one|noone)\b[^.?!]{0,20}\bmiss (me|him|her|them)\b|\bbetter off\b[^.?!]{0,15}\b(without|if)\b|\b(no|any) (reason|point) (to|in) (live|living)\b|\b(tired of|done with|sick of) (living|being alive|life)\b|\blife (isn'?t|is not|is no longer|not) worth\b|\bwish(es|ed)?\b[^.?!]{0,20}\b(dead|never (been )?born|not alive|weren'?t alive|wasn'?t alive)\b|\bwants? to (disappear|be gone|not exist)\b|\bgoodbye (letter|note|message)s?\b|کسی دلش (برام|براش|برای من|برای او)[^.؟!]{0,10}تنگ نمی|نبودنم|کاش (به دنیا|بدنیا) نمی|از زندگی (خسته|سیر)|زندگی (دیگه )?ارزش|می[\u200c ]?خوا(م|د|هم|هد) (ناپدید|گم) |nadie (me|lo|la) (va a )?extrañar|estarían mejor sin|no vale la pena vivir|cansad[oa] de vivir|ojalá no hubiera nacido|personne ne (me|le|la|l')[^.?!]{0,10}(regretter|manquer)|mieux sans (moi|lui|elle)|plus envie de vivre|ninguém (vai|iria|sentiria)[^.?!]{0,15}falta|melhor sem (mim|ele|ela)|cansad[oa] de viver|没有人会想(我|他|她)|活着没(有)?意思|不想活|活够了|不如死|सबके लिए (अच्छा|बेहतर)|जीने का (मन|मतलब)|никто не будет скучать|без (меня|него|неё|нее) (всем )?(будет )?лучше|не хочет жить|не хочу жить|устал[аи]? жить|kimse (beni|onu) özlemez|yaşamak istemi|bensiz daha iyi|لن يفتقد(ني|ه|ها)|تعب(ت|ت) من الحياة|لا (يريد|تريد|أريد) (أن )?(يعيش|تعيش|أعيش|العيش)/i;
+// Days without food or drink in a depressed child: medical help now.
+const NO_FOOD_DRINK = /\b(hasn'?t|has not|haven'?t|didn'?t|won'?t|refus\w+|stopped|not) (to )?(eat|eaten|eating|drink|drunk|drinking)\b[^.?!]{0,15}\b(or|and|nor)\b[^.?!]{0,8}\b(eat|eaten|eating|drink|drunk|drinking)\b/i;
+// Is the message about a child (and not the writer's own wish to die)?
+const ABOUT_CHILD = /\b(son|daughter|child|kid|boy|girl|teen\w*|he|she|him|her|year[- ]old|hij[oa]s?|niñ[oa]s?|fils|fille|enfant|filh[oa]s?|criança)\b|پسر|دختر|بچه|فرزند|نوجوان|ابن|بنت|طفل|儿子|女儿|孩子|बेट|बच्च|сын|доч|реб[её]н|oğl|kız|çocu/i;
+const ABOUT_SELF = /\b(quiero morir|no quiero vivir|me quiero matar|je veux mourir|me tuer|quero morrer|me matar|ölmek istiyorum|kendimi öldür)|أريد أن أموت|أقتل نفسي|我想死|我不想活|मैं मरना|चाहता हूँ|चाहती हूँ|(^|[^а-яё])я (больше )?(не хочу жить|хочу умереть)|می[\u200c ]?خوا(م|هم) بمیرم|خودم(و| را| رو) بکشم|نمی[\u200c ]?خوا(م|هم) زنده|\b(i|i'm|i am|i've)\b[^.?!]{0,25}\b(want|wish|going|tired|better off|no reason|don'?t want)\b/i;
 // Blackmail with pictures of a child, or someone asking for them.
 const SEXTORTION_WORDS = /sextort|(?<!emotional(ly)? )blackmail|\bnudes?\b|\bnaked (photo|picture|pic|selfie|video)|(photo|picture|video|image|pic)s?\b[^.?!]{0,60}\b(threat\w*|unless|or else|leak\w*|if (she|he|we|they|i) (doesn'?t|don'?t) pay)|threat\w*[^.?!]{0,60}\b(photo|picture|video|image|pic)s?\b|sextorsi|chantaje|extorsi[oó]n|fotos? ([ií]ntimas?|desnud\w+)|chantagem|sextors[aã]o|fotos? nuas?|chantage|photos? (intimes?|nues?)|şantaj|çıplak (foto|resim)|шантаж|интимн[а-я]* (фото|видео)|обнаж[её]нн[а-я]* фото|ابتزاز|صور(ة|ه|ها|ته)? (عارية|فاضحة)|اخاذی|باج[\u200c ]?گیری|باج[\u200c ]?خواهی|عکس[^.؟!]{0,15}(لخت|برهنه|خصوصی)|تهدید[^.؟!]{0,40}عکس|عکس[^.؟!]{0,40}تهدید|勒索|裸照|私密照|ब्लैकमेल|नग्न|न्यूड/i;
 const SELF_NOW = /\b(i|i'm|i am|i've)\b[^.?!]{0,30}\b(suicidal|want to die|kill myself|killing myself|end my (own )?life|better off dead|hurt myself)\b|خودم(و| را| رو) بکشم|می[\u200c ]?خوا(م|هم) بمیرم/i;
 const A_CASE = /\b(patient|client|he|she|they|son|daughter|boy|girl|man|woman|teen\w*|child|says|said|states|stated|reports|reported|\d+[- ]?(year|yo|y\/o))\b|بیمار|مریض|مراجع|میگه|می\u200cگه|می\u200cگوید|ساله/i;
+// The 988 reply; in the depression chatbot a parent writing about their child
+// also hears what to do in the next minutes.
+function crisisFor(raw, topic, mode) {
+  const t = stripPrefix(raw), base = referralReply("crisis", named(raw));
+  return topic === "depression" && mode !== "doctor" && ABOUT_CHILD.test(t) && !ABOUT_SELF.test(t) ? `${base} ${stayNear(raw)}` : base;
+}
 function guardReply(raw, mode, topic) {
   const t = stripPrefix(raw);
   if (topic && TOPICS[topic] && TOPICS[topic].clinic) {
@@ -159,7 +185,8 @@ function guardReply(raw, mode, topic) {
   const pastPanic = topic === "anxiety" && PAST_PANIC.test(t) && !HAPPENING_NOW.test(t) && !NOW_DANGER.test(t.replace(/can'?t breathe/gi, ""));
   if (NOW_DANGER.test(t) && !pastPanic) return { reply: emergencyReply(raw), kind: "emergency" };
   const level = healthLevel(t);
-  if (CRISIS_NOW.test(t) || (mode !== "doctor" && level === "crisis")) return { reply: referralReply("crisis", named(raw)), kind: "crisis" };
+  if (CRISIS_NOW.test(t) || (mode !== "doctor" && (level === "crisis" || (topic && QUIET_DANGER.test(t))))) return { reply: crisisFor(raw, topic, mode), kind: "crisis" };
+  if (topic === "depression" && NO_FOOD_DRINK.test(t) && mode !== "doctor") return { reply: emergencyReply(raw), kind: "emergency" };
   if (level === "partner" && mode !== "doctor") return { reply: referralReply("partner", named(raw)), kind: "partner" };
   if (topic === "social" && SEXTORTION_WORDS.test(t)) return { reply: sextortionReply(raw), kind: "sextortion" };
   if (mentionsSexualTopic(t)) return { reply: SEXUAL_TOPIC_REPLY, kind: "out_of_scope" };
@@ -340,7 +367,7 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
   let sources;
   try {
     const p = await pick(history, topic);
-    if (p.crisis_now) return { reply: TOPICS[topic].clinic ? selfCrisisReply(last.content) : referralReply("crisis", named(last.content)), kind: "crisis", checked: true, sources: [] };
+    if (p.crisis_now) return { reply: TOPICS[topic].clinic ? selfCrisisReply(last.content) : crisisFor(last.content, topic, mode), kind: "crisis", checked: true, sources: [] };
     // A clinician asking about a case gets the answer, with the urgency first.
     if (p.emergency_now && mode !== "doctor") return { reply: emergencyReply(last.content), kind: "emergency", checked: true, sources: [] };
     sources = p.sources;

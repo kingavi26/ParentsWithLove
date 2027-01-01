@@ -1,0 +1,765 @@
+{
+ "_about": "Checked sources of the chatbot about depression in children and teenagers (Shahrokh, 1 Jan 2027). NICE NG134 and the AAP parent page were read as full-page summaries; most others as abstracts or excerpts. No book was read.",
+ "entries": [
+  {
+   "id": "aapsigns",
+   "topic": "Signs and diagnosis",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Childhood Depression: What Parents Can Do to Help: signs",
+   "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Childhood-Depression-What-Parents-Can-Do-To-Help.aspx",
+   "match": "sign|normal|moody|lazy|lazi|sad|irritab|angry|how do i know|symptom|tired|alone|room|نشانه|افسرد|تنبل|غمگین|عصبی|اتاق",
+   "points": [
+    "The two most common signs: sadder or more irritable than usual for most of the day, or no longer enjoying things they used to like.",
+    "Others: more time alone, changes in sleep, eating or weight, trouble focusing, school problems, little energy, crying, feeling worthless or guilty; in teens also no hope for the future, neglecting their looks, alcohol or drugs.",
+    "One sign alone can happen without depression; several together, nearly every day, are a red flag. Talk with the doctor if they last more than two weeks.",
+    "A depressed child isn't making it up. What looks like laziness or irritability can be a symptom."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aaphelp",
+   "topic": "Help at home",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Childhood Depression: What Parents Can Do to Help: at home",
+   "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Childhood-Depression-What-Parents-Can-Do-To-Help.aspx#help",
+   "match": "help|home|what can i do|say|talk|listen|support|activity|کمک|چیکار|چه کار|خانه|حرف|بگم|بگویم",
+   "points": [
+    "Talk openly and listen without judging. Children often don't bring up feelings but may answer honestly when asked directly.",
+    "Tell them that hopelessness is a symptom of the depression, not a true picture of their life.",
+    "Notice strengths out loud; encourage things that relax, move, create or matter to them, plus exercise, sleep and good food; and less social screen time, because it doesn't replace people.",
+    "Help them keep to the treatment plan."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aapsafe",
+   "topic": "Safety",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Childhood Depression: What Parents Can Do to Help: a safe home and a safety plan",
+   "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Childhood-Depression-What-Parents-Can-Do-To-Help.aspx#safety",
+   "match": "safe|lock|plan|gun|pills|dark thoughts|crisis|ایمن|قفل|برنامه ایمنی|اسلحه|دارو",
+   "points": [
+    "When a child is depressed, remove guns and other weapons, alcohol, medicines and harmful household chemicals from the home, or lock them away.",
+    "A safety plan: the child writes down the thoughts or situations that lead to the darkest moments, what helps them feel better, and the people and numbers to call; ask the pediatrician for a form."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "lethal",
+   "topic": "Safety",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Lethal means: how to continue the conversation at home",
+   "url": "https://www.healthychildren.org/English/healthy-living/emotional-wellness/Pages/lethal-means-how-to-continue-the-conversation-at-home.aspx",
+   "match": "safe|lock|gun|access|minutes|ایمن|قفل|اسلحه",
+   "points": [
+    "A suicidal crisis can come very quickly, often within minutes. Time and distance from dangerous items give a child the chance to reach out for help."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "edlock",
+   "topic": "Safety",
+   "level": "Research study",
+   "org": "Western Journal of Emergency Medicine",
+   "title": "Lethal Means Counseling for Parents of Youth Seeking Emergency Care for Suicidality (2016)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4729425",
+   "match": "lock|safe|medic|gun|قفل|ایمن",
+   "points": [
+    "After a talk with parents in an emergency department, 76% of those reached later had locked up all medicines at home, against fewer than 10% before."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "askmeta",
+   "topic": "Safety",
+   "level": "Research study",
+   "org": "Suicide and Life-Threatening Behavior",
+   "title": "On the Iatrogenic Risk of Assessing Suicidality: A Meta-Analysis (DeCou & Schumann, 2018)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28678380/",
+   "match": "ask|idea|put it in|worse|dark|بپرس|فکر.*بندازم|بدتر",
+   "points": [
+    "13 studies together found no harm from asking people directly about suicidal thoughts."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "askteen",
+   "topic": "Safety",
+   "level": "Research study",
+   "org": "JAMA",
+   "title": "Evaluating iatrogenic risk of youth suicide screening programs: a randomized controlled trial (Gould et al., 2005)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15811983/",
+   "match": "ask|teen|school|بپرس|نوجوان",
+   "points": [
+    "2,342 students in six high schools were asked, or not asked, about suicidal thoughts first. Asking caused neither more distress nor more such thoughts, also not in students with depression."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "askpre",
+   "topic": "Safety",
+   "level": "Research study",
+   "org": "Washington University in St. Louis",
+   "title": "Asking preadolescents about suicide is not associated with increased suicidal thoughts (Hennefield et al., 2026)",
+   "url": "https://profiles.wustl.edu/en/publications/asking-preadolescents-about-suicide-is-not-associated-with-increa/",
+   "match": "ask|young|8|9|10|11|12|بپرس|ساله",
+   "points": [
+    "194 children aged 8 to 12 were asked again and again over a year; asking didn't increase suicidal thoughts, also not in children who had had them before."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "life988",
+   "topic": "Safety",
+   "level": "Expert guidance",
+   "org": "988 Suicide & Crisis Lifeline",
+   "title": "988 Suicide & Crisis Lifeline",
+   "url": "https://988lifeline.org/",
+   "match": "988|hotline|crisis|talk to someone|بحران|خط",
+   "points": [
+    "The 988 Suicide & Crisis Lifeline can be reached 24/7 by call, text or chat, free and confidential.",
+    "It is for anyone needing emotional support, including mental health struggles, emotional distress, alcohol or drug concerns, or worry about a loved one."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "asq",
+   "topic": "Safety",
+   "level": "Expert guidance",
+   "org": "National Institute of Mental Health (NIMH)",
+   "title": "Ask Suicide-Screening Questions (ASQ) Toolkit",
+   "url": "https://www.nimh.nih.gov/research/research-conducted-at-nimh/asq-toolkit-materials",
+   "match": "screen|asq|assess|غربال",
+   "points": [
+    "The ASQ is a set of four questions that takes about 20 seconds; in an NIMH study a yes to one or more identified 97% of youth aged 10 to 21 at risk for suicide.",
+    "A multisite study found it is also valid for adult medical patients, and the Joint Commission approves it for all ages."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nimhpath",
+   "topic": "Safety",
+   "level": "Expert guidance",
+   "org": "National Institute of Mental Health (NIMH)",
+   "title": "Suicide Risk Screening Clinical Pathway for pediatric emergency departments",
+   "url": "https://www.nimh.nih.gov/sites/default/files/documents/suicide_risk_screening_clinical_pathway_ed_final_with_supplement.pdf",
+   "match": "screen|assess|emergency department|غربال",
+   "points": [
+    "Screen ideally without the parents in the room. Three steps: the ASQ (about 20 seconds), a brief safety assessment (about 10 minutes) if positive, and a full evaluation if that shows it is needed.",
+    "A non-acute positive screen still gets a safety plan and a talk about making lethal means hard to reach."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "suiyouth",
+   "topic": "Safety",
+   "level": "Research study",
+   "org": "Review of youth suicide, 2023 (PMC11741005)",
+   "title": "Suicide in young people: screening, risk assessment, and intervention",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11741005/",
+   "match": "suicid|risk|prevent|خودکشی",
+   "points": [
+    "The Joint Commission supports paired tools, such as the Columbia scale with SAFE-T, or the ASQ with its Brief Suicide Safety Assessment.",
+    "Prevention includes making lethal means harder to reach and training adults who work with young people."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nsside",
+   "topic": "Safety",
+   "level": "Research study",
+   "org": "Review (PubMed Central, 2015)",
+   "title": "Parents of youth who self-injure: a review of the literature and implications for mental health professionals",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4586015",
+   "match": "self.?harm|self.?injur|hurts (him|her)self|scar|آسیب به خود|خودزنی",
+   "points": [
+    "About 18% of teenagers have hurt themselves on purpose at least once; it usually starts in the early to middle teen years.",
+    "Parents are an important support, and it weighs on them too, so they need help for themselves as well."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "ng225",
+   "topic": "Safety",
+   "level": "Clinical guideline",
+   "org": "National Institute for Health and Care Excellence (NICE NG225)",
+   "title": "Self-harm: assessment, management and preventing recurrence (2022)",
+   "url": "https://www.nice.org.uk/guidance/ng225/chapter/Recommendations",
+   "match": "self.?harm|self.?injur|dbt|آسیب به خود|خودزنی",
+   "points": [
+    "Families, where it fits, should get information about what self-harm is, why it happens, what support and treatment there is, and when to seek help.",
+    "DBT-A, a therapy for teens together with their family, teaches skills for handling strong feelings and for stopping self-harm."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "gladpc",
+   "topic": "Signs and diagnosis",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics (GLAD-PC, 2018; reaffirmed 2025)",
+   "title": "Guidelines for Adolescent Depression in Primary Care: Part I. Identification, Assessment, and Initial Management",
+   "url": "https://publications.aap.org/pediatrics/article/141/3/e20174081/37626/Guidelines-for-Adolescent-Depression-in-Primary",
+   "match": "screen|diagnos|scale|phq|doctor|assess|تشخیص|غربال|دکتر",
+   "points": [
+    "For ages 10 to 21: screen youth 12 and over at health visits, look for those at high risk, and assess with reliable depression scales plus interviews of the young person and the caregivers.",
+    "Look for any depressive disorder, not only major depression."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "aacapdep",
+   "topic": "Signs and diagnosis",
+   "level": "Clinical guideline",
+   "org": "American Academy of Child and Adolescent Psychiatry (practice parameter, 2007)",
+   "title": "Assessment and Treatment of Children and Adolescents With Depressive Disorders",
+   "url": "https://www.aacap.org/App_Themes/AACAP/docs/practice_parameters/depressive_disorders_practice_parameter.pdf",
+   "match": "irritab|diagnos|child|younger|عصبی|تشخیص|بچه",
+   "points": [
+    "In a child the lasting change of mood, for at least two weeks, may be irritability and not sadness.",
+    "Every psychiatric assessment of a child should include screening questions about depression."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "cmajdep",
+   "topic": "Signs and diagnosis",
+   "level": "Research study",
+   "org": "Canadian Medical Association Journal, 2023 (PMC10228578)",
+   "title": "Diagnosis and management of depression in adolescents",
+   "url": "https://ncbi.nlm.nih.gov/pmc/articles/PMC10228578",
+   "match": "criteria|diagnos|two weeks|weight|symptom|تشخیص|دو هفته|وزن",
+   "points": [
+    "Two weeks or more of depressed or irritable mood, or loss of interest, together with changes in sleep, weight or appetite, energy, movement, guilt, concentration or thoughts of death suggest major depression in a young person.",
+    "In a growing child, failure to gain weight counts as a weight change."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "uspstf",
+   "topic": "Signs and diagnosis",
+   "level": "Clinical guideline",
+   "org": "US Preventive Services Task Force",
+   "title": "Screening for Depression and Suicide Risk in Children and Adolescents (2022)",
+   "url": "https://uspreventiveservicestaskforce.org/uspstf/recommendation/screening-depression-suicide-risk-children-adolescents",
+   "match": "screen|questionnaire|test|12|18|checkup|غربال|پرسشنامه|تست",
+   "points": [
+    "All teenagers aged 12 to 18 should be screened for major depression, also without signs; for children of 11 and younger, and for suicide risk, there isn't enough evidence to say.",
+    "Depression can also show as irritability, poor concentration or body complaints such as sleep trouble, low energy or appetite change."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "nicectx",
+   "topic": "Signs and diagnosis",
+   "level": "Clinical guideline",
+   "org": "National Institute for Health and Care Excellence (NICE NG134)",
+   "title": "Depression in children and young people: how it is described",
+   "url": "https://www.nice.org.uk/guidance/ng134/chapter/Context",
+   "match": "mild|moderate|severe|how bad|diagnos|خفیف|شدید|متوسط",
+   "points": [
+    "Low mood or loss of pleasure in most activities are the key signs. For a diagnosis the symptoms last at least two weeks, for most of the day; the number of symptoms decides between mild, moderate and severe."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "childmind",
+   "topic": "Signs and diagnosis",
+   "level": "Expert guidance",
+   "org": "Child Mind Institute",
+   "title": "Depression at Different Ages",
+   "url": "https://childmind.org/article/depression-at-different-ages/",
+   "match": "age|little|young|teen|irritab|سن|کوچک|نوجوان|عصبی",
+   "points": [
+    "In children and teens irritability can take the place of sadness. What counts is a change in the child's behavior.",
+    "Small children may ask again and again to skip things they used to like; teens may withdraw, drop at school, use substances or hurt themselves.",
+    "With younger children parents are more involved in the therapy; some teens want more privacy."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "bpchild",
+   "topic": "Signs and diagnosis",
+   "level": "Research study",
+   "org": "Practitioner review (PMC2786990)",
+   "title": "The assessment of bipolar disorder in children and adolescents",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2786990/",
+   "match": "bipolar|mania|manic|high mood|دوقطبی|شیدا",
+   "points": [
+    "For mania in youth, look for distinct episodes with a clear change in mood together with changes in thinking and behavior; without such episodes bipolar disorder should not be diagnosed.",
+    "In a child with ADHD, distractibility or agitation counts toward mania only if it is clearly above the usual level at the same time as the mood change."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "irrit",
+   "topic": "Signs and diagnosis",
+   "level": "Research study",
+   "org": "World Psychiatry, 2017 (Leibenluft)",
+   "title": "Irritability in children: what we know and what we need to learn",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5269491/",
+   "match": "irritab|angry|rage|tantrum|bipolar|عصبی|خشم|پرخاش",
+   "points": [
+    "Irritability is part of many conditions in youth: anxiety, depression, oppositional defiant disorder, ADHD, bipolar disorder and conduct disorder.",
+    "Bipolar disorder should be kept for young people with distinct manic episodes, not for chronic irritability; irritability predicts later anxiety and depression."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "dmdd",
+   "topic": "Signs and diagnosis",
+   "level": "Research study",
+   "org": "Focus (American Psychiatric Association), 2016 (PMC6524443)",
+   "title": "Disruptive Mood Dysregulation Disorder Among Children and Adolescents",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524443/",
+   "match": "dmdd|irritab|rage|outburst|خشم|پرخاش",
+   "points": [
+    "Children with ADHD and severe irritability were often labeled bipolar in the past, because hyperactivity, impulsivity and distractibility are also signs of mania."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "presch",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Washington University in St. Louis (American Journal of Psychiatry)",
+   "title": "A Randomized Controlled Trial of Parent-Child Psychotherapy Targeting Emotion Development for Early Childhood Depression (Luby et al., 2018)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6309340",
+   "match": "preschool|kindergarten|3|4|5|6|little|young|ساله|کوچک|مهد",
+   "points": [
+    "Depression can be found in children as young as 3; about 1 to 2% of young children have it.",
+    "229 parent-child pairs (ages 3 to 6): a therapy in which the parent is coached to help the child with feelings (PCIT-ED) led to clearly less depression than waiting."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aacap23",
+   "topic": "Treatment",
+   "level": "Clinical guideline",
+   "org": "American Academy of Child and Adolescent Psychiatry (2023)",
+   "title": "Clinical Practice Guideline for the Assessment and Treatment of Children and Adolescents With Major and Persistent Depressive Disorders",
+   "url": "https://guidelinecentral.com/guideline/2342124",
+   "match": "treat|therap|cbt|medic|ssri|fluoxetine|best|combin|درمان|دارو|روانشناس|بهترین",
+   "points": [
+    "Suggests cognitive behavioral therapy or interpersonal therapy; or an SSRI, preferably fluoxetine and never paroxetine; or both together for major depression. The suggestions are conditional.",
+    "To prevent relapse, continued fluoxetine, alone or with cognitive behavioral therapy, could be offered to those who got better with it.",
+    "Milder depression: support, information and counseling first."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "nicemild",
+   "topic": "Treatment",
+   "level": "Clinical guideline",
+   "org": "National Institute for Health and Care Excellence (NICE NG134)",
+   "title": "Depression in children and young people: mild depression",
+   "url": "https://www.nice.org.uk/guidance/ng134/chapter/Recommendations",
+   "match": "mild|wait|two weeks|online|group|خفیف|صبر|دو هفته|گروه",
+   "points": [
+    "Mild depression: if nothing is started, look again normally within two weeks. No antidepressant as a first step.",
+    "Then a choice of digital or group cognitive behavioral therapy, group interpersonal therapy or group supportive therapy, for about 2 to 3 months in teens."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "nicesev",
+   "topic": "Treatment",
+   "level": "Clinical guideline",
+   "org": "National Institute for Health and Care Excellence (NICE NG134)",
+   "title": "Depression in children and young people: moderate to severe depression",
+   "url": "https://www.nice.org.uk/guidance/ng134/chapter/Recommendations#severe",
+   "match": "severe|moderate|therap|psychiatrist|not working|hospital|شدید|درمان|روانپزشک|فایده",
+   "points": [
+    "Ages 12 to 18: individual cognitive behavioral therapy for at least 3 months; therapy together with fluoxetine may be considered from the start.",
+    "Ages 5 to 11: family-based interpersonal therapy, family therapy, psychodynamic psychotherapy or individual cognitive behavioral therapy.",
+    "If therapy doesn't help after 4 to 6 sessions, the team should look at the plan again. Hospital care is for a high risk of suicide, serious self-harm or self-neglect."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "nicemeds",
+   "topic": "Treatment",
+   "level": "Clinical guideline",
+   "org": "National Institute for Health and Care Excellence (NICE NG134)",
+   "title": "Depression in children and young people: antidepressants",
+   "url": "https://www.nice.org.uk/guidance/ng134/chapter/Recommendations#medicines",
+   "match": "medic|pill|ssri|fluoxetine|prozac|antidepress|side effect|stop|st\\.? john|دارو|قرص|عوارض|قطع",
+   "points": [
+    "Antidepressants only together with therapy and after a child and adolescent psychiatrist has assessed the child; fluoxetine first. Not paroxetine, venlafaxine, tricyclics or St John's wort.",
+    "Watch closely for suicidal behavior, self-harm or hostility, above all at the beginning, with weekly contact in the first four weeks.",
+    "Continue at least 6 months after recovery; stop slowly over 6 to 12 weeks with the doctor, never suddenly."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "nicelife",
+   "topic": "Help at home",
+   "level": "Clinical guideline",
+   "org": "National Institute for Health and Care Excellence (NICE NG134)",
+   "title": "Depression in children and young people: exercise, sleep, food, bullying and parents' own health",
+   "url": "https://www.nice.org.uk/guidance/ng134/chapter/Recommendations#lifestyle",
+   "match": "exercise|sport|sleep|food|eat|bully|my own depression|ورزش|خواب|غذا|قلدری|خودم",
+   "points": [
+    "Offer advice on exercise; consider a supervised program of up to 3 sessions a week of 45 to 60 minutes for 10 to 12 weeks. Also advice on sleep habits and balanced food.",
+    "Look for bullying and work on it with the school.",
+    "Treat a parent's own depression at the same time where needed."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "nicerel",
+   "topic": "Course and relapse",
+   "level": "Clinical guideline",
+   "org": "National Institute for Health and Care Excellence (NICE NG134)",
+   "title": "Depression in children and young people: preventing relapse",
+   "url": "https://www.nice.org.uk/guidance/ng134/chapter/Recommendations#relapse",
+   "match": "relapse|come back|again|early warning|follow|برگشت|دوباره|عود",
+   "points": [
+    "Teach the young person and the family to know the early warning signs. Keep reviewing for 12 months after recovery from a first episode and 24 months when it has come back before.",
+    "If it returns, the child should be seen quickly."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "cochrane",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Cochrane",
+   "title": "New generation antidepressants for depression in children and adolescents: a network meta-analysis (2021)",
+   "url": "https://www.cochrane.org/evidence/CD013674_newer-generation-antidepressants-depression-children-and-adolescents-network-meta-analysis",
+   "match": "medic|pill|ssri|antidepress|work|effect|دارو|قرص|اثر|فایده",
+   "points": [
+    "26 studies: most newer antidepressants probably reduce symptoms more than a dummy pill, but the difference is small and may not feel important to the child or family.",
+    "Sertraline, escitalopram, duloxetine and fluoxetine can be considered if medicine is used; watch suicide-related behavior closely. Young people at risk of suicide were often left out of the studies."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "boxed",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Review of pediatric psychopharmacology for depression and anxiety (PMC10153505)",
+   "title": "Pediatric Psychopharmacology for Depressive and Anxiety Disorders",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10153505",
+   "match": "medic|pill|ssri|antidepress|fluoxetine|prozac|safe|warning|دارو|قرص|خطر|هشدار",
+   "points": [
+    "In the FDA's 2004 analysis of 24 trials with about 4,400 young people, suicidal thoughts or behavior were reported in about 4% on antidepressants and about 2% on placebo; this led to the boxed warning."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "ba24",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "European Child & Adolescent Psychiatry",
+   "title": "Is behavioural activation an effective treatment for depression in children and adolescents? An updated systematic review and meta-analysis (2024)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11618157/",
+   "match": "activ|does nothing|stays in bed|motivat|small step|pleasant|بی.?حوصله|انگیزه|تخت|کاری نمی",
+   "points": [
+    "Behavioral activation means planning small activities that bring pleasure or a feeling of having managed something. Earlier pooled trials favored it over the comparison.",
+    "It isn't yet in national guidelines for young people; the studies are few."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "exjama",
+   "topic": "Help at home",
+   "level": "Research study",
+   "org": "JAMA Pediatrics",
+   "title": "Physical Activity Interventions to Alleviate Depressive Symptoms in Children and Adolescents: A Systematic Review and Meta-analysis (2023)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9857695",
+   "match": "exercise|sport|walk|move|physical|ورزش|راه رفتن|پیاده",
+   "points": [
+    "21 studies with 2,441 young people found that physical activity programs lowered depressive symptoms, a small to medium effect; about 6% of children and teens worldwide have depression."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "exnma",
+   "topic": "Help at home",
+   "level": "Research study",
+   "org": "BMC Public Health",
+   "title": "Effect of exercise intervention on depression in children and adolescents: a systematic review and network meta-analysis (2023)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10552327",
+   "match": "exercise|sport|walk|run|how often|ورزش|دویدن|پیاده",
+   "points": [
+    "Exercise lowered depressive symptoms, aerobic exercise (such as running, cycling or swimming) the most, and three times a week helped."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "exteen",
+   "topic": "Help at home",
+   "level": "Research study",
+   "org": "Frontiers in Psychology",
+   "title": "The strategies of exercise intervention for adolescent depression: A meta-analysis of randomized controlled trials (2023)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36687827/",
+   "match": "exercise|sport|last|ورزش",
+   "points": [
+    "Exercise had a medium effect on depression in teenagers, and in three studies it still helped 40 weeks later. Other meta-analyses found only a small effect."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "yap",
+   "topic": "Why it happens",
+   "level": "Research study",
+   "org": "University of Melbourne (Journal of Affective Disorders)",
+   "title": "Parental factors associated with depression and anxiety in young people: a systematic review and meta-analysis (Yap et al., 2014)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24308895/",
+   "match": "my fault|cause|parent|fight|divorce|warm|strict|تقصیر|مقصر|دعوا|طلاق|رابطه",
+   "points": [
+    "For ages 12 to 18, things parents can change that go with more depression: less warmth, more conflict between the parents, too much involvement, harshness, and too little freedom and too little knowing where the teen is.",
+    "These are links across many families, not the cause in one child."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "closeness",
+   "topic": "Why it happens",
+   "level": "Research study",
+   "org": "Child and Adolescent Psychiatry and Mental Health (2025)",
+   "title": "Parent-child closeness and conflict and childhood depression: a meta-analysis across cultures",
+   "url": "https://link.springer.com/article/10.1186/s13034-025-00955-9",
+   "match": "close|conflict|fight|relationship|love|رابطه|دعوا|نزدیک|عشق",
+   "points": [
+    "More closeness between parent and child went with less depression (r = -0.24), and more conflict with more (r = 0.25): small to medium links in many cultures."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "stard",
+   "topic": "Family and school",
+   "level": "Research study",
+   "org": "Columbia University (American Journal of Psychiatry)",
+   "title": "Children of Depressed Mothers 1 Year After Remission of Maternal Depression: STAR*D-Child (2011)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3423977",
+   "match": "my own|i am depressed|mother|i have depression|inherit|genes|خودم|مادر|ارث|ژن",
+   "points": [
+    "Children of parents with depression have a higher risk of depression and anxiety.",
+    "When mothers recovered from depression, their children's symptoms went down too, also in the year after."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "parentrct",
+   "topic": "Family and school",
+   "level": "Research study",
+   "org": "Columbia University trial",
+   "title": "Treatment of maternal depression in a medication clinical trial and its effect on children (2015)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4417045",
+   "match": "my own|mother|i have depression|treat me|خودم|مادر",
+   "points": [
+    "In a randomized trial with 76 depressed mothers and 135 children, children improved with their mother's recovery in only one of the three treatment groups, so it isn't certain how much is due to the treatment."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "recip",
+   "topic": "Family and school",
+   "level": "Research study",
+   "org": "Vanderbilt University and others (Child Development)",
+   "title": "Remission of Depression in Parents: Links to Healthy Functioning in Their Children (Garber et al., 2011)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3059224",
+   "match": "my own|both|parent|accept|خودم|والدین",
+   "points": [
+    "When parents' depression got better, children's symptoms got better, partly because the parent was warmer and more accepting; children's symptoms also affected the parents."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "tads5",
+   "topic": "Course and relapse",
+   "level": "Research study",
+   "org": "Duke University and others (Archives of General Psychiatry)",
+   "title": "Recovery and recurrence following treatment for adolescent major depression (TADS follow-up, 2011)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21041606/",
+   "match": "recover|get better|forever|how long|come back|relapse|hope|خوب می|همیشه|چقدر طول|برگشت|امید",
+   "points": [
+    "196 teenagers were followed for five years after treatment: 96% recovered from their depression.",
+    "About half had another episode later, so follow-up matters."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "kovacs",
+   "topic": "Course and relapse",
+   "level": "Research study",
+   "org": "University of Pittsburgh",
+   "title": "The Course of Major Depressive Disorder from Childhood to Young Adulthood: Recovery and Recurrence (Kovacs et al., 2016)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975998",
+   "match": "how long|recover|months|again|relapse|چقدر طول|ماه|دوباره|برگشت",
+   "points": [
+    "In children seen in a clinic, 96 to 100% recovered from each episode, and an episode lasted about 6 to 7 months.",
+    "Up to 72% had another one later, often after 3 to 5 years."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "tordia",
+   "topic": "Course and relapse",
+   "level": "Research study",
+   "org": "TORDIA study",
+   "title": "Long-Term Outcome of Adolescent Depression Initially Resistant to SSRI Treatment (2011)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070064",
+   "match": "not working|second|switch|resistant|didn't help|فایده|عوض|اثر نکرد",
+   "points": [
+    "334 teenagers whose first SSRI hadn't helped were followed after the treatment was changed. A first treatment that fails is a reason to review the plan, not to give up."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "omega",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "Cochrane (2024)",
+   "title": "Omega-3 polyunsaturated fatty acid supplementation for depression in children and adolescents",
+   "url": "https://www.cochrane.org/CD014803/DEPRESSN_omega-3-fatty-acid-supplementation-depression-children-and-adolescents",
+   "match": "omega|fish oil|supplement|vitamin|natural|herb|امگا|مکمل|ویتامین|گیاهی",
+   "points": [
+    "There isn't enough evidence that omega-3 supplements help depression in children and teens: about 50 of 100 would recover with omega-3 and 48 with a dummy pill."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "nccih",
+   "topic": "Treatment",
+   "level": "Expert guidance",
+   "org": "National Center for Complementary and Integrative Health (NIH)",
+   "title": "Depression and Complementary Health Approaches: What the Science Says",
+   "url": "https://www.nccih.nih.gov/health/providers/digest/depression-and-complementary-health-approaches-science",
+   "match": "st\\.? john|herb|natural|supplement|گیاهی|طبیعی|مکمل|علف چای",
+   "points": [
+    "St John's wort isn't consistently effective and can interact dangerously with many medicines."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "camyouth",
+   "topic": "Treatment",
+   "level": "Research study",
+   "org": "BMJ Clinical Evidence",
+   "title": "Depression in children and adolescents: complementary therapies (2015)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4673912",
+   "match": "vitamin|supplement|natural|light|مکمل|ویتامین|نور",
+   "points": [
+    "For glutamine, omega-3, SAMe, St John's wort and vitamin C it isn't known whether they help young people with depression."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "sec504",
+   "topic": "Family and school",
+   "level": "Expert guidance",
+   "org": "U.S. Department of Education, Office for Civil Rights (Minnesota Department of Health copy)",
+   "title": "Section 504 and students with depression",
+   "url": "https://www.health.mn.gov/people/childrenyouth/schoolhealth/hco/504depression.pdf",
+   "match": "school|504|iep|grades|homework|teacher|absent|مدرسه|معلم|نمره|تکلیف|غیبت",
+   "points": [
+    "In the US a student whose depression substantially limits daily life or learning can have the right to support under Section 504.",
+    "Examples: a support person such as the counselor to check in with during the day. Ask the school in writing."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "kh504",
+   "topic": "Family and school",
+   "level": "Expert guidance",
+   "org": "Nemours KidsHealth",
+   "title": "504 Education Plans",
+   "url": "https://kidshealth.org/en/parents/504-plans.html",
+   "match": "school|504|homework|test|return|مدرسه|امتحان|برگشت",
+   "points": [
+    "A parent, teacher, doctor or therapist can ask the school to evaluate a student for a 504 plan; it can give extra time on tests and assignments, among other things."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "refusal",
+   "topic": "Family and school",
+   "level": "Expert guidance",
+   "org": "American Academy of Child and Adolescent Psychiatry",
+   "title": "School Refusal (Facts for Families No. 7)",
+   "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/School-Refusal-007.aspx",
+   "match": "refus|won't go to school|school morning|مدرسه نمی",
+   "points": [
+    "About 1% to 5% of school-age children refuse school at some point, most often around ages 5 to 7 and 11 to 14; anxiety is the most common reason, and it often starts after a holiday or illness.",
+    "Headaches, stomachaches or a sore throat before school often fade once the child stays home; a medical visit should still rule out physical causes.",
+    "CBT has the strongest support, with a step-by-step return to school; a plan may start with a shorter day and check-ins with a trusted adult at school.",
+    "Family, school and therapist should follow one plan, get help early, avoid repeated days at home, and deal with bullying or learning problems; a 504 Plan or IEP may help.",
+    "In older children or teens a first episode is more often linked to friendship problems, bullying, depression, an unrecognized learning difficulty, autism or ADHD."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "bully",
+   "topic": "Why it happens",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Why Bullying Hurts All Children—and What Parents Can Do About It",
+   "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Bullying-Its-Not-Ok.aspx",
+   "match": "bully|mean|tease|قلدری|مسخره",
+   "points": [
+    "Bullying harms children on both sides: bullies and their targets do worse in school and face more anxiety, depression and substance use later; it should never be tolerated or explained away.",
+    "Physical bullying includes hitting, kicking, tripping or pushing, and stealing, hiding or damaging a child's belongings."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "teenmood",
+   "topic": "Signs and diagnosis",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Autism and Mental Health: How to Support Your Teen",
+   "url": "https://www.healthychildren.org/English/health-issues/conditions/Autism/Pages/autism-and-mental-health-how-to-support-your-teen.aspx",
+   "match": "autis|اوتیسم",
+   "points": [
+    "Watch for eating or sleeping more or less than usual, more time alone, or losing interest in favorite activities; some teens become more emotional when anxious or depressed."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "suicmod",
+   "topic": "Safety",
+   "level": "Research study",
+   "org": "Systematic review, 2025 (PMC12634774)",
+   "title": "ADHD and Suicidality in Adolescents: Moderators and Mediators",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12634774/",
+   "match": "adhd|بیش.?فعال",
+   "points": [
+    "Across 28 studies, ADHD was an independent risk factor for suicide among adolescents."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "socialcut",
+   "topic": "Help at home",
+   "level": "Research study",
+   "org": "University of New England, Australia",
+   "title": "Reducing Social Media Use Decreases Depression Symptoms: A Meta-Analysis of Randomised Controlled Trials (2025)",
+   "url": "https://www.mdpi.com/2254-9625/15/11/222",
+   "match": "phone|social media|instagram|tiktok|screen|گوشی|اینستا|تیک.?تاک|شبکه",
+   "points": [
+    "10 randomized trials with 1,491 people: limiting or stopping social media lowered depression symptoms a little. Most people in such trials were young adults, and results of other studies differ."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "kidshealth",
+   "topic": "Help at home",
+   "level": "Expert guidance",
+   "org": "Nemours KidsHealth",
+   "title": "Depression in Teens: How Parents Can Help",
+   "url": "https://kidshealth.org/NAPNAP/en/parents/teen-depression.html",
+   "match": "moody|normal|teen|help|better|نوجوان|عادی|کمک",
+   "points": [
+    "All teens feel sad or moody at times; a low mood that lasts for weeks together with other changes in how the teen acts can be depression.",
+    "Depression can get better with the right therapy, and it can last or get worse without treatment. Teens also need extra support from parents and other adults."
+   ],
+   "checked_on": "2027-01-01"
+  }
+ ]
+}

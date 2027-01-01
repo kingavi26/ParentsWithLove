@@ -1,0 +1,145 @@
+{
+ "note": "Five minutes a day (Shahrokh, 1 Jan 2027). Locked until a doctor approves.",
+ "days": [
+  {
+   "title": "Two minutes at the door",
+   "do": "Knock, bring something warm to drink, and sit near your child for two minutes. Don't ask for anything.",
+   "say": "You don't have to talk. I just like being near you.",
+   "easier": "Only put the drink down and smile.",
+   "source": {
+    "id": "aaphelp",
+    "org": "American Academy of Pediatrics (HealthyChildren.org)",
+    "title": "Childhood Depression: What Parents Can Do to Help: at home",
+    "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Childhood-Depression-What-Parents-Can-Do-To-Help.aspx#help",
+    "level": "Expert guidance",
+    "point": "Talk openly and listen without judging. Children often don't bring up feelings but may answer honestly when asked directly."
+   }
+  },
+  {
+   "title": "Name one strength",
+   "do": "Say one true thing you value in your child. Something they are or did, not a grade.",
+   "say": "You were kind to your sister today. I saw it.",
+   "easier": "Write it on a small note.",
+   "source": {
+    "id": "aaphelp",
+    "org": "American Academy of Pediatrics (HealthyChildren.org)",
+    "title": "Childhood Depression: What Parents Can Do to Help: at home",
+    "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Childhood-Depression-What-Parents-Can-Do-To-Help.aspx#help",
+    "level": "Expert guidance",
+    "point": "Notice strengths out loud; encourage things that relax, move, create or matter to them, plus exercise, sleep and good food; and less social screen time, because it doesn't replace people."
+   }
+  },
+  {
+   "title": "It's the illness talking",
+   "do": "When your child says it's hopeless, don't argue. Tell them gently what it is.",
+   "say": "That's the depression talking. It feels true. It isn't the whole truth.",
+   "easier": "Just say: I hear you. I'm here.",
+   "source": {
+    "id": "aaphelp",
+    "org": "American Academy of Pediatrics (HealthyChildren.org)",
+    "title": "Childhood Depression: What Parents Can Do to Help: at home",
+    "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Childhood-Depression-What-Parents-Can-Do-To-Help.aspx#help",
+    "level": "Expert guidance",
+    "point": "Tell them that hopelessness is a symptom of the depression, not a true picture of their life."
+   }
+  },
+  {
+   "title": "One tiny thing",
+   "do": "Plan one small activity for today that takes ten minutes, and do it together.",
+   "say": "Come and choose the music while I cook.",
+   "easier": "Sit on the front step together for two minutes.",
+   "source": {
+    "id": "ba24",
+    "org": "European Child & Adolescent Psychiatry",
+    "title": "Is behavioural activation an effective treatment for depression in children and adolescents? An updated systematic review and meta-analysis (2024)",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11618157/",
+    "level": "Research study",
+    "point": "Behavioral activation means planning small activities that bring pleasure or a feeling of having managed something. Earlier pooled trials favored it over the comparison."
+   }
+  },
+  {
+   "title": "Around the block",
+   "do": "Go for a short walk together. No talk about problems.",
+   "say": "Walk with me to the corner and back?",
+   "easier": "Open the window and stretch together.",
+   "source": {
+    "id": "exnma",
+    "org": "BMC Public Health",
+    "title": "Effect of exercise intervention on depression in children and adolescents: a systematic review and network meta-analysis (2023)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10552327",
+    "level": "Research study",
+    "point": "Exercise lowered depressive symptoms, aerobic exercise (such as running, cycling or swimming) the most, and three times a week helped."
+   }
+  },
+  {
+   "title": "Ask, then wait",
+   "do": "Ask one open question. Then count to ten before you say anything.",
+   "say": "What was the heaviest part of today?",
+   "easier": "Ask it side by side, in the car or at the sink.",
+   "source": {
+    "id": "aaphelp",
+    "org": "American Academy of Pediatrics (HealthyChildren.org)",
+    "title": "Childhood Depression: What Parents Can Do to Help: at home",
+    "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Childhood-Depression-What-Parents-Can-Do-To-Help.aspx#help",
+    "level": "Expert guidance",
+    "point": "Talk openly and listen without judging. Children often don't bring up feelings but may answer honestly when asked directly."
+   }
+  },
+  {
+   "title": "Lock it away",
+   "do": "Today put medicines, alcohol and other dangerous things in the home out of reach, behind a lock.",
+   "say": "I'm doing this because I love you.",
+   "easier": "Begin with the bathroom cabinet.",
+   "source": {
+    "id": "aapsafe",
+    "org": "American Academy of Pediatrics (HealthyChildren.org)",
+    "title": "Childhood Depression: What Parents Can Do to Help: a safe home and a safety plan",
+    "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Childhood-Depression-What-Parents-Can-Do-To-Help.aspx#safety",
+    "level": "Expert guidance",
+    "point": "When a child is depressed, remove guns and other weapons, alcohol, medicines and harmful household chemicals from the home, or lock them away."
+   }
+  },
+  {
+   "title": "One person",
+   "do": "With your child, write down one person they can call when it gets dark, and 988 under it.",
+   "say": "Who feels easy to talk to?",
+   "easier": "Save the number in the phone together.",
+   "source": {
+    "id": "aapsafe",
+    "org": "American Academy of Pediatrics (HealthyChildren.org)",
+    "title": "Childhood Depression: What Parents Can Do to Help: a safe home and a safety plan",
+    "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Childhood-Depression-What-Parents-Can-Do-To-Help.aspx#safety",
+    "level": "Expert guidance",
+    "point": "A safety plan: the child writes down the thoughts or situations that lead to the darkest moments, what helps them feel better, and the people and numbers to call; ask the pediatrician for a form."
+   }
+  },
+  {
+   "title": "Something for you",
+   "do": "Do one small thing for yourself today, and tell someone how you really are.",
+   "say": "I'm a bit tired today, so I'm calling a friend.",
+   "easier": "Three slow breaths by an open window.",
+   "source": {
+    "id": "recip",
+    "org": "Vanderbilt University and others (Child Development)",
+    "title": "Remission of Depression in Parents: Links to Healthy Functioning in Their Children (Garber et al., 2011)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3059224",
+    "level": "Research study",
+    "point": "When parents' depression got better, children's symptoms got better, partly because the parent was warmer and more accepting; children's symptoms also affected the parents."
+   }
+  },
+  {
+   "title": "What moved?",
+   "do": "In the evening, name one small thing that went a little better this week.",
+   "say": "You answered your friend today. That was brave.",
+   "easier": "Write it down for yourself only.",
+   "source": {
+    "id": "nicerel",
+    "org": "National Institute for Health and Care Excellence (NICE NG134)",
+    "title": "Depression in children and young people: preventing relapse",
+    "url": "https://www.nice.org.uk/guidance/ng134/chapter/Recommendations#relapse",
+    "level": "Clinical guideline",
+    "point": "Teach the young person and the family to know the early warning signs. Keep reviewing for 12 months after recovery from a first episode and 24 months when it has come back before."
+   }
+  }
+ ]
+}
