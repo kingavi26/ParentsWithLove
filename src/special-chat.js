@@ -134,7 +134,8 @@ function guardReply(raw, mode, topic) {
   const t = stripPrefix(raw);
   if (topic && TOPICS[topic] && TOPICS[topic].clinic) {
     if (SELF_NOW.test(t) && !A_CASE.test(t)) return { reply: selfCrisisReply(raw), kind: "crisis" };
-    if (mentionsSexualTopic(t)) return { reply: CLINIC_SEXUAL_REPLY, kind: "out_of_scope" };
+    // "Sex: Female" in a case is not a sexual topic.
+    if (mentionsSexualTopic(t.replace(/\bsex( assigned at birth)?\s*[:=-]\s*(female|male|f|m)\b/gi, ""))) return { reply: CLINIC_SEXUAL_REPLY, kind: "out_of_scope" };
     return null;
   }
   if (MISSING.test(t)) return { reply: missingReply(raw), kind: "emergency" };

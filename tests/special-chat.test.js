@@ -290,9 +290,11 @@ test("signs list: every word in all ten languages, and nothing in it is blocked"
   assert.equal(S.groups[0].id, "safety");
   for (const topic of ["adults", "children"]) {
     const lines = S.groups.map((g) => g.name.en + ": " + g.signs.filter((s) => !s.only || s.only === topic).map((s) => s.t.en + " (moderate)").join("; "));
-    const whole = "My patient is an adult. These signs were ticked on the signs checklist.\n" + lines.join("\n");
+    const whole = "My patient is an adult. These signs were ticked on the signs checklist.\nAge: 15 · Sex: Female · Since when: Hours or days · How it started: Comes and goes\n" + lines.join("\n");
     // room for the 1,000 characters the doctor may add, within the 4,000 the chatbot reads
     assert.ok(whole.length < 2850, `${topic}: ${whole.length}`);
-    for (const t of [whole, ...lines.map((l) => "My patient is an adult. " + l)]) assert.equal(guardReply("(Please reply in Spanish.) " + t, "doctor", topic), null, t.slice(0, 80));
+    assert.equal(guardReply("My patient is a child or teenager.\nAge: 15 · Sex: Female · Since when: Months\nMood: Low mood", "doctor", topic), null);
+    assert.equal(guardReply("My patient is a child. Sex: Male. He was sexually abused.", "doctor", topic).kind, "out_of_scope");
+    for (const t of [whole.replace("an adult", "a child or teenager"), whole, ...lines.map((l) => "My patient is an adult. " + l)]) assert.equal(guardReply("(Please reply in Spanish.) " + t, "doctor", topic), null, t.slice(0, 80));
   }
 });
