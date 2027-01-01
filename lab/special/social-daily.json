@@ -1,0 +1,145 @@
+{
+ "note": "Five minutes a day (Shahrokh, 1 Jan 2027). Locked until a doctor approves.",
+ "days": [
+  {
+   "title": "Just look",
+   "do": "Write down, only for today, when you open a social app and what you felt just before. Your teen can do it too, on their own paper.",
+   "say": "I'm curious, not checking on you.",
+   "easier": "Only count the openings during one hour.",
+   "source": {
+    "id": "habit",
+    "org": "California Institute of Technology and University of Southern California (Scientific Reports)",
+    "title": "Overestimates of social media addiction are common but costly (Anderson & Wood, 2025)",
+    "url": "https://www.eurekalert.org/news-releases/1107211",
+    "level": "Research study",
+    "point": "For most people heavy use looks like a strong habit: opening the app without noticing. Habits are changed with practical steps, not with willpower alone."
+   }
+  },
+  {
+   "title": "Quiet the phone",
+   "do": "Sit together and turn off every notification that isn't from a real person.",
+   "say": "Let's make it only ring for people we love.",
+   "easier": "Turn off one app today.",
+   "source": {
+    "id": "olson",
+    "org": "McGill University (International Journal of Mental Health and Addiction)",
+    "title": "A Nudge-Based Intervention to Reduce Problematic Smartphone Use: Randomised Controlled Trial (Olson et al., 2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9112639/",
+    "level": "Research study",
+    "point": "Turning off notifications was the easiest and most kept step; leaving the phone at home was the hardest."
+   }
+  },
+  {
+   "title": "Hide the apps",
+   "do": "Move the social apps off the first screen, into a folder on the last page.",
+   "say": "Let's make it three steps away.",
+   "easier": "Move just one app.",
+   "source": {
+    "id": "olson",
+    "org": "McGill University (International Journal of Mental Health and Addiction)",
+    "title": "A Nudge-Based Intervention to Reduce Problematic Smartphone Use: Randomised Controlled Trial (Olson et al., 2022)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9112639/",
+    "level": "Research study",
+    "point": "Ten small changes: turn off notifications that aren't needed; keep the phone silent, face down and out of reach; switch off fingerprint or face unlock; keep it out of reach at bedtime; make the screen gray and less bright; hide or delete social media apps; do things on a computer; tell people you'll answer more slowly; leave the phone at home when you don't need it; use it as little as possible."
+   }
+  },
+  {
+   "title": "A phone bed",
+   "do": "Choose a place outside the bedrooms where all phones sleep and charge. Yours goes first.",
+   "say": "Good night, phones. Good night, my love.",
+   "easier": "Begin with two nights this week.",
+   "source": {
+    "id": "rcn",
+    "org": "Raising Children Network (Australia)",
+    "title": "Responsible mobile phone use: pre-teens",
+    "url": "https://raisingchildren.net.au/pre-teens/entertainment-technology/digital-life/responsible-phone-use",
+    "level": "Expert guidance",
+    "point": "Phones can be switched off at family meals, leave the bedroom at an agreed time and charge overnight in a family area."
+   }
+  },
+  {
+   "title": "One good question",
+   "do": "Ask one open question about what they see online. Then only listen.",
+   "say": "What made you laugh online this week?",
+   "easier": "Ask it in the car, where nobody has to look at anyone.",
+   "source": {
+    "id": "fivec",
+    "org": "American Academy of Pediatrics (HealthyChildren.org)",
+    "title": "Kids & Screen Time: The 5 C's Questions for Young Teens",
+    "url": "https://www.healthychildren.org/English/family-life/Media/Pages/kids-and-screens-the-5-cs-questions-for-young-teens.aspx",
+    "level": "Expert guidance",
+    "point": "Start with open questions (What's this like for you? What do you think of...?) and talk about your own stress with social media."
+   }
+  },
+  {
+   "title": "If-then",
+   "do": "Make one plan for the moment the hand reaches for the phone.",
+   "say": "If I'm bored after dinner, then I...",
+   "easier": "Let them finish the sentence, even with something silly.",
+   "source": {
+    "id": "mcii",
+    "org": "Northeast Normal University (Frontiers in Psychology)",
+    "title": "A Meta-Analysis of the Effects of Mental Contrasting With Implementation Intentions on Goal Attainment (2021)",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8149892/",
+    "level": "Research study",
+    "point": "If-then plans ('if I get bored, then I'll...') help people do what they meant to do; together with picturing the goal and the obstacle the effect is small to medium."
+   }
+  },
+  {
+   "title": "Clean the feed",
+   "do": "Together, unfollow three accounts that leave a bad feeling, and keep three that feel good.",
+   "say": "How do you feel after you look at this one?",
+   "easier": "Do your own feed first and let them watch.",
+   "source": {
+    "id": "aacap",
+    "org": "American Academy of Child and Adolescent Psychiatry",
+    "title": "Facts for Families: Social Media and Your Child (No. 100, updated 2025)",
+    "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Social-Media-and-Teens-100.aspx",
+    "level": "Expert guidance",
+    "point": "Help teens clean up their feed. Talk about what they like about social media and what they don't, and about upsetting situations and what to do."
+   }
+  },
+  {
+   "title": "Ten minutes without",
+   "do": "Put your own phone in a drawer for ten minutes and do something with your child.",
+   "say": "My phone is away. I'm all yours.",
+   "easier": "Five minutes while you cook.",
+   "source": {
+    "id": "techno",
+    "org": "Systematic review (PubMed Central, 2025)",
+    "title": "Parental technoference and child problematic media use: a meta-analysis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799820",
+    "level": "Research study",
+    "point": "When parents' phones often interrupt time with the child, children have more problem media use (correlation 0.30, a small to medium link)."
+   }
+  },
+  {
+   "title": "Not alone",
+   "do": "Ask one friend's family to try one phone-free evening with you this week.",
+   "say": "Want to do this with us on Friday?",
+   "easier": "Ask just one grandparent or cousin.",
+   "source": {
+    "id": "trap",
+    "org": "University of Chicago, UC Berkeley, Bocconi and Cologne researchers (American Economic Review)",
+    "title": "When Product Markets Become Collective Traps: The Case of Social Media (Bursztyn et al., 2025)",
+    "url": "https://home.uchicago.edu/bursztyn/CollectiveTraps_Nov2024.pdf",
+    "level": "Research study",
+    "point": "This suggests that cutting down is easier together, with friends or other families, than alone."
+   }
+  },
+  {
+   "title": "Look back kindly",
+   "do": "Talk about what got better and what was hard. Choose one thing to keep for a month.",
+   "say": "You tried something hard. I'm proud of you.",
+   "easier": "Just say one thing you noticed.",
+   "source": {
+    "id": "friction",
+    "org": "LMU Munich (CHI 2024)",
+    "title": "A Longitudinal In-the-Wild Investigation of Design Frictions to Prevent Smartphone Overuse",
+    "url": "https://www.medien.ifi.lmu.de/pubdb/publications/pub/haliburton2024chi/haliburton2024chi.pdf",
+    "level": "Research study",
+    "point": "When they took a break from the tool, heavy use came back quickly. So the small barrier has to stay in place."
+   }
+  }
+ ]
+}

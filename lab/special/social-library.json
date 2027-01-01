@@ -1,0 +1,553 @@
+{
+ "items": [
+  {
+   "id": "M001",
+   "topic": "Is it addiction?",
+   "mode": "parent",
+   "q": "Is my daughter addicted to social media, or is this normal?",
+   "a": "It's good that you look closely before you decide. According to the American Psychological Association, look at how she uses it, not only how long [1]. Warning signs: she wants to stop and can't, it gets in the way of school, sleep or friends, she lies to keep it, or she feels strong cravings. Most teens don't have this pattern: in a survey in 44 countries and regions, about 1 in 10 showed it [2]. Watch for two weeks and write down what you see. If several signs fit, start with small changes at home and tell her doctor.",
+   "refs": [
+    "apasigns",
+    "who"
+   ]
+  },
+  {
+   "id": "M002",
+   "topic": "Is it addiction?",
+   "mode": "parent",
+   "q": "How many hours a day is too much?",
+   "a": "There's no proven number. According to a study in JAMA that followed about 4,300 children, the total hours at the start didn't predict later trouble, but compulsive use did [1]. So ask different questions. Does he still sleep, move, study and see friends? Can he put the phone down when dinner is ready? The American Academy of Pediatrics also looks beyond counting hours, at what he watches and when [2]. If something important is being pushed out, that's too much for him, even if it's two hours.",
+   "refs": [
+    "xiao",
+    "thrive"
+   ]
+  },
+  {
+   "id": "M003",
+   "topic": "Is it addiction?",
+   "mode": "parent",
+   "q": "Is social media addiction a real diagnosis?",
+   "a": "Not an official one in the way depression is. According to the American Academy of Child and Adolescent Psychiatry, doctors speak of problematic use: too much, hard to control, and causing trouble at home, with friends or at school [1]. Researchers also warn about the word. In a study of adult Instagram users, 18% felt addicted but only 2% had signs of a risk [2]. The trouble can be very real without the label. So with your child, say \"this habit is hard to stop\", not \"you're an addict\".",
+   "refs": [
+    "aacappiu",
+    "habit"
+   ]
+  },
+  {
+   "id": "M004",
+   "topic": "Is it addiction?",
+   "mode": "parent",
+   "q": "My son says everyone is on it all day and I'm overreacting. Is he right?",
+   "a": "He's partly right, and you can tell him so. Many teens are online every day, and for most of them it isn't a problem: the World Health Organization found signs of problem use in about 1 in 10 [1]. But \"everyone does it\" doesn't answer the real question, which is how it is for him. Try: \"You may be right that it's common. I love you, and I want to know how it is for you. What's good about it, and what bothers you?\" Then look at the signs together [2].",
+   "refs": [
+    "who",
+    "apasigns"
+   ]
+  },
+  {
+   "id": "M005",
+   "topic": "Is it addiction?",
+   "mode": "parent",
+   "q": "What is the difference between a habit and an addiction?",
+   "a": "A habit runs by itself: the thumb opens the app before the mind decides. An addiction means losing control, craving, distress without it, and going on although it does harm. According to researchers from Caltech and the University of Southern California, heavy use in adults is mostly habit [1]. That's good news, because habits change when you change what's around them: where the phone lies, which sounds it makes, how many steps it takes to open the app. If your child shows the stronger signs, such as lying or dropping friends and school [2], ask the doctor too.",
+   "refs": [
+    "habit",
+    "apasigns"
+   ]
+  },
+  {
+   "id": "M006",
+   "topic": "Is it addiction?",
+   "mode": "parent",
+   "q": "She uses it a lot but her grades and friends are fine. Should I do something?",
+   "a": "It sounds like the important things are in place, and that matters more than the hours [1]. You don't need a fight here. Keep the things that protect her: sleep, moving, meals together, time with friends face to face [2]. Stay curious: ask once a week what made her laugh online and what felt bad. And agree now on one or two rules while it's calm, because rules made before there's trouble seem to work better than sudden ones [3].",
+   "refs": [
+    "xiao",
+    "apasigns",
+    "parentrev"
+   ]
+  },
+  {
+   "id": "M007",
+   "topic": "Why is it so hard to stop?",
+   "mode": "parent",
+   "q": "Why do teenagers care so much about likes?",
+   "a": "Because a like says \"you belong\", and belonging matters enormously at that age. According to brain-scan research at UCLA, teenagers who saw photos with many likes had more activity in the brain's reward areas and in the areas for thinking about other people [1]. In high school students this response grew with age [2]. So it isn't vanity or weakness. Tell her: \"Of course it feels good. I love you just the same with zero likes.\" Then help her find places where she's valued without counting: a team, a job, a friend's kitchen.",
+   "refs": [
+    "like16",
+    "like18"
+   ]
+  },
+  {
+   "id": "M008",
+   "topic": "Why is it so hard to stop?",
+   "mode": "parent",
+   "q": "Is it really dopamine?",
+   "a": "Partly, but the story online is often too simple. Studies show that likes, both getting and giving them, go with activity in the brain's reward circuits [1][2]. They measured blood flow in the brain, not dopamine itself, and the same circuits answer to food, music or a hug. So it doesn't mean the brain is damaged, and there's no such thing as a proven \"dopamine detox\". What it does explain is why the next swipe is so tempting, and why barriers work better than lectures.",
+   "refs": [
+    "like16",
+    "give"
+   ]
+  },
+  {
+   "id": "M009",
+   "topic": "Why is it so hard to stop?",
+   "mode": "parent",
+   "q": "Why can't he just stop? Is he weak?",
+   "a": "No. Three things pull at once. The apps are built to keep people on them as long as possible [1]. Use becomes a habit, and in one experiment self-control trouble and habit together explained about a third of people's use [2]. And his friends are there. So willpower alone is a poor plan, for adults too. Say: \"This is made to be hard to stop. It's not your fault, and I'll help you.\" Then change the phone's settings together.",
+   "refs": [
+    "thrive",
+    "digaddict"
+   ]
+  },
+  {
+   "id": "M010",
+   "topic": "Why is it so hard to stop?",
+   "mode": "parent",
+   "q": "She is afraid of missing out if she stops. What do I say?",
+   "a": "She isn't imagining it. According to an experiment with about 1,000 college students, many would like to be without these apps, but not alone, because everyone else is there [1]. So don't ask her to be the only one. Ask one or two of her friends' parents to do the same week together. Keep the group chat she needs for school and plans, and take out only the endless feed. You can say: \"You won't lose your friends. Let's find a way where they can still reach you.\"",
+   "refs": [
+    "trap"
+   ]
+  },
+  {
+   "id": "M011",
+   "topic": "Why is it so hard to stop?",
+   "mode": "parent",
+   "q": "Why does he go to his phone every time he is upset?",
+   "a": "Because it works for a moment: it takes the feeling away. Research that followed children over time found a circle. More screen time was followed by slightly more emotional problems, and children who were struggling turned to screens more [1]. So look at the feeling before the phone. Sit next to him and say: \"Rough day? I'm here. You don't have to talk.\" Later, find one other thing that calms him, such as music, a walk or a shower. If he's sad or worried most days for two weeks, call his doctor.",
+   "refs": [
+    "circle"
+   ]
+  },
+  {
+   "id": "M012",
+   "topic": "Why is it so hard to stop?",
+   "mode": "parent",
+   "q": "Did I cause this by giving her a phone too early?",
+   "a": "You gave her what almost everyone around her had, and now you're helping. That's love. According to the American Academy of Pediatrics, no age is proven safe for a first phone [1]. Studies that followed teens found many reasons together: friends, feelings, self-control, hard experiences, and home too [2]. And the U.S. Surgeon General says this can't rest on parents and children alone; the companies have a part [3]. What helps now isn't guilt but the next small step, made together.",
+   "refs": [
+    "firstphone",
+    "riskfac",
+    "sg"
+   ]
+  },
+  {
+   "id": "M013",
+   "topic": "How to cut down or stop",
+   "mode": "parent",
+   "q": "What is the best way to help my teen use social media less?",
+   "a": "Small barriers, set up together, work better than willpower. According to a randomized study at McGill University, a set of ten small changes cut phone use by almost an hour a day in young adults [1]. Start with three tonight: turn off every notification that isn't from a real person, move the social apps off the first screen, and let the phone sleep outside the bedroom. Ask her to choose which one goes first. Add a short pause before the app opens; with one, people opened these apps 57% less [2]. Check together after a week, without blame.",
+   "refs": [
+    "olson",
+    "onesec"
+   ]
+  },
+  {
+   "id": "M014",
+   "topic": "How to cut down or stop",
+   "mode": "parent",
+   "q": "Give me a step-by-step plan to put social media aside.",
+   "a": "Here's a four-week plan built from what research supports; the plan as a whole hasn't been tested. Week 1, only look: write down when he opens the app and what he felt just before. Week 2, turn off notifications, take the apps off the first screen, and keep the phone out of the bedroom at night [1]. Week 3, add a pause before the app opens [2] and choose one replacement: \"If I'm bored on the sofa, then I'll go out with the ball\" [3]. Week 4, try a longer break, best with a friend, and decide together what may come back. A slip is normal. Just start again the next morning.",
+   "refs": [
+    "olson",
+    "onesec",
+    "mcii"
+   ]
+  },
+  {
+   "id": "M015",
+   "topic": "How to cut down or stop",
+   "mode": "parent",
+   "q": "Should she delete the apps completely or just cut down?",
+   "a": "Either can be right, and the research doesn't crown a winner. According to a meta-analysis of 10 randomized trials, both lowered depression symptoms a little, and cutting down did at least as well as stopping [1]. Another review found that a full break alone had no clear effect on mood [2]. So let her choose. If one app does most of the harm, delete that one and keep the rest. If \"just five minutes\" always becomes an hour, a full break of two weeks may be easier. What fills the free time matters as much as what goes away.",
+   "refs": [
+    "may25",
+    "absti"
+   ]
+  },
+  {
+   "id": "M016",
+   "topic": "How to cut down or stop",
+   "mode": "parent",
+   "q": "Does a two-week break work?",
+   "a": "It can help, and it's a fair thing to try. The American Academy of Pediatrics suggests a 2-week break, or changing the feed, when a teen seems stressed by social media [1]. In a trial with 467 adults, two weeks without internet on the phone improved attention and mood [2]. But use tends to come back when the barrier goes away [3]. So plan day 15 before day 1: which app comes back, for how long, and where the phone sleeps. Do it with her, and take the same break yourself.",
+   "refs": [
+    "design",
+    "castelo",
+    "friction"
+   ]
+  },
+  {
+   "id": "M017",
+   "topic": "How to cut down or stop",
+   "mode": "parent",
+   "q": "He gets angry and restless when he can't use it. What do I do?",
+   "a": "That's hard to watch, and it often passes. In one trial people felt more stressed while their phones were held back a little [1]. So expect some rough days, and don't read them as failure. Keep the limit, keep your voice soft, and stay near: \"I can see this is hard. I'm not angry. I'm staying with you.\" Offer something for the body, such as food, a walk or a ball. If he threatens to hurt himself or anyone, or gets violent, don't handle it alone: call 988, or 911 in danger, and call his doctor.",
+   "refs": [
+    "smu"
+   ]
+  },
+  {
+   "id": "M018",
+   "topic": "How to cut down or stop",
+   "mode": "parent",
+   "q": "We tried limits and she went right back. Now what?",
+   "a": "Going back is part of changing a habit, not proof that it can't be done. In a study of more than 1,000 people, heavy use came back quickly as soon as they paused the tool that slowed them down [1]. So ask what was missing, not who failed. Was the barrier taken away? Was there nothing to do instead? Was she the only one? Say: \"Three good days is real. What made day four hard?\" Then put back one barrier and keep it for a month. If nothing holds after two honest tries, ask the doctor about cognitive behavioral therapy [2].",
+   "refs": [
+    "friction",
+    "cbt26"
+   ]
+  },
+  {
+   "id": "M019",
+   "topic": "How to cut down or stop",
+   "mode": "parent",
+   "q": "What can he do instead of scrolling?",
+   "a": "Something that gives him what the phone gave him. Ask what that is: fun, calm, company, or not having to think. Company: a friend at your home, a team, cooking with you. Calm: music, a shower, the dog. Boredom: a ball by the door, a guitar on the sofa. Then make it an if-then plan, which helps people do what they meant to do [1]: \"If I sit down after school, then I play three songs first.\" Put the new thing where his hand usually finds the phone. Studies that followed teens show there's usually a reason behind heavy use [2], so the replacement has to fit that reason.",
+   "refs": [
+    "mcii",
+    "riskfac"
+   ]
+  },
+  {
+   "id": "M020",
+   "topic": "How to cut down or stop",
+   "mode": "parent",
+   "q": "Do app timers and screen-time limits work?",
+   "a": "They help when the person wants them, and less when they're forced. In an experiment, people who set their own limits with an app cut their use clearly [1]. But in studies where young adults were told to stay under 30 or 60 minutes, many couldn't keep to it, and their mood didn't change [2]. So don't set it for her behind her back. Sit together: \"What number feels fair to you?\" Let her set the timer, you hold the code, and look at it together each Sunday.",
+   "refs": [
+    "digaddict",
+    "howard"
+   ]
+  },
+  {
+   "id": "M021",
+   "topic": "How to cut down or stop",
+   "mode": "parent",
+   "q": "Does making the screen gray help?",
+   "a": "It can be one small piece. According to the McGill study, a gray, dimmer screen was one of ten changes that together lowered phone use [1]. The study can't say how much gray did on its own, and many people didn't keep it. Turning off notifications was the easiest step and the one most people kept, so begin there. If your child finds gray annoying, skip it. A plan she keeps is better than a perfect one she drops.",
+   "refs": [
+    "olson"
+   ]
+  },
+  {
+   "id": "M022",
+   "topic": "How to cut down or stop",
+   "mode": "parent",
+   "q": "How little is enough? He won't accept a big change.",
+   "a": "Then start small; that's wise, not weak. In a small trial, students who used social media just 15 minutes less a day felt better than those who didn't change [1]. Ask for one thing for one week: no phone during breakfast, or the phone in the kitchen after ten. Let him choose. Say: \"Only this, only one week, and then we talk.\" When he keeps it, tell him you noticed. The next step will be easier, because he has seen that he can.",
+   "refs": [
+    "reed"
+   ]
+  },
+  {
+   "id": "M023",
+   "topic": "Family rules without a war",
+   "mode": "parent",
+   "q": "Should I just take the phone away?",
+   "a": "I understand the wish. But a sudden grab usually brings a fight and more hiding. According to a review of 43 studies, rules agreed beforehand went with less problem use, while sudden orders in the middle of it went with more [1]. Programs that teach skills also seem to last better than complete bans [2]. So take a calm evening and say: \"I'm not here to punish you. I love you, and this is hurting your sleep. Let's make a rule we can both live with.\" The exception is danger: if someone is threatening or luring her, step in at once.",
+   "refs": [
+    "parentrev",
+    "teenrev"
+   ]
+  },
+  {
+   "id": "M024",
+   "topic": "Family rules without a war",
+   "mode": "parent",
+   "q": "How do I start the conversation without a fight?",
+   "a": "Pick a calm moment, in the car or while cooking, and begin with a question, not a speech. The American Academy of Pediatrics suggests open questions and telling about your own stress with social media [1]. For example: \"I caught myself scrolling for an hour last night and felt awful. Does that happen to you?\" Then listen twice as long as you talk. Many teens stay silent because they fear losing the phone [1], so say it out loud: \"You won't lose your phone for telling me the truth.\" One good talk is enough for one day.",
+   "refs": [
+    "fivec"
+   ]
+  },
+  {
+   "id": "M025",
+   "topic": "Family rules without a war",
+   "mode": "parent",
+   "q": "What rules really make sense?",
+   "a": "Few, clear, and made together. According to the American Academy of Child and Adolescent Psychiatry, good ones are: no screens at dinner, none in the bedroom, and no social media until homework is done [1]. Write them down and both sign; agree now on what happens if they're broken, and look at them again as he grows [2]. Two or three rules are plenty. And they count for you too: older teens watch whether you keep them [3]. If dinner is phone-free, yours is in the drawer as well.",
+   "refs": [
+    "aacap",
+    "rcn",
+    "fiveold"
+   ]
+  },
+  {
+   "id": "M026",
+   "topic": "Family rules without a war",
+   "mode": "parent",
+   "q": "Should I read her messages?",
+   "a": "It depends on her age and on danger. According to the American Psychological Association, adults should keep an eye on social media for most children from about 10 to 14, and step back as they grow, with respect for privacy [1]. Do it openly: \"Until you're 14 I look at your phone with you once a week.\" Secret checking usually breaks trust, and teens who feel close to their parents hide less [2]. If you have a real reason to fear for her safety, such as talk of self-harm or an adult contacting her, look now and tell her why.",
+   "refs": [
+    "apaage",
+    "hiding"
+   ]
+  },
+  {
+   "id": "M027",
+   "topic": "Family rules without a war",
+   "mode": "parent",
+   "q": "He has a secret account and lied to me. What now?",
+   "a": "That hurts. Stay calm first, because this is the moment when he decides whether to tell you the next thing. Say: \"I know about the account. I'm not going to shout. I want to understand what you needed it for.\" Hiding often comes from fear of losing the phone [1]. Talking and a close relationship go with less hiding [2]. Then agree on what happens, something small and connected, such as looking at the accounts together for a month. Lying again and again to keep access is one of the signs of problem use [3], so tell his doctor if it goes on.",
+   "refs": [
+    "fivec",
+    "hiding",
+    "apasigns"
+   ]
+  },
+  {
+   "id": "M028",
+   "topic": "Family rules without a war",
+   "mode": "parent",
+   "q": "Her father and I don't agree about the phone. Does it matter?",
+   "a": "Yes, a little. In the research, inconsistent parenting went with more problem use, and a warm family climate with less [1]. You don't have to agree on everything. Sit down without her, and choose two rules you can both keep, even if each of you wanted five. Then tell her together, in one voice: \"We both love you, and this is what we decided.\" If you live in two homes, try for the same rule about the phone at night. That one is worth the effort.",
+   "refs": [
+    "parentrev"
+   ]
+  },
+  {
+   "id": "M029",
+   "topic": "Family rules without a war",
+   "mode": "parent",
+   "q": "Everyone else's parents allow it. How do I hold the line?",
+   "a": "You can be loving and firm in the same sentence: \"I know you're the only one. That's really annoying. And the answer is still no phone at night.\" You don't have to win the argument. It gets easier when you aren't alone. Experiments show that many young people stay on these apps mainly because the others do [1], so call two other parents and agree on the same rule. Offer something good in its place, such as friends at your home on Friday.",
+   "refs": [
+    "trap"
+   ]
+  },
+  {
+   "id": "M030",
+   "topic": "Family rules without a war",
+   "mode": "parent",
+   "q": "At what age should I allow social media?",
+   "a": "There's no age that research has proven safe. According to the American Psychological Association, risks are likely greater in early adolescence, and readiness counts: can he stop, can he handle a mean comment, does he come to you with trouble [1]? Many platforms set 13 as the minimum. Before he starts, teach him what to look for, begin with one app, and use it with him in the first months. Waiting longer is a fair choice too. If you wait, give him another way to reach his friends.",
+   "refs": [
+    "apaage"
+   ]
+  },
+  {
+   "id": "M031",
+   "topic": "For myself, as a parent",
+   "mode": "parent",
+   "q": "I'm the one who can't stop scrolling. How do I stop?",
+   "a": "Thank you for being so honest; it's very common. Start with what's around you, not with promises. According to the McGill study: turn off notifications that aren't from people, take the apps off the first screen or delete them, and keep the phone out of reach and out of the bedroom [1]. Add a pause before the app opens [2]. Then choose one moment you want back, such as the first 20 minutes after work, and put the phone in a drawer. If you scroll to get away from sadness or worry, tell your own doctor. You deserve help too.",
+   "refs": [
+    "olson",
+    "onesec"
+   ]
+  },
+  {
+   "id": "M032",
+   "topic": "For myself, as a parent",
+   "mode": "parent",
+   "q": "Does my own phone use affect my children?",
+   "a": "Yes, somewhat, and it's the part you can change today. According to a meta-analysis, when parents' phones often interrupt time with the child, children have more problem media use [1]. It's a link, not proof. No guilt is needed. Choose two moments that belong to them, such as the first ten minutes after school and dinner, and say it aloud: \"My phone is in the kitchen. I'm all yours.\" When you slip, say \"Sorry, I got pulled in\". That teaches more than a rule.",
+   "refs": [
+    "techno"
+   ]
+  },
+  {
+   "id": "M033",
+   "topic": "For myself, as a parent",
+   "mode": "parent",
+   "q": "Can we do a phone break as a family?",
+   "a": "Yes, and together is easier than alone. Experiments suggest many people would gladly leave these apps if the others did too [1]. Try one evening a week or one weekend morning, and choose it together. Put all the phones in one basket, yours first. Plan something real for that time: pancakes, a card game, a walk. The American Academy of Pediatrics also suggests screen-free times such as dinner, car rides or weekends [2]. If it's boring at first, that's fine. Good talks often start in boring moments.",
+   "refs": [
+    "trap",
+    "aapmedia"
+   ]
+  },
+  {
+   "id": "M034",
+   "topic": "When to worry",
+   "mode": "parent",
+   "q": "When should I take him to a doctor?",
+   "a": "Sooner than most parents think; you don't have to be sure. Call his doctor if he wants to stop and can't, sleeps badly, drops friends or school, lies to keep access, or has been sad or worried most days for two weeks. According to the American Academy of Child and Adolescent Psychiatry, problem use often comes together with another condition, and then that needs treatment too [1]. Take your notes along. Any talk about dying or hurting himself can't wait: call or text 988 now, or 911 in danger.",
+   "refs": [
+    "aacappiu"
+   ]
+  },
+  {
+   "id": "M035",
+   "topic": "When to worry",
+   "mode": "parent",
+   "q": "Can social media make my daughter depressed?",
+   "a": "It can be part of it, and it can also be a sign of it. A review of 18 studies found a moderate link between problem use and depression, anxiety and stress, but such studies can't tell which came first [1]. In randomized trials, cutting down lowered depression symptoms a little [2]. So do two things: help her cut down, and let a doctor look at her mood. Don't wait to see whether less phone fixes it. If she says she doesn't want to live, or hurts herself, call or text 988 right away and stay with her.",
+   "refs": [
+    "shannon",
+    "may25"
+   ]
+  },
+  {
+   "id": "M036",
+   "topic": "When to worry",
+   "mode": "parent",
+   "q": "She compares herself with influencers and says she is ugly. What do I do?",
+   "a": "That must hurt to hear. Don't argue about her looks first. Say: \"I'm sorry it makes you feel like that. Come here.\" Then look at the feed together: which accounts leave her feeling worse? Unfollow three tonight. According to the American Psychological Association, comparing looks online is linked to poorer body image and disordered eating, above all in girls [1]. In a randomized trial, young people who cut down felt better about their looks within weeks [2]. If she skips meals, throws up or talks about weight a lot, call her doctor now; that can't wait.",
+   "refs": [
+    "apacompare",
+    "goldfield"
+   ]
+  },
+  {
+   "id": "M037",
+   "topic": "When to worry",
+   "mode": "parent",
+   "q": "My son is lonely and lives online. Will taking it away make it worse?",
+   "a": "It could, if nothing takes its place, so bring people in before you take anything out. Problem use and loneliness go together, while the hours alone matter little [1]. In a trial, young adults with low mood who limited social media to an hour a day felt less lonely [2]. Keep the contact that's real for him, such as a friend he writes to, and cut the endless feed. Then build one offline thing a week, small enough to succeed. If he has pulled away from everyone, tell his doctor.",
+   "refs": [
+    "lonelymeta",
+    "lonely1h"
+   ]
+  },
+  {
+   "id": "M038",
+   "topic": "When to worry",
+   "mode": "parent",
+   "q": "How do I protect my child from people online who want pictures or money?",
+   "a": "Talk about it before it happens, in two minutes, without drama: \"If anyone ever asks you for a private picture, or scares you, come to me. I won't be angry, and you won't lose your phone.\" Many children stay silent because they're ashamed or afraid, so the American Academy of Pediatrics also asks parents to say clearly that they can come with anything [2]. If it has already happened: it's not your child's fault, stop answering, don't pay, and report it at report.cybertip.org or 1-800-843-5678 [1]. Take It Down (takeitdown.ncmec.org) is a free service that helps remove pictures of anyone under 18 [1]. If your child speaks of dying, call 988. In danger, call 911.",
+   "refs": [
+    "ncmec",
+    "tips"
+   ]
+  },
+  {
+   "id": "M039",
+   "topic": "When to worry",
+   "mode": "parent",
+   "q": "She has ADHD. Is it harder for her to stop?",
+   "a": "Probably, yes. A study that followed girls for years found that symptoms of inattention went with more problem use of social internet [1]. It isn't laziness. She needs more help from outside: notifications off, the phone charging in the kitchen, one clear routine, and you close by at the moment of stopping. Give a short warning, then a light touch on the shoulder. Praise the stop, not the result. Her doctor should know about the phone trouble too, because treating the ADHD well may be part of the answer.",
+   "refs": [
+    "adhdgirls"
+   ]
+  },
+  {
+   "id": "M040",
+   "topic": "When to worry",
+   "mode": "parent",
+   "q": "Does therapy help, and what kind?",
+   "a": "Yes, there's reason for hope. According to a meta-analysis of studies with young people aged 10 to 21, psychological treatment helped with problem use, above all cognitive behavioral therapy and family therapy [1]. Mindfulness looks promising for social media [2]. The studies differ a lot, so nobody can promise a result. Ask the doctor for a therapist who works with teens and knows this kind of therapy, and ask how you can take part. Be careful with expensive \"detox camps\" that promise a cure; we found no good proof for them.",
+   "refs": [
+    "cbtmeta",
+    "cbt26"
+   ]
+  },
+  {
+   "id": "M041",
+   "topic": "When to worry",
+   "mode": "parent",
+   "q": "Is there a medicine for it?",
+   "a": "No medicine is an established treatment for social media use. A review found only 10 randomized trials on internet addiction in young people, with very different treatments and mixed results [1]. If your child also has depression, anxiety or ADHD, a doctor may treat that, and this can make change easier [2]. Please don't give supplements or anyone else's pills for this. Ask the doctor what's behind the use.",
+   "refs": [
+    "iarct",
+    "aacappiu"
+   ]
+  },
+  {
+   "id": "M042",
+   "topic": "School and law",
+   "mode": "parent",
+   "q": "Do phone bans at school solve it?",
+   "a": "Not by themselves. According to a study of 30 UK schools with 1,227 pupils, strict phone rules weren't linked to better well-being, sleep or grades, partly because total phone time didn't fall [1]. A phone-free school can still be good for learning and for talking at lunch. But the hours after school count most, and that's where you can help: dinner, homework time and the night.",
+   "refs": [
+    "smart"
+   ]
+  },
+  {
+   "id": "M043",
+   "topic": "School and law",
+   "mode": "parent",
+   "q": "Should governments ban social media for children?",
+   "a": "People disagree, and the results aren't in yet. The UK, for example, will restrict it for under-16s from April 2027, and researchers will measure what happens [1]. Those in favor say parents can't do this alone, and the U.S. Surgeon General also says companies and lawmakers have a part [2]. Those against worry about privacy, about teens who find support online, and about children moving to less safe places. At home you don't have to wait for a law. Your own family rule can start tonight.",
+   "refs": [
+    "ukrule",
+    "sg"
+   ]
+  },
+  {
+   "id": "M044",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How should I assess problematic social media use in an adolescent?",
+   "a": "According to the American Psychological Association, screen routinely for function and control rather than hours: use despite wanting to stop, interference with tasks, cravings, more time than intended, deception, and lost relationships or opportunities [1]. In a cohort of about 4,300 US youths, increasing addictive use, not baseline screen time, was associated with suicidal behavior (RR 2.14, 95% CI 1.61-2.85) [2]. Therefore ask about suicidal thoughts directly. Look for depression, anxiety, ADHD, loneliness, cyberbullying, sextortion, sleep loss and eating concerns; psychiatric conditions are common and often need treatment first [3]. Evidence strength: consensus for the signs; observational for the risk.",
+   "refs": [
+    "apasigns",
+    "xiao",
+    "aacappiu"
+   ]
+  },
+  {
+   "id": "M045",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What is the evidence for reducing or stopping social media?",
+   "a": "Mixed, with small effects. A 2025 meta-analysis of 10 RCTs (N=1,491) found a small reduction in depressive symptoms; limiting had about twice the effect of abstinence, not significantly different [1]. A separate 2025 meta-analysis of abstinence found no significant effect on positive affect, negative affect or life satisfaction [2]. A 2026 set of four trials in more than 800 people under 30 found no benefit and poor adherence [3]. Most participants were young adults who volunteered, blinding is impossible, and trials are short. Reasonable use: a time-limited trial with agreed goals, not a promised treatment.",
+   "refs": [
+    "may25",
+    "absti",
+    "howard"
+   ]
+  },
+  {
+   "id": "M046",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "Which psychological treatment has the best support?",
+   "a": "Cognitive behavioral therapy, with moderate confidence at best. A 2025 meta-analysis in ages 10-21 supports psychological treatment for problematic internet, gaming and social media use, particularly CBT, family therapy and executive-function training, despite heterogeneity and possible publication bias [1]. A 2026 review of 21 adolescent studies agrees and notes promise for mindfulness in social media use [2]. In adults, therapy-based approaches outperformed limits or abstinence (5 of 6 studies positive) [3]. Few trials isolate social media in clinical samples, so much is carried over from internet and gaming research.",
+   "refs": [
+    "cbtmeta",
+    "cbt26",
+    "plackett"
+   ]
+  },
+  {
+   "id": "M047",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What should I advise parents about limits?",
+   "a": "According to a 2024 review of 43 studies, rules set in advance tended to go with less problematic use, while reactive restriction went with more; relationship quality and family climate were consistently protective [1]. A meta-analysis found a link for active mediation but none for restriction alone [2]. Parental technoference correlates with child problematic use (r=0.30) [3]. Nearly all data are cross-sectional and self-reported, so reverse causation is plausible: parents restrict because use is already a problem. Practical advice: agree on few rules, keep a warm tone, avoid mid-use confrontations, and change the parents' own habits.",
+   "refs": [
+    "parentrev",
+    "fam",
+    "techno"
+   ]
+  },
+  {
+   "id": "M048",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "Is the term addiction justified?",
+   "a": "It's contested. Problematic use is the term the APA advisory uses, and the American Academy of Child and Adolescent Psychiatry describes excessive, hard-to-control use with impairment [1]. In adults, self-perceived addiction (18%) far exceeded symptom-based risk (2%), and framing use as an addiction went with lower perceived control and more self-blame [2]. In adolescents, 11% met a survey definition in 44 countries and regions [3]; cut-offs and self-report limit that figure. In the room, describe behavior and impairment, and avoid the label unless it helps the family.",
+   "refs": [
+    "aacappiu",
+    "habit",
+    "who"
+   ]
+  },
+  {
+   "id": "M049",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "Which digital tools have trial evidence?",
+   "a": "According to a 2022 randomized trial (N=70, university students), a ten-part nudge package cut screen time by about an hour a day, lowered problematic smartphone use and improved sleep ratings; gains in problem use held at six weeks, and effects on depression were unclear [1]. A pause before app opening with an option to dismiss lowered openings by 57% over six weeks, in self-selected users [2]. Blocking mobile internet for two weeks improved attention, mental health and well-being in 467 adults [3]. None of these was tested in younger adolescents, so this is indirect evidence for them.",
+   "refs": [
+    "olson",
+    "onesec",
+    "castelo"
+   ]
+  },
+  {
+   "id": "M050",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "When is this urgent?",
+   "a": "Treat as urgent: suicidal thoughts or self-harm, sextortion or contact by an adult, threats or violence when access is removed, signs of an eating disorder, refusal to eat or sleep, or psychotic or manic symptoms. High and increasing addictive use has been associated with two to three times the risk of suicidal behavior and ideation; the association isn't proof of cause [1]. For sextortion, direct the family to the NCMEC CyberTipline (1-800-843-5678) and Take It Down [2]. Before advising sudden removal of a device in a suicidal young person, do a safety assessment first: this last point is general clinical knowledge, not from a listed source.",
+   "refs": [
+    "xiao",
+    "ncmec"
+   ]
+  }
+ ]
+}

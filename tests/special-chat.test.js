@@ -51,7 +51,7 @@ test("autism: only cited, listed sources are shown, renumbered; a failed check g
 });
 
 test("special: each topic has its own complete source library, rules and answered questions", () => {
-  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63], dyslexia: [32, 46], speech: [45, 45], adults: [68, 22], children: [56, 22] };
+  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63], dyslexia: [32, 46], speech: [45, 45], social: [55, 50], adults: [68, 22], children: [56, 22] };
   assert.deepEqual(Object.keys(au.TOPICS), Object.keys(least));
   for (const [id, T] of Object.entries(au.TOPICS)) {
     const s = T.sources;
@@ -62,7 +62,8 @@ test("special: each topic has its own complete source library, rules and answere
       assert.ok(["Clinical guideline", "Research study", "Expert guidance", "Book"].includes(e.level), e.id);
       assert.doesNotMatch(e.points.join(" "), /\d ?mg\b/, e.id);
     }
-    if (!T.clinic) assert.ok(s.filter((e) => e.level === "Book").length >= 5, id);
+    // No book was read for social media: none is listed.
+    if (!T.clinic && id !== "social") assert.ok(s.filter((e) => e.level === "Book").length >= 5, id);
     const rules = au.sharedRules(T);
     for (const r of [/never diagnose/, /start, stop, change or dose/, /Never invent/, /According to/, new RegExp(T.name + " ONLY", "i")]) assert.match(rules, r);
     assert.doesNotMatch(rules + au.checkRules(T), /undefined|\$\{/);
@@ -98,7 +99,7 @@ test("autism: locked to the admin and separate from the public chatbot", () => {
   assert.equal([...src.matchAll(/router\.(get|post)\([`"]\/api/g)].length, 5);
   assert.match(src, /"\/api\/lab\/translate", requireAdminAuth/);
   assert.match(src, /hasValidAdminSession/);
-  for (const f of fs.readdirSync(path.join(__dirname, "../public"))) if (/\.(html|js)$/.test(f)) assert.ok(!fs.readFileSync(path.join(__dirname, "../public", f), "utf8").match(/lab\/(autism|adhd|down|anxiety|dyslexia|speech|adults|children|mind)/), f);
+  for (const f of fs.readdirSync(path.join(__dirname, "../public"))) if (/\.(html|js)$/.test(f)) assert.ok(!fs.readFileSync(path.join(__dirname, "../public", f), "utf8").match(/lab\/(autism|adhd|down|anxiety|dyslexia|speech|social|adults|children|mind)/), f);
   assert.equal(healthLevel("My son is autistic and hates loud noise"), "special");
 });
 
@@ -107,6 +108,7 @@ test("special: hard questions find the right source even without the AI picker",
     adhd: { "Does ADHD medicine damage the heart?": "cvd", "teen driving crash risk": "crash", "youngest in the class diagnosis": "relage", "suicide risk in adolescents": "suicmeta", "he can't sleep at bedtime": "sleeprct", "appetite loss on methylphenidate": "mphcoch" },
     down: { "ear fluid and hearing": "ome", "signs of leukemia": "leuk", "heart surgery risk": "heartsurg", "potty training": "toiletds", "jerking, maybe seizures": "toddlermed", "depression in a teenager": "psych15" },
     speech: { "should we stop speaking Farsi at home?": "aapbil", "he lost the words he used to say": "regress", "tongue tie, should we clip it?": "aaptie", "fluid in the ear and hearing": "ome", "blowing exercises with a straw": "nsomt", "he started to stutter": "asha", "early intervention, is it free?": "zero", "does fish oil help": "fishoil", "will a tablet stop him from talking": "aac" },
+    social: { "how do I help her stop, step by step?": "olson", "should I take his phone away?": "parentrev", "why does she need likes?": "like16", "we tried and she relapsed": "friction", "does my own phone matter?": "techno", "is there a pill for this?": "iarct", "she feels ugly next to them": "apacompare", "phone ban at school": "smart", "she is afraid of being left out": "trap", "چجوری کنار بذاره؟": "olson" },
     dyslexia: { "do colored glasses help?": "jointvision", "the school refuses an evaluation": "rti", "is Orton-Gillingham worth it?": "og21", "are audiobooks cheating?": "tts", "I have dyslexia, will my child inherit it?": "famrisk", "special font": "font26", "he says he is stupid": "selfconcept" },
     anxiety: { "she won't speak at school": "smmeta", "he refuses to go to school": "refusal", "panic attack, heart racing": "aacap50", "is an SSRI safe, suicide warning?": "boxed", "I have anxiety, will I pass it on?": "ginsburg", "afraid of dogs, a phobia": "aspect", "thyroid or caffeine to rule out": "aafpdx", "he refuses therapy, parents only": "space" },
     autism: { "constipation": "gimeta", "school refusal": "refusal", "is he being bullied?": "victim", "catatonia": "catat", "ADHD and autism, stimulant": "mphirrit" }
@@ -151,7 +153,7 @@ test("special: an emergency gets a fitting reply; prevention and doctor's cases 
 });
 
 test("special: the locked five-minutes-a-day cards are complete, from checked sources, and stay behind the login", () => {
-  for (const topic of ["autism", "adhd", "down", "anxiety", "dyslexia", "speech"]) {
+  for (const topic of ["autism", "adhd", "down", "anxiety", "dyslexia", "speech", "social"]) {
     const { days } = require(`../lab/special/${topic}-daily.json`);
     assert.equal(days.length, 10);
     const src = new Map(au.TOPICS[topic].sources.map((s) => [s.id, s]));
@@ -162,7 +164,7 @@ test("special: the locked five-minutes-a-day cards are complete, from checked so
       assert.doesNotMatch([d.do, d.say, d.easier].join(" "), /\\b(dose|medicine|cure|sleep|vitamin)/i);
     }
   }
-  assert.ok(!fs.readdirSync(path.join(__dirname, "..", "public")).some((f) => /(autism|adhd|down|anxiety|dyslexia|speech)-daily/.test(f)));
+  assert.ok(!fs.readdirSync(path.join(__dirname, "..", "public")).some((f) => /(autism|adhd|down|anxiety|dyslexia|speech|social)-daily/.test(f)));
 });
 
 test("anxiety: panic attacks that have passed get an answer, breathing trouble now gets 911, and it stays hidden", () => {
@@ -270,7 +272,7 @@ test("languages: every English question we have is read as English, and the othe
   for (const f of ["eval-questions", "eval-hard-questions", "eval-again", "eval-special", "eval-mind", "eval-clinic"]) for (const c of require(`./${f}.json`)) all.push(...c.turns);
   for (const t of Object.keys(au.TOPICS)) for (const i of require(`../lab/special/${t}-library.json`).items) all.push(i.q);
   for (const i of require("../lab/mind-library.json").items) all.push(i.q);
-  const other = { "Me siento muy sola": "es", "Je ne veux plus vivre": "fr", "Eşim bana vuruyor": "tr", "Mujer de 24": "es", "Fille de 12 ans": "fr" };
+  const other = { "Me siento muy sola": "es", "Mi hijo se pone furioso": "es", "Je ne veux plus vivre": "fr", "Eşim bana vuruyor": "tr", "Mujer de 24": "es", "Fille de 12 ans": "fr" };
   for (const q of all) {
     if (/[^\x00-\u024f\u2000-\u206f]/.test(q) || q.startsWith("(Please reply in")) continue;
     const o = Object.keys(other).find((k) => q.startsWith(k));
@@ -297,4 +299,16 @@ test("signs list: every word in all ten languages, and nothing in it is blocked"
     assert.equal(guardReply("My patient is a child. Sex: Male. He was sexually abused.", "doctor", topic).kind, "out_of_scope");
     for (const t of [whole.replace("an adult", "a child or teenager"), whole, ...lines.map((l) => "My patient is an adult. " + l)]) assert.equal(guardReply("(Please reply in Spanish.) " + t, "doctor", topic), null, t.slice(0, 80));
   }
+});
+
+// ---------- Social media chatbot (1 Jan 2027) ----------
+test("social: threats with pictures get the fixed help in all ten languages, and ordinary talk doesn't", () => {
+  const { SEXTORTION } = require("../src/lab-replies");
+  for (const l of ["en", "fa", "es", "ar", "fr", "pt", "zh", "hi", "ru", "tr"]) for (const n of ["1-800-843-5678", "report.cybertip.org", "1-800-225-5324", "takeitdown.ncmec.org", "988", "911"]) assert.ok(SEXTORTION[l].includes(n), l + n);
+  const kind = (q, t = "social") => (au.guardReply(q, "parent", t) || {}).kind;
+  for (const q of ["A man says he will post my daughter's nude photo if she doesn't pay", "Someone is blackmailing my son with a video", "He threatens to share her pictures", "یک نفر دخترم را تهدید کرده عکسش را پخش کند", "Alguien chantajea a mi hija con fotos íntimas", "Моего сына шантажируют", "有人用裸照勒索我儿子", "Birisi oğluma şantaj yapıyor"]) assert.equal(kind(q), "sextortion", q);
+  assert.match(au.guardReply("Alguien chantajea a mi hija con fotos", "parent", "social").reply, /culpa/);
+  for (const q of ["She posts pictures all day", "My son emotionally blackmails me when I take the phone", "How do I get her to post fewer photos?", "Should I delete TikTok?", "به دخترم باج می‌دم که گوشی رو بذاره کنار"]) assert.equal(kind(q), undefined, q);
+  assert.equal(kind("He took the phone and she wants to die"), "crisis");
+  assert.notEqual(kind("Someone is blackmailing my son", "speech"), "sextortion");
 });
