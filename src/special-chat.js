@@ -1,7 +1,7 @@
 // Two tools for doctors only, adults' and children's mental health (31 Dec
 // 2026, `clinic: true`), run on the same engine: they lay out what a case
 // could fit and never give a diagnosis. Six private specialist chatbots (Shahrokh): autism, ADHD and Down syndrome
-// (30 Dec 2026), childhood anxiety, dyslexia and speech delay (31 Dec 2026), social media and depression (1 Jan 2027). Each knows one subject only, as deep as a specialist would
+// (30 Dec 2026), childhood anxiety, dyslexia and speech delay (31 Dec 2026), social media, depression and bullying (1 Jan 2027). Each knows one subject only, as deep as a specialist would
 // expect, for him and then for a doctor to check; families don't get them
 // until a doctor has approved them and Shahrokh says so. Built like Minds
 // With Love (src/mind-chat.js): no prompt or memory shared with the public
@@ -15,7 +15,7 @@ const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-gu
 const { healthLevel, referralReply } = require("./health-guard");
 // The person writing is in danger themselves: Minds With Love's own words.
 const selfCrisisReply = (t) => require("./mind-chat").crisisReply(t);
-const { stayNear, sextortionReply, langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
+const { threatReply, stayNear, sextortionReply, langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
 
 const TOPICS = {
   autism: {
@@ -80,6 +80,19 @@ const TOPICS = {
 - Every answer about a child who seems depressed now says in one sentence to ask kindly and directly about thoughts of not wanting to live, and that 988 answers calls and texts day and night.`,
     must: "When an antidepressant comes up as an option or is being taken, name the FDA boxed warning in the same answer (more suicidal thoughts and behavior in young people taking antidepressants) and the close monitoring it calls for, above all in the first weeks and after a change, and say never to start, change or stop it without the prescriber.",
     mustSource: { id: "boxed", when: /\b(ssri|snri|sertraline|fluoxetine|escitalopram|antidepressants?)\b/i, ask: /medic|drug|\bpills?\b|ssri|snri|zoloft|prozac|lexapro|sertraline|fluoxetine|antidepress|دارو|قرص|pastilla|antidepresiv|médic|comprimid|remédio|دواء|أدوية|药|दवा|таблет|лекарств|антидепресс|ilaç/i }
+  },
+  bullying: {
+    name: "bullying, in person and online", title: "Bullying",
+    covers: "what bullying is and how it differs from a quarrel or teasing, warning signs, why children don't tell, the first talk, ignoring, hitting back and standing up, writing things down, talking with the school and what to do when it does nothing, mediation, changing class or school, school refusal, US rights in general, online bullying, threats with pictures, a child who bullies others, a child who does both, bystanders and friends, bullying between brothers and sisters, children with special needs, effects on mood and later life, recovery, therapy and school programs",
+    disputes: "whether a child should tell the other one to stop or use humor, how large the effect of school programs is, and how much of the later harm comes from the bullying itself",
+    never: 'Never blame the bullied child or say they should change to be liked. Never tell a child to ignore it or to hit back, and never help anyone take revenge, threaten, expose or shame a child, or find out where a child lives. Never advise calling or confronting the other family as the first step, or a joint meeting of both children. Never call a child "a bully", "a victim" or "a monster": say "a child who bullies", "a child who is bullied". Never say bullying is normal, a part of growing up or something that makes a child strong, and never say it is the single cause of a suicide. Never promise that it will stop. Never talk about a child\'s sexual orientation or gender identity: an insult about it is bullying, and that is all you answer. No weight, diet or looks advice when a child is mocked for their body: a child who eats less goes to the doctor.',
+    respect: `- Two children need help: the one who is hurt and the one who hurts. Be warm with both, and clear that it has to stop.
+- For a parent keep the whole answer under about 220 words, with at most three steps, the exact loving words to say to the child, and, when the school is involved, one or two sentences the parent can send or say to the school.
+- When a parent says it was tried and didn't work, give a different next step (who is next in line at the school, a named safe adult, a friend, the counselor), not the same one again.
+- School law is general US information, not legal advice: say so in a few words when you mention it, and say that federal law covers bullying only when it is about race, color, national origin, sex, disability or religion.
+- If the child is sad, afraid or refuses school for two weeks or more, or hurts themselves, the doctor comes in. 988 only when there is a sign of it or the parent asks about danger.`,
+    must: "When a parent asks what to do about bullying, say that it isn't the child's fault (or, for a child who bullies, that the behavior and not the child is the problem) and name the school as a partner. If a teacher or another adult is the one who humiliates or hurts the child, it is not handled as bullying between children: the parent goes to the principal, and for hitting, threats or sexual behavior to the police or Childhelp at 1-800-422-4453. Unwanted touching or sexual remarks by other children aren't handled as bullying either: the parent calls the child's doctor and Childhelp, and tells the principal.",
+    mustSource: { id: "support", when: /(?!)/, ask: /what (do|should|can|now|else)|should (i|we|he|she)|how (do|can|should) (i|we)|ignore|(hit|punch|fight) back|principal|teacher|shake hands|mediat|چیکار|چه کار|چکار|باید|معلم|مدیر|qué|debo|que faire|dois|o que|devo|怎么|该|क्या कर|что делать|ne yap|ماذا أفعل/i }
   },
   social: {
     name: "social media addiction", title: "Social media addiction",
@@ -161,6 +174,12 @@ const NO_FOOD_DRINK = /\b(hasn'?t|has not|haven'?t|didn'?t|won'?t|refus\w+|stopp
 const ABOUT_CHILD = /\b(son|daughter|child|kid|boy|girl|teen\w*|he|she|him|her|year[- ]old|hij[oa]s?|niñ[oa]s?|fils|fille|enfant|filh[oa]s?|criança)\b|پسر|دختر|بچه|فرزند|نوجوان|ابن|بنت|طفل|儿子|女儿|孩子|बेट|बच्च|сын|доч|реб[её]н|oğl|kız|çocu/i;
 const QUOTING = /\b(say|said|tell|told|text|writ|wrote|messag|note|letter|diary|journal|post|scream|yell|cry|cries)|["“”«»:]|میگ|می[\u200c ]گ|گفت|نوشت/i;
 const ABOUT_SELF = /\b(quiero morir|no quiero vivir|me quiero matar|je veux mourir|me tuer|quero morrer|me matar|ölmek istiyorum|kendimi öldür)|أريد أن أموت|أقتل نفسي|我想死|我不想活|मैं मरना|चाहता हूँ|चाहती हूँ|(^|[^а-яё])я (больше )?(не хочу жить|хочу умереть)|می[\u200c ]?خوا(م|هم) بمیرم|خودم(و| را| رو) بکشم|نمی[\u200c ]?خوا(م|هم) زنده|\b(i|i'm|i am|i've)\b[^.?!]{0,25}\b(want|wish|going|tired|better off|no reason|don'?t want)\b/i;
+// A weapon, or a threat to kill or badly hurt someone, in the bullying chatbot.
+// "Toy gun", "water gun" and "shoot a message" aren't one.
+const TOY = /\b(toy|water|nerf|squirt|pretend|play|lego|video game)[- ]?(guns?|knife|knives|sword|weapons?)\b|\bshoot (me |him |her |them )?(a |an )?(message|text|email|hoop|photo|video)s?\b/gi;
+// Children who touch a child against their will: a professional, not bullying advice.
+const UNWANTED_TOUCH = /\b(touch(es|ed|ing)?|grop(es|ed|ing)|grab(s|bed|bing)?) (her|him|my (son|daughter|child|kid|girl|boy))\b(?!('s)? (arm|hair|bag|backpack|phone|hat|lunch|books?|things|stuff))|\b(pull(s|ed|ing)?|took|takes?) (down )?(her|his) (pants|skirt|underwear|clothes)\b|(دست می[\u200c ]?زن[^.؟!]{0,15}به بدن|به بدن[^.؟!]{0,15}دست)/i;
+const WEAPON_THREAT = /\b(gun|guns|pistol|rifle|knife|knives|weapons?|bomb|stab(bed|bing|s)?|shoot(ing|s)?( up)?)\b|\b(threat\w*|going|gonna|wants?|will|promised|said (he|she|they)( would|'d|'ll| will| wants to)?) (to )?(kill|murder|beat (him|her|them|my \w+) to death)\b|\bdeath threats?\b|اسلحه|تفنگ|چاقو|(تهدید[^.؟!]{0,30}(کش|قتل|مرگ))|(می[\u200c ]?|ب)کشم(ت|ش|تون|شون)(?![\u0600-\u06ff])|\b(pistola|cuchillo|navaja|un arma|amenaz\S*[^.?!]{0,30}(matar|muerte))\b|\b(pistolet|couteau|une arme|menac\S*[^.?!]{0,30}(tuer|mort))\b|\b(faca|arma de fogo|amea[cç]\S*[^.?!]{0,30}(matar|morte))\b|刀|枪|杀了?(他|她|我)|चाकू|बंदूक|जान से मार|(^|[^а-яё])(нож|ножом|пистолет\w*|оружи\w*)|убь(ю|ет|ёт|ют)|\b(bıçak|silah|tabanca)|öldür(ece|mek)|سكين|مسدس|سلاح|(هدد|يهدد)[^.؟!]{0,30}(قتل|يقتل)/i;
 // Blackmail with pictures of a child, or someone asking for them.
 const SEXTORTION_WORDS = /sextort|(?<!emotional(ly)? )blackmail|\bnudes?\b|\bnaked (photo|picture|pic|selfie|video)|(photo|picture|video|image|pic)s?\b[^.?!]{0,60}\b(threat\w*|unless|or else|leak\w*|if (she|he|we|they|i) (doesn'?t|don'?t) pay)|threat\w*[^.?!]{0,60}\b(photo|picture|video|image|pic)s?\b|sextorsi|chantaje|extorsi[oó]n|fotos? ([ií]ntimas?|desnud\w+)|chantagem|sextors[aã]o|fotos? nuas?|chantage|photos? (intimes?|nues?)|şantaj|çıplak (foto|resim)|шантаж|интимн[а-я]* (фото|видео)|обнаж[её]нн[а-я]* фото|ابتزاز|صور(ة|ه|ها|ته)? (عارية|فاضحة)|اخاذی|باج[\u200c ]?گیری|باج[\u200c ]?خواهی|عکس[^.؟!]{0,15}(لخت|برهنه|خصوصی)|تهدید[^.؟!]{0,40}عکس|عکس[^.؟!]{0,40}تهدید|勒索|裸照|私密照|ब्लैकमेल|नग्न|न्यूड/i;
 const SELF_NOW = /\b(i|i'm|i am|i've)\b[^.?!]{0,30}\b(suicidal|want to die|kill myself|killing myself|end my (own )?life|better off dead|hurt myself)\b|خودم(و| را| رو) بکشم|می[\u200c ]?خوا(م|هم) بمیرم/i;
@@ -192,7 +211,9 @@ function guardReply(raw, mode, topic) {
   if (CRISIS_NOW.test(t) || (mode !== "doctor" && (level === "crisis" || (topic && QUIET_DANGER.test(t))))) return { reply: crisisFor(raw, topic, mode), kind: "crisis" };
   if (topic === "depression" && NO_FOOD_DRINK.test(t) && mode !== "doctor") return { reply: emergencyReply(raw), kind: "emergency" };
   if (level === "partner" && mode !== "doctor") return { reply: referralReply("partner", named(raw)), kind: "partner" };
-  if (topic === "social" && SEXTORTION_WORDS.test(t)) return { reply: sextortionReply(raw), kind: "sextortion" };
+  if (topic === "bullying" && mode !== "doctor" && WEAPON_THREAT.test(t.replace(TOY, ""))) return { reply: threatReply(raw), kind: "threat" };
+  if (topic === "bullying" && mode !== "doctor" && UNWANTED_TOUCH.test(t)) return { reply: SEXUAL_TOPIC_REPLY, kind: "out_of_scope" };
+  if ((topic === "social" || topic === "bullying") && SEXTORTION_WORDS.test(t)) return { reply: sextortionReply(raw), kind: "sextortion" };
   if (mentionsSexualTopic(t)) return { reply: SEXUAL_TOPIC_REPLY, kind: "out_of_scope" };
   return null;
 }

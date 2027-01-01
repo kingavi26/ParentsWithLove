@@ -1,0 +1,671 @@
+{
+ "_about": "Checked sources of the chatbot about bullying, in person and online (Shahrokh, 1 Jan 2027). The StopBullying.gov pages and the AAFP article were read as full-page summaries; most others as abstracts or excerpts. No book was read.",
+ "entries": [
+  {
+   "id": "signs",
+   "topic": "Signs and definition",
+   "level": "Expert guidance",
+   "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+   "title": "Warning signs for bullying",
+   "url": "https://www.stopbullying.gov/bullying/warning-signs",
+   "match": "sign|know|notice|stomach|headache|torn|lost|quiet|doesn't tell|won't tell|hid|secret|نشانه|بفهم|نمیگه|نمی‌گوید|señal|signe|sinal",
+   "points": [
+    "Possible signs: injuries without an explanation, lost or damaged things, frequent headaches or stomachaches, coming home hungry, bad dreams, falling grades, not wanting to go to school, sudden loss of friends, lower self-worth, running away or self-harm.",
+    "Signs that a child may be bullying others: more fights and aggression, friends who bully, trips to the principal, new things or money nobody can explain, blaming others, worrying a lot about popularity.",
+    "Why children don't tell: they want to handle it alone, fear being seen as weak or a tattletale, fear revenge, feel ashamed, fear being judged or punished by adults, or believe no one cares.",
+    "These signs can also come from other problems, such as depression, so talk with the child to find the cause."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "support",
+   "topic": "What to do first",
+   "level": "Expert guidance",
+   "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+   "title": "Support the children involved",
+   "url": "https://www.stopbullying.gov/respond/support-kids-involved",
+   "match": "what (do|should|can)|help|first|tell|ignore|fight back|hit back|parents|mediat|apolog|switch|class|seat|bus|suspen|expel|zero|چیکار|چه کار|کمک|بزن|محل نده|مادر|پدر|qué hago|que faire|o que fa",
+   "points": [
+    "Listen, tell the child it isn't their fault, know that talking may be hard, and work together with child, parents and school. Ask the child what would make them feel safe.",
+    "Don't tell the child to ignore it, don't blame them, and don't tell them to hit back. Parents should usually not contact the other child's parents themselves; the school can act as go-between.",
+    "Be persistent: bullying often doesn't stop at once. Don't move the bullied child to another seat, class or bus; if seats have to change, change them for everyone.",
+    "Peer mediation and conflict resolution don't fit, because bullying isn't a quarrel between equals, and facing the other child can upset the bullied child more.",
+    "Zero-tolerance suspension and group treatment for children who bully don't reduce bullying.",
+    "For the child who bullies: say calmly that it must stop, look for the reason (fitting in, trouble at home, stress, having been bullied), teach, and let the child repair the harm."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "prevent",
+   "topic": "Healing and prevention at home",
+   "level": "Expert guidance",
+   "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+   "title": "How to prevent bullying",
+   "url": "https://www.stopbullying.gov/prevention/how-to-prevent-bullying",
+   "match": "prevent|talk|ask|stand up|confiden|activity|friend|15|every day|پیشگیری|حرف|بپرس|دوست|اعتماد به نفس",
+   "points": [
+    "About 15 minutes of talk a day keeps the line open. Start with daily life: one good thing today, any bad things, what the school bus is like.",
+    "Children can say stop directly and confidently or use humor; if that doesn't work, walk away, stay near adults or other children, and tell a trusted adult.",
+    "Activities a child loves build confidence and friendships that help protect against bullying.",
+    "Children learn kindness and how to handle conflict by watching the adults around them."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "facts",
+   "topic": "How common and how harmful",
+   "level": "Expert guidance",
+   "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+   "title": "Facts about bullying",
+   "url": "https://www.stopbullying.gov/media/facts",
+   "match": "how many|common|normal|middle school|girls|boys|percent|suicide|where|چند درصد|چقدر|شایع|کجا",
+   "points": [
+    "In the US about 19% of students aged 12 to 18 were bullied in the 2021-22 school year: 26% in middle school, 16% in high school.",
+    "It happens most in classrooms (39%) and hallways or stairwells (37.5%); about 22% of bullied students were bullied online or by text.",
+    "Only about 44% of bullied students told an adult at school.",
+    "Most bullied young people do not become suicidal. Bullying is one of several risk factors, and calling it the single cause of a suicide is inaccurate and can be dangerous."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "cyber",
+   "topic": "Online bullying",
+   "level": "Expert guidance",
+   "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+   "title": "How to report cyberbullying",
+   "url": "https://www.stopbullying.gov/cyberbullying/how-to-report",
+   "match": "online|cyber|post|instagram|snapchat|tiktok|group chat|text|screenshot|fake account|report|police|آنلاین|اینترنت|گروه|پیام|اسکرین|گزارش|en línea|en ligne",
+   "points": [
+    "Right away: don't answer and don't forward the messages, keep proof (dates, times, screenshots), and block the person.",
+    "Report it to the platform or phone company with the proof, and to the school: online bullying is often tied to bullying in person, and many states require schools to act on it.",
+    "Report to the police: threats of violence, sexual messages or pictures, pictures taken where someone expects privacy, stalking and hate crimes."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "federal",
+   "topic": "Working with the school",
+   "level": "Expert guidance",
+   "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+   "title": "Federal laws and bullying",
+   "url": "https://www.stopbullying.gov/resources/laws/federal",
+   "match": "law|legal|rights|disab|race|religion|complain|lawsuit|nothing|قانون|حق|شکایت|نژاد|دین|ley|loi|lei",
+   "points": [
+    "No federal law is about bullying itself. When harassment is based on race, color, national origin, sex, disability or religion and is serious enough to get in the way of education, schools are legally required to act.",
+    "After such a complaint a school must investigate promptly and fairly, end the harassment, prevent it from coming back and protect the child from revenge.",
+    "A family can file a formal grievance with the district, and can contact the U.S. Department of Education's Office for Civil Rights."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "midschool",
+   "topic": "Working with the school",
+   "level": "Expert guidance",
+   "org": "StopBullying.gov (U.S. Department of Health and Human Services)",
+   "title": "Bullying prevention in middle school",
+   "url": "https://www.stopbullying.gov/prevention/middle-school",
+   "match": "policy|state law|middle|role|both|قانون مدرسه|سیاست|راهنمایی",
+   "points": [
+    "Ask the school for its bullying and cyberbullying rules; state laws differ, and knowing the rules helps a family take the right step.",
+    "One child can have more than one role: sometimes the same child is bullied and bullies others."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "sbntip",
+   "topic": "Working with the school",
+   "level": "Expert guidance",
+   "org": "U.S. Health Resources and Services Administration (Colorado school safety copy)",
+   "title": "Stop Bullying Now: how to talk with educators at your child's school",
+   "url": "https://cdpsdocs.state.co.us/safeschools/resources/SBN%20Stop%20Bullying%20Now/SBN_Tip_3,0.pdf",
+   "match": "school|principal|teacher|meeting|email|letter|superintendent|مدرسه|مدیر|معلم|جلسه|نامه|ایمیل",
+   "points": [
+    "Never be afraid to call the school, say the child is being bullied and ask for help to stop it.",
+    "School staff should not hold a joint meeting of the bullied child and the child who bullied; they should talk with the children separately and make a plan to keep the child safe.",
+    "If the school doesn't solve it, write to the superintendent."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "sbnchild",
+   "topic": "What to do first",
+   "level": "Expert guidance",
+   "org": "U.S. Health Resources and Services Administration (Colorado school safety copy)",
+   "title": "Stop Bullying Now: what to do if your child is bullied",
+   "url": "https://cdpsdocs.state.co.us/safeschools/resources/SBN%20Stop%20Bullying%20Now/StopBullyingNow.What%20to%20Do%20If%20Your%20Child,0.pdf",
+   "match": "parents|call (his|her|their)|mother|father|مادر|پدر|خانواده‌اش|زنگ بزن",
+   "points": [
+    "Contacting the other child's parents is often a parent's first wish, but it sometimes makes things worse; school officials should contact them."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "nlschool",
+   "topic": "Working with the school",
+   "level": "Expert guidance",
+   "org": "Government of Newfoundland and Labrador, Canada",
+   "title": "What parents can do to prevent bullying",
+   "url": "https://www.gov.nl.ca/education/k12/bullying/whattodo/",
+   "match": "ask the school|meeting|questions|privacy|revenge|retaliat|جلسه|بپرسم|انتقام|تلافی",
+   "points": [
+    "Ask the school how the child's identity will be protected to prevent revenge, and which emotional support the school can offer.",
+    "If your child is the one who bullies: stay calm and work with the school to find out why."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "pacer",
+   "topic": "Working with the school",
+   "level": "Expert guidance",
+   "org": "PACER's National Bullying Prevention Center",
+   "title": "What parents should know about bullying: helping your child",
+   "url": "https://www.pacer.org/bullying/info/helping-your-child/",
+   "match": "parent|feel|state|law|policy|angry|پدر|مادر|عصبانی|قانون",
+   "points": [
+    "It is normal for a parent to feel anger, fear and sadness on finding out.",
+    "Each US state has its own laws on bullying and on how schools must respond."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "bully",
+   "topic": "How common and how harmful",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Why Bullying Hurts All Children—and What Parents Can Do About It",
+   "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Bullying-Its-Not-Ok.aspx",
+   "match": "bull|teas|both|harm|normal|قلدر|مسخره|اذیت",
+   "points": [
+    "Bullying harms children on both sides: bullies and their targets do worse in school and face more anxiety, depression and substance use later; it should never be tolerated or explained away.",
+    "Physical bullying includes hitting, kicking, tripping or pushing, and stealing, hiding or damaging a child's belongings."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "nchs",
+   "topic": "How common and how harmful",
+   "level": "Research study",
+   "org": "CDC, National Center for Health Statistics",
+   "title": "Bullying Victimization Among Teenagers: United States, July 2021–December 2023",
+   "url": "https://www.cdc.gov/nchs/products/databriefs/db514.htm",
+   "match": "how many|common|teen|depress|anxi|disab|چند درصد|شایع|نوجوان|افسرد|اضطراب",
+   "points": [
+    "34% of US teenagers aged 12 to 17 said they had been bullied in the past 12 months.",
+    "Signs of anxiety (29.8%) and depression (28.5%) were nearly twice as common in bullied teenagers as in others."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "moore",
+   "topic": "How common and how harmful",
+   "level": "Research study",
+   "org": "World Journal of Psychiatry",
+   "title": "Consequences of bullying victimization in childhood and adolescence: a systematic review and meta-analysis (Moore et al., 2017)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5371173",
+   "match": "harm|cause|depress|anxi|mental|health|effect|آسیب|افسرد|اضطراب|اثر",
+   "points": [
+    "The evidence for a causal link is strongest for depression, anxiety, poorer general health, and suicidal thoughts and behavior; a causal link with smoking and drug use is probable."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "ye",
+   "topic": "How common and how harmful",
+   "level": "Research study",
+   "org": "BMC Psychiatry",
+   "title": "Association between bullying and depressive symptoms: a meta-analysis (2023)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10061722/",
+   "match": "depress|sad|cry|افسرد|غمگین|گریه",
+   "points": [
+    "Depression was about 2.8 times as likely in bullied children as in others, and about 1.7 times as likely in children who bullied; these studies show a link, not proof of cause."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "both",
+   "topic": "Online bullying",
+   "level": "Research study",
+   "org": "Meta-analysis of traditional and cyberbullying (PMC11424704)",
+   "title": "Traditional bullying, cyberbullying and mental health in adolescents: a meta-analysis (2024)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11424704",
+   "match": "online|cyber|both|worse|depress|آنلاین|هر دو|بدتر|افسرد",
+   "points": [
+    "The odds of depression were about 3.3 times higher with bullying in person, 3.4 times with online bullying, and 5.3 times with both together."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "cyberlong",
+   "topic": "Online bullying",
+   "level": "Research study",
+   "org": "Trauma, Violence, & Abuse",
+   "title": "Longitudinal impact of cyberbullying victimization on mental health: a meta-analysis (2025)",
+   "url": "https://journals.sagepub.com/doi/10.1177/15248380241313051",
+   "match": "online|cyber|later|over time|آنلاین|بعداً|آینده",
+   "points": [
+    "Followed over time, online bullying was linked to later mental health symptoms only weakly, but consistently across ages."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "holt",
+   "topic": "Safety",
+   "level": "Research study",
+   "org": "Pediatrics (CDC copy)",
+   "title": "Bullying and Suicidal Ideation and Behaviors: A Meta-Analysis (Holt et al., 2015)",
+   "url": "https://stacks.cdc.gov/view/cdc/37349/cdc_37349_DS1.pdf",
+   "match": "suicid|dark|die|risk|خودکشی|بمیر|خطر",
+   "points": [
+    "Suicidal thoughts and behavior were about two to four times as likely in young people involved in bullying, both those bullied and those who bully; highest in those who are both. A link, not proof of cause."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "copeland",
+   "topic": "How common and how harmful",
+   "level": "Research study",
+   "org": "JAMA Psychiatry",
+   "title": "Adult psychiatric outcomes of bullying and being bullied by peers (Copeland et al., 2013)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23426798/",
+   "match": "later|adult|grow up|future|long|both|بزرگ|آینده|بعد",
+   "points": [
+    "1,420 children in North Carolina were followed: those bullied had more anxiety disorders as young adults, and those who were both bullied and bullied others did worst."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "wolke15",
+   "topic": "How common and how harmful",
+   "level": "Research study",
+   "org": "Archives of Disease in Childhood",
+   "title": "Long-term effects of bullying (Wolke & Lereya, 2015)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4552909",
+   "match": "later|adult|long|online|part of growing up|toughen|بزرگ|آینده|قوی|طبیعی",
+   "points": [
+    "Bullying is a major risk factor for poorer physical and mental health and for work and relationships in adult life.",
+    "Up to 90% of children bullied online are also bullied face to face."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "wolke13",
+   "topic": "How common and how harmful",
+   "level": "Research study",
+   "org": "Psychological Science",
+   "title": "Impact of bullying in childhood on adult health, wealth, crime and social outcomes (Wolke et al., 2013)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4090076",
+   "match": "toughen|growing up|normal|adult|both|قوی|طبیعی|بزرگ",
+   "points": [
+    "Being bullied is not a harmless part of growing up: health, money and relationships were poorer in adult life, also after counting family hardship and earlier mental health.",
+    "Children who only bullied others had no higher risk once family and other childhood risks were counted."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "sibling",
+   "topic": "How common and how harmful",
+   "level": "Research study",
+   "org": "Avon Longitudinal Study (Frontiers in Psychiatry)",
+   "title": "The independent and cumulative effects of sibling and peer bullying (Dantchev et al., 2019)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6768961",
+   "match": "brother|sister|sibling|home|خواهر|برادر|خانه|herman|frère|sœur|irmã",
+   "points": [
+    "In up to 3,881 young people, bullying by a brother or sister in childhood was linked with more self-harm and suicidal thoughts as young adults; highest in those bullied both at home and at school."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "disab",
+   "topic": "How common and how harmful",
+   "level": "Research study",
+   "org": "Systematic review of longitudinal studies (Augustine et al., 2022)",
+   "title": "Disability, bullying and later mental health",
+   "url": "https://d-nb.info/1277420394/34",
+   "match": "disab|special|adhd|autis|learning|different|معلول|نیاز ویژه|اوتیسم|متفاوت",
+   "points": [
+    "Children with a disability are bullied more often, and bullying adds to their risk of later mental health problems."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "victim",
+   "topic": "How common and how harmful",
+   "level": "Research study",
+   "org": "Systematic review and meta-analysis, 2023 (PubMed 35524162)",
+   "title": "Prevalence of Victimisation in Autistic Individuals",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35524162/",
+   "match": "autis|اوتیسم",
+   "points": [
+    "About 47% of autistic people had been bullied and 13% cyberbullied; results varied a lot between studies."
+   ],
+   "checked_on": "2026-12-30"
+  },
+  {
+   "id": "campbell",
+   "topic": "Working with the school",
+   "level": "Research study",
+   "org": "Campbell Systematic Reviews",
+   "title": "Effectiveness of school-based programs to reduce bullying: an updated review and meta-analysis (Gaffney et al., 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8356322/",
+   "match": "program|school|work|effective|definition|برنامه|مدرسه|اثر",
+   "points": [
+    "100 evaluations together: school programs reduce bullying and being bullied, but the effects are modest.",
+    "Bullying means three things together: the intention to harm, repetition, and a clear imbalance of power."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "cambridge",
+   "topic": "Working with the school",
+   "level": "Research study",
+   "org": "University of Cambridge, Violence Research Centre",
+   "title": "Addressing online and offline bullying: effective intervention strategies",
+   "url": "https://www.vrc.crim.cam.ac.uk/vrcresearch/addressing-online-and-offline-bullying-effective-intervention-strategies",
+   "match": "program|percent|parents|what works|برنامه|درصد|اولیا",
+   "points": [
+    "School programs cut bullying by about 19 to 20% and being bullied by about 15 to 16%; online bullying by about 10 to 15%.",
+    "Programs that gave information to parents, involved classmates informally and worked with bullied children one to one were linked with larger reductions."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "polanin22",
+   "topic": "Online bullying",
+   "level": "Research study",
+   "org": "Prevention Science",
+   "title": "Interventions to decrease cyberbullying: a systematic review and meta-analysis (Polanin et al., 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8218972",
+   "match": "online|cyber|program|آنلاین|برنامه",
+   "points": [
+    "50 studies with 45,371 young people: programs lowered cyberbullying and being cyberbullied by a small amount."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "kiva",
+   "topic": "Friends and bystanders",
+   "level": "Research study",
+   "org": "Behavioral Sciences (Oxford, Bangor and others)",
+   "title": "Participants' roles in bullying among 7–11 year olds: UK-wide randomized trial of KiVa (2025)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11851402/",
+   "match": "program|kiva|classmate|bystander|whole class|برنامه|همکلاسی|کلاس",
+   "points": [
+    "A randomized trial in 118 UK schools with more than 11,000 pupils: with KiVa, a program that teaches the whole class to stand against bullying, fewer children were bullied than with usual practice."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "bystander",
+   "topic": "Friends and bystanders",
+   "level": "Research study",
+   "org": "School Psychology Review",
+   "title": "A meta-analysis of school-based bullying prevention programs' effects on bystander intervention (Polanin et al., 2012)",
+   "url": "https://www.ojp.gov/ncjrs/virtual-library/abstracts/meta-analysis-school-based-bullying-prevention-programs-effects",
+   "match": "bystander|saw|witness|watch|stand up for|friend|دید|تماشا|دوستش",
+   "points": [
+    "12 programs with 12,874 students made classmates somewhat more willing to step in for a bullied child."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "youthvoice",
+   "topic": "What to do first",
+   "level": "Research study",
+   "org": "ASCD (Youth Voice Project, Davis & Nixon)",
+   "title": "What Students Say About Bullying",
+   "url": "https://ascd.org/el/articles/what-students-say-about-bullying",
+   "match": "ignore|tell (him|her|them) to stop|stand up|say|walk away|pretend|محل نده|بی‌محلی|بگه نکن|جواب",
+   "points": [
+    "Of frequently bullied students who told the other child to stop, 22% said things got better and 32% that they got worse; telling them how it felt: 25% better, 32% worse. These are students' own reports."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "youthvoice2",
+   "topic": "Friends and bystanders",
+   "level": "Research study",
+   "org": "Psychiatric News (Youth Voice Project)",
+   "title": "What bullied students say helped",
+   "url": "https://psychiatryonline.org/doi/10.1176/pn.46.1.psychnews_46_1_028",
+   "match": "help|friend|adult|support|alone|home|کمک|دوست|بزرگتر|تنها",
+   "points": [
+    "13,000 students in 12 states: what the bullied child did alone made things better in only about a third of cases; about 3 in 4 said support from others helped most, and telling an adult at home came out best."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "peers",
+   "topic": "Friends and bystanders",
+   "level": "Expert guidance",
+   "org": "Michigan State University Extension",
+   "title": "Peers are important allies to those targeted by bullying",
+   "url": "https://www.canr.msu.edu/news/peers_are_important_allies_to_those_targeted_by_bullying",
+   "match": "friend|bystander|saw|classmate|دوست|همکلاسی|دید",
+   "points": [
+    "Bullied students said classmates helped by listening, encouraging, and offering to go along to tell an adult."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "parentmeta",
+   "topic": "Healing and prevention at home",
+   "level": "Research study",
+   "org": "Clinical Child and Family Psychology Review",
+   "title": "Parental factors and bullying victimization: a meta-analysis (2024)",
+   "url": "https://link.springer.com/article/10.1007/s10567-024-00473-8",
+   "match": "fault|parent|home|warm|protect|تقصیر|پدر|مادر|خانه|محبت",
+   "points": [
+    "Warmth, giving age-right freedom and knowing what a child does went with less bullying; harshness, parents' conflict and over-involvement with more. The links are small."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "lereya",
+   "topic": "Healing and prevention at home",
+   "level": "Research study",
+   "org": "University of Warwick (Child Abuse & Neglect)",
+   "title": "Parenting behavior and the risk of becoming a victim and a bully/victim: a meta-analysis (Lereya et al., 2013)",
+   "url": "https://www.eurekalert.org/news-releases/479061",
+   "match": "overprotect|protect|fault|firm|parent|محافظت|تقصیر|سخت",
+   "points": [
+    "70 studies with more than 200,000 children: warm but firm parenting went with less bullying, and harsh parenting, and also overprotection, with more."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "chen",
+   "topic": "A child who bullies others",
+   "level": "Research study",
+   "org": "Trauma, Violence, & Abuse",
+   "title": "A meta-analysis on effects of parenting programs on bullying prevention (Chen et al., 2021)",
+   "url": "https://ojp.gov/ncjrs/virtual-library/abstracts/meta-analysis-effects-parenting-programs-bullying-prevention",
+   "match": "parent|program|course|bullies|class for|پدر|مادر|کلاس|دوره",
+   "points": [
+    "Programs that strengthen parenting and talk between parent and child lowered bullying overall; how large the effect is remains uncertain."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "pmt",
+   "topic": "A child who bullies others",
+   "level": "Research study",
+   "org": "Springer (chapter on treating peer aggression)",
+   "title": "Targeted interventions for aggressive behavior and bullying",
+   "url": "https://link.springer.com/10.1007/978-3-030-44226-2_15",
+   "match": "bullies|aggress|hits|therapy|treat|قلدری می‌کند|می‌زند|درمان",
+   "points": [
+    "For children who are aggressive toward others, cognitive behavioral approaches and parent management training are effective in reducing aggression toward peers."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aapconf",
+   "topic": "A child who bullies others",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics conference report (MDedge)",
+   "title": "Understanding and addressing bullying is essential",
+   "url": "https://www.mdedge.com/pediatrics/article/103946/mental-health/aap-understanding-and-addressing-bullying-essential/page/0/1",
+   "match": "bullies|why|discipline|rules|mediat|چرا|قانون|قلدری می",
+   "points": [
+    "Parents can lower the chance that a child bullies or is bullied with consistent discipline, clear rules, and by staying supportive.",
+    "A child who bullies may have poor social skills or very good ones, so adults may not see how they treat others."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "intern",
+   "topic": "Healing and prevention at home",
+   "level": "Research study",
+   "org": "Journal of Child Psychology and Psychiatry",
+   "title": "Do antibullying interventions reduce internalizing symptoms? A systematic review and meta-analysis (2022)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9790441/",
+   "match": "therapy|anxi|depress|recover|program|درمان|اضطراب|افسرد",
+   "points": [
+    "School antibullying programs lower anxiety and depression only very slightly, so a child who is anxious or low needs help of their own."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "cbt",
+   "topic": "Healing and prevention at home",
+   "level": "Research study",
+   "org": "Frontiers in Psychology",
+   "title": "Bullying victimization CBT: a proposed psychological intervention for adolescent victims (2023)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10478092/",
+   "match": "therapy|counsel|recover|trauma|treat|درمان|مشاور|روانشناس",
+   "points": [
+    "Treatment made for the bullied child has been studied little; the authors propose a cognitive behavioral therapy for it, which still has to be tested."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aafp",
+   "topic": "How common and how harmful",
+   "level": "Expert guidance",
+   "org": "American Family Physician",
+   "title": "Childhood Bullying: Implications for Physicians (2018)",
+   "url": "https://www.aafp.org/afp/2018/0201/p187",
+   "match": "doctor|assess|screen|ask|stomach|phone|online|hides|دکتر|پزشک|دل‌درد|گوشی",
+   "points": [
+    "Ask about bullying when a child has several physical complaints, avoids school or harms themselves, and ask about life online (expert opinion, grade C).",
+    "Start with open questions, such as whether the child feels safe at school, without the word bully; check both bullied children and those who bully for depression and anxiety (grade C).",
+    "Children may hide online bullying because they fear losing their phone.",
+    "Parents confronting parents isn't recommended, because it can make things worse for the bullied child."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "colorado",
+   "topic": "How common and how harmful",
+   "level": "Expert guidance",
+   "org": "Children's Hospital Colorado",
+   "title": "Pediatricians' role in bullying intervention",
+   "url": "https://www.childrenscolorado.org/doctors-and-departments/departments/psych/mental-health-professional-resources/primary-care-articles/pediatrician-role-bullying-prevention/",
+   "match": "doctor|ask|question|teasing|conflict|دکتر|بپرس|شوخی|دعوا",
+   "points": [
+    "A gentle way to ask: \"Sometimes kids get picked on at school. Does this happen to you?\"",
+    "Many parents have trouble telling ordinary conflict and teasing from bullying."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "healio",
+   "topic": "How common and how harmful",
+   "level": "Expert guidance",
+   "org": "AAP National Conference report (Healio, October 2026)",
+   "title": "How can pediatricians address bullying?",
+   "url": "https://www.healio.com/news/pediatrics/20261016/how-can-pediatricians-address-bullying-this-1minute-intervention-may-help",
+   "match": "doctor|screen|ask|clinic|دکتر|بپرس",
+   "points": [
+    "Children may not admit to being bullied or to bullying; open questions about school, without the word bully, work better."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "refusal",
+   "topic": "Working with the school",
+   "level": "Expert guidance",
+   "org": "American Academy of Child and Adolescent Psychiatry",
+   "title": "School Refusal (Facts for Families No. 7)",
+   "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/School-Refusal-007.aspx",
+   "match": "refus|won't go|skip|stay home|stomach|morning|نمیره|نمی‌رود|مدرسه نمی",
+   "points": [
+    "About 1% to 5% of school-age children refuse school at some point, most often around ages 5 to 7 and 11 to 14; anxiety is the most common reason, and it often starts after a holiday or illness.",
+    "Headaches, stomachaches or a sore throat before school often fade once the child stays home; a medical visit should still rule out physical causes.",
+    "CBT has the strongest support, with a step-by-step return to school; a plan may start with a shorter day and check-ins with a trusted adult at school.",
+    "Family, school and therapist should follow one plan, get help early, avoid repeated days at home, and deal with bullying or learning problems; a 504 Plan or IEP may help.",
+    "In older children or teens a first episode is more often linked to friendship problems, bullying, depression, an unrecognized learning difficulty, autism or ADHD."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "sec504",
+   "topic": "Working with the school",
+   "level": "Expert guidance",
+   "org": "U.S. Department of Education, Office for Civil Rights (Minnesota Department of Health copy)",
+   "title": "Section 504 and students with depression",
+   "url": "https://www.health.mn.gov/people/childrenyouth/schoolhealth/hco/504depression.pdf",
+   "match": "504|iep|disab|accommodat|plan",
+   "points": [
+    "In the US a student whose depression substantially limits daily life or learning can have the right to support under Section 504.",
+    "Examples: a support person such as the counselor to check in with during the day. Ask the school in writing."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "ncmec",
+   "topic": "Online bullying",
+   "level": "Expert guidance",
+   "org": "National Center for Missing & Exploited Children",
+   "title": "Sextortion: What Parents Should Know",
+   "url": "https://www.missingkids.org/sextortion",
+   "match": "photo|picture|nude|money|blackmail|عکس|پول|foto",
+   "points": [
+    "If someone threatens to share a young person's picture: it is not the child's fault, stop answering, don't pay, and report it to the CyberTipline (report.cybertip.org) or 1-800-843-5678.",
+    "Take It Down (takeitdown.ncmec.org) is a free service that helps remove such images of people under 18, and you can stay anonymous."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "life988",
+   "topic": "Safety",
+   "level": "Expert guidance",
+   "org": "988 Suicide & Crisis Lifeline",
+   "title": "988 Suicide & Crisis Lifeline",
+   "url": "https://988lifeline.org/",
+   "match": "988|crisis|dark|die|بحران|بمیر",
+   "points": [
+    "The 988 Suicide & Crisis Lifeline can be reached 24/7 by call, text or chat, free and confidential.",
+    "It is for anyone needing emotional support, including mental health struggles, emotional distress, alcohol or drug concerns, or worry about a loved one."
+   ],
+   "checked_on": "2026-12-31"
+  },
+  {
+   "id": "askmeta",
+   "topic": "Safety",
+   "level": "Research study",
+   "org": "Suicide and Life-Threatening Behavior",
+   "title": "On the Iatrogenic Risk of Assessing Suicidality: A Meta-Analysis (DeCou & Schumann, 2018)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28678380/",
+   "match": "ask|dark|idea|بپرس|فکر",
+   "points": [
+    "13 studies together found no harm from asking people directly about suicidal thoughts."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aapsafe",
+   "topic": "Safety",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Childhood Depression: What Parents Can Do to Help: a safe home and a safety plan",
+   "url": "https://www.healthychildren.org/English/health-issues/conditions/emotional-problems/Pages/Childhood-Depression-What-Parents-Can-Do-To-Help.aspx#safety",
+   "match": "safe|lock|dark|ایمن|قفل",
+   "points": [
+    "When a child is depressed, remove guns and other weapons, alcohol, medicines and harmful household chemicals from the home, or lock them away.",
+    "A safety plan: the child writes down the thoughts or situations that lead to the darkest moments, what helps them feel better, and the people and numbers to call; ask the pediatrician for a form."
+   ],
+   "checked_on": "2027-01-01"
+  }
+ ]
+}

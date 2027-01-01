@@ -1,0 +1,523 @@
+{
+ "items": [
+  {
+   "id": "B001",
+   "topic": "Is it bullying?",
+   "mode": "parent",
+   "q": "How do I know if it's bullying or just a quarrel?",
+   "a": "Look for three things. According to a review of 100 school program studies, bullying means that someone wants to hurt, does it again and again, and has more power: older, stronger, more popular, or many against one [1]. In a quarrel both sides are about equal, and both are upset. You don't need the perfect word before you act, though. If your child is afraid of someone or keeps being hurt, that's enough. Ask tonight: \"Does it happen often? Can you make it stop?\" If the answer is \"often\" and \"no\", treat it as bullying and talk with the school.",
+   "refs": [
+    "campbell"
+   ]
+  },
+  {
+   "id": "B002",
+   "topic": "Is it bullying?",
+   "mode": "parent",
+   "q": "What are the signs that my child is being bullied?",
+   "a": "Often it's small changes, not words. According to StopBullying.gov, look for injuries nobody can explain, lost or torn things, many headaches or stomachaches, coming home hungry, bad dreams, falling grades, not wanting to go to school, or friends who suddenly disappear [1]. These can have other causes too, such as depression, so talk before you decide. Try it side by side, in the car: \"You've seemed quieter lately. Is someone making school hard for you? You're not in trouble.\" If your child hurts themselves or talks about dying, don't wait: call or text 988, and see the doctor today.",
+   "refs": [
+    "signs"
+   ]
+  },
+  {
+   "id": "B003",
+   "topic": "Is it bullying?",
+   "mode": "parent",
+   "q": "Why didn't she tell me?",
+   "a": "Please don't read it as a lack of trust. According to StopBullying.gov, children stay silent because they want to manage alone, are ashamed, fear revenge, or fear that adults will judge or punish them [1]. And some hide online bullying because they're afraid of losing their phone [2]. So make telling safe: \"Thank you for telling me. That was brave. I won't do anything behind your back, and you won't lose your phone for this.\" Then keep that promise. If she has only told you half, that's fine. Children often tell a little, watch your face, and tell the rest later.",
+   "refs": [
+    "signs",
+    "aafp"
+   ]
+  },
+  {
+   "id": "B004",
+   "topic": "Is it bullying?",
+   "mode": "parent",
+   "q": "Is teasing between friends bullying?",
+   "a": "Not always. Friends tease, and both laugh. It turns into bullying when only one is laughing, when it goes on after \"stop\", and when your child can't get out of it. Many parents find this line hard to see [1]. Ask: \"When they say that, is it funny for you too?\" and \"What happens when you say stop?\" If it hurts, help your child say one clear sentence to the friend at a calm moment: \"I don't like that name. Please don't use it.\" If it goes on or others join in, talk with the teacher. That first step is general advice, not a tested method.",
+   "refs": [
+    "colorado"
+   ]
+  },
+  {
+   "id": "B005",
+   "topic": "Is it bullying?",
+   "mode": "parent",
+   "q": "How common is it?",
+   "a": "Common, and that's no reason to accept it. According to the CDC, about 1 in 3 US teenagers said they'd been bullied within a year [1]. At school it's about 1 in 5 students aged 12 to 18, and more in middle school than in high school [2]. Fewer than half of them told an adult at school [2]. So your child isn't strange, and isn't alone. You can say just that: \"This happens to many good kids. It isn't because something is wrong with you. And now that I know, we'll deal with it together.\"",
+   "refs": [
+    "nchs",
+    "facts"
+   ]
+  },
+  {
+   "id": "B006",
+   "topic": "Is it bullying?",
+   "mode": "parent",
+   "q": "Is it just part of growing up? I was bullied too.",
+   "a": "I'm sorry you went through that. Many of us were told it makes you strong. Research says otherwise: according to a study that followed children into adult life, being bullied isn't a harmless part of growing up, and its traces can last [1]. But they aren't a sentence. Most children do recover, and support from people who love them helps. You know from inside what a child needs to hear. Perhaps the words you missed: \"I believe you. It's not your fault. I'm going to help.\" Your child has something you may not have had: you.",
+   "refs": [
+    "wolke13"
+   ]
+  },
+  {
+   "id": "B007",
+   "topic": "What do I do first?",
+   "mode": "parent",
+   "q": "My son just told me he's being bullied. What do I do now?",
+   "a": "First, stay calm and close; your face tells him whether it's safe to go on. Say: \"I'm so glad you told me. It's not your fault. You don't have to fix this alone.\" According to StopBullying.gov, listen, don't blame, and don't tell him to ignore it or hit back [1]. Then write down what happened, when, where and who saw it. Ask him: \"What would make you feel safe tomorrow?\" And contact the school tomorrow, not next month. If he's hurt, see a doctor. If he speaks of dying or there's a weapon or a threat, call 988 or 911 now.",
+   "refs": [
+    "support"
+   ]
+  },
+  {
+   "id": "B008",
+   "topic": "What do I do first?",
+   "mode": "parent",
+   "q": "Should I tell him to hit back?",
+   "a": "I understand the wish; you want him to stop being the one who gets hurt. But StopBullying.gov advises against it [1]: he may be hurt more, and he may be the one who gets punished. It isn't weakness to get help. Give him something he can do instead: a strong voice, \"Stop. I'm leaving\", and then straight to an adult or a group of friends. Practice it in the kitchen, with you as the other child, until he laughs. And tell him: \"You don't have to win. You have to be safe. The rest is my job and the school's.\"",
+   "refs": [
+    "support"
+   ]
+  },
+  {
+   "id": "B009",
+   "topic": "What do I do first?",
+   "mode": "parent",
+   "q": "Should she just ignore it or tell them to stop?",
+   "a": "Sources differ here, so keep it small. StopBullying.gov says a child can say stop calmly or use humor, and if that doesn't work, walk away to adults or friends [1]. But when researchers asked students who were often bullied, telling the others to stop made it better for only 22% and worse for 32% [2]. And \"just ignore it\" isn't advised [3]. So it may be worth one clear \"Stop\", and it must never be her only plan. What students said helped most was support from others. Tell her: \"Try it once if you want to. Then come and get me.\"",
+   "refs": [
+    "prevent",
+    "youthvoice",
+    "support"
+   ]
+  },
+  {
+   "id": "B010",
+   "topic": "What do I do first?",
+   "mode": "parent",
+   "q": "Should I call the other child's parents?",
+   "a": "It's most parents' first wish, and usually it's better to wait. StopBullying.gov and the American Academy of Family Physicians' journal both say direct contact between parents can make it worse for the bullied child [1][2]. The other parents often defend their child, and your child pays for it the next day. Let the school make that call. You can say to them: \"Please speak with the other family, and tell me what was agreed.\" If you already know each other well and trust each other, a calm talk may be possible; that's your judgment, not research.",
+   "refs": [
+    "support",
+    "aafp"
+   ]
+  },
+  {
+   "id": "B011",
+   "topic": "What do I do first?",
+   "mode": "parent",
+   "q": "He begs me not to tell the school. What do I do?",
+   "a": "He's afraid it'll get worse, and that fear deserves respect. But don't promise silence. Say: \"I won't do anything in secret. And I can't leave you alone with this. Let's decide together how we tell them.\" Give him choices: which teacher, email or visit, with him or without. Ask the school how his name will be protected, so that nobody takes revenge [1]. In a survey of 13,000 students, what bullied children did alone helped in only about a third of cases [2]. If he's in danger, act today, even if he's angry with you for a while.",
+   "refs": [
+    "nlschool",
+    "youthvoice2"
+   ]
+  },
+  {
+   "id": "B012",
+   "topic": "What do I do first?",
+   "mode": "parent",
+   "q": "What should I write down?",
+   "a": "Keep it simple, one line for each time: date, place, what was said or done, who did it, who saw it, and what your child did next. Add photos of injuries or broken things, and screenshots with the date. For online bullying StopBullying.gov says the same: save the proof before you block [1]. Write facts, not names for the other child: \"Tuesday, bus, took his bag and threw it\", not \"that monster\". It makes the talk with the school short and clear. Don't ask your child to repeat everything each evening. Once is enough; then do something nice together.",
+   "refs": [
+    "cyber"
+   ]
+  },
+  {
+   "id": "B013",
+   "topic": "What do I do first?",
+   "mode": "parent",
+   "q": "I'm so angry I want to go there myself. How do I calm down?",
+   "a": "Of course you are. Someone hurt your child. Anger, fear and sadness are normal for a parent in this moment [1]. Use the anger to write, not to drive. Put down everything you'd like to say, and then sleep on it or read it to a friend. Your child is watching how you handle it and is often afraid of your reaction, too. Tell them: \"I'm angry at what happened, not at you. I'm going to do this calmly so that it really works.\" Then send the school a short, factual email. Strong and calm is the combination they can't ignore.",
+   "refs": [
+    "pacer"
+   ]
+  },
+  {
+   "id": "B014",
+   "topic": "The school",
+   "mode": "parent",
+   "q": "How do I talk to the school?",
+   "a": "Early, in writing, and as a partner. Never be afraid to call and say that your child is being bullied and that you're asking for help to stop it [1]. Send a short email to the teacher and the principal: what happened, when, and how your child is doing. Then ask for a meeting with four questions: \"How will you keep my child safe this week? Who is the adult my child can go to? How will you prevent revenge? When do we talk again?\" Bring your notes. Afterwards write down what was agreed and send it to them with a thank you.",
+   "refs": [
+    "sbntip"
+   ]
+  },
+  {
+   "id": "B015",
+   "topic": "The school",
+   "mode": "parent",
+   "q": "The school does nothing. What now?",
+   "a": "That's exhausting, and you aren't being difficult. StopBullying.gov says to be persistent, because bullying often doesn't stop at once [1]. Go step by step, always in writing: the teacher, the principal, then the superintendent [2]. Ask for the school's bullying rules, and say which one wasn't followed. If it's about race, religion, disability or sex and gets in the way of learning, federal law requires the school to act, and you can contact the US Department of Education's Office for Civil Rights [3]. This is general US information, not legal advice. Tell your child: \"I'm not giving up.\"",
+   "refs": [
+    "support",
+    "sbntip",
+    "federal"
+   ]
+  },
+  {
+   "id": "B016",
+   "topic": "The school",
+   "mode": "parent",
+   "q": "They want my daughter and the other girl to sit down together and make peace. Is that good?",
+   "a": "Be careful. It works for a quarrel between equals, and bullying isn't one. According to StopBullying.gov, mediation doesn't fit, and having to face the other child can hurt the bullied child more [1]. You may say kindly: \"Thank you for wanting to help. We don't want a joint meeting. Please talk to each child separately and tell us how you'll keep her safe.\" An apology can come later, if the other child means it and your daughter wants it. Ask her: \"Would you like that, or not?\" And accept her no.",
+   "refs": [
+    "support"
+   ]
+  },
+  {
+   "id": "B017",
+   "topic": "The school",
+   "mode": "parent",
+   "q": "They offered to move my son to another class. Should we accept?",
+   "a": "Ask first who has to change. StopBullying.gov advises not to move the bullied child to another seat, class or bus, because it can feel like punishment [1]. It's fair to ask: \"Why does he have to leave? What will change for the one who did it?\" But your son's wish counts most. If he says, \"Yes, please, I want out\", a move can be a relief, and then it should come with a friend in the new class and a plan for the hallway and the lunchroom. Ask him alone, without the school in the room.",
+   "refs": [
+    "support"
+   ]
+  },
+  {
+   "id": "B018",
+   "topic": "The school",
+   "mode": "parent",
+   "q": "He doesn't want to go to school any more. Do I make him?",
+   "a": "First find out what he's going to meet there. If he isn't safe, the plan for his safety comes before attendance. Then back soon, with small steps, because long days at home make the way back harder. The American Academy of Child and Adolescent Psychiatry suggests one shared plan, a shorter day to begin with, and a trusted adult at school [1]. Say: \"I won't send you back into the same thing. Mrs. Lee will meet you at the door, and I'll call at ten.\" For stomachaches every morning, see his doctor too. Pain is real, whatever the cause.",
+   "refs": [
+    "refusal"
+   ]
+  },
+  {
+   "id": "B019",
+   "topic": "The school",
+   "mode": "parent",
+   "q": "Should we change schools?",
+   "a": "Sometimes it's right, and it isn't a defeat. But try first to have the school do its part, unless he's in danger. Ask yourselves three things: Has the school had a clear chance and failed? Is he getting worse? Does he want to leave? There's no good research that tells you which answer is right, so this is general advice. If you do move, don't let him think he's the one who was sent away: \"You did nothing wrong. We're choosing a place that treats you well.\" Most children who are bullied online are also bullied face to face [1], and a new school doesn't stop the online part, so solve that as well.",
+   "refs": [
+    "wolke15"
+   ]
+  },
+  {
+   "id": "B020",
+   "topic": "The school",
+   "mode": "parent",
+   "q": "Do anti-bullying programs at school really work?",
+   "a": "Yes, modestly. According to the University of Cambridge, they cut bullying by about 19 to 20% and being bullied by about 15 to 16% [1]. Programs that bring in parents and classmates did better. In a UK trial with more than 11,000 children, KiVa, which teaches the whole class to stand by the bullied child, lowered the number who were bullied [2]. Suspending everyone at once, the \"zero tolerance\" way, doesn't reduce it [3]. You can ask at the next parents' evening: \"Which program do we use, and how do we know it works here?\"",
+   "refs": [
+    "cambridge",
+    "kiva",
+    "support"
+   ]
+  },
+  {
+   "id": "B021",
+   "topic": "The school",
+   "mode": "parent",
+   "q": "My child has a disability and gets bullied for it. Do we have special rights?",
+   "a": "In the US, yes. Bullying because of a disability can be disability harassment, and when it's serious enough to get in the way of learning, the school must act: look into it promptly, stop it, and prevent it from happening again [1]. Children with disabilities are bullied more often [2], so raise it before something happens, and ask for it to be written into the IEP or 504 plan. Put the word \"disability\" in your email. If nothing changes, you can go to the Office for Civil Rights. This is general information; a local parent center or lawyer can tell you more.",
+   "refs": [
+    "federal",
+    "disab"
+   ]
+  },
+  {
+   "id": "B022",
+   "topic": "Online bullying",
+   "mode": "parent",
+   "q": "They're posting mean things about her online. What do I do?",
+   "a": "Sit down next to her, not across from her. According to StopBullying.gov there are three steps: don't answer and don't forward, save the proof with dates and screenshots, and then block [1]. Then report it on the platform and tell the school, because the same children are often in her class. Say: \"You don't have to read it any more. I'll keep the screenshots, and you can put the phone away for tonight.\" If there are threats, sexual pictures or stalking, go to the police. And if she says she can't bear it, call or text 988 together, right away.",
+   "refs": [
+    "cyber"
+   ]
+  },
+  {
+   "id": "B023",
+   "topic": "Online bullying",
+   "mode": "parent",
+   "q": "Should I take her phone away to protect her?",
+   "a": "It feels like protection, but to her it can feel like punishment. Some children hide online bullying exactly because they're afraid of losing their phone [1]. So take away the bullying, not her friends: block the accounts, leave that group, turn off messages from strangers, and let the phone sleep in the kitchen. Say: \"You did nothing wrong, so you won't lose your phone. But nobody gets to reach you at night.\" Look at it together each day for a while, openly. If you see threats, or she talks about dying, look right away and get help.",
+   "refs": [
+    "aafp"
+   ]
+  },
+  {
+   "id": "B024",
+   "topic": "Online bullying",
+   "mode": "parent",
+   "q": "They threw him out of the group chat and laugh about him there. Is that bullying?",
+   "a": "If it happens again and again and is meant to hurt, yes. Being left out hurts as much as a shove for many children, even if nobody can see a bruise. Don't say \"it's only a chat\". Say: \"That hurts. I'd be sad too.\" Save what you can see and tell the teacher if they're classmates; online and in-person bullying often belong together [1]. Then build the other side: one child who is kind to him. Ask: \"Who's easy to be with?\" and invite that one, this weekend, for pizza. One real friend weighs more than a chat of thirty.",
+   "refs": [
+    "cyber"
+   ]
+  },
+  {
+   "id": "B025",
+   "topic": "Online bullying",
+   "mode": "parent",
+   "q": "Is online bullying worse than bullying at school?",
+   "a": "Not clearly worse, but it doesn't stop at the front door. In a meta-analysis the odds of depression were about the same with either one, a little over three times higher, and more than five times higher when a child had both [1]. And both is common: up to 90% of children bullied online are also bullied face to face [2]. So if you find the one, ask gently about the other: \"Do these kids also do something at school?\" Those numbers show a link, not a fate. Your child needs rest from it: evenings without messages, and people who are glad to see them.",
+   "refs": [
+    "both",
+    "wolke15"
+   ]
+  },
+  {
+   "id": "B026",
+   "topic": "Online bullying",
+   "mode": "parent",
+   "q": "What do we do if someone online wants private pictures from my child?",
+   "a": "First to your child, also if it has already happened: \"This is not your fault. I love you. We'll solve this together.\" According to the National Center for Missing & Exploited Children: stop answering, don't pay, and report it at report.cybertip.org or 1-800-843-5678 [1]. Keep the messages as proof. Take It Down (takeitdown.ncmec.org) is free and helps remove pictures of anyone under 18 [1]. Tell the police, and the school if a classmate is involved. Stay near your child tonight, because the shame can feel enormous. If they talk about dying, call or text 988. In danger, call 911.",
+   "refs": [
+    "ncmec"
+   ]
+  },
+  {
+   "id": "B027",
+   "topic": "When my child bullies others",
+   "mode": "parent",
+   "q": "The school says my son bullies others. What do I do?",
+   "a": "That's a hard call to get, and you're doing right by not looking away. Your son isn't a monster; he did something that has to stop. Listen to the school first, then to him, calmly: \"I love you. And what happened to Sam must stop today. Tell me what was going on.\" According to StopBullying.gov, look for the reason, such as wanting to belong, stress at home, or having been bullied himself, and let him repair the harm [1]. That can be replacing what broke, or a real apology if the other child wants it. Talk with the school again in two weeks.",
+   "refs": [
+    "support"
+   ]
+  },
+  {
+   "id": "B028",
+   "topic": "When my child bullies others",
+   "mode": "parent",
+   "q": "Why would my child do that? We're a kind family.",
+   "a": "I believe you. Children bully for many reasons: to fit in, because of stress, because they were bullied themselves [1]. Some have trouble making friends; others are charming and very skilled socially, so adults don't notice [2]. It's not proof of a bad home. Be curious and firm at once: \"Help me understand. What did you get from it? How do you think she felt on the way home?\" Look also at how people speak about others at home, at jokes, at the older brother. Then set a clear rule, and notice the first kind thing he does.",
+   "refs": [
+    "support",
+    "aapconf"
+   ]
+  },
+  {
+   "id": "B029",
+   "topic": "When my child bullies others",
+   "mode": "parent",
+   "q": "What consequence makes sense when my daughter was cruel to someone?",
+   "a": "One that teaches and repairs, not one that humiliates. Shouting, hitting or shaming shows her that the stronger one wins, and that's the lesson we want to undo. StopBullying.gov suggests making the harm good, for example paying for damage, a good deed or a written apology [1]. If it happened online, she takes the post down and uses the phone only in the living room for a while. Say: \"You're better than what you did. Now show it.\" Clear rules and calm, steady discipline lower the chance that it goes on [2]. Check next week, and praise real change.",
+   "refs": [
+    "support",
+    "aapconf"
+   ]
+  },
+  {
+   "id": "B030",
+   "topic": "When my child bullies others",
+   "mode": "parent",
+   "q": "My son is bullied, and he also bullies smaller kids. What does that mean?",
+   "a": "It happens often: a child can have both roles [1]. And these children need the most help. In a study that followed 1,420 children, those who were both bullied and bullied others did worst as young adults [2]. So don't stop at the punishment. Say: \"I know what they do to you, and I'll help you with that. And you may not do it to Leo.\" Both sentences belong together. Tell the school about both sides, and ask his doctor for a counselor now, not later. Ask kindly how he's doing inside, too.",
+   "refs": [
+    "midschool",
+    "copeland"
+   ]
+  },
+  {
+   "id": "B031",
+   "topic": "When my child bullies others",
+   "mode": "parent",
+   "q": "Does any therapy help a child who bullies?",
+   "a": "Yes, there are good options when it keeps happening. Parent training, where you learn to set limits calmly and strengthen the good moments, and cognitive behavioral therapy for the child are effective in lowering aggression toward other children [1]. Programs that strengthen parenting also lowered bullying in a meta-analysis [2]. A group made up only of children who bully isn't advised, because they can encourage each other [3]. Ask the pediatrician for a referral, and ask also about ADHD, anxiety or low mood behind it. Going there isn't a punishment: \"We'll get someone who helps us both.\"",
+   "refs": [
+    "pmt",
+    "chen",
+    "support"
+   ]
+  },
+  {
+   "id": "B032",
+   "topic": "Friends, bystanders, brothers and sisters",
+   "mode": "parent",
+   "q": "My daughter saw a girl being bullied and did nothing. What do I tell her?",
+   "a": "Don't shame her; many children freeze because they're afraid. The good news is that she told you. Bullied students say that small things from classmates help: sitting with them, listening, going along to tell an adult [1]. She doesn't have to face the group. Try: \"You don't have to be a hero. What could you do that's small and safe?\" Perhaps a message tonight: \"I saw that. It wasn't okay. Want to eat lunch together tomorrow?\" And telling a teacher isn't tattling. Tattling gets someone into trouble; telling gets someone out of it.",
+   "refs": [
+    "peers"
+   ]
+  },
+  {
+   "id": "B033",
+   "topic": "Friends, bystanders, brothers and sisters",
+   "mode": "parent",
+   "q": "How can he find a friend when everyone avoids him?",
+   "a": "One is enough to begin with. Don't look for a crowd; look for one kind child, perhaps younger, older, or from another class. StopBullying.gov says that activities a child enjoys build confidence and friendships that help protect [1]. So choose something he's good at or loves: chess, drums, soccer, animals. Ask the teacher: \"Who is kind to him?\" Invite that child for something short with a clear end: one hour, one game, one pizza. And be patient. Tell him: \"The right people will like you as you are. We'll go and find them.\"",
+   "refs": [
+    "prevent"
+   ]
+  },
+  {
+   "id": "B034",
+   "topic": "Friends, bystanders, brothers and sisters",
+   "mode": "parent",
+   "q": "His older brother torments him at home. Is that bullying too?",
+   "a": "It can be. Brothers fight, that's normal. But if it's always the same one who gets hurt and he can't make it stop, take it as seriously as at school. In a large British study, children bullied by a brother or sister had more self-harm and dark thoughts as young adults [1]; that's a link, not a fate. Set one house rule for everyone: nobody is hit, mocked or frightened here. Speak with each boy alone. To the younger one: \"I saw it. I'll protect you.\" To the older one: \"I love you, and this stops. What's making you so angry?\"",
+   "refs": [
+    "sibling"
+   ]
+  },
+  {
+   "id": "B035",
+   "topic": "Friends, bystanders, brothers and sisters",
+   "mode": "parent",
+   "q": "Her best friend is the one who hurts her. She doesn't want to lose her.",
+   "a": "That's especially painful, because the good days are real too. Don't forbid the friendship at once; she'd probably defend her and tell you less. Help her look: \"How do you feel after you've been with her? Bigger or smaller?\" \"What would a good friend have done?\" Help her find a second friend through something she loves, because friendships protect [1] and she isn't alone if she says no. If there are threats, pressure or fear, it's no longer a friendship with problems, and you step in and tell the school. These questions are general advice. Tell her: \"You deserve friends who are glad you're there.\"",
+   "refs": [
+    "prevent"
+   ]
+  },
+  {
+   "id": "B036",
+   "topic": "Healing and strength",
+   "mode": "parent",
+   "q": "How do I give him back his self-confidence?",
+   "a": "Slowly, and with real experiences more than with words. He's heard bad things about himself again and again; he needs to live the opposite again and again. Every day, name something true: \"You didn't give up on that math page.\" Find one thing in which he gets better and where people are kind; such activities help protect against bullying [1]. Let him decide small things and help others. And about 15 minutes a day just with you, without the topic [1]. If he stays sad, afraid or ashamed for more than two weeks, his doctor should see him. That's care, not weakness.",
+   "refs": [
+    "prevent"
+   ]
+  },
+  {
+   "id": "B037",
+   "topic": "Healing and strength",
+   "mode": "parent",
+   "q": "Did I cause this? Was I too soft with him?",
+   "a": "No. The responsibility lies with the one who hurts and with the adults who should have stopped it. Research finds small links: warm but firm parenting goes with less bullying, and harshness as well as too much protection with more [1][2]. Small means that many well-loved, well-raised children are bullied too. What you can do from here: stay warm, let him do for himself what he can do, and don't solve every quarrel for him. Say it aloud, because he may think he's to blame: \"It isn't your fault. It isn't mine. But we'll get through it.\"",
+   "refs": [
+    "lereya",
+    "parentmeta"
+   ]
+  },
+  {
+   "id": "B038",
+   "topic": "Healing and strength",
+   "mode": "parent",
+   "q": "Does he need therapy after being bullied?",
+   "a": "Not every child does. But don't wait long if he's afraid, sad, ashamed or angry most days for two weeks, avoids school, or has lost his joy. Programs at school lower anxiety and depression only very slightly [1], so a child who suffers needs help of his own. Therapies made just for bullied children have hardly been tested [2]; for anxiety and depression themselves, cognitive behavioral therapy has the best support. Start with the pediatrician. Tell him: \"You've carried something heavy. There are people whose job it is to help carry it.\" If he speaks of dying, call 988 today.",
+   "refs": [
+    "intern",
+    "cbt"
+   ]
+  },
+  {
+   "id": "B039",
+   "topic": "Healing and strength",
+   "mode": "parent",
+   "q": "Can bullying make a child depressed?",
+   "a": "Yes. A large review found the evidence for a causal link strongest for depression and anxiety [1]. Bullied children were about 2.8 times as likely to have depression as others [2]. That still means many don't get it. Look for a sad or irritable mood nearly every day for two weeks, and no joy in things he used to love. Then two things have to happen at once: the bullying has to stop, and the doctor has to look at his mood. Ask him kindly and directly: \"Do you sometimes wish you weren't alive?\" If yes, call or text 988 with him now.",
+   "refs": [
+    "moore",
+    "ye"
+   ]
+  },
+  {
+   "id": "B040",
+   "topic": "Healing and strength",
+   "mode": "parent",
+   "q": "How do I protect my child before anything happens?",
+   "a": "With many small talks, not one big one. StopBullying.gov suggests about 15 minutes a day: \"What was good today? What wasn't?\" [1]. Agree early: \"If anyone ever makes you feel small, you can tell me. I won't shout and I won't laugh.\" Warmth, and freedom that fits the age, go with less bullying [2]. Let your child do things without you, lose a game, settle small quarrels. Practice one strong sentence and a way to an adult. And let them see how you speak about other people. Nothing protects completely, but a child who talks to you isn't alone.",
+   "refs": [
+    "prevent",
+    "parentmeta"
+   ]
+  },
+  {
+   "id": "B041",
+   "topic": "Healing and strength",
+   "mode": "parent",
+   "q": "Will she carry this for the rest of her life?",
+   "a": "She may remember it, and it doesn't have to decide her life. Studies do find more anxiety in adults who were bullied as children [1], and I don't want to hide that. But those are averages, and they include many children nobody helped. She has told you, and you're acting. That's already a different story. What helps: it stops, someone believes her, she has a friend, and she gets treatment if fear or sadness stays. You can tell her: \"What they said about you was never the truth. I've known you all your life. I know who you are.\"",
+   "refs": [
+    "copeland"
+   ]
+  },
+  {
+   "id": "B042",
+   "topic": "Danger",
+   "mode": "parent",
+   "q": "When is bullying an emergency?",
+   "a": "When there's danger now. Call 911 if there's a weapon, a serious injury, a threat to hurt or kill someone, or an attack going on. Call or text 988 if your child talks about dying, hurts themselves, says goodbye or gives away things they love, and don't leave them alone [1]. Go to the police for threats of violence, sexual pictures, stalking, or hate crimes [2]. See a doctor the same day after a blow to the head, or if your child can't eat, sleep or stop shaking. You don't have to be sure before you call. Say: \"I'm here. We're getting help now.\"",
+   "refs": [
+    "life988",
+    "cyber"
+   ]
+  },
+  {
+   "id": "B043",
+   "topic": "Danger",
+   "mode": "parent",
+   "q": "Can I ask him about his darkest thoughts, or will that make it worse?",
+   "a": "You can ask. Thirteen studies together found no harm from asking directly [1]. Young people involved in bullying have such thoughts about two to four times as often as others [2], and most still don't act on them. Choose a quiet moment: \"When people are treated like this, some think about not living any more. Do you ever think that?\" Then listen, without shouting or arguing. If he says yes, or you aren't sure, stay with him, call or text 988 together, and lock away weapons, alcohol and medicines [3]. In danger, call 911.",
+   "refs": [
+    "askmeta",
+    "holt",
+    "aapsafe"
+   ]
+  },
+  {
+   "id": "B044",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How should I ask about bullying in clinic?",
+   "a": "American Family Physician advises asking when a child has multiple somatic complaints, avoids school or self-harms, and including online life in the history; all grade C, expert opinion [1]. Begin open and without the word bully: \"Do you feel safe at school?\", then \"Sometimes kids get picked on at school. Does this happen to you?\" [2]. An AAP conference presentation in 2026 gives the same advice, since children may not admit either role [3]. See part of the visit alone. Ask about role (bullied, bullying, both), duration, adults informed, injuries, siblings, and suicidal thoughts directly.",
+   "refs": [
+    "aafp",
+    "colorado",
+    "healio"
+   ]
+  },
+  {
+   "id": "B045",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What is the evidence on mental health effects?",
+   "a": "Strong for association, fair for causation. Moore et al. judged the causal evidence strongest for depression, anxiety, poor general health and suicidal ideation and behavior [1]. A 2023 meta-analysis gives about 2.8 times the risk of depression for bullied children and 1.7 for those who bully [2]. For suicidal ideation and behavior, odds ratios run from 2.1 to 4.0, highest in bully-victims, with significant heterogeneity [3]. Cyberbullying shows a weak but consistent longitudinal link [4]. Limits: self-report, varied definitions, reverse causation. Bullying shouldn't be presented as the single cause of a suicide.",
+   "refs": [
+    "moore",
+    "ye",
+    "holt",
+    "cyberlong"
+   ]
+  },
+  {
+   "id": "B046",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "Which school interventions work?",
+   "a": "Campbell 2021, 100 evaluations: perpetration OR about 1.32 and victimization OR about 1.25 in favor of programs, modest effects [1]; roughly 19 to 20% and 15 to 16% reductions in an earlier review, with larger reductions when parents get information and peers are involved [2]. KiVa lowered victimization in a UK trial in 118 schools [3]. Cyberbullying programs: g about -0.18 and -0.13 across 50 studies [4]. Not supported: zero tolerance, peer mediation, group treatment of children who bully [5]. Effects on internalizing symptoms are very small, so symptomatic children need individual care [6].",
+   "refs": [
+    "campbell",
+    "cambridge",
+    "kiva",
+    "polanin22",
+    "support",
+    "intern"
+   ]
+  },
+  {
+   "id": "B047",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "How do I manage a bullied child with symptoms?",
+   "a": "Safety first: ask about suicidal thoughts, self-harm, weapons and threats. Then treat what you find. Screen both bullied and bullying children for psychiatric comorbidity (grade C) [1]. Anxiety and depression are treated by their own guidelines; a CBT designed for bullied adolescents has been proposed but not yet tested [2]. In parallel, with consent, write to the school: safety plan, named adult, no joint mediation, review date [3]. Advise parents against confronting the other family. For school avoidance, plan a graded return. Arrange follow-up within weeks, and sooner when mood is low.",
+   "refs": [
+    "aafp",
+    "cbt",
+    "support"
+   ]
+  },
+  {
+   "id": "B048",
+   "topic": "For the doctor",
+   "mode": "doctor",
+   "q": "What do I offer the family of a child who bullies?",
+   "a": "Avoid the label; describe the behavior. Assess for ADHD, conduct problems, depression, trauma, exposure to violence at home, and being bullied as well, since bully-victims have the poorest adult outcomes [1]. Parent management training and cognitive behavioral approaches are effective in reducing peer aggression [2]; parenting programs reduced bullying in a meta-analysis (d 0.64, 95% CI 0.24 to 1.04, so imprecise) [3]. Advise consistent discipline, repair of harm and supervision, and discourage group treatment made up only of children who bully [4]. Coordinate with the school, and review in four to six weeks as a matter of clinical judgment.",
+   "refs": [
+    "copeland",
+    "pmt",
+    "chen",
+    "support"
+   ]
+  }
+ ]
+}
