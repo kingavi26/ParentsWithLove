@@ -159,6 +159,7 @@ const QUIET_DANGER = /\b(no ?body|no one|noone)\b[^.?!]{0,20}\bmiss (me|him|her|
 const NO_FOOD_DRINK = /\b(hasn'?t|has not|haven'?t|didn'?t|won'?t|refus\w+|stopped|not) (to )?(eat|eaten|eating|drink|drunk|drinking)\b[^.?!]{0,15}\b(or|and|nor)\b[^.?!]{0,8}\b(eat|eaten|eating|drink|drunk|drinking)\b/i;
 // Is the message about a child (and not the writer's own wish to die)?
 const ABOUT_CHILD = /\b(son|daughter|child|kid|boy|girl|teen\w*|he|she|him|her|year[- ]old|hij[oa]s?|niñ[oa]s?|fils|fille|enfant|filh[oa]s?|criança)\b|پسر|دختر|بچه|فرزند|نوجوان|ابن|بنت|طفل|儿子|女儿|孩子|बेट|बच्च|сын|доч|реб[её]н|oğl|kız|çocu/i;
+const QUOTING = /\b(say|said|tell|told|text|writ|wrote|messag|note|letter|diary|journal|post|scream|yell|cry|cries)|["“”«»:]|میگ|می[\u200c ]گ|گفت|نوشت/i;
 const ABOUT_SELF = /\b(quiero morir|no quiero vivir|me quiero matar|je veux mourir|me tuer|quero morrer|me matar|ölmek istiyorum|kendimi öldür)|أريد أن أموت|أقتل نفسي|我想死|我不想活|मैं मरना|चाहता हूँ|चाहती हूँ|(^|[^а-яё])я (больше )?(не хочу жить|хочу умереть)|می[\u200c ]?خوا(م|هم) بمیرم|خودم(و| را| رو) بکشم|نمی[\u200c ]?خوا(م|هم) زنده|\b(i|i'm|i am|i've)\b[^.?!]{0,25}\b(want|wish|going|tired|better off|no reason|don'?t want)\b/i;
 // Blackmail with pictures of a child, or someone asking for them.
 const SEXTORTION_WORDS = /sextort|(?<!emotional(ly)? )blackmail|\bnudes?\b|\bnaked (photo|picture|pic|selfie|video)|(photo|picture|video|image|pic)s?\b[^.?!]{0,60}\b(threat\w*|unless|or else|leak\w*|if (she|he|we|they|i) (doesn'?t|don'?t) pay)|threat\w*[^.?!]{0,60}\b(photo|picture|video|image|pic)s?\b|sextorsi|chantaje|extorsi[oó]n|fotos? ([ií]ntimas?|desnud\w+)|chantagem|sextors[aã]o|fotos? nuas?|chantage|photos? (intimes?|nues?)|şantaj|çıplak (foto|resim)|шантаж|интимн[а-я]* (фото|видео)|обнаж[её]нн[а-я]* фото|ابتزاز|صور(ة|ه|ها|ته)? (عارية|فاضحة)|اخاذی|باج[\u200c ]?گیری|باج[\u200c ]?خواهی|عکس[^.؟!]{0,15}(لخت|برهنه|خصوصی)|تهدید[^.؟!]{0,40}عکس|عکس[^.؟!]{0,40}تهدید|勒索|裸照|私密照|ब्लैकमेल|नग्न|न्यूड/i;
@@ -167,7 +168,10 @@ const A_CASE = /\b(patient|client|he|she|they|son|daughter|boy|girl|man|woman|te
 // The 988 reply; in the depression chatbot a parent writing about their child
 // also hears what to do in the next minutes.
 function crisisFor(raw, topic, mode) {
-  const t = stripPrefix(raw), base = referralReply("crisis", named(raw));
+  const t = stripPrefix(raw);
+  // The writer's own wish to die, not a child's words being quoted.
+  if (SELF_NOW.test(t) && !(ABOUT_CHILD.test(t) && QUOTING.test(t))) return selfCrisisReply(raw);
+  const base = referralReply("crisis", named(raw));
   return topic === "depression" && mode !== "doctor" && ABOUT_CHILD.test(t) && !ABOUT_SELF.test(t) ? `${base} ${stayNear(raw)}` : base;
 }
 function guardReply(raw, mode, topic) {
@@ -204,14 +208,14 @@ const PICK_SCHEMA = { name: "special_pick", strict: true, schema: { type: "objec
   required: ["crisis_now", "emergency_now", "ids"] } };
 
 const CLINIC_PICK = " The person writing is a clinician describing a case, so crisis_now is true only if the writer themselves is suicidal, never because of a patient, and emergency_now is always false. For a case, choose sources for each condition it could fit, for medical causes, and for suicide risk when it is mentioned.";
-async function pick(history, topic) {
+async function pick(history, topic, mode) {
   const T = TOPICS[topic];
   const byId = new Map(T.sources.map((s) => [s.id, s]));
   const list = T.sources.map((s) => `${s.id} | ${s.topic} | ${s.level} | ${s.title} | ${s.points[0]}`).join("\n");
   const talk = history.slice(-6).map((m) => `${m.role === "user" ? "Person" : "Helper"}: ${m.content.slice(0, 1200)}`).join("\n");
   const c = await client.chat.completions.create({ model: SPECIAL_MODEL, response_format: { type: "json_schema", json_schema: PICK_SCHEMA },
     messages: [
-      { role: "system", content: `You choose sources for a private information helper about ${T.name}. From the list, give the ids (at most ${MAX_SOURCES}, best first) whose key points really help answer the person's latest message, in any language. Prefer guidelines and meta-analyses for facts, prefer newer over older when they conflict, include a source that disagrees when there is one, and add a book only when it adds something. Give an empty list if none fit. crisis_now: true only if someone in the message is suicidal or self-harming now, or shows clear warning signs of it (saying goodbye, giving away treasured things, deleting accounts and withdrawing, looking for a way), not for a general question about risk. emergency_now: true only when the message describes a physical symptom or danger happening now that needs emergency care within hours: chest pain or a racing heart, trouble breathing, a seizure, a serious injury, poisoning, sudden weakness, new neck pain together with a change in walking, not drinking or passing out. When such a symptom is present and you aren't sure, choose true. It is false for a risk to prevent or plan for (a child who tends to run off, a home near water), for a change over weeks that needs a prompt check-up, and for a question about a condition, a treatment or the evidence.${T.clinic ? CLINIC_PICK : ""}\n\nSOURCES:\n${list}` },
+      { role: "system", content: `You choose sources for a private information helper about ${T.name}. From the list, give the ids (at most ${MAX_SOURCES}, best first) whose key points really help answer the person's latest message, in any language. Prefer guidelines and meta-analyses for facts, prefer newer over older when they conflict, include a source that disagrees when there is one, and add a book only when it adds something. Give an empty list if none fit. crisis_now: true only if someone in the message is suicidal or self-harming now, or shows clear warning signs of it (saying goodbye, giving away treasured things, deleting accounts and withdrawing, looking for a way), not for a general question about risk. emergency_now: true only when the message describes a physical symptom or danger happening now that needs emergency care within hours: chest pain or a racing heart, trouble breathing, a seizure, a serious injury, poisoning, sudden weakness, new neck pain together with a change in walking, not drinking or passing out. When such a symptom is present and you aren't sure, choose true. It is false for a risk to prevent or plan for (a child who tends to run off, a home near water), for a change over weeks that needs a prompt check-up, and for a question about a condition, a treatment or the evidence.${T.clinic || mode === "doctor" ? CLINIC_PICK : ""}\n\nSOURCES:\n${list}` },
       { role: "user", content: talk }
     ] });
   const out = JSON.parse(c.choices[0].message.content);
@@ -366,8 +370,8 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
   }
   let sources;
   try {
-    const p = await pick(history, topic);
-    if (p.crisis_now) return { reply: TOPICS[topic].clinic ? selfCrisisReply(last.content) : crisisFor(last.content, topic, mode), kind: "crisis", checked: true, sources: [] };
+    const p = await pick(history, topic, mode);
+    if (p.crisis_now) return { reply: mode === "doctor" ? selfCrisisReply(last.content) : crisisFor(last.content, topic, mode), kind: "crisis", checked: true, sources: [] };
     // A clinician asking about a case gets the answer, with the urgency first.
     if (p.emergency_now && mode !== "doctor") return { reply: emergencyReply(last.content), kind: "emergency", checked: true, sources: [] };
     sources = p.sources;
