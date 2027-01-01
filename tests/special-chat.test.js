@@ -312,3 +312,13 @@ test("social: threats with pictures get the fixed help in all ten languages, and
   assert.equal(kind("He took the phone and she wants to die"), "crisis");
   assert.notEqual(kind("Someone is blackmailing my son", "speech"), "sextortion");
 });
+
+test("social: the trial of small changes always goes along when someone asks how to stop", async () => {
+  for (const [q, want] of [["How can she stop using TikTok?", true], ["دخترم چطور اینستاگرام رو کنار بذاره؟", true], ["Cómo puede mi hijo dejar TikTok", true], ["Why do likes feel good?", false]]) {
+    const f = fake({ picks: { ids: ["who"] }, answers: ["According to the World Health Organization, 11% show signs [1]."] });
+    au.__setClientForTests(f);
+    await au.getSpecialReply("social", u(q), "parent");
+    assert.equal(JSON.stringify(f.calls.slice(1)).includes("A Nudge-Based Intervention"), want, q);
+  }
+  au.__setClientForTests(null);
+});
