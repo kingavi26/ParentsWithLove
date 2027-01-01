@@ -617,6 +617,7 @@
 
   window.LAB_LANG = {
     code: function () { return current; },
+    onChange: function (f) { relabel.push(f); },
     prefix: function () { return current === "en" ? "" : "(Please reply in " + NAMES[current] + ".) "; },
     t: function (key, english) { return (T[current] || {})[key] || english; },
     // The Translate button under an answer. `text` is the original in language
@@ -649,8 +650,8 @@
     originals.forEach(function (o) {
       var word = d && d[o.key];
       if (o.ph) o.el.placeholder = word || o.text; else o.el.textContent = word || o.text;
-      if (word) { o.el.lang = current; if (rtl(current)) o.el.dir = "rtl"; else o.el.removeAttribute("dir"); }
-      else { o.el.removeAttribute("lang"); if (!o.ph) o.el.removeAttribute("dir"); }
+      if (word) { o.el.lang = current; if (rtl(current)) o.el.dir = "rtl"; else if (o.ph) o.el.dir = "auto"; else o.el.removeAttribute("dir"); }
+      else { o.el.removeAttribute("lang"); if (o.ph) o.el.dir = "auto"; else o.el.removeAttribute("dir"); }
     });
     // Sentences with moving parts have an English and a translated version.
     document.querySelectorAll("[data-en-only]").forEach(function (n) { n.hidden = Boolean(d); });
