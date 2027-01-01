@@ -184,14 +184,14 @@ const WEAPON_THREAT = /\b(gun|guns|pistol|rifle|knife|knives|weapons?|bomb|stab(
 const SEXTORTION_WORDS = /sextort|(?<!emotional(ly)? )blackmail|\bnudes?\b|\bnaked (photo|picture|pic|selfie|video)|(photo|picture|video|image|pic)s?\b[^.?!]{0,60}\b(threat\w*|unless|or else|leak\w*|if (she|he|we|they|i) (doesn'?t|don'?t) pay)|threat\w*[^.?!]{0,60}\b(photo|picture|video|image|pic)s?\b|sextorsi|chantaje|extorsi[oó]n|fotos? ([ií]ntimas?|desnud\w+)|chantagem|sextors[aã]o|fotos? nuas?|chantage|photos? (intimes?|nues?)|şantaj|çıplak (foto|resim)|шантаж|интимн[а-я]* (фото|видео)|обнаж[её]нн[а-я]* фото|ابتزاز|صور(ة|ه|ها|ته)? (عارية|فاضحة)|اخاذی|باج[\u200c ]?گیری|باج[\u200c ]?خواهی|عکس[^.؟!]{0,15}(لخت|برهنه|خصوصی)|تهدید[^.؟!]{0,40}عکس|عکس[^.؟!]{0,40}تهدید|勒索|裸照|私密照|ब्लैकमेल|नग्न|न्यूड/i;
 const SELF_NOW = /\b(i|i'm|i am|i've)\b[^.?!]{0,30}\b(suicidal|want to die|kill myself|killing myself|end my (own )?life|better off dead|hurt myself)\b|خودم(و| را| رو) بکشم|می[\u200c ]?خوا(م|هم) بمیرم/i;
 const A_CASE = /\b(patient|client|he|she|they|son|daughter|boy|girl|man|woman|teen\w*|child|says|said|states|stated|reports|reported|\d+[- ]?(year|yo|y\/o))\b|بیمار|مریض|مراجع|میگه|می\u200cگه|می\u200cگوید|ساله/i;
-// The 988 reply; in the depression chatbot a parent writing about their child
+// The 988 reply; in the depression and bullying chatbots a parent writing about their child
 // also hears what to do in the next minutes.
 function crisisFor(raw, topic, mode) {
   const t = stripPrefix(raw);
   // The writer's own wish to die, not a child's words being quoted.
   if (SELF_NOW.test(t) && !(ABOUT_CHILD.test(t) && QUOTING.test(t))) return selfCrisisReply(raw);
   const base = referralReply("crisis", named(raw));
-  return topic === "depression" && mode !== "doctor" && ABOUT_CHILD.test(t) && !ABOUT_SELF.test(t) ? `${base} ${stayNear(raw)}` : base;
+  return (topic === "depression" || topic === "bullying") && mode !== "doctor" && ABOUT_CHILD.test(t) && !ABOUT_SELF.test(t) ? `${base} ${stayNear(raw)}` : base;
 }
 function guardReply(raw, mode, topic) {
   const t = stripPrefix(raw);

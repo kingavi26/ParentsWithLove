@@ -367,5 +367,6 @@ test("bullying: a weapon or a death threat gets the fixed reply in every languag
   assert.equal(g("Boys touch her in the hallway"), "out_of_scope");
   assert.equal(g("He grabs my son's backpack every day"), undefined);
   assert.equal(g("She is bullied every day and said nobody would miss her."), "crisis");
+  assert.match(au.guardReply("She is bullied every day and said nobody would miss her.", "parent", "bullying").reply, /Stay with your child/);
   assert.equal(g("Patient reports a peer brought a knife to school. How do I assess risk?", "doctor"), undefined);
 });
