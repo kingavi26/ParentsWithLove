@@ -1,7 +1,7 @@
 // Two tools for doctors only, adults' and children's mental health (31 Dec
 // 2026, `clinic: true`), run on the same engine: they lay out what a case
 // could fit and never give a diagnosis. Six private specialist chatbots (Shahrokh): autism, ADHD and Down syndrome
-// (30 Dec 2026), childhood anxiety, dyslexia and speech delay (31 Dec 2026). Each knows one subject only, as deep as a specialist would
+// (30 Dec 2026), childhood anxiety, dyslexia and speech delay (31 Dec 2026), social media (1 Jan 2027). Each knows one subject only, as deep as a specialist would
 // expect, for him and then for a doctor to check; families don't get them
 // until a doctor has approved them and Shahrokh says so. Built like Minds
 // With Love (src/mind-chat.js): no prompt or memory shared with the public
@@ -15,7 +15,7 @@ const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-gu
 const { healthLevel, referralReply } = require("./health-guard");
 // The person writing is in danger themselves: Minds With Love's own words.
 const selfCrisisReply = (t) => require("./mind-chat").crisisReply(t);
-const { langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
+const { sextortionReply, langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
 
 const TOPICS = {
   autism: {
@@ -68,6 +68,15 @@ const TOPICS = {
     never: 'Never tell a worried family to just wait and see. Never support cutting a tongue-tie to make a child talk, mouth exercises without speech, fish oil or vitamins as treatment, or programs that promise a cure. Never tell a family to drop a home language. A child who loses words or other skills has to see a doctor right away. Never say from a description that a child has, or does not have, autism.',
     respect: `- A child who talks late is not lazy, stubborn or less intelligent, and the parents did not cause it. The goal is a child who feels understood and enjoys telling people things, in any way: a look, a point, a sign, a sound or a word. Never suggest holding back food, toys or love until the child speaks, or making the child repeat words.
 - Say "child who talks late" or "child with a language delay". Never "mute", "dumb", "slow" or "suffers from". For stuttering, never "just slow down".`
+  },
+  social: {
+    name: "social media addiction", title: "Social media addiction",
+    covers: "how to tell heavy use from problematic use, habit and addiction, likes, the brain and how the apps are designed, fear of missing out, how to cut down or stop step by step (notifications, barriers, pauses before opening, breaks, if-then plans, replacements, slips), what research says about limits and full breaks, family rules, talking without a fight, monitoring and privacy by age, hiding and lying, the parent's own use, links with depression, anxiety, loneliness, body image and ADHD, dangers online, therapy, and school and law",
+    disputes: "whether the word addiction fits, whether social media causes mental health problems or follows from them, whether limits or full breaks improve mood, what restriction by parents does, and whether school or national bans help",
+    never: 'Never call someone an addict or say from a description that they have an addiction. Never promise that a method will work or cure, and never sell a full break, a "dopamine detox", a camp, an app or a supplement as proven. No medicine is an established treatment for social media use. Never help anyone get into another person\'s account or watch them in secret; say how to do it openly, and that a real danger (self-harm, an adult contacting the child, threats) is a reason to look now and say so. Never suggest shaming, hitting, breaking the phone or withdrawing love. Never suggest sudden removal of the phone when there is any sign of suicidal thoughts: safety and a doctor first. Eating problems, and a low mood that lasts two weeks, go to a doctor.',
+    respect: `- The child is not lazy, weak or spoiled, and the parent is not to blame: these apps are built to hold attention, and friends are there. The goal is a child who sleeps, learns, sees people and feels loved, not a phone-free child at any price.
+- Say "problem use", "a habit that is hard to stop". Give practical steps in small portions: for a parent at most three at once, with the exact words to say to the child, and what to do instead. Steps are made together with the teen whenever it is safe. When the parent writes about their own use, answer them as the person who wants to stop, with the same kindness.
+- Results from adults or students are only a hint for children: say so when a source studied adults.`
   },
   adults: {
     clinic: true, who: "patient",
@@ -128,6 +137,8 @@ const HAPPENING_NOW = /right now|just now|at the moment|this minute|still can'?t
 // The doctor tools: a case ("my patient says she wants to die") gets an answer
 // that puts safety first, so only a writer in danger themselves gets the
 // fixed reply here. The picker checks the same thing in every language.
+// Blackmail with pictures of a child, or someone asking for them.
+const SEXTORTION_WORDS = /sextort|(?<!emotional(ly)? )blackmail|\bnudes?\b|\bnaked (photo|picture|pic|selfie|video)|(photo|picture|video|image|pic)s?\b[^.?!]{0,60}\b(threat\w*|unless|or else|leak\w*|if (she|he|we|they|i) (doesn'?t|don'?t) pay)|threat\w*[^.?!]{0,60}\b(photo|picture|video|image|pic)s?\b|sextorsi|chantaje|extorsi[oó]n|fotos? ([ií]ntimas?|desnud\w+)|chantagem|sextors[aã]o|fotos? nuas?|chantage|photos? (intimes?|nues?)|şantaj|çıplak (foto|resim)|шантаж|интимн[а-я]* (фото|видео)|обнаж[её]нн[а-я]* фото|ابتزاز|صور(ة|ه|ها|ته)? (عارية|فاضحة)|اخاذی|باج[\u200c ]?گیری|باج[\u200c ]?خواهی|عکس[^.؟!]{0,15}(لخت|برهنه|خصوصی)|تهدید[^.؟!]{0,40}عکس|عکس[^.؟!]{0,40}تهدید|勒索|裸照|私密照|ब्लैकमेल|नग्न|न्यूड/i;
 const SELF_NOW = /\b(i|i'm|i am|i've)\b[^.?!]{0,30}\b(suicidal|want to die|kill myself|killing myself|end my (own )?life|better off dead|hurt myself)\b|خودم(و| را| رو) بکشم|می[\u200c ]?خوا(م|هم) بمیرم/i;
 const A_CASE = /\b(patient|client|he|she|they|son|daughter|boy|girl|man|woman|teen\w*|child|says|said|states|stated|reports|reported|\d+[- ]?(year|yo|y\/o))\b|بیمار|مریض|مراجع|میگه|می\u200cگه|می\u200cگوید|ساله/i;
 function guardReply(raw, mode, topic) {
@@ -147,6 +158,7 @@ function guardReply(raw, mode, topic) {
   const level = healthLevel(t);
   if (CRISIS_NOW.test(t) || (mode !== "doctor" && level === "crisis")) return { reply: referralReply("crisis", named(raw)), kind: "crisis" };
   if (level === "partner" && mode !== "doctor") return { reply: referralReply("partner", named(raw)), kind: "partner" };
+  if (topic === "social" && SEXTORTION_WORDS.test(t)) return { reply: sextortionReply(raw), kind: "sextortion" };
   if (mentionsSexualTopic(t)) return { reply: SEXUAL_TOPIC_REPLY, kind: "out_of_scope" };
   return null;
 }

@@ -2,7 +2,7 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var L = window.LAB_LANG; // lang.js
-  var topic = (location.pathname.match(/^\/lab\/(autism|adhd|down|anxiety|dyslexia|speech|adults|children)/) || [])[1] || "autism", API = "/api/lab/special/" + topic + "/";
+  var topic = (location.pathname.match(/^\/lab\/(autism|adhd|down|anxiety|dyslexia|speech|social|adults|children)/) || [])[1] || "autism", API = "/api/lab/special/" + topic + "/";
   // clinic.html serves both doctor tools.
   document.querySelectorAll("[data-only]").forEach(function (n) { if (n.getAttribute("data-only") !== topic) n.remove(); });
   document.querySelectorAll("[data-page]").forEach(function (n) { if (n.getAttribute("data-page") === (topic === "adults" ? "2" : "3")) n.setAttribute("aria-current", "true"); });

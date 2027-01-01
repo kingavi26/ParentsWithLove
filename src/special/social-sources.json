@@ -1,0 +1,785 @@
+{
+ "_about": "Checked sources of the social media chatbot (Shahrokh, 1 Jan 2027). Most were read as abstracts, press pages or excerpts; APA's advisory, Olson 2022 and the 2024 parenting review as full-page summaries.",
+ "entries": [
+  {
+   "id": "who",
+   "topic": "Is it addiction?",
+   "level": "Research study",
+   "org": "World Health Organization, Regional Office for Europe",
+   "title": "Teens, screens and mental health (HBSC study, 2024)",
+   "url": "https://www.who.int/europe/news-room/25-09-2024-teens--screens-and-mental-health",
+   "match": "how common|how many|percent|addict|problematic|girls|boys|معتاد|اعتیاد|چند درصد",
+   "points": [
+    "In a 2022 survey of almost 280,000 young people aged 11, 13 and 15 in 44 countries and regions, 11% showed signs of problematic social media use, up from 7% in 2018; 13% of girls and 9% of boys.",
+    "Problematic use means addiction-like signs: not being able to control use, withdrawal when not using it, neglecting other activities and having problems in daily life because of it.",
+    "So most young people who use social media, even every day, don't show this pattern."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "apasigns",
+   "topic": "Is it addiction?",
+   "level": "Clinical guideline",
+   "org": "American Psychological Association",
+   "title": "Health advisory on social media use in adolescence: signs of problematic use",
+   "url": "https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use",
+   "match": "sign|addict|hooked|obsess|lie|lying|crav|symptom|normal|hours|how do i know|نشانه|معتاد|اعتیاد|دروغ|ساعت|علامت",
+   "points": [
+    "Signs to check for: using it even when the teen wants to stop, or when it gets in the way of necessary tasks; going to great lengths to keep access; strong cravings; often spending more time than intended; lying to keep access; losing important relationships or school opportunities because of it.",
+    "Use should not take away sleep or physical activity, or replace meeting people face to face.",
+    "Using social media is not in itself good or bad for young people; the effect depends on the teen, the content and the way it is used.",
+    "Limits of the evidence: studies that prove cause are rare and long-term studies are often missing."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "apaage",
+   "topic": "Parents and family rules",
+   "level": "Clinical guideline",
+   "org": "American Psychological Association",
+   "title": "Health advisory on social media use in adolescence: age, monitoring and training",
+   "url": "https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use#monitoring",
+   "match": "monitor|age|10|11|12|13|14|privacy|read.*message|check.*phone|spy|ready|سن|ساله|کنترل|چک|حریم",
+   "points": [
+    "For most young people of about 10 to 14, adults should monitor social media use; independence can grow with age and skill, balanced against the teen's need for privacy.",
+    "Limits together with talking about it seem to work best, though this research is still early.",
+    "Adults' own social media habits matter too.",
+    "Before a teen uses social media, teach the skills: questioning what they see, noticing signs of problematic use, handling conflict and not comparing themselves too much."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "apacompare",
+   "topic": "Mental health and danger",
+   "level": "Clinical guideline",
+   "org": "American Psychological Association",
+   "title": "Health advisory on social media use in adolescence: comparison and harmful content",
+   "url": "https://www.apa.org/topics/social-media-internet/health-advisory-adolescent-social-media-use#comparison",
+   "match": "compar|ugly|body|beauty|likes|filter|looks|eating|self.?harm|مقایسه|زشت|هیکل|لایک",
+   "points": [
+    "Limit use for comparing looks and for focusing on one's own photos and the feedback on them; this is linked to poorer body image, disordered eating and depression, above all in girls.",
+    "Content that shows or encourages self-harm, suicide or eating-disordered behavior should be reduced, reported and removed."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "habit",
+   "topic": "Is it addiction?",
+   "level": "Research study",
+   "org": "California Institute of Technology and University of Southern California (Scientific Reports)",
+   "title": "Overestimates of social media addiction are common but costly (Anderson & Wood, 2025)",
+   "url": "https://www.eurekalert.org/news-releases/1107211",
+   "match": "habit|addict|label|really|automatic|weak|willpower|عادت|معتاد|اعتیاد|اراده",
+   "points": [
+    "Of 380 adult Instagram users in the US, 18% felt at least somewhat addicted, but only 2% had symptoms that point to a risk of addiction.",
+    "For most people heavy use looks like a strong habit: opening the app without noticing. Habits are changed with practical steps, not with willpower alone.",
+    "In a second study of 824 adults, thinking of one's own use as an addiction went with feeling less in control and more self-blame.",
+    "These were adults, on average 44 years old; the numbers may be different for teenagers."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "xiao",
+   "topic": "Mental health and danger",
+   "level": "Research study",
+   "org": "Weill Cornell Medicine, Columbia University and UC Berkeley (JAMA)",
+   "title": "Addictive Screen Use Trajectories and Suicidal Behaviors, Suicidal Ideation, and Mental Health in US Youths (Xiao et al., 2025)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40531519/",
+   "match": "suicid|risk|danger|hours|screen time|depress|how much|serious|خودکشی|خطر|ساعت|افسرد",
+   "points": [
+    "Almost 4,300 US children were followed from about age 9-10 for four years. Nearly one third had increasing addictive use of social media or phones from about age 11.",
+    "Increasing addictive use of social media went with about twice the risk of suicidal behavior (risk ratio 2.14, 95% CI 1.61-2.85). This shows a link, not that social media is the cause.",
+    "Total screen time at the start was not linked to these outcomes: how compulsive the use is matters more than the number of hours."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "like16",
+   "topic": "Why it is hard to stop",
+   "level": "Research study",
+   "org": "University of California, Los Angeles (Psychological Science)",
+   "title": "The Power of the Like in Adolescence (Sherman et al., 2016)",
+   "url": "https://journals.sagepub.com/doi/abs/10.1177/0956797616645673",
+   "match": "like|brain|dopamine|reward|why|لایک|مغز|دوپامین|چرا",
+   "points": [
+    "In a brain-scan study, teenagers who saw photos with many likes, compared with few, had more activity in brain areas for reward, for thinking about other people, for copying and for attention.",
+    "Likes work as a visible, countable sign of approval from others, and teens follow what others liked."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "like18",
+   "topic": "Why it is hard to stop",
+   "level": "Research study",
+   "org": "University of California, Los Angeles (Child Development)",
+   "title": "Peer Influence Via Instagram: Effects on Brain and Behavior in Adolescence and Young Adulthood (Sherman et al., 2018)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5730501",
+   "match": "like|brain|dopamine|reward|teen|age|friends|لایک|مغز|نوجوان|دوست",
+   "points": [
+    "61 high school and college students aged 13 to 21 were scanned while looking at Instagram photos. Popular photos gave more activity in the nucleus accumbens, a hub of the brain's reward system.",
+    "In high school students this response grew with age; in college students it did not. A small study."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "give",
+   "topic": "Why it is hard to stop",
+   "level": "Research study",
+   "org": "Social Cognitive and Affective Neuroscience",
+   "title": "What the brain 'Likes': neural correlates of providing feedback on social media (2018)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29982823/",
+   "match": "like|reward|brain|post|reinforc|لایک|مغز",
+   "points": [
+    "Giving likes to others, not only getting them, was linked to activity in the brain's reward circuits (striatum and ventral tegmental area).",
+    "A like shares features with money and social rewards: it is feedback that teaches the brain to repeat what it did."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "digaddict",
+   "topic": "Why it is hard to stop",
+   "level": "Research study",
+   "org": "Stanford University and University of Illinois (The Hamilton Project, Brookings)",
+   "title": "Digital addiction: Evidence and policy implications (Allcott, Gentzkow & Song, 2026)",
+   "url": "https://www.brookings.edu/wp-content/uploads/2026/06/20260602_THP_Song_SocialMedia_Paper.pdf",
+   "match": "self.?control|habit|limit|timer|app limit|why|willpower|تایمر|محدود|اراده|عادت",
+   "points": [
+    "In an experiment, self-control problems made stronger by habit explained about a third of people's social media use.",
+    "Using an app to set one's own screen-time limits led to a substantial reduction, and people were even willing to pay for such a limit."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "trap",
+   "topic": "Why it is hard to stop",
+   "level": "Research study",
+   "org": "University of Chicago, UC Berkeley, Bocconi and Cologne researchers (American Economic Review)",
+   "title": "When Product Markets Become Collective Traps: The Case of Social Media (Bursztyn et al., 2025)",
+   "url": "https://home.uchicago.edu/bursztyn/CollectiveTraps_Nov2024.pdf",
+   "match": "everyone|friends|left out|fomo|miss|alone|only one|group|همه|دوست|جا بمون|عقب|تنها",
+   "points": [
+    "Experiments with about 1,000 US college students: many use TikTok and Instagram mainly because others do, and would rather have a world without them.",
+    "They would need to be paid to leave alone, but would pay to have everyone leave together. The most common reason given is fear of missing out.",
+    "This suggests that cutting down is easier together, with friends or other families, than alone."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "may25",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "University of New England, Australia",
+   "title": "Reducing Social Media Use Decreases Depression Symptoms: A Meta-Analysis of Randomised Controlled Trials (2025)",
+   "url": "https://www.mdpi.com/2254-9625/15/11/222",
+   "match": "depress|break|detox|limit|quit|delete|reduce|cut|evidence|trial|افسرد|کم کرد|ترک|حذف|محدود",
+   "points": [
+    "10 randomized trials with 1,491 people: limiting or stopping social media gave a small drop in depression symptoms.",
+    "Cutting down had about twice the effect of stopping completely, but the difference was not statistically certain.",
+    "The authors ask for more studies with good methods."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "absti",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "Scientific Reports",
+   "title": "The effects of social media abstinence on affective well-being and life satisfaction: a systematic review and meta-analysis (2025)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40038410/",
+   "match": "break|detox|quit|delete|abstin|week|cold turkey|ترک|حذف|قطع|یک هفته",
+   "points": [
+    "Putting the studies together, a complete break from social media had no clear effect on good mood, bad mood or life satisfaction.",
+    "So a total break is not a cure by itself; results differ a lot between studies."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "plackett",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "University College London (JMIR)",
+   "title": "The Impact of Social Media Use Interventions on Mental Well-Being: Systematic Review (2023)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10457695",
+   "match": "therap|cbt|break|limit|work|help|adult|درمان|کمک|روانشناس",
+   "points": [
+    "23 studies in adults. Approaches that used therapy techniques, such as cognitive behavioral therapy, worked better than limits alone or a full break: 5 of 6 (83%) improved well-being.",
+    "About 30% of the studies found no effect. Many took place with university students."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "howard",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "Carleton University (Association for Psychological Science)",
+   "title": "For Young Adults, Limiting Social Media Use Doesn't Improve Well-Being (Howard et al., 2026)",
+   "url": "https://psychologicalscience.org/news/2026-aug-young-adults-social-media-well-being.html",
+   "match": "30 minutes|limit|does it work|evidence|failed|one hour|محدود|دقیقه|فایده",
+   "points": [
+    "Four studies with more than 800 people under 30, asked to keep social media to 30 or 60 minutes a day for three weeks, found no improvement in depression, anxiety or loneliness.",
+    "Keeping to the limit was hard: in the fourth study more than half never reached the one-hour goal on any day.",
+    "An earlier study from 2018 (Hunt and colleagues), with 10 minutes a day per app, did find less loneliness, and less depression in people who started with much depression. The research disagrees."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "reed",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "Swansea University",
+   "title": "Reduction in Social Media Usage Produces Improvements in Physical Health and Wellbeing: An RCT (2023)",
+   "url": "https://link.springer.com/article/10.1007/s41347-023-00304-7",
+   "match": "15 minutes|small|little|reduce|start|کم|پانزده|شروع",
+   "points": [
+    "50 students: those asked to use social media 15 minutes less a day reported better general health and less loneliness and depression than the others. A small study."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "goldfield",
+   "topic": "Mental health and danger",
+   "level": "Research study",
+   "org": "Children's Hospital of Eastern Ontario (American Psychological Association)",
+   "title": "Reducing social media use significantly improves body image in teens, young adults (2023)",
+   "url": "https://www.apa.org/news/press/releases/2023/02/social-media-body-image",
+   "match": "body|weight|ugly|looks|appear|compar|anx|هیکل|وزن|زشت|قیافه",
+   "points": [
+    "220 young people aged 17 to 25 with emotional distress took part in a randomized trial. Those who cut down social media on their phones felt better about their looks and weight within weeks."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "lonely1h",
+   "topic": "Mental health and danger",
+   "level": "Research study",
+   "org": "Journal of Affective Disorders (trial, reported 2026)",
+   "title": "Limiting social media to one hour a day reduces loneliness in distressed individuals",
+   "url": "https://www.psypost.org/limiting-social-media-to-one-hour-a-day-reduces-loneliness-in-distressed-individuals/",
+   "match": "lonel|alone|friend|one hour|isolat|تنها|دوست|یک ساعت",
+   "points": [
+    "Young adults with symptoms of depression or anxiety who limited social media to one hour a day cut their use by about half (78 minutes) and felt less lonely."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "castelo",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "PNAS Nexus",
+   "title": "Blocking mobile internet on smartphones improves sustained attention, mental health, and subjective well-being (Castelo et al., 2025)",
+   "url": "https://academic.oup.com/pnasnexus/article/4/2/pgaf017/8016017",
+   "match": "block|internet|flip phone|dumb phone|attention|focus|two weeks|break|قطع اینترنت|تمرکز|دو هفته|گوشی ساده",
+   "points": [
+    "467 adults blocked the internet on their phones for two weeks; calls, texts and computers still worked. Phone time fell from 314 to 161 minutes a day.",
+    "Attention, mental health and well-being improved. These were adults who chose to take part."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "onesec",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "Max Planck Institute for Human Development and Heidelberg University (PNAS)",
+   "title": "Directing smartphone use through the self-nudge app one sec (Grüning et al., 2023)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9974409",
+   "match": "delay|pause|app|automatic|open|breath|friction|مکث|باز می.?کن|ناخودآگاه|اپ",
+   "points": [
+    "A short pause before an app opens, with the choice to close it again: 36% of the time people closed the app.",
+    "Over six weeks people also tried to open these apps less often; altogether they opened them 57% less. The choice to turn back worked best, the waiting time helped too."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "friction",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "LMU Munich (CHI 2024)",
+   "title": "A Longitudinal In-the-Wild Investigation of Design Frictions to Prevent Smartphone Overuse",
+   "url": "https://www.medien.ifi.lmu.de/pubdb/publications/pub/haliburton2024chi/haliburton2024chi.pdf",
+   "match": "relapse|again|back to|came back|long term|stop working|pause|دوباره|برگشت|لغزش",
+   "points": [
+    "1,039 people used a pause before opening apps for about 13 weeks: they opened the apps less often and more on purpose.",
+    "When they took a break from the tool, heavy use came back quickly. So the small barrier has to stay in place."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "olson",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "McGill University (International Journal of Mental Health and Addiction)",
+   "title": "A Nudge-Based Intervention to Reduce Problematic Smartphone Use: Randomised Controlled Trial (Olson et al., 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9112639/",
+   "match": "how|step|cut|reduce|notif|gr[ae]y|home screen|delete|hide|bedroom|stop|plan|چطور|چجوری|قدم|کم کن|نوتیف|اعلان|سیاه|کنار بذار|کنار بگذار",
+   "points": [
+    "Ten small changes: turn off notifications that aren't needed; keep the phone silent, face down and out of reach; switch off fingerprint or face unlock; keep it out of reach at bedtime; make the screen gray and less bright; hide or delete social media apps; do things on a computer; tell people you'll answer more slowly; leave the phone at home when you don't need it; use it as little as possible.",
+    "In the randomized part (70 university students) people used their phones almost an hour less a day, problem use went down, and sleep was rated better than in the group that only watched its screen time.",
+    "Turning off notifications was the easiest and most kept step; leaving the phone at home was the hardest.",
+    "For most people problem use was still lower after six weeks. Effects on depression were unclear. Only young adults were studied."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "smu",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "Singapore Management University",
+   "title": "Nudge-based intervention in smartphone settings: a randomized cross-over trial",
+   "url": "https://ink.library.smu.edu.sg/soss_research/4186",
+   "match": "stress|nervous|withdraw|restless|angry|gr[ae]y|استرس|بی.?قرار|عصبی|کلافه",
+   "points": [
+    "Changing phone settings (longer password, gray screen, social media apps off the home screen) was tested for two weeks.",
+    "People felt more stress during it, perhaps because of the frustration of being half held back. Expect some discomfort at first."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "mcii",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "Northeast Normal University (Frontiers in Psychology)",
+   "title": "A Meta-Analysis of the Effects of Mental Contrasting With Implementation Intentions on Goal Attainment (2021)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8149892/",
+   "match": "plan|goal|if.?then|instead|bored|replace|برنامه|هدف|به.?جا|حوصله",
+   "points": [
+    "If-then plans ('if I get bored, then I'll...') help people do what they meant to do; together with picturing the goal and the obstacle the effect is small to medium.",
+    "This was shown for goals in general, not for social media in particular."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "teenrev",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "University of Wisconsin-Madison and others (Current Psychiatry Reports)",
+   "title": "Problematic Social Media Use Interventions for Mental Health Outcomes in Adolescents (2025)",
+   "url": "https://link.springer.com/article/10.1007/s11920-025-01619-3",
+   "match": "therap|cbt|teen|what works|restrict|ban|take away|skills|درمان|نوجوان|بگیرم|ممنوع",
+   "points": [
+    "Programs that teach teens thinking and behavior skills for using social media in a healthy way seem better for long-term well-being than complete bans or only warning them.",
+    "Helpful types include questioning beauty ideals, self-compassion, mindfulness and media literacy. A narrative review: the studies differ a lot."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "cbt26",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "Adolescent Research Review",
+   "title": "Interventions for internet gaming, social media, and smartphone addictions among adolescents: a systematic review (2026)",
+   "url": "https://link.springer.com/article/10.1007/s40894-026-00283-9",
+   "match": "therap|cbt|mindful|treat|psycholog|professional|درمان|روانشناس|ذهن.?آگاهی",
+   "points": [
+    "21 studies (2018-2025) of adolescents aged 12 to 19: cognitive behavioral therapy was studied most and helped across the different types.",
+    "Mindfulness looked promising for social media in particular. The programs and measures differed a lot."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "cbtmeta",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "Distance University of Madrid and others",
+   "title": "Effectiveness of Psychological Treatments for Problematic Use of Internet, Video Games, Social Media and Instant Messaging: A Systematic Review and Meta-Analysis (2025)",
+   "url": "https://www.mdpi.com/1660-4601/22/10/1598",
+   "match": "therap|cbt|family therapy|treat|severe|doctor|درمان|خانواده.?درمانی|شدید",
+   "points": [
+    "For ages 10 to 21, psychological treatments helped with problematic use, above all cognitive behavioral therapy, family therapy and training of executive functions.",
+    "Studies differed a lot and publication bias is possible."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "iarct",
+   "topic": "What helps",
+   "level": "Research study",
+   "org": "Systematic review (PubMed Central)",
+   "title": "Treatment Modalities for Internet Addiction in Children and Adolescents: A Systematic Review of Randomized Controlled Trials (2023)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10179495/",
+   "match": "medic|pill|drug|treat|supplement|دارو|قرص|درمان",
+   "points": [
+    "Only 10 randomized trials were found for internet addiction in young people. They tested very different things: cognitive behavioral therapy, medication, electro-acupuncture and solution-focused approaches.",
+    "The evidence is small and mixed, so none of these, medicine included, can be called an established treatment for social media use."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "parentrev",
+   "topic": "Parents and family rules",
+   "level": "Research study",
+   "org": "Current Addiction Reports",
+   "title": "Parenting and Problematic Social Media Use: A Systematic Review (2024)",
+   "url": "https://link.springer.com/10.1007/s40429-024-00559-x",
+   "match": "rule|limit|take.*(phone|away)|fight|yell|punish|strict|angry|relationship|argu|قانون|قاعده|دعوا|بگیرم|داد|تنبیه|رابطه|لج",
+   "points": [
+    "43 studies, ages 9 to 22. Rules set in advance (when, where, how long) went with less problem use in two studies, and one found no link. Sudden orders to stop in the middle went with more problem use.",
+    "All 15 studies of the parent-child relationship and all 10 of the family climate found less problem use where things were warmer.",
+    "Harsh, controlling, rejecting, inconsistent or overprotective parenting went with more problem use.",
+    "Advice of the authors: a warm relationship, clear rules for the age before problems start, no impulsive interruptions, less phone use yourself when you are with your child, and rules made with respect for the teen's own voice.",
+    "Most studies looked at one moment in time, so they can't show what causes what."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "fam",
+   "topic": "Parents and family rules",
+   "level": "Research study",
+   "org": "Canadian Journal of Behavioural Science",
+   "title": "Is parental mediation negatively associated with problematic media use among children and adolescents? A systematic review and meta-analysis (2023)",
+   "url": "https://ifp.nyu.edu/2023/journal-article-abstracts/cbs0000320/",
+   "match": "talk|together|rule|ban|restrict|watch with|حرف|گفت|با هم|محدود",
+   "points": [
+    "Talking with the child about media went with less problem use, while restriction alone showed no clear link. These are links, not proof."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "mediation20",
+   "topic": "Parents and family rules",
+   "level": "Research study",
+   "org": "Systematic literature review (PubMed Central)",
+   "title": "Parental mediation and adolescents' problematic internet use and gaming: a systematic review (2020)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7044585",
+   "match": "talk|ignore|let|restrict|rule|nothing|حرف|ول|بی.?خیال|محدود",
+   "points": [
+    "Doing nothing tended to make screen problems worse; talking with the teen may lessen them.",
+    "Limits worked well in some studies and badly in others, perhaps depending on the kind of limit."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "techno",
+   "topic": "Parents and family rules",
+   "level": "Research study",
+   "org": "Systematic review (PubMed Central, 2025)",
+   "title": "Parental technoference and child problematic media use: a meta-analysis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799820",
+   "match": "my own phone|i am on|myself|parent.*phone|example|model|me too|خودم|گوشی خودم|الگو|من هم",
+   "points": [
+    "When parents' phones often interrupt time with the child, children have more problem media use (correlation 0.30, a small to medium link).",
+    "It is a link, not proof of cause, but it is the part a parent can change today."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "hiding",
+   "topic": "Parents and family rules",
+   "level": "Research study",
+   "org": "Behavioral Sciences",
+   "title": "Active Parental Mediation and Adolescent Problematic Internet Use: The Mediating Role of Parent-Child Relationships and Hiding Online Behavior (2023)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10451844/",
+   "match": "hid|secret|second account|lie|trust|پنهان|مخفی|دروغ|اعتماد|اکانت",
+   "points": [
+    "Parents who talk with their teen about online life had teens with less problem use, partly through a closer relationship and less hiding of what they do online."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "shannon",
+   "topic": "Mental health and danger",
+   "level": "Research study",
+   "org": "University of Ottawa and Carleton University (JMIR Mental Health)",
+   "title": "Problematic Social Media Use in Adolescents and Young Adults: Systematic Review and Meta-analysis (2022)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9052033/",
+   "match": "depress|anx|stress|sad|mental|افسرد|اضطراب|استرس|غمگین",
+   "points": [
+    "18 studies with 9,269 young people: problem use went with more depression (r=0.27), anxiety (r=0.35) and stress (r=0.31), all moderate links.",
+    "Links like these can't tell which comes first."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "lonelymeta",
+   "topic": "Mental health and danger",
+   "level": "Research study",
+   "org": "Social Psychiatry and Psychiatric Epidemiology",
+   "title": "Social media use and loneliness: a meta-analysis (2026)",
+   "url": "https://link.springer.com/article/10.1007/s00127-026-03175-4",
+   "match": "lonel|alone|friend|isolat|تنها|دوست|منزوی",
+   "points": [
+    "Problem use went with more loneliness (r=0.29), while the time spent was only weakly linked (r=0.07)."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "riskfac",
+   "topic": "Why it is hard to stop",
+   "level": "Research study",
+   "org": "Adolescent Research Review (2025)",
+   "title": "Longitudinal risk factors for problematic social media use in adolescents: a systematic review",
+   "url": "https://link.springer.com/article/10.1007/s40894-025-00264-4",
+   "match": "why my|risk|cause|bully|trauma|reason|personality|چرا|علت|دلیل|قلدری",
+   "points": [
+    "Studies that followed teens over time found nine groups of risk factors: reasons for using it, parenting, hard childhood experiences, friends, emotions, self-control, personality, mental health and others.",
+    "So there is usually a reason behind it, and it is worth asking what the teen gets from it or escapes with it."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "adhdgirls",
+   "topic": "Mental health and danger",
+   "level": "Research study",
+   "org": "University of California, Berkeley",
+   "title": "Problematic social Internet use and associations with ADHD symptoms in girls: a longitudinal observational study",
+   "url": "https://escholarship.org/uc/item/62x391w0",
+   "match": "adhd|attention|inattent|hyperactiv|focus|بیش.?فعال|تمرکز|توجه",
+   "points": [
+    "In girls, symptoms of inattention went with more problem use of social internet at the same time.",
+    "A teen with attention problems may need extra help from outside (settings, barriers, routine), not more blame."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aacap",
+   "topic": "Parents and family rules",
+   "level": "Expert guidance",
+   "org": "American Academy of Child and Adolescent Psychiatry",
+   "title": "Facts for Families: Social Media and Your Child (No. 100, updated 2025)",
+   "url": "https://www.aacap.org/AACAP/Families_and_Youth/Facts_for_Families/FFF-Guide/Social-Media-and-Teens-100.aspx",
+   "match": "rule|dinner|table|homework|bedroom|notif|privacy|good side|benefit|قانون|شام|مشق|اتاق|فایده",
+   "points": [
+    "Ideas for the family: rules with agreed consequences; screen-free times and places, such as no screens at the dinner table or in bedrooms and no social media until homework is done; frequent breaks; notifications and location off.",
+    "Help teens clean up their feed. Talk about what they like about social media and what they don't, and about upsetting situations and what to do.",
+    "Good sides: staying connected to friends, finding support and shared interests, creativity. Risks: harmful content, dangerous people, privacy, comparing oneself, and less sleep, exercise, homework and family time."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aacappiu",
+   "topic": "Mental health and danger",
+   "level": "Expert guidance",
+   "org": "American Academy of Child and Adolescent Psychiatry",
+   "title": "Screen Media Resource Center: What is problematic internet use?",
+   "url": "https://www.aacap.org/AACAP/Families_and_Youth/Resource_Centers/Screen_Media_Resource_Center/Home.aspx",
+   "match": "addict|diagnos|psychiat|doctor|treat|official|تشخیص|دکتر|روانپزشک|بیماری",
+   "points": [
+    "Problematic use is use that is too much, hard to control, and causes trouble with family, friends, school or other parts of life. It is sometimes called internet addiction.",
+    "Children with a mental health condition seem more likely to develop it, and treatment often means treating that condition as well as cutting down."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "fivec",
+   "topic": "Parents and family rules",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Kids & Screen Time: The 5 C's Questions for Young Teens",
+   "url": "https://www.healthychildren.org/English/family-life/Media/Pages/kids-and-screens-the-5-cs-questions-for-young-teens.aspx",
+   "match": "talk|start|conversation|afraid|take away|tell me|11|12|13|14|حرف|گفت|شروع|می.?ترس",
+   "points": [
+    "Problem use is use that is compulsive, gets in the way of friendships or leads to frequent arguments.",
+    "Many teens don't tell parents about trouble online because they fear losing the phone. Listen and support first.",
+    "Start with open questions (What's this like for you? What do you think of...?) and talk about your own stress with social media."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "fiveold",
+   "topic": "Parents and family rules",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics, Center of Excellence on Social Media and Youth Mental Health",
+   "title": "The 5 Cs of Media Use: Older Teens",
+   "url": "https://downloads.aap.org/AAP/PDF/CoE_5Cs_Older_Teens.pdf",
+   "match": "15|16|17|older teen|agree|plan|own rule|example|ساله|توافق|الگو|برنامه",
+   "points": [
+    "Older teens watch whether parents keep the rules themselves; avoid 'do what I say, not what I do'.",
+    "Make the Family Media Plan and its rules with the teen, and give more independence as they show responsibility."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "design",
+   "topic": "Why it is hard to stop",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Social Media Design: 4 Things Parents Need to Know",
+   "url": "https://www.healthychildren.org/English/family-life/Media/Pages/social-media-design-4-things-parents-should-know.aspx",
+   "match": "design|scroll|algorithm|feed|break|two week|2.?week|endless|الگوریتم|بی.?پایان|اسکرول|دو هفته",
+   "points": [
+    "If a teen seems stressed by social media, try a 2-week break or change the feed toward more positive content.",
+    "Seeing popular people with many likes can make teens feel lonelier."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "thrive",
+   "topic": "Why it is hard to stop",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Helping Kids Thrive in a Digital World: AAP Policy Explained",
+   "url": "https://www.healthychildren.org/English/family-life/Media/Pages/helping-kids-thrive-in-a-digital-world-AAP-policy-explained.aspx",
+   "match": "design|hours|screen time|how much|company|engag|ساعت|چقدر|شرکت",
+   "points": [
+    "Many platforms are designed to keep people on them as long as possible, which can disturb sleep, learning, physical health and mood.",
+    "The guidance looks beyond counting hours, at quality, the situation and talking about it."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aapmedia",
+   "topic": "Parents and family rules",
+   "level": "Clinical guideline",
+   "org": "American Academy of Pediatrics",
+   "title": "American Academy of Pediatrics Calls for Creating a Child-Friendly Digital World (2026)",
+   "url": "https://www.aap.org/en/news-room/news-releases/aap/2026/american-academy-of-pediatrics-calls-for-creating-a-child-friendly-digital-world/",
+   "match": "plan|screen.?free|car|weekend|pediatric|doctor|برنامه|دکتر|ماشین",
+   "points": [
+    "Make a family media plan, show healthy habits yourself, and set screen-free times and places, such as in the car, at dinner or on weekends.",
+    "Parents who are worried about a child's media use can talk with the pediatrician."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "sg",
+   "topic": "Parents and family rules",
+   "level": "Clinical guideline",
+   "org": "U.S. Surgeon General",
+   "title": "Social Media and Youth Mental Health: Advisory, Executive Summary (2023)",
+   "url": "https://www.hhs.gov/sites/default/files/sg-youth-mental-health-social-media-summary.pdf",
+   "match": "zone|plan|fault|company|guilt|report|تقصیر|مقصر|شرکت|گزارش",
+   "points": [
+    "Families can make a technology plan with tech-free zones that protect sleep and time with people.",
+    "Keeping social media safe can't rest on parents and children alone; companies and lawmakers have a part."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "rcn",
+   "topic": "Parents and family rules",
+   "level": "Expert guidance",
+   "org": "Raising Children Network (Australia)",
+   "title": "Responsible mobile phone use: pre-teens",
+   "url": "https://raisingchildren.net.au/pre-teens/entertainment-technology/digital-life/responsible-phone-use",
+   "match": "agreement|contract|sign|charge|overnight|first phone|قرارداد|امضا|شارژ|توافق",
+   "points": [
+    "A phone agreement that you and your child both sign, and change together as the child grows, can help; agree also on what happens if the rules are broken.",
+    "Phones can be switched off at family meals, leave the bedroom at an agreed time and charge overnight in a family area."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "tips",
+   "topic": "Parents and family rules",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Kids & Tech: 12 Tips for Parents in the Digital Age",
+   "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Tips-for-Parents-Digital-Age.aspx",
+   "match": "trouble|embarrass|come to me|tell|plan|خجالت|بگه|برنامه",
+   "points": [
+    "Build a family media plan together that balances time with and without devices.",
+    "Make sure children know they can come to you about anything that happens online, even if they are embarrassed or worried."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "firstphone",
+   "topic": "Parents and family rules",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Your Child's First Phone: Are They Ready?",
+   "url": "https://www.healthychildren.org/English/family-life/Media/Pages/cell-phones-whats-the-right-age-to-start.aspx",
+   "match": "first phone|what age|ready|buy|8|9|10|سن|گوشی بخر|آماده",
+   "points": [
+    "No specific age is proven safe for a first phone; look at how ready your child is and how well they understand the online world."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "bodyimg",
+   "topic": "Mental health and danger",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Social Media, Body Image & Self Esteem: What's the Connection?",
+   "url": "https://www.healthychildren.org/English/family-life/Media/Pages/social-media-body-image-and-self-esteem-whats-the-connection.aspx",
+   "match": "body|filter|perfect|photo|ugly|jealous|فیلتر|عکس|زشت|بی.?نقص",
+   "points": [
+    "Picture-perfect images can shake young people's confidence and bring anxiety and envy.",
+    "Talk openly about how such photos and videos are made."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "challenge",
+   "topic": "Mental health and danger",
+   "level": "Expert guidance",
+   "org": "American Academy of Pediatrics (HealthyChildren.org)",
+   "title": "Dangerous Social Media Challenges: Understanding Their Appeal to Kids",
+   "url": "https://www.healthychildren.org/English/family-life/Media/Pages/Dangerous-Internet-Challenges.aspx",
+   "match": "challenge|dare|tiktok|چالش",
+   "points": [
+    "Some online challenges cause serious injuries, poisonings or death. Teens take more risks because their brains are still developing.",
+    "Talk often about the platforms they use and what they see there."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "rules57",
+   "topic": "Parents and family rules",
+   "level": "Research study",
+   "org": "Brigham Young University (Developmental Psychology)",
+   "title": "Does parental mediation of media influence child outcomes? A meta-analysis (Collier et al., 2016)",
+   "url": "https://scholarsarchive.byu.edu/facpub/4021",
+   "match": "rule|talk|together|do rules work|قانون|با هم|حرف",
+   "points": [
+    "57 studies: clear family rules about media, and using media together, each went with small benefits for children and teens.",
+    "Talking about what they see, not only limiting it, went with less aggression."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "circle",
+   "topic": "Mental health and danger",
+   "level": "Research study",
+   "org": "American Psychological Association (Psychological Bulletin)",
+   "title": "Electronic screen use and children's socioemotional problems: a meta-analysis of longitudinal studies (2025)",
+   "url": "https://www.apa.org/news/press/releases/2025/06/screen-time-problems-children",
+   "match": "cause|first|sad|escape|comfort|circle|علت|فرار|غم|آروم",
+   "points": [
+    "117 studies of more than 292,000 children: it can be a circle. More screen time was followed by slightly more emotional problems, and children who were struggling turned to screens more.",
+    "A child who is always on a screen may need comfort and attention, not only a limit."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "ncmec",
+   "topic": "Mental health and danger",
+   "level": "Expert guidance",
+   "org": "National Center for Missing & Exploited Children",
+   "title": "Sextortion: What Parents Should Know",
+   "url": "https://www.missingkids.org/sextortion",
+   "match": "threat|stranger|photo|picture|video|send|money|someone online|عکس|تهدید|غریبه|پول",
+   "points": [
+    "If someone threatens to share a young person's picture: it is not the child's fault, stop answering, don't pay, and report it to the CyberTipline (report.cybertip.org) or 1-800-843-5678.",
+    "Take It Down (takeitdown.ncmec.org) is a free service that helps remove such images of people under 18, and you can stay anonymous."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "smart",
+   "topic": "School and law",
+   "level": "Research study",
+   "org": "University of Birmingham (The Lancet Regional Health - Europe)",
+   "title": "School phone policies and their association with mental wellbeing, phone use, and social media use (SMART Schools, 2025)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11850730/",
+   "match": "school|ban|class|policy|مدرسه|کلاس|ممنوع",
+   "points": [
+    "1,227 pupils aged 12 to 15 in 30 UK schools: strict school phone rules were not linked to better well-being, anxiety, depression, sleep or grades, partly because total phone time didn't fall.",
+    "More time on phones and social media did go with poorer well-being, sleep and grades. What happens outside school matters most."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "ukrule",
+   "topic": "School and law",
+   "level": "Expert guidance",
+   "org": "University of Birmingham",
+   "title": "SMART Schools+: the impact of UK restrictions on social media for under-16s",
+   "url": "https://www.birmingham.ac.uk/research/projects/smart-schools",
+   "match": "law|ban|under 16|government|legal|country|قانون کشور|زیر ۱۶|دولت|ممنوع",
+   "points": [
+    "The UK will restrict social media for under-16s from April 2027, and researchers will measure what it does. Whether such laws help is not known yet."
+   ],
+   "checked_on": "2027-01-01"
+  }
+ ]
+}
