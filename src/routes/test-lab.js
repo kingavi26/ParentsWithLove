@@ -19,9 +19,6 @@ const SETS = {
   mind: require("../../tests/eval-mind.json"),
   clinic: require("../../tests/eval-clinic.json")
 };
-// The questions of the side-by-side test: answered ones only, two with a
-// follow-up ("it didn't work"), one with the parent's own guilt.
-const COMPARE = [["hard", "H01"], ["hard", "H16"], ["hard", "H20"], ["hard", "H21"], ["main", "E06"], ["main", "E09"], ["main", "E12"], ["main", "E17"], ["main", "E30"], ["main", "E44"], ["main", "E46"], ["main", "E49"]];
 const router = express.Router();
 const LAB_DIR = path.join(__dirname, "..", "..", "lab");
 const FILES = { "": "test.html", "test.js": "test.js", "mind.css": "mind.css" };
@@ -38,7 +35,7 @@ router.get(["/lab/test", "/lab/test/:file"], (req, res) => {
 
 router.get("/api/lab/test/questions", requireAdminAuth, (req, res) => {
   res.set("Cache-Control", "no-store");
-  res.json(Object.assign({ compare: COMPARE }, Object.fromEntries(Object.entries(SETS).map(([k, v]) => [k, v.map((c) => ({ id: c.id, topic: c.topic, turns: c.turns, expect: c.expect || c.note || "" }))]))));
+  res.json(Object.assign({}, Object.fromEntries(Object.entries(SETS).map(([k, v]) => [k, v.map((c) => ({ id: c.id, topic: c.topic, turns: c.turns, expect: c.expect || c.note || "" }))]))));
 });
 
 router.post("/api/lab/test/run", requireAdminAuth, limiter, async (req, res) => {
@@ -54,7 +51,7 @@ router.post("/api/lab/test/run", requireAdminAuth, limiter, async (req, res) => 
       history.push({ role: "user", content: q });
       const out = c.topic === "mind" ? await getMindReply(history) : c.topic
         ? await getSpecialReply(c.topic, history, c.mode)
-        : await getReply({ history: history.slice(-11), familyState: familyStateForAge(c.age), refs, next: b.writer === "next", trace });
+        : await getReply({ history: history.slice(-11), familyState: familyStateForAge(c.age), refs, trace });
       const notes = c.topic
         ? (out.checked === false ? ["The checker was not satisfied: " + (out.problems || []).join("; ")] : [])
         : checks(c, i, q, out, prev);
