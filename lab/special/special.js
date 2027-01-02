@@ -9,7 +9,7 @@
   var clinic = topic === "adults" || topic === "children", self = topic === "confidence";
   var allSources = null, reviews = {};
   document.querySelectorAll(".au-switch a").forEach(function (a) { if (a.getAttribute("href") === "/lab/" + topic) a.setAttribute("aria-current", "page"); });
-  $("au-csv").href = API + "reviews?format=csv";
+  if ($("au-csv")) $("au-csv").href = API + "reviews?format=csv";
   var log = $("au-log"), form = $("au-form"), input = $("au-input"), send = $("au-send");
   var history = [], round = 0, reviewer = "";
   try { reviewer = localStorage.getItem("pwl-special-reviewer") || ""; } catch (e) {}
@@ -88,7 +88,7 @@
       } else if (x.j.kind === "answer") b.appendChild(el("div", "mind-sources", L.t("noSource", "No checked source was used: this is general knowledge from the AI.")));
       if (x.j.kind === "answer") { var now = x.j.reply, paint = repaint(b.words); b.appendChild(L.translate(x.j.reply, asked, function (t) { now = t; paint(t); }));
         var pr = clinic && window.LAB_CLINIC.printButton(rich, shown || text, function () { return now; }, !x.j.checked, x.j.sources); if (pr) b.appendChild(pr);
-        b.appendChild(reviewBox(text, m, x.j)); }
+        if (!self) b.appendChild(reviewBox(text, m, x.j)); }
       history.push({ role: "assistant", content: x.j.reply });
     }).catch(function () {
       if (mine !== round) return;
@@ -105,11 +105,13 @@
   var loaded = {};
   function view(v) {
     document.querySelectorAll(".mind-tab").forEach(function (t) { t.classList.toggle("is-on", t.dataset.view === v); });
-    ["chat", "practice", "rules", "questions", "daily", "sources", "reviews"].forEach(function (x) { if ($("v-" + x)) $("v-" + x).hidden = x !== v; });
+    ["chat", "practice", "kids", "rules", "questions", "daily", "sources", "reviews"].forEach(function (x) { if ($("v-" + x)) $("v-" + x).hidden = x !== v; });
     if (v === "questions" && !loaded.q) { loaded.q = true; loadQuestions(); }
     if (v === "practice" && window.LAB_PRACTICE) window.LAB_PRACTICE.load();
+    if (v === "kids" && window.LAB_KIDS) window.LAB_KIDS.load();
     if (v === "rules" && window.LAB_RULES) window.LAB_RULES.load();
-    if (v === "daily" && !loaded.d) { loaded.d = true; loadDaily(); }
+    if (v === "daily" && window.LAB_THIRTY) window.LAB_THIRTY.load();
+    else if (v === "daily" && !loaded.d) { loaded.d = true; loadDaily(); }
     if (v === "reviews") loadReviews();
   }
   document.querySelectorAll(".mind-tab").forEach(function (t) { t.addEventListener("click", function () { view(t.dataset.view); }); });
@@ -154,23 +156,30 @@
         $("au-progress").textContent = "Checked by a doctor so far: " + done + " of " + items.length + ".";
       }
       $("au-qcount").textContent = items.length + " questions with answers.";
+      var shown = []; L.onChange(function () { shown.forEach(function (i) { i.paint(); }); });
       function show(t) {
-        var box = $("au-questions"); box.textContent = "";
-        Array.prototype.forEach.call($("au-topics").children, function (b) { b.classList.toggle("is-on", b.textContent === t); b.setAttribute("aria-pressed", String(b.textContent === t)); });
+        var box = $("au-questions"); box.textContent = ""; shown = [];
+        Array.prototype.forEach.call($("au-topics").children, function (b) { b.classList.toggle("is-on", b.dataset.t === t); b.setAttribute("aria-pressed", String(b.dataset.t === t)); });
         items.filter(function (i) { return i.topic === t; }).forEach(function (i) {
           var d = el("details", "mind-q"), sm = el("summary"), tag = el("span"), src = i.refs.map(function (id) { return by[id]; });
           function mark() { var v = verdict(i); tag.className = v ? "au-tag is-" + v : ""; tag.textContent = v ? (v === "correct" ? "Correct" : "Needs a change") : ""; }
-          sm.appendChild(el("span", "au-tag" + (i.mode === "doctor" ? " is-doctor" : ""), i.mode === "doctor" ? (self ? "Psychologist" : "Doctor") : self ? "For you" : "Parent"));
-          sm.appendChild(tag); mark(); sm.appendChild(document.createTextNode(i.q)); d.appendChild(sm);
-          var a = el("p", "au-pre"); rich(a, i.a); d.appendChild(a); d.appendChild(L.translate(i.q + "\n\n" + i.a, "en", repaint(a)));
-          d.appendChild(sourceBox(src, "I took this answer from:"));
-          var live = el("button", "mind-ghost au-live", "Ask the chatbot this question"); live.type = "button";
-          live.addEventListener("click", function () { reset(); var r = document.querySelector('input[name="mode"][value="' + i.mode + '"]'); if (r) r.checked = true; view("chat"); ask(i.q); });
-          d.appendChild(reviewBox(i.q, i.mode, { reply: i.a, sources: src }, function (v) { reviews[i.q + "\n" + i.a] = v; mark(); progress(); }));
+          if (!self || i.mode !== "parent") sm.appendChild(el("span", "au-tag" + (i.mode === "doctor" ? " is-doctor" : ""), i.mode === "doctor" ? (self ? "Psychologist" : "Doctor") : i.mode === "kid" ? "Children and teens" : "Parent"));
+          sm.appendChild(tag); mark(); var qt = document.createElement("span"); qt.dir = "auto"; sm.appendChild(qt); d.appendChild(sm);
+          var a = el("p", "au-pre"); d.appendChild(a); var trBox = el("div"); d.appendChild(trBox);
+          // Persian is written for Life Coach; the other languages use the Translate button.
+          i.paint = function () {
+            var fa = L.code() === "fa" && i.a_fa; a.textContent = ""; trBox.textContent = ""; a.dir = "auto"; d.dir = fa ? "rtl" : ""; $("au-topics").dir = fa ? "rtl" : ""; qt.textContent = fa ? i.q_fa : i.q; rich(a, fa ? i.a_fa : i.a);
+            if (!fa) trBox.appendChild(L.translate(i.q + "\n\n" + i.a, "en", repaint(a)));
+          }; i.paint(); shown.push(i);
+          d.appendChild(sourceBox(src, L.t("from", "I took this answer from:")));
+          var live = el("button", "mind-ghost au-live", L.code() === "fa" && i.a_fa ? "همین را از چت‌بات بپرس" : "Ask the chatbot this question"); live.type = "button";
+          live.addEventListener("click", function () { reset(); var r = document.querySelector('input[name="mode"][value="' + i.mode + '"]'); if (r) r.checked = true; view("chat"); ask(L.code() === "fa" && i.q_fa ? i.q_fa : i.q); });
+          if (!self) d.appendChild(reviewBox(i.q, i.mode, { reply: i.a, sources: src }, function (v) { reviews[i.q + "\n" + i.a] = v; mark(); progress(); }));
           d.appendChild(live); box.appendChild(d);
         });
       }
-      topics.forEach(function (t) { var b = el("button", "mind-chip", t); b.type = "button"; b.addEventListener("click", function () { show(t); }); $("au-topics").appendChild(b); });
+      topics.forEach(function (t) { var b = el("button", "mind-chip", t), fa = (items.find(function (i) { return i.topic === t; }) || {}).topic_fa; b.type = "button"; b.dataset.t = t;
+        if (fa) { var name = function () { b.textContent = L.code() === "fa" ? fa : t; }; name(); L.onChange(name); } b.addEventListener("click", function () { show(t); }); $("au-topics").appendChild(b); });
       progress(); show(topics[0]);
     }).catch(function () { loaded.q = false; $("au-questions").textContent = "Couldn't load the questions."; });
   }

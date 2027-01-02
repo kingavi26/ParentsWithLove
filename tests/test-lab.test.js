@@ -14,7 +14,7 @@ test("test questions: ids are unique and the special ones name a real chatbot", 
   const { TOPICS } = require("../src/special-chat");
   const all = ["questions", "hard-questions", "special"].flatMap((n) => require(`./eval-${n}.json`));
   assert.equal(new Set(all.map((c) => c.id)).size, all.length);
-  for (const c of require("./eval-special.json")) { assert.ok(TOPICS[c.topic], c.id); assert.ok(["parent", "doctor"].includes(c.mode)); }
+  for (const c of require("./eval-special.json")) { assert.ok(TOPICS[c.topic], c.id); assert.ok(["parent", "doctor", "kid"].includes(c.mode)); }
 });
 
 test("privacy page says that public chat questions are saved, as the code does", () => {

@@ -74,3 +74,24 @@ h2.au-now { font-size: 22px; margin: 18px 0 4px; }
 .au-rules li { margin: 0 0 10px; line-height: 1.55; }
 .au-do strong { color: #1f6f68; }
 .au-dont strong { color: #a5382b; }
+
+.au-groups { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; margin: 0 0 14px; }
+.au-voice { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: #eaf4f3; line-height: 1.55; }
+.is-rec { background: #a5382b !important; color: #fff !important; }
+
+.au-bar { height: 8px; border-radius: 6px; background: #dfe9e8; overflow: hidden; margin: 0 0 14px; }
+.au-bar span { display: block; height: 100%; background: #1f8a80; }
+.au-day { padding: 18px; border: 1px solid #d9e3e2; border-radius: 14px; background: #fff; margin: 0 0 16px; }
+.au-day h2 { margin: 4px 0 10px; }
+.au-ask { font-weight: 700; margin: 16px 0 8px; }
+
+#pr-form .mind-row, #pr-form .mind-row-right { flex-wrap: wrap; }
+.au-groups button { font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 10px; border: 1.5px solid #1f8a80; background: #fff; color: #1f6f68; cursor: pointer; }
+.au-groups button:not(.mind-ghost):not([data-group]), .au-groups button.is-on { background: #1f8a80; color: #fff; }
+.au-day .mind-ghost, #th-reset { padding: 10px 16px; }
+#ki-list .mind-q { margin: 0 0 10px; }
+
+/* Life Coach is written in Persian too: these parts then run right to left. */
+#pr-list[dir="rtl"], #au-topics[dir="rtl"], #au-questions .mind-q[dir="rtl"], #au-questions .mind-q[dir="rtl"] > p { direction: rtl !important; text-align: right; }
+.mind-setup:has(#pr-title[dir="auto"]) > * { unicode-bidi: plaintext; text-align: start; }
+html[dir="rtl"] .mind-setup, [dir="rtl"] .mind-setup { direction: rtl !important; }

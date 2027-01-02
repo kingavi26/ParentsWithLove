@@ -53,7 +53,7 @@ router.post("/api/lab/mind-practice", requireAdminAuth, mindLimiter, async (req,
   const b = req.body || {};
   try {
     const out = b.mode === "feedback"
-      ? await practice.practiceFeedback({ scenarioId: b.scenarioId, history: b.history })
+      ? await practice.practiceFeedback({ scenarioId: b.scenarioId, history: b.history, voice: b.voice })
       : await practice.practiceReply({ scenarioId: b.scenarioId, history: b.history });
     res.json(out);
   } catch (err) {

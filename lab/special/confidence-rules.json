@@ -171,7 +171,11 @@
    "do": false,
    "en": "Don't hide debts or large purchases.",
    "fa": "بدهی یا خرید بزرگ را پنهان نکن.",
-   "source": null
+   "source": {
+    "org": "Journal of Financial Therapy (2018)",
+    "title": "Financial infidelity in couple relationships",
+    "url": "https://journals.newprairiepress.org/jft/article/5697/galley/5650/download/"
+   }
   },
   {
    "do": true,
@@ -285,25 +289,41 @@
    "do": true,
    "en": "Stay with one subject in one talk.",
    "fa": "در هر گفت‌وگو فقط سر یک موضوع بمان.",
-   "source": null
+   "source": {
+    "org": "University of Waterloo",
+    "title": "Past misdeeds haunt relationships when they feel recent",
+    "url": "https://uwaterloo.ca/news/news/past-misdeeds-haunt-relationships-when-they-feel-recent"
+   }
   },
   {
    "do": false,
    "en": "Don't bring up old stories in a new fight.",
    "fa": "در دعوای تازه، قصه‌های قدیمی را بیرون نکش.",
-   "source": null
+   "source": {
+    "org": "University of Waterloo",
+    "title": "Past misdeeds haunt relationships when they feel recent",
+    "url": "https://uwaterloo.ca/news/news/past-misdeeds-haunt-relationships-when-they-feel-recent"
+   }
   },
   {
    "do": true,
    "en": "Listen to the end, then say back what you understood.",
    "fa": "تا آخر گوش کن و بعد بگو چه فهمیدی.",
-   "source": null
+   "source": {
+    "org": "UC Berkeley (Gordon & Chen, 2016)",
+    "title": "Do you get where I'm coming from? Feeling understood in conflict",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26523997/"
+   }
   },
   {
    "do": false,
    "en": "Don't expect your partner to read your mind. Say what you need.",
    "fa": "انتظار نداشته باش همسرت فکرت را بخواند. بگو چه می‌خواهی.",
-   "source": null
+   "source": {
+    "org": "Baylor University (Sanford et al., 2015)",
+    "title": "Withdrawing, or expecting a partner to read one's mind",
+    "url": "https://news.web.baylor.edu/news/story/2015/couples-conflicts-withdrawal-or-expecting-your-romantic-partner-mind-read-harms"
+   }
   },
   {
    "do": true,
@@ -351,19 +371,31 @@
    "do": false,
    "en": "Don't check their phone or control whom they meet.",
    "fa": "گوشی‌اش را نگرد و کنترل نکن با چه کسی رفت‌وآمد دارد.",
-   "source": null
+   "source": {
+    "org": "Two-year study of 322 young adults (PMC12445260)",
+    "title": "Jealousy, watching a partner online, and satisfaction",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12445260"
+   }
   },
   {
    "do": true,
    "en": "Stay parents as a team: disagree in private, not in front of the child.",
    "fa": "در تربیت بچه یک تیم باشید: اختلاف را تنهایی حل کنید، نه جلوی بچه.",
-   "source": null
+   "source": {
+    "org": "University of Missouri Extension",
+    "title": "Children caught in the middle of their parents' conflict",
+    "url": "https://extension.missouri.edu/publications/gh6135"
+   }
   },
   {
    "do": false,
    "en": "Don't make your child a judge or a messenger.",
    "fa": "بچه را قاضی یا پیغام‌رسان نکن.",
-   "source": null
+   "source": {
+    "org": "University of Missouri Extension",
+    "title": "Children caught in the middle of their parents' conflict",
+    "url": "https://extension.missouri.edu/publications/gh6135"
+   }
   },
   {
    "do": true,

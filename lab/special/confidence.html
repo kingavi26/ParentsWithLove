@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Life Coach (private)</title>
   <link rel="stylesheet" href="/lab/autism/mind.css?v=6">
-  <link rel="stylesheet" href="/lab/autism/special.css?v=7">
+  <link rel="stylesheet" href="/lab/autism/special.css?v=8">
 </head>
 <body>
   <main class="mind-wrap au-wrap">
@@ -17,7 +17,7 @@
       <h1 data-t="h1F">Life Coach</h1>
       <p class="mind-sub" data-t="notice" data-tr-only hidden></p>
       <nav class="au-switch" aria-label="Choose a chatbot"><a href="/lab/mind">Minds With Love</a><a href="/lab/confidence" data-t="t_confidence">Life Coach</a><a href="/lab/adults" data-t="t_adults">Adult mental health, for doctors</a></nav>
-      <p class="au-lead" data-t="leadF">Self-esteem and self-confidence, from shyness to being at ease, speaking well, a good marriage, and success</p>
+      <p class="au-lead" data-t="leadF">Self-confidence and self-esteem, from shy to at ease, talking with someone you like, charisma, humor, speaking well, a good marriage, and success</p>
       <p class="mind-sub" data-t="subF">For adults. Ask what you want to change, practice a talk with our AI first, then take one small step in real life. The answers come from our checked sources.</p>
       <p class="mind-sub" data-t="onlyF">Being quiet is not a flaw; you choose what you want to learn. Conversations are not saved.</p>
       <p class="mind-sub" data-en-only>It reads <span id="au-count">checked</span> sources.</p>
@@ -25,16 +25,17 @@
     <nav class="mind-tabs au-tabs">
       <button type="button" class="mind-tab is-on" data-view="chat" data-t="tChat">Chat</button>
       <button type="button" class="mind-tab" data-view="practice" data-t="tPractice">Practice</button>
+      <button type="button" class="mind-tab" data-view="kids" data-t="tKidsF">Children and teens: making friends</button>
       <button type="button" class="mind-tab" data-view="rules" data-t="tRulesF">50 marriage do's and don'ts</button>
       <button type="button" class="mind-tab" data-view="questions" data-t="tQuestions">Questions and answers</button>
-      <button type="button" class="mind-tab" data-view="daily" data-t="tDaily">Five minutes a day</button>
+      <button type="button" class="mind-tab" data-view="daily" data-t="tThirtyF">30 days to confidence</button>
       <button type="button" class="mind-tab" data-view="sources" data-t="tSources">Sources and books</button>
-      <button type="button" class="mind-tab" data-view="reviews" data-t="tReviews">Doctor's reviews</button>
     </nav>
     <section id="v-chat">
       <fieldset class="au-mode">
         <legend data-t="answerFor">Answer for</legend>
         <label><input type="radio" name="mode" value="parent" checked> <span data-t="you">Me</span> <span class="mind-point" data-t="youD">plain words, small steps</span></label>
+        <label><input type="radio" name="mode" value="kid"> <span data-t="kidF">A child or teen</span> <span class="mind-point" data-t="kidDF">only making friends, with a parent beside them</span></label>
         <label><input type="radio" name="mode" value="doctor"> <span data-t="psy">A psychologist</span> <span class="mind-point" data-t="doctorD">clinical detail and evidence</span></label>
       </fieldset>
       <div id="au-log" class="mind-log" aria-live="polite"></div>
@@ -47,7 +48,11 @@
       </form>
     </section>
     <section id="v-practice" class="mind-practice" hidden>
-      <p class="mind-sub" data-t="prIntroF">Twelve situations: ten from easy to hard, and two for couples. Pick one and write what you would say; our AI plays the other person. Then ask for feedback. When it gets easy, try it with a real person.</p>
+      <p class="mind-sub" data-t="prIntroF">Eighteen situations for adults, and six for children and teens. Pick one and say or write what you would say; our AI plays the other person. Then ask for feedback. When it gets easy, try it with a real person.</p>
+      <div class="mind-row au-groups" role="group" aria-label="Who is practicing?">
+        <button type="button" class="is-on" data-group="confidence" aria-pressed="true" data-t="grAdultsF">Adults</button>
+        <button type="button" data-group="kids" aria-pressed="false" data-t="grKidsF">Children and teens: friends only</button>
+      </div>
       <div id="pr-list" class="mind-topics"></div>
       <div id="pr-box" hidden>
         <div class="mind-setup"><strong id="pr-title"></strong><div id="pr-setup" class="au-pre"></div><div id="pr-tr"></div></div>
@@ -55,14 +60,26 @@
         <form id="pr-form" class="mind-form">
           <textarea id="pr-input" rows="2" dir="auto" aria-label="What you would say" placeholder="Say it the way you would…" data-ph="phP" required></textarea>
           <div class="mind-row">
+            <button type="button" id="pr-mic" class="mind-ghost" data-t="speak" hidden>Speak</button>
             <button type="button" id="pr-restart" class="mind-ghost" data-t="restart">Start over</button>
             <span class="mind-row-right">
               <button type="button" id="pr-feedback" class="mind-ghost" data-t="feedback">Get feedback</button>
               <button type="submit" id="pr-send" data-t="send">Send</button>
             </span>
           </div>
+          <div id="pr-voice" class="au-voice" aria-live="polite" hidden></div>
+          <label id="pr-aloud-wrap" class="mind-point mind-aloud" hidden><input type="checkbox" id="pr-aloud" checked> <span data-t="aloud">Hear the other person's replies out loud</span></label>
+          <p id="pr-vnote" class="mind-point" data-t="vNoteF" hidden>If you speak, your voice goes to our AI provider (OpenAI) to be turned into text. We don't keep it. We measure volume, pace and pauses on your own device; no machine can hear whether someone is confident or shy.</p>
         </form>
       </div>
+    </section>
+    <section id="v-kids" hidden>
+      <p class="mind-sub" data-t="kiIntroF">For children and teens who want to make friends, together with a parent: saying hello, joining a game, hearing no, being a good friend. Nothing about dating. Children under 13 should use it only with a parent beside them.</p>
+      <div class="mind-row au-groups">
+        <button type="button" id="ki-practice" data-t="kiPracF">Practice together</button>
+        <button type="button" id="ki-ask" class="mind-ghost" data-t="kiAskF">Ask a question</button>
+      </div>
+      <div id="ki-list"></div>
     </section>
     <section id="v-rules" hidden>
       <p class="mind-sub" data-t="ruIntroF">25 do's and 25 don'ts for a good marriage. Where a source is named, its finding supports the idea; the rest is practical advice. Pick one for this week, not all fifty.</p>
@@ -70,28 +87,27 @@
       <ol id="ru-list" class="au-rules"></ol>
     </section>
     <section id="v-questions" hidden>
-      <p class="mind-sub"><strong id="au-qcount"></strong> Tap a question to read its answer and the sources it came from. Numbers like [1] show which source a statement comes from; practical steps and words to say were written by our AI. <span id="au-progress"></span></p>
+      <p class="mind-sub" data-t="quIntroF">Tap a question to read its answer. Numbers like [1] show which source a statement comes from; the practical steps and the words to say were written by our AI and are suggestions.</p>
+      <p hidden><span id="au-qcount"></span><span id="au-progress"></span></p>
       <div id="au-topics" class="mind-topics"></div>
       <div id="au-questions"></div>
     </section>
     <section id="v-daily" hidden>
-      <p class="mind-sub">One small thing to do each day, for ten days. Written by our AI, guided by the source under each card; the source doesn't test these exact steps. For the doctor: mark each card correct, or say what should change.</p>
-      <div id="au-daily"></div>
+      <p class="mind-sub" data-t="thIntroF">Thirty days, five minutes a day: first people, then your voice, then warmth, then courage. Each day one small exercise; the next day we ask how it went. Your progress stays only in this browser. The exercises are ours and are suggestions; each names the source behind the idea.</p>
+      <div id="th-bar" class="au-bar" role="progressbar" aria-valuemin="0" aria-valuemax="30"><span></span></div>
+      <div id="th-card" class="au-day" aria-live="polite"></div>
+      <details class="mind-q"><summary data-t="thAllF">See all thirty days</summary><ol id="th-all" class="au-rules"></ol></details>
+      <button type="button" id="th-reset" class="mind-ghost" data-t="thResetF">Start again from day 1</button>
     </section>
     <section id="v-sources" hidden>
       <p class="mind-sub">Everything the chatbot reads before it answers, with the short key points taken from each.</p>
       <input id="au-search" class="lp-search" type="search" aria-label="Search the sources" placeholder="Search the sources…">
       <div id="au-sources"></div>
     </section>
-    <section id="v-reviews" hidden>
-      <p class="mind-sub">Answers a psychologist or doctor marked correct or in need of a change.</p>
-      <p><a class="au-link" id="au-csv" href="#">Download as a spreadsheet file (CSV)</a></p>
-      <div id="au-reviews"></div>
-    </section>
-    <p class="mind-foot" data-t="footF">AI-generated information and practice, not therapy and not a diagnosis. If fear or sadness limits your life, please see a doctor or psychologist. In the US, if you think about suicide, call or text 988 any time. In an emergency, call 911.</p>
+    <p class="mind-foot" data-t="footF">Everything here is a suggestion; the decision is yours. AI-generated information and practice, not therapy and not a diagnosis. If fear or sadness limits your life, please see a doctor or psychologist. In the US, if you think about suicide, call or text 988 any time. In an emergency, call 911.</p>
   </main>
-  <script src="/lab/autism/lang.js?v=9"></script>
-  <script src="/lab/confidence/practice.js?v=2"></script>
-  <script src="/lab/autism/special.js?v=18"></script>
+  <script src="/lab/autism/lang.js?v=10"></script>
+  <script src="/lab/confidence/practice.js?v=3"></script>
+  <script src="/lab/autism/special.js?v=19"></script>
 </body>
 </html>

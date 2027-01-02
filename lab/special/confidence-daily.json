@@ -1,11 +1,17 @@
 {
- "note": "Five minutes a day (Shahrokh, 1 Jan 2027). Locked until a professional approves.",
+ "note": "30 days to confidence, five minutes a day (Shahrokh, 1 Jan 2027). Exercises written by us, each guided by its source; the plan as a whole hasn't been tested. English and Persian.",
  "days": [
   {
    "title": "Good morning first",
-   "do": "Say good morning or hello to one person before they say it to you. Look up while you say it.",
+   "do": "Say hello to one person before they say it to you. Look up while you say it.",
    "say": "Good morning!",
    "easier": "Nod and smile.",
+   "fa": {
+    "title": "اول شما سلام کنید",
+    "do": "به یک نفر زودتر از خودش سلام کنید. وقتی می‌گویید سرتان بالا باشد.",
+    "say": "سلام، صبح بخیر!",
+    "easier": "سر تکان بدهید و لبخند بزنید."
+   },
    "source": {
     "id": "strangers",
     "org": "Journal of Experimental Social Psychology (summary, Psychology Today)",
@@ -16,24 +22,16 @@
    }
   },
   {
-   "title": "One real question",
-   "do": "Ask somebody one question about what they just said.",
-   "say": "How did that go?",
-   "easier": "Ask a family member first.",
-   "source": {
-    "id": "questions",
-    "org": "Harvard University",
-    "title": "It doesn't hurt to ask: question-asking increases liking (Huang et al., 2017)",
-    "url": "https://www.hks.harvard.edu/centers/cpl/publications/it-doesnt-hurt-ask-question-asking-increases-liking",
-    "level": "Research study",
-    "point": "Three studies of live conversations: people who ask more questions, above all follow-up questions about what the other person just said, are liked more. In speed dating they also got more second dates."
-   }
-  },
-  {
    "title": "Color of the eyes",
    "do": "In one short talk today, find out the color of the other person's eyes. Look outward, not at yourself.",
    "say": "Thanks, have a good day.",
-   "easier": "Do it with a cashier.",
+   "easier": "Do it while you only listen.",
+   "fa": {
+    "title": "رنگ چشم‌ها",
+    "do": "در یک گفت‌وگوی کوتاه امروز رنگ چشم‌های طرف را پیدا کنید. به بیرون نگاه کنید، نه به خودتان.",
+    "say": "ممنون، روز خوبی داشته باشید.",
+    "easier": "وقتی انجامش بدهید که فقط گوش می‌دهید."
+   },
    "source": {
     "id": "attention",
     "org": "University of Oxford (Leigh, Chiu & Clark, 2025)",
@@ -44,24 +42,16 @@
    }
   },
   {
-   "title": "What really happened",
-   "do": "Before one small brave thing, write what you're afraid of. Afterwards, write what really happened.",
-   "say": "I was afraid that ... In fact ...",
-   "easier": "Write only one line.",
-   "source": {
-    "id": "cci",
-    "org": "Centre for Clinical Interventions, Western Australia",
-    "title": "Social anxiety: self-help modules",
-    "url": "https://cci.health.wa.gov.au/Resources/For-Clinicians/Social-Anxiety",
-    "level": "Expert guidance",
-    "point": "Safety behaviors, such as staying quiet, rehearsing each sentence or hiding behind a phone, keep the fear going; the modules help people use them less and test their fears in real situations."
-   }
-  },
-  {
    "title": "Three small facts",
    "do": "This evening, write down three small things you did today that cost you something.",
    "say": "I did that today.",
    "easier": "Write one.",
+   "fa": {
+    "title": "سه واقعیت کوچک",
+    "do": "امشب سه کار کوچکی را بنویسید که امروز کردید و برایتان زحمت داشت.",
+    "say": "امروز این را من انجام دادم.",
+    "easier": "یکی بنویسید."
+   },
    "source": {
     "id": "nhsesteem",
     "org": "NHS (UK)",
@@ -72,10 +62,36 @@
    }
   },
   {
+   "title": "One real question",
+   "do": "Ask somebody one question about what they just said, then wait two seconds longer than usual.",
+   "say": "How did that go?",
+   "easier": "Ask somebody at home.",
+   "fa": {
+    "title": "یک سؤال واقعی",
+    "do": "از کسی دربارهٔ همان حرفی که زد یک سؤال بپرسید و دو ثانیه بیشتر از همیشه صبر کنید.",
+    "say": "خب، چطور پیش رفت؟",
+    "easier": "از کسی در خانه بپرسید."
+   },
+   "source": {
+    "id": "questions",
+    "org": "Harvard University",
+    "title": "It doesn't hurt to ask: question-asking increases liking (Huang et al., 2017)",
+    "url": "https://www.hks.harvard.edu/centers/cpl/publications/it-doesnt-hurt-ask-question-asking-increases-liking",
+    "level": "Research study",
+    "point": "Three studies of live conversations: people who ask more questions, above all follow-up questions about what the other person just said, are liked more. In speed dating they also got more second dates."
+   }
+  },
+  {
    "title": "Just thank you",
-   "do": "If someone says something nice, answer with two words and nothing more.",
+   "do": "If someone says something nice, answer with a thank you and nothing more.",
    "say": "Thank you.",
-   "easier": "Think of an old compliment and write it down.",
+   "easier": "Remember an old compliment and write it down.",
+   "fa": {
+    "title": "فقط بگویید ممنون",
+    "do": "اگر کسی تعریف کرد، فقط تشکر کنید و چیز دیگری نگویید.",
+    "say": "ممنون.",
+    "easier": "یک تعریف قدیمی را به یاد بیاورید و بنویسید."
+   },
    "source": {
     "id": "mindorg",
     "org": "Mind (UK)",
@@ -89,7 +105,13 @@
    "title": "Like a friend",
    "do": "When you blame yourself today, say what you'd say to a good friend.",
    "say": "That was hard. I tried. What would help now?",
-   "easier": "Put your hand on your chest and breathe out.",
+   "easier": "Breathe out slowly and say only: that was hard.",
+   "fa": {
+    "title": "مثل یک دوست",
+    "do": "امروز وقتی خودتان را سرزنش کردید، چیزی را بگویید که به یک دوست خوب می‌گفتید.",
+    "say": "سخت بود. تلاشم را کردم. الان چه کمکم می‌کند؟",
+    "easier": "آرام نفس را بیرون بدهید و فقط بگویید: سخت بود."
+   },
    "source": {
     "id": "selfcomp",
     "org": "Mindfulness",
@@ -100,24 +122,56 @@
    }
   },
   {
-   "title": "A small no",
-   "do": "Say no to one small thing you don't want to do. Short and kind, without an excuse.",
-   "say": "Thanks for asking. I can't this time.",
-   "easier": "Practice it once out loud, alone.",
+   "title": "What really happened",
+   "do": "Before one small brave thing, write what you're afraid of. Afterwards, write what really happened.",
+   "say": "I was afraid that ... In fact ...",
+   "easier": "Write only one line.",
+   "fa": {
+    "title": "واقعاً چه شد",
+    "do": "قبل از یک کار کوچک شجاعانه بنویسید از چه می‌ترسید. بعدش بنویسید واقعاً چه شد.",
+    "say": "می‌ترسیدم که... ولی در واقع...",
+    "easier": "فقط یک خط بنویسید."
+   },
    "source": {
-    "id": "nhsesteem",
-    "org": "NHS (UK)",
-    "title": "Raise low self-esteem",
-    "url": "https://nhs.uk/mental-health/self-help/tips-and-support/raise-low-self-esteem/",
+    "id": "cci",
+    "org": "Centre for Clinical Interventions, Western Australia",
+    "title": "Social anxiety: self-help modules",
+    "url": "https://cci.health.wa.gov.au/Resources/For-Clinicians/Social-Anxiety",
     "level": "Expert guidance",
-    "point": "People with low self-esteem often say yes when they don't want to, and end up overburdened and resentful; learning to say no helps."
+    "point": "Safety behaviors, such as staying quiet, rehearsing each sentence or hiding behind a phone, keep the fear going; the modules help people use them less and test their fears in real situations."
    }
   },
   {
    "title": "Five minutes out loud",
-   "do": "Read one page aloud, slowly, as if somebody sat at the other end of the room. Let each last sentence fall, like a fact.",
+   "do": "Read one page aloud, slowly, as if somebody sat at the other end of the room.",
    "say": "I have time.",
    "easier": "Read three sentences.",
+   "fa": {
+    "title": "پنج دقیقه با صدای بلند",
+    "do": "یک صفحه را آرام و بلند بخوانید، انگار کسی آن سر اتاق نشسته.",
+    "say": "وقت دارم.",
+    "easier": "سه جمله بخوانید."
+   },
+   "source": {
+    "id": "voicecourse",
+    "org": "Brazilian study (PMC10723579)",
+    "title": "Voice and communication training improves university students' oral presentations (2023)",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10723579/",
+    "level": "Research study",
+    "point": "38 students who trained their voice, projection and social skills gave better presentations afterwards. A small study without a comparison group in its summary."
+   }
+  },
+  {
+   "title": "Like a fact",
+   "do": "Say your name and where you're from five times. Let the end go down, like a fact and not like a question.",
+   "say": "My name is ..., and I'm from ...",
+   "easier": "Say it twice.",
+   "fa": {
+    "title": "مثل یک واقعیت",
+    "do": "اسم و شهرتان را پنج بار بگویید. آخر جمله پایین بیاید، مثل یک واقعیت، نه مثل سؤال.",
+    "say": "اسم من ... است و اهل ... هستم.",
+    "easier": "دو بار بگویید."
+   },
    "source": {
     "id": "voiceconf",
     "org": "Journal of Nonverbal Behavior (Guyer et al., 2021)",
@@ -128,10 +182,76 @@
    }
   },
   {
-   "title": "Invite one person",
-   "do": "Ask one person to do one small thing with you, with a day and a time.",
-   "say": "Coffee on Saturday at four? If not, that's fine too.",
-   "easier": "Write: I was thinking of you. How are you?",
+   "title": "Silence instead of um",
+   "do": "Talk about your day for one minute and record it. Each time an um wants to come, close your mouth and breathe.",
+   "say": "(a short pause)",
+   "easier": "Thirty seconds, without recording.",
+   "fa": {
+    "title": "سکوت به‌جای «اِ»",
+    "do": "یک دقیقه از روزتان بگویید و ضبط کنید. هر بار «اِ» خواست بیاید، دهان را ببندید و نفس بکشید.",
+    "say": "(یک مکث کوتاه)",
+    "easier": "سی ثانیه، بدون ضبط."
+   },
+   "source": {
+    "id": "fillers",
+    "org": "University of Pennsylvania",
+    "title": "Filled pauses (\"um\" and \"uh\") and how speakers are judged",
+    "url": "https://escholarship.org/content/qt8579j2fh/qt8579j2fh.pdf",
+    "level": "Research study",
+    "point": "Listeners rated speakers who said um and uh as less prepared and less certain, whether they were experts or not."
+   }
+  },
+  {
+   "title": "A story in three sentences",
+   "do": "Tell someone what happened, what surprised you, and how it ended. Three sentences, then stop.",
+   "say": "You won't believe what I saw today.",
+   "easier": "Tell it to your phone first.",
+   "fa": {
+    "title": "قصه در سه جمله",
+    "do": "برای کسی بگویید چه شد، چه غافلگیرتان کرد و چطور تمام شد. سه جمله، و بعد بس.",
+    "say": "باورت نمی‌شود امروز چه دیدم.",
+    "easier": "اول برای گوشی خودتان تعریف کنید."
+   },
+   "source": {
+    "id": "charis1",
+    "org": "University of Lausanne (Antonakis et al., 2011)",
+    "title": "Can charisma be taught? Tests of two interventions",
+    "url": "https://serval.unil.ch/notice/serval:BIB_FDC9DF7BA052",
+    "level": "Research study",
+    "point": "Two studies with 34 managers and 41 students: after training, others rated them as clearly more charismatic (average effect 0.62). Small studies, about leadership and speeches."
+   }
+  },
+  {
+   "title": "A small no",
+   "do": "Say no to one small thing you don't want to do. Short and kind, without an excuse.",
+   "say": "Thanks for asking. I can't this time.",
+   "easier": "Practice it once out loud, alone.",
+   "fa": {
+    "title": "یک نهِ کوچک",
+    "do": "به یک چیز کوچک که نمی‌خواهید نه بگویید. کوتاه، مهربان و بدون بهانه.",
+    "say": "ممنون که پرسیدی. این دفعه نمی‌توانم.",
+    "easier": "یک بار تنها و بلند تمرین کنید."
+   },
+   "source": {
+    "id": "assert",
+    "org": "Stony Brook University",
+    "title": "Assertiveness Training: A Forgotten Evidence-Based Treatment (Speed et al., 2018)",
+    "url": "https://div12.org/?p=7446",
+    "level": "Research study",
+    "point": "Training in saying what you think, want and don't want, respectfully, lowers anxiety and improves self-esteem and satisfaction with relationships. Much of the research is older."
+   }
+  },
+  {
+   "title": "Call instead of texting",
+   "do": "Phone one person for three minutes. Have your first sentence ready.",
+   "say": "I just wanted to hear your voice.",
+   "easier": "Send a voice message.",
+   "fa": {
+    "title": "زنگ به‌جای پیام",
+    "do": "به یک نفر سه دقیقه زنگ بزنید. جملهٔ اول را آماده داشته باشید.",
+    "say": "فقط می‌خواستم صدایت را بشنوم.",
+    "easier": "یک پیام صوتی بفرستید."
+   },
    "source": {
     "id": "hudson",
     "org": "British Psychological Society (Hudson et al., 2019)",
@@ -139,6 +259,346 @@
     "url": "https://bps.org.uk/research-digest/merely-desiring-alter-your-personality-not-enough-and-may-backfire-unless-you-take",
     "level": "Research study",
     "point": "377 students over 15 weeks: those who did small weekly challenges, such as saying hello to someone new, changed in the direction they wanted; the more they did, the more they changed. Accepting challenges and not doing them could backfire."
+   }
+  },
+  {
+   "title": "Two weeks",
+   "do": "Read your notes from the first day on. Write one sentence about what has become easier.",
+   "say": "Two weeks ago I couldn't ...",
+   "easier": "Read only three notes.",
+   "fa": {
+    "title": "دو هفته گذشت",
+    "do": "یادداشت‌هایتان را از روز اول بخوانید. یک جمله بنویسید که چه چیزی آسان‌تر شده.",
+    "say": "دو هفته پیش نمی‌توانستم...",
+    "easier": "فقط سه یادداشت را بخوانید."
+   },
+   "source": {
+    "id": "monitor",
+    "org": "University of Sheffield (Harkin et al., 2016)",
+    "title": "Does monitoring goal progress promote goal attainment?",
+    "url": "https://eprints.whiterose.ac.uk/id/eprint/87431/1/bul%20harkin%20raw%20final.pdf",
+    "level": "Research study",
+    "point": "Experiments show: people who keep track of their progress reach their goals more often (effect 0.40)."
+   }
+  },
+  {
+   "title": "Say their name",
+   "do": "Use one person's name when you greet them, and ask about something they told you before.",
+   "say": "Hi Mina, how was the trip?",
+   "easier": "Only the name.",
+   "fa": {
+    "title": "اسمش را بگویید",
+    "do": "وقتی به کسی سلام می‌کنید اسمش را بگویید و از چیزی بپرسید که قبلاً گفته بود.",
+    "say": "سلام مینا، سفر چطور بود؟",
+    "easier": "فقط اسم."
+   },
+   "source": {
+    "id": "warmcomp",
+    "org": "Harvard Magazine (research of Susan Fiske, Amy Cuddy and Peter Glick)",
+    "title": "The psyche on automatic: warmth and competence",
+    "url": "https://www.harvardmagazine.com/2010/11/the-psyche-on-automatic",
+    "level": "Expert guidance",
+    "point": "People judge others by two questions: are you warm, and are you capable? Warmth is noticed first and weighs more."
+   }
+  },
+  {
+   "title": "An honest compliment",
+   "do": "Praise one thing a person does, not how their body looks. Then go on talking.",
+   "say": "You explain things so clearly.",
+   "easier": "Write it in a message.",
+   "fa": {
+    "title": "یک تعریف صادقانه",
+    "do": "از کاری که یک نفر می‌کند تعریف کنید، نه از اندامش. بعد حرف را ادامه بدهید.",
+    "say": "چقدر روشن توضیح می‌دهی.",
+    "easier": "در یک پیام بنویسید."
+   },
+   "source": {
+    "id": "thanku",
+    "org": "University of North Carolina (Algoe et al.)",
+    "title": "Putting the \"You\" in \"Thank You\"",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4988174",
+    "level": "Research study",
+    "point": "Saying thank you does more for a couple when it praises the other person (\"you were so thoughtful\") and not only the benefit to oneself."
+   }
+  },
+  {
+   "title": "No phone",
+   "do": "One conversation with the phone out of sight. Before your own story, answer what was just said.",
+   "say": "So you nearly turned back. What made you stay?",
+   "easier": "Five minutes at the table.",
+   "fa": {
+    "title": "بدون گوشی",
+    "do": "یک گفت‌وگو بدون گوشی جلوی چشم. قبل از قصهٔ خودتان به همان حرف او جواب بدهید.",
+    "say": "پس نزدیک بود برگردی. چه شد که ماندی؟",
+    "easier": "پنج دقیقه سر میز."
+   },
+   "source": {
+    "id": "spokenl",
+    "org": "UCLA Anderson Review (research of Hanne Collins)",
+    "title": "The listening gap",
+    "url": "https://anderson-review.ucla.edu/the-listening-gap-speakers-assume-theyre-heard-the-spoken-to-often-feign-attentiveness/",
+    "level": "Research study",
+    "point": "Nodding and eye contact can be faked. Good listening shows in words: answering or asking about what was just said."
+   }
+  },
+  {
+   "title": "Their good news",
+   "do": "When someone tells you something good, be happy and ask two questions.",
+   "say": "Really? How did it happen?",
+   "easier": "One question.",
+   "fa": {
+    "title": "خبر خوب دیگران",
+    "do": "وقتی کسی چیز خوبی گفت، خوشحال شوید و دو تا سؤال بپرسید.",
+    "say": "واقعاً؟ چطور شد؟",
+    "easier": "یک سؤال."
+   },
+   "source": {
+    "id": "capital",
+    "org": "Journal of Personality and Social Psychology (Gable et al., 2004)",
+    "title": "What do you do when things go right? Sharing positive events",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15301629/",
+    "level": "Research study",
+    "point": "Couples were more satisfied when a partner usually answered good news with real interest and joy."
+   }
+  },
+  {
+   "title": "Something funny",
+   "do": "Find one funny thing in your day and tell it to somebody in two sentences. Pause before the end.",
+   "say": "My sandwich fell down today. It wanted to see the world.",
+   "easier": "Write it down tonight.",
+   "fa": {
+    "title": "یک چیز خنده‌دار",
+    "do": "یک چیز خنده‌دار در روزتان پیدا کنید و در دو جمله برای کسی بگویید. قبل از آخرش مکث کنید.",
+    "say": "امروز ساندویچم افتاد زمین. می‌خواست دنیا را ببیند.",
+    "easier": "امشب بنویسیدش."
+   },
+   "source": {
+    "id": "habits7",
+    "org": "University of Zurich (Ruch et al., 2018)",
+    "title": "Training the sense of humor with the 7 Humor Habits Program",
+    "url": "https://www.degruyterbrill.com/document/doi/10.1515/humor-2017-0099/pdf",
+    "level": "Research study",
+    "point": "110 adults: humor can be trained, and satisfaction with life rose after the course. How to keep the effect needs more research."
+   }
+  },
+  {
+   "title": "A little about you",
+   "do": "Share one small personal thing in a conversation, without being asked.",
+   "say": "I moved here last year and I still get lost.",
+   "easier": "Tell somebody what song you like.",
+   "fa": {
+    "title": "کمی از خودتان",
+    "do": "در یک گفت‌وگو بدون اینکه بپرسند یک چیز کوچک شخصی بگویید.",
+    "say": "پارسال آمدم اینجا و هنوز گم می‌شوم.",
+    "easier": "به کسی بگویید چه آهنگی را دوست دارید."
+   },
+   "source": {
+    "id": "disclose",
+    "org": "Psychological Bulletin (Collins & Miller, 1994)",
+    "title": "Self-disclosure and liking: a meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7809308/",
+    "level": "Research study",
+    "point": "People who share something personal are liked more, and we come to like those we have opened up to. How much and what kind matters."
+   }
+  },
+  {
+   "title": "Make someone welcome",
+   "do": "Find someone who stands or sits alone, say hello, and bring them into the talk.",
+   "say": "Do you want to join us?",
+   "easier": "Smile at them and say hello.",
+   "fa": {
+    "title": "کسی را تنها نگذارید",
+    "do": "کسی را پیدا کنید که تنها ایستاده یا نشسته، سلام کنید و او را وارد حرف کنید.",
+    "say": "می‌آیی پیش ما؟",
+    "easier": "لبخند بزنید و سلام کنید."
+   },
+   "source": {
+    "id": "gci",
+    "org": "University of Toronto (Tskhay et al., 2018)",
+    "title": "Charisma in everyday life: the General Charisma Inventory",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28737418/",
+    "level": "Research study",
+    "point": "Everyday charisma has two parts: influence (being able to guide others) and affability (making people feel comfortable and at ease)."
+   }
+  },
+  {
+   "title": "Speak first",
+   "do": "In a meeting, a class or at dinner, say one sentence in the first five minutes.",
+   "say": "I have a question about that.",
+   "easier": "Agree with somebody out loud.",
+   "fa": {
+    "title": "شما اول حرف بزنید",
+    "do": "در جلسه، کلاس یا سر شام در پنج دقیقهٔ اول یک جمله بگویید.",
+    "say": "من یک سؤال دربارهٔ این دارم.",
+    "easier": "بلند با کسی موافقت کنید."
+   },
+   "source": {
+    "id": "fops",
+    "org": "Frontiers in Psychology",
+    "title": "Psychological interventions for the fear of public speaking: a meta-analysis (Ebrahimi et al., 2019)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6428748",
+    "level": "Research study",
+    "point": "Fear of public speaking is the most common fear of a social situation, in about 21 to 33% of people. Psychological training helps, and also lowers general social anxiety a little (0.35); part of the gain grows after the training has ended."
+   }
+  },
+  {
+   "title": "Without \"maybe it's silly\"",
+   "do": "Give your opinion once today, without making it small first.",
+   "say": "I think we should start earlier.",
+   "easier": "Say which film or food you'd like.",
+   "fa": {
+    "title": "بدون «شاید مسخره باشد»",
+    "do": "امروز یک بار نظرتان را بگویید بدون اینکه اول کوچکش کنید.",
+    "say": "به نظرم باید زودتر شروع کنیم.",
+    "easier": "بگویید کدام فیلم یا غذا را دوست دارید."
+   },
+   "source": {
+    "id": "assert",
+    "org": "Stony Brook University",
+    "title": "Assertiveness Training: A Forgotten Evidence-Based Treatment (Speed et al., 2018)",
+    "url": "https://div12.org/?p=7446",
+    "level": "Research study",
+    "point": "Training in saying what you think, want and don't want, respectfully, lowers anxiety and improves self-esteem and satisfaction with relationships. Much of the research is older."
+   }
+  },
+  {
+   "title": "Ask for something",
+   "do": "Ask for one small thing you'd like: help, a better table, an explanation.",
+   "say": "Could you help me with this for a minute?",
+   "easier": "Ask somebody you know well.",
+   "fa": {
+    "title": "چیزی بخواهید",
+    "do": "یک چیز کوچک که دلتان می‌خواهد بخواهید: کمک، میز بهتر، یک توضیح.",
+    "say": "می‌شود یک دقیقه در این کمکم کنید؟",
+    "easier": "از کسی بخواهید که خوب می‌شناسید."
+   },
+   "source": {
+    "id": "esteemvs",
+    "org": "Simply Psychology",
+    "title": "Self-Esteem vs Self-Efficacy",
+    "url": "https://www.simplypsychology.org/self-esteem-vs-self-efficacy.html",
+    "level": "Expert guidance",
+    "point": "Self-esteem is how you judge your worth as a person; self-efficacy is what you believe you can do, task by task. One can be high and the other low."
+   }
+  },
+  {
+   "title": "Thirty seconds with a stranger",
+   "do": "Say one sentence about what you both see: the line, the weather, the dog. Then wish them a good day.",
+   "say": "This line never ends, does it?",
+   "easier": "Ask for the time.",
+   "fa": {
+    "title": "سی ثانیه با یک غریبه",
+    "do": "یک جمله دربارهٔ چیزی که هر دو می‌بینید بگویید: صف، هوا، سگ. بعد برایش روز خوبی آرزو کنید.",
+    "say": "این صف تمامی ندارد، نه؟",
+    "easier": "ساعت را بپرسید."
+   },
+   "source": {
+    "id": "strangers",
+    "org": "Journal of Experimental Social Psychology (summary, Psychology Today)",
+    "title": "Talking to strangers: a week-long intervention reduces psychological barriers to social connection (Sandstrom et al., 2022)",
+    "url": "https://www.psychologytoday.com/us/blog/platonic-love/202304/why-you-should-talk-to-strangers",
+    "level": "Research study",
+    "point": "People who talked to strangers every day for five days felt less awkward and more confident, and still did a week later. They had expected 40% of strangers to be willing to talk; 87% were."
+   }
+  },
+  {
+   "title": "Invite one person",
+   "do": "Ask one person to do one small thing with you, with a day and a time.",
+   "say": "Coffee on Saturday at four? If not, that's fine too.",
+   "easier": "Write: I was thinking of you. How are you?",
+   "fa": {
+    "title": "یک نفر را دعوت کنید",
+    "do": "از یک نفر بخواهید با شما کار کوچکی بکند، با روز و ساعت.",
+    "say": "شنبه ساعت چهار قهوه؟ اگر نه، آن هم خوب است.",
+    "easier": "بنویسید: به یادت بودم. حالت چطور است؟"
+   },
+   "source": {
+    "id": "hours",
+    "org": "University of Kansas (Hall, 2018)",
+    "title": "How many hours does it take to make a friend?",
+    "url": "https://news.ku.edu/news/article/2018/03/06/study-reveals-number-hours-it-takes-make-friend",
+    "level": "Research study",
+    "point": "About 50 hours together turned an acquaintance into a casual friend, and more than 200 hours into a close one. Hanging out counted more than working together. Students and adults were studied, not children."
+   }
+  },
+  {
+   "title": "Put one thing right",
+   "do": "Say sorry for one small thing, without a \"but\", and offer to put it right.",
+   "say": "I was late and you had to wait. That was my fault.",
+   "easier": "Write the sentence first.",
+   "fa": {
+    "title": "یک چیز را درست کنید",
+    "do": "برای یک چیز کوچک عذر بخواهید، بدون «ولی»، و پیشنهاد جبران بدهید.",
+    "say": "دیر رسیدم و منتظر ماندی. تقصیر من بود.",
+    "easier": "اول جمله را بنویسید."
+   },
+   "source": {
+    "id": "sorry",
+    "org": "Ohio State University (Lewicki et al., 2016)",
+    "title": "The 6 elements of an effective apology",
+    "url": "https://news.osu.edu/the-6-elements-of-an-effective-apology-according-to-science/",
+    "level": "Research study",
+    "point": "Two experiments with 755 people: the more parts an apology had, the better it worked. Owning the mistake mattered most, then offering to repair it; asking for forgiveness mattered least. They read work situations, not couples' talks."
+   }
+  },
+  {
+   "title": "One minute in front of people",
+   "do": "Explain something you love to two or three people in about a minute: the main point, one example, a last sentence.",
+   "say": "I'd like to show you something I love.",
+   "easier": "Explain it to one person.",
+   "fa": {
+    "title": "یک دقیقه جلوی چند نفر",
+    "do": "چیزی را که دوستش دارید در حدود یک دقیقه برای دو سه نفر توضیح بدهید: نکتهٔ اصلی، یک مثال، یک جملهٔ آخر.",
+    "say": "می‌خواهم چیزی را نشانتان بدهم که عاشقش هستم.",
+    "easier": "برای یک نفر توضیح بدهید."
+   },
+   "source": {
+    "id": "psa25",
+    "org": "Bangor University and others (2025)",
+    "title": "Review and analysis of successful public speaking anxiety interventions",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39970240/",
+    "level": "Research study",
+    "point": "26 studies with 2,253 people: training lowered the fear of speaking clearly on average (1.17), but results varied greatly and long-term effects are little studied."
+   }
+  },
+  {
+   "title": "The one you've been avoiding",
+   "do": "Take the step you've been putting off this month. Plan it first: if it's ... o'clock, then I'll ...",
+   "say": "I'm nervous, and I'm doing it anyway.",
+   "easier": "Do the first tenth of it.",
+   "fa": {
+    "title": "همان که عقبش انداخته‌اید",
+    "do": "قدمی را بردارید که این ماه عقبش انداختید. اول برنامه بریزید: اگر ساعت ... شد، آن‌وقت ... می‌کنم.",
+    "say": "استرس دارم و باز هم انجامش می‌دهم.",
+    "easier": "یک‌دهم اولش را انجام بدهید."
+   },
+   "source": {
+    "id": "ifthen",
+    "org": "Advances in Experimental Social Psychology (Gollwitzer & Sheeran, 2006)",
+    "title": "Implementation intentions and goal achievement: a meta-analysis",
+    "url": "https://search.worldcat.org/title/Implementation-Intentions-and-Goal-Achievement:-A-Metaanalysis-of-Effects-and-Processes/oclc/4922448186",
+    "level": "Research study",
+    "point": "94 tests: people who made an if-then plan (\"if it is 7 o'clock, then I ...\") reached their goals clearly more often (effect 0.65)."
+   }
+  },
+  {
+   "title": "Look how far you've come",
+   "do": "Read all your notes. Write a letter of three sentences to the person you were on day one. Then choose three exercises to keep.",
+   "say": "You did it. I'm glad you began.",
+   "easier": "Choose one exercise to keep.",
+   "fa": {
+    "title": "ببینید چقدر آمده‌اید",
+    "do": "همهٔ یادداشت‌ها را بخوانید. سه جمله برای آدمِ روز اول بنویسید. بعد سه تمرین را انتخاب کنید که نگه دارید.",
+    "say": "تو توانستی. خوشحالم که شروع کردی.",
+    "easier": "یک تمرین را انتخاب کنید که نگه دارید."
+   },
+   "source": {
+    "id": "habit",
+    "org": "University of South Australia (Singh et al., 2024)",
+    "title": "Time to form a habit: a systematic review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39685110/",
+    "level": "Research study",
+    "point": "20 studies with 2,601 people: a new health habit took about two months at the median (59 to 66 days), with a range from 4 to 335 days. Twenty-one days is a myth."
    }
   }
  ]
