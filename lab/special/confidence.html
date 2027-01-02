@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Self-confidence (private)</title>
+  <link rel="stylesheet" href="/lab/autism/mind.css?v=6">
+  <link rel="stylesheet" href="/lab/autism/special.css?v=5">
+</head>
+<body>
+  <main class="mind-wrap au-wrap">
+    <header>
+      <nav class="lab-pages" aria-label="Pages"><a href="/" data-t="pg1">1. Parents With Love: parenting</a><a href="/lab/mind" data-t="pg2" aria-current="true">2. Minds With Love: adults</a><a href="/lab/autism" data-t="pg3">3. Children: special needs and mental health</a></nav>
+      <label class="lab-lang"><span data-t="langLabel">Language</span> <select id="lab-lang"></select></label>
+      <div class="mind-badge" data-t="badge">Private · admin login only · not reviewed by a doctor yet</div>
+      <h1 data-t="h1F">Self-confidence</h1>
+      <p class="mind-sub" data-t="notice" data-tr-only hidden></p>
+      <nav class="au-switch" aria-label="Choose a chatbot"><a href="/lab/mind">Minds With Love</a><a href="/lab/confidence" data-t="t_confidence">Self-confidence</a><a href="/lab/adults" data-t="t_adults">Adult mental health, for doctors</a></nav>
+      <p class="au-lead" data-t="leadF">Four paths: from low to healthy self-esteem, from doubt to self-confidence, from shyness to being at ease with people, and the art of speaking well</p>
+      <p class="mind-sub" data-t="subF">For adults. Ask what you want to change, practice a talk with our AI first, then take one small step with real people. The answers come from our checked sources.</p>
+      <p class="mind-sub" data-t="onlyF">Being quiet is not a flaw; you choose what you want to learn. Conversations are not saved.</p>
+      <p class="mind-sub" data-en-only>It reads <span id="au-count">checked</span> sources.</p>
+    </header>
+    <nav class="mind-tabs au-tabs">
+      <button type="button" class="mind-tab is-on" data-view="chat" data-t="tChat">Chat</button>
+      <button type="button" class="mind-tab" data-view="practice" data-t="tPractice">Practice</button>
+      <button type="button" class="mind-tab" data-view="questions" data-t="tQuestions">Questions and answers</button>
+      <button type="button" class="mind-tab" data-view="daily" data-t="tDaily">Five minutes a day</button>
+      <button type="button" class="mind-tab" data-view="sources" data-t="tSources">Sources and books</button>
+      <button type="button" class="mind-tab" data-view="reviews" data-t="tReviews">Doctor's reviews</button>
+    </nav>
+    <section id="v-chat">
+      <fieldset class="au-mode">
+        <legend data-t="answerFor">Answer for</legend>
+        <label><input type="radio" name="mode" value="parent" checked> <span data-t="you">Me</span> <span class="mind-point" data-t="youD">plain words, small steps</span></label>
+        <label><input type="radio" name="mode" value="doctor"> <span data-t="psy">A psychologist</span> <span class="mind-point" data-t="doctorD">clinical detail and evidence</span></label>
+      </fieldset>
+      <div id="au-log" class="mind-log" aria-live="polite"></div>
+      <form id="au-form" class="mind-form">
+        <textarea id="au-input" rows="3" dir="auto" aria-label="Your question" placeholder="Ask your question…" data-ph="ph" required></textarea>
+        <div class="mind-row">
+          <button type="button" id="au-clear" class="mind-ghost" data-t="fresh">New conversation</button>
+          <button type="submit" id="au-send" data-t="ask">Ask</button>
+        </div>
+      </form>
+    </section>
+    <section id="v-practice" class="mind-practice" hidden>
+      <p class="mind-sub" data-t="prIntroF">Ten situations, from easy to hard. Pick one and write what you would say; our AI plays the other person. Then ask for feedback. When it gets easy, try it with a real person.</p>
+      <div id="pr-list" class="mind-topics"></div>
+      <div id="pr-box" hidden>
+        <div class="mind-setup"><strong id="pr-title"></strong><div id="pr-setup" class="au-pre"></div><div id="pr-tr"></div></div>
+        <div id="pr-log" class="mind-log" aria-live="polite"></div>
+        <form id="pr-form" class="mind-form">
+          <textarea id="pr-input" rows="2" dir="auto" aria-label="What you would say" placeholder="Say it the way you would…" data-ph="phP" required></textarea>
+          <div class="mind-row">
+            <button type="button" id="pr-restart" class="mind-ghost" data-t="restart">Start over</button>
+            <span class="mind-row-right">
+              <button type="button" id="pr-feedback" class="mind-ghost" data-t="feedback">Get feedback</button>
+              <button type="submit" id="pr-send" data-t="send">Send</button>
+            </span>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section id="v-questions" hidden>
+      <p class="mind-sub"><strong id="au-qcount"></strong> Tap a question to read its answer and the sources it came from. Numbers like [1] show which source a statement comes from; practical steps and words to say were written by our AI. <span id="au-progress"></span></p>
+      <div id="au-topics" class="mind-topics"></div>
+      <div id="au-questions"></div>
+    </section>
+    <section id="v-daily" hidden>
+      <p class="mind-sub">One small thing to do each day, for ten days. Written by our AI, guided by the source under each card; the source doesn't test these exact steps. For the doctor: mark each card correct, or say what should change.</p>
+      <div id="au-daily"></div>
+    </section>
+    <section id="v-sources" hidden>
+      <p class="mind-sub">Everything the chatbot reads before it answers, with the short key points taken from each.</p>
+      <input id="au-search" class="lp-search" type="search" aria-label="Search the sources" placeholder="Search the sources…">
+      <div id="au-sources"></div>
+    </section>
+    <section id="v-reviews" hidden>
+      <p class="mind-sub">Answers a psychologist or doctor marked correct or in need of a change.</p>
+      <p><a class="au-link" id="au-csv" href="#">Download as a spreadsheet file (CSV)</a></p>
+      <div id="au-reviews"></div>
+    </section>
+    <p class="mind-foot" data-t="footF">AI-generated information and practice, not therapy and not a diagnosis. If fear or sadness limits your life, please see a doctor or psychologist. In the US, if you think about suicide, call or text 988 any time. In an emergency, call 911.</p>
+  </main>
+  <script src="/lab/autism/lang.js?v=8"></script>
+  <script src="/lab/confidence/practice.js?v=1"></script>
+  <script src="/lab/autism/special.js?v=17"></script>
+</body>
+</html>

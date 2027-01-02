@@ -1,0 +1,703 @@
+{
+ "_about": "Checked sources of the self-confidence chatbot for adults: shyness, self-esteem, becoming more outgoing (Shahrokh, 1 Jan 2027). Read as abstracts, summaries or excerpts. The three books are known only from their publishers' and reviewers' descriptions.",
+ "entries": [
+  {
+   "id": "heiser",
+   "topic": "Shyness, introversion or social anxiety",
+   "level": "Research study",
+   "org": "Behaviour Research and Therapy",
+   "title": "Shyness: relationship to social phobia and other psychiatric disorders (Heiser et al., 2003)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12547381/",
+   "match": "shy|introvert|normal|disorder|خجالت|درونگرا|درون‌گرا|طبیعی|tímid|timid|sham|застен|utangaç|خجول",
+   "points": [
+    "18% of shy people had social anxiety disorder, against 3% of people who weren't shy. So most shy people don't have it, and it isn't just strong shyness.",
+    "Social anxiety goes together with introversion to some degree, but they aren't the same thing."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "apasad",
+   "topic": "Shyness, introversion or social anxiety",
+   "level": "Expert guidance",
+   "org": "American Psychiatric Association",
+   "title": "Social Anxiety: More Than Just Shy or Self-Conscious",
+   "url": "https://psychiatry.org/News-room/APA-Blogs/Social-Anxiety-More-Than-Just-Shy-or-Self-Consciou",
+   "match": "social anxiety|disorder|more than shy|diagnos|اضطراب اجتماعی|بیماری|تشخیص|ansiedad social",
+   "points": [
+    "Social anxiety disorder is an intense fear of being judged or embarrassed, out of proportion to the situation, for six months or more, with avoiding or great distress. It is not simply shyness and not a lack of social skills.",
+    "About 14% of men and 12% of women have it at some time in life."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "unsw",
+   "topic": "Shyness, introversion or social anxiety",
+   "level": "Expert guidance",
+   "org": "UNSW Sydney",
+   "title": "What's the difference between shyness and social anxiety?",
+   "url": "https://www.unsw.edu.au/newsroom/news/2024/05/whats-difference-between-shyness-social-anxiety",
+   "match": "shy|difference|فرق|خجالت|diferencia",
+   "points": [
+    "The difference lies in how long it lasts and how much it harms work, study, relationships and the sense of self."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "nhssad",
+   "topic": "Less fear of people",
+   "level": "Expert guidance",
+   "org": "NHS (UK)",
+   "title": "Social anxiety (social phobia)",
+   "url": "https://www.nhs.uk/mental-health/conditions/social-anxiety/",
+   "match": "afraid|fear|nervous|blush|sweat|shak|doctor|help|try|ترس|می‌ترس|میترس|سرخ|عرق|لرز|دکتر|miedo|peur|medo",
+   "points": [
+    "Self-help can lower social anxiety and is a useful first step. Focus on what people are saying instead of assuming the worst.",
+    "See a doctor if it has a big impact on your life; there are treatments that help."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "nice159",
+   "topic": "Help and safety",
+   "level": "Clinical guideline",
+   "org": "NICE (UK)",
+   "title": "Social anxiety disorder: recognition, assessment and treatment (CG159)",
+   "url": "https://www.nice.org.uk/guidance/CG159/chapter/recommendations",
+   "match": "therapy|treat|cbt|professional|medicine|psycholog|درمان|روانشناس|دارو|terapia|thérapie",
+   "points": [
+    "First choice for adults with social anxiety disorder: individual cognitive behavioral therapy made for it (Clark and Wells, or Heimberg), up to 14 to 16 meetings over about four months; supported self-help for those who don't want that.",
+    "Many people don't know it is a recognized condition that can be treated, and see it as a personal flaw."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "mayo14",
+   "topic": "Less fear of people",
+   "level": "Research study",
+   "org": "The Lancet Psychiatry",
+   "title": "Psychological and pharmacological interventions for social anxiety disorder in adults: a network meta-analysis (Mayo-Wilson et al., 2014)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26361000/",
+   "match": "therapy|treat|self-help|book|app|works|medicine|درمان|کتاب|اثر|دارو",
+   "points": [
+    "101 trials with 13,164 people: individual cognitive behavioral therapy had large effects that can last after it ends. Self-help also helped compared with waiting, with support (0.86) and without (0.75)."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "attention",
+   "topic": "Less fear of people",
+   "level": "Research study",
+   "org": "University of Oxford (Leigh, Chiu & Clark, 2025)",
+   "title": "Examining two of the ingredients of cognitive therapy for adolescent social anxiety disorder",
+   "url": "https://www.psy.ox.ac.uk/publication/2084886",
+   "match": "focus|attention|what do they think|self-conscious|hide|phone|eye contact|blush|توجه|نگاه|چی فکر|سرخ|atención",
+   "points": [
+    "35 teenagers with social anxiety felt less anxious and judged themselves better in a conversation when they looked outward and dropped their protective habits than when they watched themselves and used them. A small study with teenagers."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "video",
+   "topic": "Less fear of people",
+   "level": "Research study",
+   "org": "University of Oxford and others (2024)",
+   "title": "Video feedback to update negative self-perceptions in social anxiety disorder",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10914665",
+   "match": "how i look|video|voice|awkward|stupid|چطور به نظر|صدا|فیلم|ضایع",
+   "points": [
+    "Watching themselves on video in therapy made people with social anxiety see themselves more kindly and lowered their anxiety."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "cci",
+   "topic": "Less fear of people",
+   "level": "Expert guidance",
+   "org": "Centre for Clinical Interventions, Western Australia",
+   "title": "Social anxiety: self-help modules",
+   "url": "https://cci.health.wa.gov.au/Resources/For-Clinicians/Social-Anxiety",
+   "match": "step|avoid|practice|experiment|safety|workbook|قدم|تمرین|فرار|دوری|paso",
+   "points": [
+    "Safety behaviors, such as staying quiet, rehearsing each sentence or hiding behind a phone, keep the fear going; the modules help people use them less and test their fears in real situations."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "qub",
+   "topic": "Less fear of people",
+   "level": "Expert guidance",
+   "org": "Queen's University Belfast",
+   "title": "Self help for social anxiety (workbook)",
+   "url": "https://www.qub.ac.uk/directorates/sgc/wellbeing/WellbeingFilestore/Filetoupload,629737,en.pdf",
+   "match": "avoid|stay home|cancel|party|excuse|فرار|مهمونی|بهانه|خونه",
+   "points": [
+    "The longer someone avoids a situation, the more frightening it becomes."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "spot",
+   "topic": "Talking with people",
+   "level": "Research study",
+   "org": "Journal of Personality and Social Psychology",
+   "title": "The spotlight effect in social judgment (Gilovich et al., 2000)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10707330/",
+   "match": "everyone (looks|stares|notices)|looking at me|embarrass|mistake|judge|همه نگاه|آبرو|ضایع|اشتباه|قضاوت|todos me miran",
+   "points": [
+    "People overestimate how much others notice them: students in an embarrassing T-shirt thought about half the room had noticed it, and about a quarter had."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "likinggap",
+   "topic": "Talking with people",
+   "level": "Research study",
+   "org": "Psychological Science",
+   "title": "The Liking Gap in Conversations: Do People Like Us More Than We Think? (Boothby et al., 2018)",
+   "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2020/05/The-Liking-Gap-in-Conversations.pdf",
+   "match": "like me|boring|what (did|do) they think|after (the|a) conversation|دوستم ندار|خوششون|حوصله‌سر|بعد از حرف|caigo",
+   "points": [
+    "After talking, people usually underestimate how much the other person liked them and enjoyed their company."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "strangers",
+   "topic": "Talking with people",
+   "level": "Research study",
+   "org": "Journal of Experimental Social Psychology (summary, Psychology Today)",
+   "title": "Talking to strangers: a week-long intervention reduces psychological barriers to social connection (Sandstrom et al., 2022)",
+   "url": "https://www.psychologytoday.com/us/blog/platonic-love/202304/why-you-should-talk-to-strangers",
+   "match": "stranger|start|approach|practice|reject|غریبه|شروع|سر صحبت|تمرین|رد (کن|بش)|desconocid|inconnu",
+   "points": [
+    "People who talked to strangers every day for five days felt less awkward and more confident, and still did a week later. They had expected 40% of strangers to be willing to talk; 87% were."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "minimeta",
+   "topic": "Talking with people",
+   "level": "Research study",
+   "org": "Self and Identity (Sandstrom & Boothby, 2020)",
+   "title": "Why do people avoid talking to strangers? A mini meta-analysis",
+   "url": "https://core.ac.uk/download/333656258.pdf",
+   "match": "stranger|silence|nothing to say|run out|غریبه|سکوت|حرفی ندار|چی بگم|silencio",
+   "points": [
+    "Seven studies: conversations with strangers go better than people fear. Awkward silences are rarer than expected, and people enjoy the talk more than they thought."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "questions",
+   "topic": "Talking with people",
+   "level": "Research study",
+   "org": "Harvard University",
+   "title": "It doesn't hurt to ask: question-asking increases liking (Huang et al., 2017)",
+   "url": "https://www.hks.harvard.edu/centers/cpl/publications/it-doesnt-hurt-ask-question-asking-increases-liking",
+   "match": "what (do|to|should) (i )?(say|ask|talk)|talk to|freeze|با (یه |یک )?(دختر|پسر)|حرف بزن|question|keep|conversation|small talk|date|چی بگم|چی بپرس|سؤال|سوال|گفتگو|ادامه|preguntar",
+   "points": [
+    "Three studies of live conversations: people who ask more questions, above all follow-up questions about what the other person just said, are liked more. In speed dating they also got more second dates."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "selfesteem",
+   "topic": "Self-esteem",
+   "level": "Research study",
+   "org": "Journal of Research in Personality",
+   "title": "Self-esteem interventions in adults: a systematic review and meta-analysis (Niveau et al., 2021)",
+   "url": "https://hal.univ-grenoble-alpes.fr/hal-03325070v1/document",
+   "match": "self-?esteem|worth|confiden|not good enough|hate myself|اعتماد به نفس|اعتمادبه‌نفس|عزت نفس|ارزش|کافی نیستم|autoestima|confiance",
+   "points": [
+    "119 studies together: self-esteem in adults can be raised by training and therapy."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "spsp",
+   "topic": "Self-esteem",
+   "level": "Expert guidance",
+   "org": "Society for Personality and Social Psychology",
+   "title": "Enhancing self-esteem: techniques that work (Niveau)",
+   "url": "https://www.spsp.org/news-center/blog/niveau-enhancing-self-esteem-techniques",
+   "match": "self-?esteem|how|technique|critic|اعتماد به نفس|اعتمادبه‌نفس|عزت نفس|چطور|سرزنش",
+   "points": [
+    "Cognitive behavioral methods are probably the most effective: accepting yourself more, questioning harsh beliefs about yourself, and building fairer ones."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "fennell",
+   "topic": "Self-esteem",
+   "level": "Research study",
+   "org": "Psychiatry Research",
+   "title": "CBT interventions based on the Fennell model of low self-esteem: a meta-analysis (Kolubinski et al., 2018)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30201116/",
+   "match": "self-?esteem|therapy|course|workshop|عزت نفس|درمان|دوره|کارگاه",
+   "points": [
+    "Seven studies: weekly sessions raised low self-esteem a lot (effect 1.12), one-day workshops only a little (0.34). Few and small studies."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "nhsesteem",
+   "topic": "Self-esteem",
+   "level": "Expert guidance",
+   "org": "NHS (UK)",
+   "title": "Raise low self-esteem",
+   "url": "https://nhs.uk/mental-health/self-help/tips-and-support/raise-low-self-esteem/",
+   "match": "self-?esteem|say no|list|positive|challenge|عزت نفس|اعتماد به نفس|نه گفتن|نه بگم|لیست|decir que no",
+   "points": [
+    "Write down at least five good things about yourself, add to the list and keep it where you see it.",
+    "People with low self-esteem often say yes when they don't want to, and end up overburdened and resentful; learning to say no helps."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "nhslow",
+   "topic": "Self-esteem",
+   "level": "Expert guidance",
+   "org": "NHS (UK)",
+   "title": "Raising low self-esteem: how it starts and what keeps it going",
+   "url": "https://www.nhs.uk/conditions/stress-anxiety-depression/raising-low-self-esteem",
+   "match": "why|childhood|parents|cause|avoid|چرا|بچگی|پدر|مادر|infancia|enfance",
+   "points": [
+    "Low self-esteem often begins in childhood, from messages by parents, teachers, friends and media, and from very high standards.",
+    "Avoiding hard things feels safe for a while, but it strengthens doubt and fear."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "mindorg",
+   "topic": "Self-esteem",
+   "level": "Expert guidance",
+   "org": "Mind (UK)",
+   "title": "Tips to improve your self-esteem",
+   "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/self-esteem/tips-to-improve-your-self-esteem/",
+   "match": "small step|exercise|body|patient|قدم|ورزش|صبر",
+   "points": [
+    "Learn to notice when things go well. Small steps and physical activity can help, and it takes time."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "wood",
+   "topic": "Self-esteem",
+   "level": "Research study",
+   "org": "Psychological Science",
+   "title": "Positive self-statements: power for some, peril for others (Wood et al., 2009)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19493324/",
+   "match": "affirmation|mirror|repeat|positive thinking|love myself|آینه|جمله مثبت|تلقین|تکرار|afirmaciones",
+   "points": [
+    "People with low self-esteem who repeated \"I'm a lovable person\" felt worse, not better. Big positive sentences can backfire for those who don't believe them."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "selfcomp",
+   "topic": "Self-esteem",
+   "level": "Research study",
+   "org": "Mindfulness",
+   "title": "Self-compassion interventions and psychosocial outcomes: a meta-analysis of RCTs (Ferrari et al., 2019)",
+   "url": "https://link.springer.com/10.1007/s12671-019-01134-6",
+   "match": "kind|harsh|blame|critic|hate myself|shame|مهربان|سرزنش|شرم|متنفر|vergüenza",
+   "points": [
+    "27 randomized trials: learning to treat yourself as kindly as a good friend improved many things, such as mood, anxiety and self-criticism."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "harris",
+   "topic": "Self-esteem",
+   "level": "Research study",
+   "org": "American Psychological Association",
+   "title": "Positive relationships boost self-esteem, and vice versa (Harris & Orth, 2019)",
+   "url": "https://www.apa.org/news/press/releases/2019/09/relationships-self-esteem",
+   "match": "friend|relationship|lonel|alone|دوست|رابطه|تنها|amig|ami",
+   "points": [
+    "52 studies with more than 47,000 people: good relationships go with later higher self-esteem, and self-esteem with later better relationships, at every age."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "sorjonen",
+   "topic": "Self-esteem",
+   "level": "Research study",
+   "org": "Heliyon",
+   "title": "Unmasking artifactual links: a reanalysis of self-esteem and social relations (Sorjonen et al., 2023)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10520822/",
+   "match": "relationship|cause|proof|رابطه|علت|ثابت",
+   "points": [
+    "A reanalysis of the same data argues that the two-way effect may come from the statistics and isn't proven to be cause and effect."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "assert",
+   "topic": "Self-esteem",
+   "level": "Research study",
+   "org": "Stony Brook University",
+   "title": "Assertiveness Training: A Forgotten Evidence-Based Treatment (Speed et al., 2018)",
+   "url": "https://div12.org/?p=7446",
+   "match": "say no|assertive|boundar|stand up|speak up|walk over|نه بگم|نه گفتن|حقم|مرز|از خودم دفاع|asertiv|límites",
+   "points": [
+    "Training in saying what you think, want and don't want, respectfully, lowers anxiety and improves self-esteem and satisfaction with relationships. Much of the research is older."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "hudson",
+   "topic": "Becoming more outgoing",
+   "level": "Research study",
+   "org": "British Psychological Society (Hudson et al., 2019)",
+   "title": "Merely desiring to alter your personality is not enough, and may backfire unless you take action",
+   "url": "https://bps.org.uk/research-digest/merely-desiring-alter-your-personality-not-enough-and-may-backfire-unless-you-take",
+   "match": "change|introvert|extrovert|extravert|outgoing|personality|عوض|درونگرا|برونگرا|درون‌گرا|برون‌گرا|شخصیت|اجتماعی|introvertid|extrovertid|introverti|extraverti",
+   "points": [
+    "377 students over 15 weeks: those who did small weekly challenges, such as saying hello to someone new, changed in the direction they wanted; the more they did, the more they changed. Accepting challenges and not doing them could backfire."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "peach",
+   "topic": "Becoming more outgoing",
+   "level": "Research study",
+   "org": "University of Zurich (PNAS)",
+   "title": "Changing personality traits with the help of a digital intervention (Stieger et al., 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7923371",
+   "match": "change|extravert|extrovert|personality|app|lasting|عوض|برونگرا|برون‌گرا|شخصیت|ماندگار",
+   "points": [
+    "1,523 adults used a coaching app for three months: people who wanted more of a trait, such as being sociable, reported a medium change (0.52); friends and family saw a smaller one (0.35). It was still there three months later."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "jacques",
+   "topic": "Becoming more outgoing",
+   "level": "Research study",
+   "org": "British Psychological Society (Jacques-Hamilton et al.)",
+   "title": "\"Act more like an extravert\" intervention has \"wholly positive\" benefits for many, but there are drawbacks for introverts",
+   "url": "https://bps.org.uk/research-digest/act-more-extravert-intervention-has-wholly-positive-benefits-many",
+   "match": "introvert|extrovert|extravert|tired|drain|fake|myself|درونگرا|درون‌گرا|خسته|تظاهر|خودم نیستم|cansad",
+   "points": [
+    "A week of acting more outgoing made people feel better on average, but strong introverts gained less, were more tired and felt less like themselves."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "margolis",
+   "topic": "Becoming more outgoing",
+   "level": "Research study",
+   "org": "University of California, Riverside",
+   "title": "Experimental manipulation of extraverted and introverted behavior and its effects on well-being (Margolis & Lyubomirsky, 2020)",
+   "url": "https://sonjalyubomirsky.com/wp-content/uploads/2024/03/Margolis-Lyubomirsky-2020.pdf",
+   "match": "introvert|extrovert|extravert|happ|درونگرا|درون‌گرا|برونگرا|برون‌گرا|شاد",
+   "points": [
+    "131 students acted more outgoing for one week and more reserved for another: well-being rose in the outgoing week and fell in the reserved one."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "fops",
+   "topic": "Speaking well, alone and in front of people",
+   "level": "Research study",
+   "org": "Frontiers in Psychology",
+   "title": "Psychological interventions for the fear of public speaking: a meta-analysis (Ebrahimi et al., 2019)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6428748",
+   "match": "public speaking|presentation|speech|stage|meeting|class|سخنرانی|ارائه|جمع|جلسه|صحنه|فن بیان|hablar en público|présentation",
+   "points": [
+    "Fear of public speaking is the most common fear of a social situation, in about 21 to 33% of people. Psychological training helps, and also lowers general social anxiety a little (0.35); part of the gain grows after the training has ended."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "vr",
+   "topic": "Speaking well, alone and in front of people",
+   "level": "Research study",
+   "org": "Behavior Modification (Queen's University Belfast)",
+   "title": "Virtual reality and in vivo exposure therapy for public speaking anxiety: a meta-analysis (2021)",
+   "url": "https://pure.qub.ac.uk/en/publications/a-meta-analysis-of-the-efficacy-of-virtual-reality-and-in-vivo-ex/",
+   "match": "public speaking|presentation|practice|audience|سخنرانی|ارائه|تمرین|تماشاچی",
+   "points": [
+    "Practicing speaking step by step in front of an audience, real or in virtual reality, lowered the fear a lot in both forms."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "efficacy",
+   "topic": "Self-esteem",
+   "level": "Expert guidance",
+   "org": "American Psychological Association",
+   "title": "Self-efficacy: the theory at the heart of human agency (2025)",
+   "url": "https://www.apa.org/research-practice/conduct-research/self-efficacy-human-agency",
+   "match": "confiden|can i|believe in myself|difference|اعتماد به نفس|اعتمادبه‌نفس|از پسش|باور|فرق|confianza|confiance",
+   "points": [
+    "Albert Bandura's idea of self-efficacy: the belief that you can do a particular thing. It shapes how much people try and how long they keep going."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "esteemvs",
+   "topic": "Self-esteem",
+   "level": "Expert guidance",
+   "org": "Simply Psychology",
+   "title": "Self-Esteem vs Self-Efficacy",
+   "url": "https://www.simplypsychology.org/self-esteem-vs-self-efficacy.html",
+   "match": "difference|confiden|self-?esteem|worth|فرق|عزت نفس|اعتماد به نفس|اعتمادبه‌نفس",
+   "points": [
+    "Self-esteem is how you judge your worth as a person; self-efficacy is what you believe you can do, task by task. One can be high and the other low.",
+    "The belief that you can do something grows most from having done it, then from watching people like you, encouragement, and a calmer body."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "psa25",
+   "topic": "Speaking well, alone and in front of people",
+   "level": "Research study",
+   "org": "Bangor University and others (2025)",
+   "title": "Review and analysis of successful public speaking anxiety interventions",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39970240/",
+   "match": "public speaking|presentation|speech|training|سخنرانی|ارائه|فن بیان|آموزش",
+   "points": [
+    "26 studies with 2,253 people: training lowered the fear of speaking clearly on average (1.17), but results varied greatly and long-term effects are little studied."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "voicecourse",
+   "topic": "Speaking well, alone and in front of people",
+   "level": "Research study",
+   "org": "Brazilian study (PMC10723579)",
+   "title": "Voice and communication training improves university students' oral presentations (2023)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10723579/",
+   "match": "speak (better|well|clear)|voice|quiet|mumble|eloquen|articulate|course|صدا|فن بیان|خوب حرف|شمرده|آروم حرف|voz|voix",
+   "points": [
+    "38 students who trained their voice, projection and social skills gave better presentations afterwards. A small study without a comparison group in its summary."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "feedback3",
+   "topic": "Speaking well, alone and in front of people",
+   "level": "Research study",
+   "org": "Study on public speaking feedback (PMC11351891)",
+   "title": "Teacher, peer and self-feedback and public speaking competence (2024)",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11351891/",
+   "match": "feedback|practice|record|improve|بازخورد|تمرین|ضبط|بهتر",
+   "points": [
+    "Feedback from a teacher, from others and from watching yourself is a key part of getting better at speaking."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "fillers",
+   "topic": "Speaking well, alone and in front of people",
+   "level": "Research study",
+   "org": "University of Pennsylvania",
+   "title": "Filled pauses (\"um\" and \"uh\") and how speakers are judged",
+   "url": "https://escholarship.org/content/qt8579j2fh/qt8579j2fh.pdf",
+   "match": "\\bum\\b|\\buh\\b|filler|stutter|pause|مکث|اِ+|تپق|muletilla",
+   "points": [
+    "Listeners rated speakers who said um and uh as less prepared and less certain, whether they were experts or not."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "voiceconf",
+   "topic": "Speaking well, alone and in front of people",
+   "level": "Research study",
+   "org": "Journal of Nonverbal Behavior (Guyer et al., 2021)",
+   "title": "Paralinguistic features of confidence and their part in attitudes and persuasion: a review",
+   "url": "https://link.springer.com/10.1007/s10919-021-00374-2",
+   "match": "voice|tone|loud|quiet|fast|slow|confident|صدا|لحن|بلند|آروم|تند|voz|voix",
+   "points": [
+    "People hear confidence in a voice that is somewhat louder, with fewer pauses, and with a falling tone at the end."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "howvoice",
+   "topic": "Speaking well, alone and in front of people",
+   "level": "Research study",
+   "org": "Journal of Personality and Social Psychology (Van Zant & Berger)",
+   "title": "How the voice persuades",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31192632/",
+   "match": "voice|persua|convince|loud|volume|صدا|قانع|تأثیر|تاثیر|convencer",
+   "points": [
+    "Speakers who spoke a little louder and varied their volume seemed more confident, and that made them more convincing."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "speed",
+   "topic": "Speaking well, alone and in front of people",
+   "level": "Research study",
+   "org": "Cardiff University and others (2024)",
+   "title": "Vocal speed and persuasion: nonlinear effects",
+   "url": "https://link.springer.com/article/10.1007/s10919-024-00477-6",
+   "match": "fast|slow|speed|rate|تند|سرعت|آهسته|rápido|vite",
+   "points": [
+    "Research on speaking speed is mixed: somewhat faster can sound more confident, but too fast makes people follow less."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "borders",
+   "topic": "Speaking well, alone and in front of people",
+   "level": "Expert guidance",
+   "org": "NHS Borders (Scotland)",
+   "title": "Improving your self-esteem (booklet)",
+   "url": "https://www.nhsborders.scot.nhs.uk/media/213560/self-esteem.pdf",
+   "match": "step|ladder|presentation|goal|plan|قدم|پله|هدف|ارائه|برنامه",
+   "points": [
+    "Break a goal into small steps, for example: practice a talk in front of one person, then friends or family, then at work."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "practicedate",
+   "topic": "Dating and closeness",
+   "level": "Research study",
+   "org": "ERIC (Perl et al.)",
+   "title": "Partner characteristics and the effectiveness of practice dating",
+   "url": "https://eric.ed.gov/?id=ED155545",
+   "match": "dat(e|ing)|girl|woman|women|guy|boy|man|دختر|پسر|قرار|دوست‌دختر|chica|fille|cita",
+   "points": [
+    "85 very anxious students: six arranged practice dates were no better than the comparison groups. An old, small study: meeting people isn't always enough by itself."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "datesafety",
+   "topic": "Dating and closeness",
+   "level": "Research study",
+   "org": "Study of social anxiety and romantic contact (PMC12355995)",
+   "title": "Safety behaviors in romantic relations in social anxiety disorder",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12355995",
+   "match": "dat(e|ing)|girl|woman|women|guy|like someone|crush|love|دختر|پسر|قرار|عاشق|خوشم میاد|chica|fille",
+   "points": [
+    "Protective habits are a key part of social anxiety; earlier work it reviews found that people who dropped them while facing what they feared became less anxious."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "masi",
+   "topic": "Dating and closeness",
+   "level": "Research study",
+   "org": "Personality and Social Psychology Review",
+   "title": "A meta-analysis of interventions to reduce loneliness (Masi et al., 2010)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3865701",
+   "match": "lonel|alone|no friends|isolat|تنها|دوستی ندار|بی‌کس|sol[oa]|seul",
+   "points": [
+    "Of four ways to reduce loneliness, working on harsh thoughts about oneself and others helped most in the better trials, more than only meeting people or training social skills."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "hangx",
+   "topic": "Help and safety",
+   "level": "Research study",
+   "org": "University of Exeter",
+   "title": "Shyness, alcohol use disorders and \"hangxiety\" (Marsh et al., 2018)",
+   "url": "https://ore.exeter.ac.uk/repository/handle/10871/34832",
+   "match": "drink|alcohol|beer|courage|party|مشروب|الکل|آبجو|مهمونی|beber|boire",
+   "points": [
+    "In very shy social drinkers alcohol lowered anxiety a little while drinking, and their anxiety was higher the next day."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "book",
+   "topic": "Help and safety",
+   "level": "Research study",
+   "org": "Alcohol Research & Health",
+   "title": "Social Anxiety Disorder and Alcohol Use (Book & Randall, 2002)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6683821",
+   "match": "drink|alcohol|weed|pill|مشروب|الکل|مواد|beber|boire",
+   "points": [
+    "About one in five people with social anxiety disorder also has an alcohol use disorder; many drink to ease their fear."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "branden",
+   "topic": "Self-esteem",
+   "level": "Book",
+   "org": "Nathaniel Branden, PhD, psychotherapist (Bantam, 1994)",
+   "title": "The Six Pillars of Self-Esteem",
+   "url": "https://www.penguinrandomhouse.com/books/17499/six-pillars-of-self-esteem-by-nathaniel-branden",
+   "match": "self-?esteem|worth|pillar|branden|responsib|integrity|عزت نفس|ستون|برندن|ارزش|مسئولیت|autoestima|estime de soi|confiden|اعتمادبه‌نفس|اعتماد به نفس",
+   "points": [
+    "Six daily practices that hold self-esteem up: living consciously, accepting yourself, taking responsibility for yourself, standing up for yourself, living with a purpose, and personal integrity (doing what you believe in).",
+    "The chapters use sentence completion: starting a sentence about yourself and finishing it quickly in several ways. It is one therapist's approach, built on his practice; the six pillars as a whole haven't been tested in trials that we found."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "brandensc",
+   "topic": "Self-esteem",
+   "level": "Expert guidance",
+   "org": "Nathaniel Branden, PhD (nathanielbranden.com)",
+   "title": "Sentence Completion: instructions",
+   "url": "https://nathanielbranden.com/?p=255",
+   "match": "sentence|exercise|write|branden|self-?esteem|worth|برندن|عزت نفس|ارزش|بنویس|تمرین|جمله",
+   "points": [
+    "Branden's own exercise: take the start of a sentence, add six to ten different endings without judging them, each morning for a week, and at the end of the week look back at what you wrote."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "brandenrev",
+   "topic": "Self-esteem",
+   "level": "Expert guidance",
+   "org": "The Atlas Society (book review)",
+   "title": "To Awaken the Hero Within: a review of The Six Pillars of Self-Esteem",
+   "url": "https://www.atlassociety.org/es/post/to-awaken-the-hero-within",
+   "match": "branden|self-?esteem|self-?respect|worth|برندن|عزت نفس|احترام|ارزش",
+   "points": [
+    "For Branden, self-esteem has two halves: trusting that you can cope with life, and respecting yourself as someone who deserves good things. He says it comes from what you do each day, not from telling yourself you are great."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "fennellbook",
+   "topic": "Self-esteem",
+   "level": "Book",
+   "org": "Melanie Fennell, PhD, clinical psychologist (Robinson)",
+   "title": "The Overcoming Low Self-esteem Handbook",
+   "url": "https://www.hachette.co.uk/titles/melanie-fennell/the-overcoming-low-self-esteem-handbook/9781472145376/",
+   "match": "book|self-?esteem|workbook|کتاب|عزت نفس|libro|livre",
+   "points": [
+    "A cognitive behavioral self-help book with worksheets and diaries: how low self-esteem develops and what keeps it going, questioning harsh thoughts, and seeing your strengths more fairly."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "antonybook",
+   "topic": "Less fear of people",
+   "level": "Book",
+   "org": "Martin Antony, PhD & Richard Swinson, MD (New Harbinger)",
+   "title": "The Shyness and Social Anxiety Workbook",
+   "url": "https://www.abct.org/books/shyness-and-social-anxiety-workbook-proven-step-by-step-techniques-for-overcoming-your-fear-3rd-ed/",
+   "match": "book|workbook|shy|کتاب|خجالت|libro|livre",
+   "points": [
+    "A step-by-step program for facing social fears; the authors say that there is nothing wrong with being shy."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "life988",
+   "topic": "Help and safety",
+   "level": "Expert guidance",
+   "org": "988 Suicide & Crisis Lifeline",
+   "title": "988 Suicide & Crisis Lifeline",
+   "url": "https://988lifeline.org/",
+   "match": "988|hotline|crisis|talk to someone|بحران|خط",
+   "points": [
+    "The 988 Suicide & Crisis Lifeline can be reached 24/7 by call, text or chat, free and confidential.",
+    "It is for anyone needing emotional support, including mental health struggles, emotional distress, alcohol or drug concerns, or worry about a loved one."
+   ],
+   "checked_on": "2026-12-31"
+  }
+ ]
+}

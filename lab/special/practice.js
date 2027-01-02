@@ -1,0 +1,54 @@
+// Practice on the self-confidence page (Shahrokh, 1 Jan 2027): ten situations
+// from easy to hard; the AI plays the other person, then gives feedback.
+// Uses the same routes as Practice in Minds With Love; nothing is stored.
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); }, L = window.LAB_LANG;
+  var scenarios = null, current = null, history = [], round = 0;
+  var log = $("pr-log"), input = $("pr-input"), send = $("pr-send"), fb = $("pr-feedback");
+  function msg(role, text, cls) {
+    var d = document.createElement("div"); d.className = "mind-msg mind-" + role + (cls ? " " + cls : ""); d.dir = "auto"; d.textContent = text;
+    log.appendChild(d); d.scrollIntoView({ block: "nearest", behavior: "smooth" }); return d;
+  }
+  function busy(b) { send.disabled = fb.disabled = b; }
+  function reset() { round++; history = []; log.textContent = ""; busy(false); }
+  function pick(s) {
+    current = s; reset();
+    Array.prototype.forEach.call($("pr-list").children, function (b) { var on = b.dataset.id === s.id; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
+    $("pr-title").textContent = s.title;
+    var box = $("pr-setup"), words = s.setup + "\nYour goal: " + s.goal;
+    box.dir = "auto"; box.textContent = words;
+    $("pr-tr").textContent = ""; $("pr-tr").appendChild(L.translate(words, "en", function (t) { box.textContent = t; }));
+    $("pr-box").hidden = false;
+  }
+  function call(body, done) {
+    var mine = round, wait = msg("assistant", "…"); busy(true);
+    fetch("/api/lab/mind-practice", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (x) { if (mine !== round) return; wait.remove(); busy(false); done(x.ok ? null : x.status === 401 ? "Your login has ended. Please log in to the admin page again." : x.j.error || "Something went wrong.", x.j); })
+      .catch(function () { if (mine !== round) return; wait.remove(); busy(false); done(L.t("error", "Couldn't reach the server. Please try again.")); });
+  }
+  $("pr-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = input.value.trim(); if (!t || !current || send.disabled) return;
+    input.value = ""; msg("user", t); history.push({ role: "user", content: L.prefix() + t });
+    call({ scenarioId: current.id, history: history }, function (err, j) {
+      if (err) { history.pop(); input.value = input.value || t; msg("assistant", err, "mind-kind-error"); return; }
+      msg("assistant", j.reply, j.outOfRole ? "mind-kind-crisis" : "mind-role"); history.push({ role: "assistant", content: j.reply });
+    });
+  });
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("pr-form").requestSubmit(); } });
+  fb.addEventListener("click", function () {
+    if (!current || fb.disabled || !history.length) { input.focus(); return; }
+    call({ scenarioId: current.id, history: history, mode: "feedback" }, function (err, j) { msg("assistant", err || j.feedback, err ? "mind-kind-error" : j.kind === "feedback" ? "mind-kind-feedback" : "mind-kind-crisis"); });
+  });
+  $("pr-restart").addEventListener("click", function () { reset(); input.focus(); });
+  window.LAB_PRACTICE = { load: function () {
+    if (scenarios) return; scenarios = [];
+    fetch("/api/lab/mind-practice/scenarios?group=confidence", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (j) {
+      scenarios = j.scenarios;
+      scenarios.forEach(function (s) { var b = document.createElement("button"); b.type = "button"; b.className = "mind-chip"; b.dataset.id = s.id; b.textContent = s.title; b.addEventListener("click", function () { pick(s); }); $("pr-list").appendChild(b); });
+      pick(scenarios[0]);
+    }).catch(function () { scenarios = null; $("pr-list").textContent = "Couldn't load the situations. Please reload the page."; });
+  } };
+})();
