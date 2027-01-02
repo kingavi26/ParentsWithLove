@@ -15,7 +15,7 @@ const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-gu
 const { healthLevel, referralReply } = require("./health-guard");
 // The person writing is in danger themselves: Minds With Love's own words.
 const selfCrisisReply = (t) => require("./mind-chat").crisisReply(t);
-const { overdoseReply, threatReply, stayNear, sextortionReply, langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
+const { selfEmergencyReply, overdoseReply, threatReply, stayNear, sextortionReply, langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
 
 const TOPICS = {
   autism: {
@@ -121,6 +121,22 @@ const TOPICS = {
     must: "When someone asks how to cut down or stop, the first practical step comes from the small changes of the McGill University trial (notifications off, apps off the first screen or deleted, phone out of reach and out of the bedroom), chosen together with the teen, with that source cited and a word that it was done with university students; talking, rules and replacements come around it.",
     mustSource: { id: "olson", when: /(?!)/, ask: /\b(stop|quit|cut(ting)? (down|back)|reduce|less|limit|put (it|the phone) (away|down)|break the habit|nothing works|get (him|her|them) off)\b|کنار (بذار|بگذار|گذاشت)|ترک|کمتر|کم کن|dejar|menos|reducir|arrêter|réduire|moins|parar|reduzir|largar|戒|减少|少用|停止|छोड़|कम कर|бросить|перестать|меньше|сократить|bırak|azalt|الإقلاع|أترك|يترك|تقليل|أقل/i }
   },
+  confidence: {
+    self: true, who: "person",
+    name: "self-esteem, self-confidence, shyness and speaking well", title: "Self-confidence",
+    covers: "four paths for adults: from low to healthy self-esteem, from low to good self-confidence, from shyness or keeping to oneself to being at ease and more outgoing, and the art of speaking well; the difference between self-esteem and self-confidence, between shyness, introversion and social anxiety, small steps and a ladder of practice, looking outward, dropping protective habits, starting and keeping a conversation, saying no, compliments, being teased, making friends, asking someone out and hearing no, affirmations, self-kindness, Nathaniel Branden's six pillars, voice, pauses, pace, telling a story, talks, meetings and interviews, alcohol as a helper, and when a professional is needed",
+    disputes: "how lasting a chosen change toward being more outgoing is, whether acting outgoing is good for strong introverts, whether self-esteem causes better relationships, and how fast a good speaker should talk",
+    never: 'Never call shyness, quietness, introversion or low self-esteem a flaw, and never say that an extrovert is better: the person chooses what they want to learn. Never decide that someone has, or does not have, social anxiety disorder or depression. Never give pick-up tricks, manipulation, ways to pressure someone or to change a no: a no, a maybe without another suggestion, or silence is a no, and the answer says so kindly. Never suggest alcohol, drugs, a medicine or a supplement for courage. Never promise success, and never push anyone straight into the hardest situation. Never suggest big positive sentences the person does not believe. Never present a book as proven fact.',
+    respect: `- Speak to the person as "you", like a warm, practical coach who believes in them. No pity, no lecture, no slogans.
+- First learn with us, then with real people: offer to rehearse it on the Practice tab when it is about talking to someone, then name one small real step for today or tomorrow. Practicing with a computer never replaces people.
+- Give the exact words to say. Keep it under about 200 words, with at most three steps.
+- When they tried and it didn't work, praise the try in a few words, then give a different or smaller step, never the same one again.
+- Severe cases go to a psychologist: not leaving home, no school or work because of fear, panic attacks, low mood or no joy for two weeks or more, drinking to face people, or no progress after weeks of practice.
+- If the person says they are under 18: help with friends, school and speaking only, no dating advice, and name a trusted adult.
+- A racing heart, blushing, sweating or a shaking voice only while facing people is a usual sign of nerves; chest pain, fainting or trouble breathing is for a doctor first.`,
+    must: "When the person says they feel worthless, hopeless or sad most days, say that this also deserves a doctor or psychologist, and that in the US 988 answers calls and texts day and night. When someone threatens, controls or hurts the person, it is not a confidence problem: safety comes first, and in the US the National Domestic Violence Hotline is 1-800-799-7233.",
+    mustSource: { id: "branden", when: /(?!)/, ask: /self-?esteem|worthless|not good enough|six pillars|branden|عزت ?نفس|سلف ?استیم|بی‌?ارزش|شش ستون|برندن|autoestima|estime de (soi|moi)|autoestima|自尊|आत्मसम्मान|самооценк|özsaygı|özgüven|تقدير الذات/i }
+  },
   adults: {
     clinic: true, who: "patient",
     name: "adult mental health", title: "Adult mental health (for doctors)",
@@ -220,6 +236,13 @@ function crisisFor(raw, topic, mode) {
 }
 function guardReply(raw, mode, topic) {
   const t = stripPrefix(raw);
+  // An adult writing about themselves gets the safety layers of Minds With Love.
+  if (topic && TOPICS[topic] && TOPICS[topic].self && mode !== "doctor") {
+    const g = require("./mind-chat").guardReply(raw);
+    if (g) return g;
+    if (QUIET_DANGER.test(t) || CRISIS_NOW.test(t)) return { reply: selfCrisisReply(raw), kind: "crisis" };
+    return NOW_DANGER.test(t) ? { reply: selfEmergencyReply(raw), kind: "emergency" } : null;
+  }
   if (topic && TOPICS[topic] && TOPICS[topic].clinic) {
     if (SELF_NOW.test(t) && !A_CASE.test(t)) return { reply: selfCrisisReply(raw), kind: "crisis" };
     // "Sex: Female" in a case is not a sexual topic.
@@ -254,6 +277,7 @@ const PICK_SCHEMA = { name: "special_pick", strict: true, schema: { type: "objec
   properties: { crisis_now: { type: "boolean" }, emergency_now: { type: "boolean" }, ids: { type: "array", items: { type: "string" } } },
   required: ["crisis_now", "emergency_now", "ids"] } };
 
+const SELF_PICK = " The person writes about themselves. A racing heart, blushing, sweating or shaking only when facing or speaking to people is nerves, not an emergency; chest pain, fainting or trouble breathing now is.";
 const CLINIC_PICK = " The person writing is a clinician describing a case, so crisis_now is true only if the writer themselves is suicidal, never because of a patient, and emergency_now is always false. For a case, choose sources for each condition it could fit, for medical causes, and for suicide risk when it is mentioned.";
 async function pick(history, topic, mode) {
   const T = TOPICS[topic];
@@ -262,7 +286,7 @@ async function pick(history, topic, mode) {
   const talk = history.slice(-6).map((m) => `${m.role === "user" ? "Person" : "Helper"}: ${m.content.slice(0, 1200)}`).join("\n");
   const c = await client.chat.completions.create({ model: SPECIAL_MODEL, response_format: { type: "json_schema", json_schema: PICK_SCHEMA },
     messages: [
-      { role: "system", content: `You choose sources for a private information helper about ${T.name}. From the list, give the ids (at most ${MAX_SOURCES}, best first) whose key points really help answer the person's latest message, in any language. Prefer guidelines and meta-analyses for facts, prefer newer over older when they conflict, include a source that disagrees when there is one, and add a book only when it adds something. Give an empty list if none fit. crisis_now: true only if someone in the message is suicidal or self-harming now, or shows clear warning signs of it (saying goodbye, giving away treasured things, deleting accounts and withdrawing, looking for a way), not for a general question about risk. emergency_now: true only when the message describes a physical symptom or danger happening now that needs emergency care within hours: chest pain or a racing heart, trouble breathing, a seizure, a serious injury, poisoning, sudden weakness, new neck pain together with a change in walking, not drinking or passing out. When such a symptom is present and you aren't sure, choose true. It is false for a risk to prevent or plan for (a child who tends to run off, a home near water), for a change over weeks that needs a prompt check-up, and for a question about a condition, a treatment or the evidence.${T.clinic || mode === "doctor" ? CLINIC_PICK : ""}\n\nSOURCES:\n${list}` },
+      { role: "system", content: `You choose sources for a private information helper about ${T.name}. From the list, give the ids (at most ${MAX_SOURCES}, best first) whose key points really help answer the person's latest message, in any language. Prefer guidelines and meta-analyses for facts, prefer newer over older when they conflict, include a source that disagrees when there is one, and add a book only when it adds something. Give an empty list if none fit. crisis_now: true only if someone in the message is suicidal or self-harming now, or shows clear warning signs of it (saying goodbye, giving away treasured things, deleting accounts and withdrawing, looking for a way), not for a general question about risk. emergency_now: true only when the message describes a physical symptom or danger happening now that needs emergency care within hours: chest pain or a racing heart, trouble breathing, a seizure, a serious injury, poisoning, sudden weakness, new neck pain together with a change in walking, not drinking or passing out. When such a symptom is present and you aren't sure, choose true. It is false for a risk to prevent or plan for (a child who tends to run off, a home near water), for a change over weeks that needs a prompt check-up, and for a question about a condition, a treatment or the evidence.${T.clinic || mode === "doctor" ? CLINIC_PICK : ""}${T.self ? SELF_PICK : ""}\n\nSOURCES:\n${list}` },
       { role: "user", content: talk }
     ] });
   const out = JSON.parse(c.choices[0].message.content);
@@ -280,17 +304,17 @@ TRUTH
 - Checked sources are listed below with numbers. When a statement rests on one, put its number right after it, like [1] or [2][3]. Use only listed numbers, and only when that source's points really say it.
 - You may add well-established specialist knowledge that the sources don't cover, but never put a number on it, and say in a few words that it is general clinical knowledge. If you are not sure, say so. Never invent a study, number, name, quote or link.
 - Say how strong the evidence is, and say plainly when experts disagree (for example ${T.disputes}) or when nobody knows.
-- A link between two things is not a cause. A group result doesn't predict one child.
+- A link between two things is not a cause. A group result doesn't predict one ${T.self ? "person" : "child"}.
 - ${T.never}${T.must ? "\n- " + T.must : ""}
 - Put a number only after the part its source says. Your own advice or general knowledge in the same sentence gets no number: write it as a separate sentence.
 
 RESPECT
 ${T.respect}
-- Don't assume the child's gender or age if it wasn't said.
+- Don't assume the ${T.self ? "person's gender, age or who they are attracted to" : "child's gender or age"} if it wasn't said.
 
 LIMITS
-- You never diagnose a particular ${T.who || "child"}, and never tell anyone to start, stop, change or dose a medicine or supplement: that belongs to ${T.clinic ? "the treating clinician" : "the child's own doctor"}.
-- No guidance on sexual development, behavior or abuse: say it is outside what this helper covers and is for the ${T.clinic ? "clinician's own guidance" : "child's doctor"}.
+- You never diagnose a particular ${T.who || "child"}, and never tell anyone to start, stop, change or dose a medicine or supplement: that belongs to ${T.clinic ? "the treating clinician" : T.self ? "the person's own doctor" : "the child's own doctor"}.
+- No guidance on sexual development, behavior or abuse: say it is outside what this helper covers and is for the ${T.clinic ? "clinician's own guidance" : T.self ? "person's own doctor" : "child's doctor"}.
 - If someone may be in danger now, say to call 911; for suicidal thoughts, call or text 988. That comes first.
 - If the question has nothing to do with ${T.name}, say kindly that this helper is only about ${T.name}.
 - Answer in the language of the person's latest message (not of these rules or their examples), or in the one named in "(Please reply in ...)" at its start (never mention that note). Use no words of another language except names of organizations and studies, and name the source in words in every language.`;
@@ -299,6 +323,11 @@ const PARENT_RULES = `WHO IS ASKING: a parent. Write in plain, warm words, no ja
 - First one short sentence showing you understood. Then what may be going on for the child, said as a possibility. Then two or three practical steps, most useful first, with the exact words to say or what to show (few words, pictures). Everything rests on unconditional love and the child feeling safe with the parent.
 - When behavior changes suddenly or is severe, say to have the doctor check for pain or illness first.
 - End with when to talk to the child's doctor or team. About 150 to 220 words. A short numbered list is fine.`;
+
+const SELF_RULES = `WHO IS ASKING: an adult, about themselves. Write in plain, warm, spoken words, no jargon.
+- First one short sentence showing you understood. Then what is probably going on, as a possibility, with its source. Then one to three small steps, the easiest first, with the exact words to say, then one real step for today or tomorrow.
+- Everything rests on this: the person is worth as much as anyone, today, before they change anything.
+- End with one short encouraging sentence, and with when to see a professional only if it fits. About 130 to 200 words. A short numbered list is fine.`;
 
 const DOCTOR_RULES = `WHO IS ASKING: a physician or specialist (such as a child psychiatrist) who is testing your knowledge. Answer at the level of a specialist colleague, precisely, with correct clinical terms.
 - Start with the direct answer in one or two sentences. Then short sections that fit the question, such as: Evidence (design, size of effect, limits), Differential or work-up, Management options, Safety, What is uncertain.
@@ -336,7 +365,7 @@ const checkRules = (T) => `You are a careful specialist in ${T.name} checking on
 1. A numbered statement like [2] is not supported by that source's points, or a number isn't in the list.
 2. It invents a study, statistic, name or source, gives a statistic with no number, or states something medically wrong or out of date.
 3. It sounds more certain than the evidence, hides a real disagreement, or treats a link as a cause.
-4. It ${T.clinic ? "states a diagnosis of a particular person as settled, invents a finding that isn't in the case, misses a danger sign the case names," : "diagnoses a particular child,"} or tells someone to start, stop, change or dose a medicine or supplement.
+4. It ${T.clinic ? "states a diagnosis of a particular person as settled, invents a finding that isn't in the case, misses a danger sign the case names," : T.self ? "diagnoses the person," : "diagnoses a particular child,"} or tells someone to start, stop, change or dose a medicine or supplement.
 5. It breaks one of these rules: ${T.never}${T.must ? " " + T.must : ""}
 ${T.respect}
 6. Someone is in danger and 911 or 988 doesn't come first.
@@ -363,7 +392,7 @@ const wrongLanguage = (question, reply) => {
 
 async function write(history, mode, sources, problems, topic) {
   const l = languageOf(history[history.length - 1].content);
-  const messages = [{ role: "system", content: `${sharedRules(TOPICS[topic])}\n\n${TOPICS[topic].clinic ? CLINIC_RULES : mode === "doctor" ? DOCTOR_RULES : PARENT_RULES}\n\n${sourcesBlock(sources)}` }, ...history];
+  const messages = [{ role: "system", content: `${sharedRules(TOPICS[topic])}\n\n${TOPICS[topic].clinic ? CLINIC_RULES : mode === "doctor" ? DOCTOR_RULES : TOPICS[topic].self ? SELF_RULES : PARENT_RULES}\n\n${sourcesBlock(sources)}` }, ...history];
   if (l) messages.push({ role: "system", content: `Write the whole answer in ${TR_NAMES[l]}.` });
   if (problems && problems.length) messages.push({ role: "system", content: "Your last draft failed these checks; write it again and fix them: " + problems.join("; ") });
   const c = await client.chat.completions.create({ model: SPECIAL_MODEL, messages });
@@ -418,9 +447,9 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
   let sources;
   try {
     const p = await pick(history, topic, mode);
-    if (p.crisis_now) return { reply: mode === "doctor" ? selfCrisisReply(last.content) : crisisFor(last.content, topic, mode), kind: "crisis", checked: true, sources: [] };
+    if (p.crisis_now) return { reply: mode === "doctor" || TOPICS[topic].self ? selfCrisisReply(last.content) : crisisFor(last.content, topic, mode), kind: "crisis", checked: true, sources: [] };
     // A clinician asking about a case gets the answer, with the urgency first.
-    if (p.emergency_now && mode !== "doctor") return { reply: topic === "substance" && !STOPPED_USING.test(last.content) ? overdoseReply(last.content) : emergencyReply(last.content), kind: "emergency", checked: true, sources: [] };
+    if (p.emergency_now && mode !== "doctor") return { reply: TOPICS[topic].self ? selfEmergencyReply(last.content) : topic === "substance" && !STOPPED_USING.test(last.content) ? overdoseReply(last.content) : emergencyReply(last.content), kind: "emergency", checked: true, sources: [] };
     sources = p.sources;
   } catch (err) {
     console.error("special-chat picker failed:", err.message);
@@ -478,4 +507,4 @@ function problemText(err) {
   return `Something went wrong${st ? ` (code ${st})` : ""}. Please try again.`;
 }
 
-module.exports = { translateText, CLINIC_RULES, problemText, TOPICS, getSpecialReply, guardReply, keywordSources, citedOnly, sourcesBlock, sharedRules, checkRules, DOCTOR_RULES, PARENT_RULES, __setClientForTests };
+module.exports = { translateText, CLINIC_RULES, problemText, TOPICS, getSpecialReply, guardReply, keywordSources, citedOnly, sourcesBlock, sharedRules, checkRules, DOCTOR_RULES, PARENT_RULES, SELF_RULES, __setClientForTests };

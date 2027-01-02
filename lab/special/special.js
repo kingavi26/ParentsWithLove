@@ -2,11 +2,11 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var L = window.LAB_LANG; // lang.js
-  var topic = (location.pathname.match(/^\/lab\/(autism|adhd|down|anxiety|dyslexia|speech|social|depression|bullying|substance|adults|children)/) || [])[1] || "autism", API = "/api/lab/special/" + topic + "/";
+  var topic = (location.pathname.match(/^\/lab\/(autism|adhd|down|anxiety|dyslexia|speech|social|depression|bullying|substance|confidence|adults|children)/) || [])[1] || "autism", API = "/api/lab/special/" + topic + "/";
   // clinic.html serves both doctor tools.
   document.querySelectorAll("[data-only]").forEach(function (n) { if (n.getAttribute("data-only") !== topic) n.remove(); });
   document.querySelectorAll("[data-page]").forEach(function (n) { if (n.getAttribute("data-page") === (topic === "adults" ? "2" : "3")) n.setAttribute("aria-current", "true"); });
-  var clinic = topic === "adults" || topic === "children";
+  var clinic = topic === "adults" || topic === "children", self = topic === "confidence";
   var allSources = null, reviews = {};
   document.querySelectorAll(".au-switch a").forEach(function (a) { if (a.getAttribute("href") === "/lab/" + topic) a.setAttribute("aria-current", "page"); });
   $("au-csv").href = API + "reviews?format=csv";
@@ -105,8 +105,9 @@
   var loaded = {};
   function view(v) {
     document.querySelectorAll(".mind-tab").forEach(function (t) { t.classList.toggle("is-on", t.dataset.view === v); });
-    ["chat", "questions", "daily", "sources", "reviews"].forEach(function (x) { if ($("v-" + x)) $("v-" + x).hidden = x !== v; });
+    ["chat", "practice", "questions", "daily", "sources", "reviews"].forEach(function (x) { if ($("v-" + x)) $("v-" + x).hidden = x !== v; });
     if (v === "questions" && !loaded.q) { loaded.q = true; loadQuestions(); }
+    if (v === "practice" && window.LAB_PRACTICE) window.LAB_PRACTICE.load();
     if (v === "daily" && !loaded.d) { loaded.d = true; loadDaily(); }
     if (v === "reviews") loadReviews();
   }
@@ -114,7 +115,7 @@
 
   var ready = getJson(API + "sources").then(function (x) {
     allSources = x.j.entries;
-    document.title = x.j.title + (x.j.clinic ? " (private)" : " · Special Needs Chatbot (private)");
+    document.title = x.j.title + (x.j.clinic || self ? " (private)" : " · Special Needs Chatbot (private)");
     document.querySelectorAll(".au-title").forEach(function (n) { n.textContent = x.j.title; });
     return x.j.entries;
   });
@@ -158,7 +159,7 @@
         items.filter(function (i) { return i.topic === t; }).forEach(function (i) {
           var d = el("details", "mind-q"), sm = el("summary"), tag = el("span"), src = i.refs.map(function (id) { return by[id]; });
           function mark() { var v = verdict(i); tag.className = v ? "au-tag is-" + v : ""; tag.textContent = v ? (v === "correct" ? "Correct" : "Needs a change") : ""; }
-          sm.appendChild(el("span", "au-tag" + (i.mode === "doctor" ? " is-doctor" : ""), i.mode === "doctor" ? "Doctor" : "Parent"));
+          sm.appendChild(el("span", "au-tag" + (i.mode === "doctor" ? " is-doctor" : ""), i.mode === "doctor" ? (self ? "Psychologist" : "Doctor") : self ? "For you" : "Parent"));
           sm.appendChild(tag); mark(); sm.appendChild(document.createTextNode(i.q)); d.appendChild(sm);
           var a = el("p", "au-pre"); rich(a, i.a); d.appendChild(a); d.appendChild(L.translate(i.q + "\n\n" + i.a, "en", repaint(a)));
           d.appendChild(sourceBox(src, "I took this answer from:"));
@@ -194,7 +195,7 @@
       x.j.reviews.forEach(function (r) {
         var d = el("details", "mind-q"), sm = el("summary"); sm.dir = "auto";
         sm.appendChild(el("span", "au-tag is-" + r.verdict, r.verdict === "correct" ? "Correct" : "Needs a change")); sm.appendChild(document.createTextNode(r.question)); d.appendChild(sm);
-        d.appendChild(el("p", "mind-point", r.reviewer + " · " + r.created_at.slice(0, 10) + " · for a " + r.mode));
+        d.appendChild(el("p", "mind-point", r.reviewer + " · " + r.created_at.slice(0, 10) + " · for " + (self && r.mode !== "doctor" ? "the person" : "a " + r.mode)));
         if (r.note) { var n = el("p", "au-pre", "Doctor's note: " + r.note); n.dir = "auto"; d.appendChild(n); }
         var a = el("p", "au-pre"); a.dir = "auto"; rich(a, r.answer); d.appendChild(a); box.appendChild(d);
       });

@@ -46,7 +46,7 @@ router.get("/api/lab/mind-sources", requireAdminAuth, (req, res) => {
 });
 
 router.get("/api/lab/mind-practice/scenarios", requireAdminAuth, (req, res) => {
-  res.json({ scenarios: practice.publicScenarios() });
+  res.json({ scenarios: practice.publicScenarios(req.query.group) });
 });
 
 router.post("/api/lab/mind-practice", requireAdminAuth, mindLimiter, async (req, res) => {

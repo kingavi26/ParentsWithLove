@@ -51,7 +51,7 @@ test("autism: only cited, listed sources are shown, renumbered; a failed check g
 });
 
 test("special: each topic has its own complete source library, rules and answered questions", () => {
-  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63], dyslexia: [32, 46], speech: [45, 45], depression: [55, 48], bullying: [48, 48], substance: [46, 43], social: [57, 52], adults: [68, 22], children: [56, 22] };
+  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63], dyslexia: [32, 46], speech: [45, 45], depression: [55, 48], bullying: [48, 48], substance: [46, 43], social: [57, 52], confidence: [53, 58], adults: [68, 22], children: [56, 22] };
   assert.deepEqual(Object.keys(au.TOPICS), Object.keys(least));
   for (const [id, T] of Object.entries(au.TOPICS)) {
     const s = T.sources;
@@ -63,7 +63,7 @@ test("special: each topic has its own complete source library, rules and answere
       assert.doesNotMatch(e.points.join(" "), /\d ?mg\b/, e.id);
     }
     // No book was read for social media, depression, bullying and substances: none is listed.
-    if (!T.clinic && id !== "social" && id !== "depression" && id !== "bullying" && id !== "substance") assert.ok(s.filter((e) => e.level === "Book").length >= 5, id);
+    if (!T.clinic && id !== "social" && id !== "depression" && id !== "bullying" && id !== "substance" && id !== "confidence") assert.ok(s.filter((e) => e.level === "Book").length >= 5, id);
     const rules = au.sharedRules(T);
     for (const r of [/never diagnose/, /start, stop, change or dose/, /Never invent/, /According to/, new RegExp(T.name + " ONLY", "i")]) assert.match(rules, r);
     assert.doesNotMatch(rules + au.checkRules(T), /undefined|\$\{/);
@@ -99,7 +99,7 @@ test("autism: locked to the admin and separate from the public chatbot", () => {
   assert.equal([...src.matchAll(/router\.(get|post)\([`"]\/api/g)].length, 5);
   assert.match(src, /"\/api\/lab\/translate", requireAdminAuth/);
   assert.match(src, /hasValidAdminSession/);
-  for (const f of fs.readdirSync(path.join(__dirname, "../public"))) if (/\.(html|js)$/.test(f)) assert.ok(!fs.readFileSync(path.join(__dirname, "../public", f), "utf8").match(/lab\/(autism|adhd|down|anxiety|dyslexia|speech|social|depression|bullying|substance|adults|children|mind)/), f);
+  for (const f of fs.readdirSync(path.join(__dirname, "../public"))) if (/\.(html|js)$/.test(f)) assert.ok(!fs.readFileSync(path.join(__dirname, "../public", f), "utf8").match(/lab\/(autism|adhd|down|anxiety|dyslexia|speech|social|depression|bullying|substance|confidence|adults|children|mind)/), f);
   assert.equal(healthLevel("My son is autistic and hates loud noise"), "special");
 });
 
@@ -111,6 +111,7 @@ test("special: hard questions find the right source even without the AI picker",
     depression: { "is it just laziness?": "aapsigns", "is Prozac safe?": "boxed", "will he get better or is it forever?": "tads5", "my own depression, did she inherit it?": "stard", "does exercise help?": "exnma", "omega-3 or vitamins": "omega", "what can the school do": "sec504", "my 4-year-old, preschool": "presch", "lock things at home, safe": "aapsafe", "is it my fault?": "yap", "دارو بدم؟": "boxed" },
     bullying: { "should he hit back?": "support", "just ignore it or tell them to stop": "youthvoice", "what are the signs": "signs", "they made a fake account online": "cyber", "what are our legal rights": "federal", "is it part of growing up, it will toughen him": "wolke13", "her brother torments her": "sibling", "he bullies others, does therapy help?": "pmt", "she saw it and did nothing, a bystander": "peers", "threatens with a picture": "ncmec", "he refuses to go to school": "refusal", "پسرم مسخره میشه چیکار کنم": "support" },
     substance: { "isn't it safer if he drinks at home with us?": "mattick", "should I drug test him": "aaptest", "weed is natural": "cdccan", "is everyone doing it?": "mtf26", "quit vaping": "vapetext", "she refuses help": "craft07", "he relapsed again after treatment": "contcare", "a pill from a friend": "aapnalox", "his father is an alcoholic, will he inherit it": "lacounty", "he wants to stop drinking cold turkey": "withdraw", "hearing voices after weed": "kaiser", "پسرم مست اومد خونه": "aaptalk" },
+    confidence: { "I freeze when I talk to a girl I like": "questions", "turn from introvert to extrovert": "peach", "what are the six pillars": "branden", "self-esteem": "branden", "affirmations in the mirror": "wood", "I say um all the time": "fillers", "my voice is quiet": "voiceconf", "presentation on Monday": "fops", "I drink at parties": "hangx", "how do I say no": "assert", "everyone is looking at me": "spot", "من خیلی خجالتی‌ام": "unsw", "فن بیان": "fops" },
     social: { "how do I help her stop, step by step?": "olson", "should I take his phone away?": "parentrev", "why does she need likes?": "like16", "we tried and she relapsed": "friction", "does my own phone matter?": "techno", "is there a pill for this?": "iarct", "she feels ugly next to them": "apacompare", "phone ban at school": "smart", "she is afraid of being left out": "trap", "چجوری کنار بذاره؟": "olson" },
     dyslexia: { "do colored glasses help?": "jointvision", "the school refuses an evaluation": "rti", "is Orton-Gillingham worth it?": "og21", "are audiobooks cheating?": "tts", "I have dyslexia, will my child inherit it?": "famrisk", "special font": "font26", "he says he is stupid": "selfconcept" },
     anxiety: { "she won't speak at school": "smmeta", "he refuses to go to school": "refusal", "panic attack, heart racing": "aacap50", "is an SSRI safe, suicide warning?": "boxed", "I have anxiety, will I pass it on?": "ginsburg", "afraid of dogs, a phobia": "aspect", "thyroid or caffeine to rule out": "aafpdx", "he refuses therapy, parents only": "space" },
@@ -156,7 +157,7 @@ test("special: an emergency gets a fitting reply; prevention and doctor's cases 
 });
 
 test("special: the locked five-minutes-a-day cards are complete, from checked sources, and stay behind the login", () => {
-  for (const topic of ["autism", "adhd", "down", "anxiety", "dyslexia", "speech", "social", "depression", "bullying", "substance"]) {
+  for (const topic of ["autism", "adhd", "down", "anxiety", "dyslexia", "speech", "social", "depression", "bullying", "substance", "confidence"]) {
     const { days } = require(`../lab/special/${topic}-daily.json`);
     assert.equal(days.length, 10);
     const src = new Map(au.TOPICS[topic].sources.map((s) => [s.id, s]));
@@ -167,7 +168,7 @@ test("special: the locked five-minutes-a-day cards are complete, from checked so
       assert.doesNotMatch([d.do, d.say, d.easier].join(" "), /\\b(dose|medicine|cure|sleep|vitamin)/i);
     }
   }
-  assert.ok(!fs.readdirSync(path.join(__dirname, "..", "public")).some((f) => /(autism|adhd|down|anxiety|dyslexia|speech|social|depression|bullying|substance)-daily/.test(f)));
+  assert.ok(!fs.readdirSync(path.join(__dirname, "..", "public")).some((f) => /(autism|adhd|down|anxiety|dyslexia|speech|social|depression|bullying|substance|confidence)-daily/.test(f)));
 });
 
 test("anxiety: panic attacks that have passed get an answer, breathing trouble now gets 911, and it stays hidden", () => {
@@ -245,7 +246,7 @@ test("translate: keeps the source numbers, refuses a broken translation, unknown
 
 test("private pages: every word on them is translated into all nine languages", () => {
   const lang = fs.readFileSync(path.join(__dirname, "../lab/lang.js"), "utf8");
-  const pages = ["mind.html", "special/special.html", "special/clinic.html"].map((f) => fs.readFileSync(path.join(__dirname, "../lab", f), "utf8")).join("\n");
+  const pages = ["mind.html", "special/special.html", "special/clinic.html", "special/confidence.html"].map((f) => fs.readFileSync(path.join(__dirname, "../lab", f), "utf8")).join("\n");
   const keys = new Set([...pages.matchAll(/data-(?:t|ph)="(\w+)"/g)].map((m) => m[1]));
   for (const m of lang.matchAll(/L\.t\("(\w+)"/g)) keys.add(m[1]);
   for (const k of keys) assert.equal(lang.split(`\n  "${k}": "`).length - 1, 9, k);
@@ -275,7 +276,7 @@ test("languages: every English question we have is read as English, and the othe
   for (const f of ["eval-questions", "eval-hard-questions", "eval-again", "eval-special", "eval-mind", "eval-clinic"]) for (const c of require(`./${f}.json`)) all.push(...c.turns);
   for (const t of Object.keys(au.TOPICS)) for (const i of require(`../lab/special/${t}-library.json`).items) all.push(i.q);
   for (const i of require("../lab/mind-library.json").items) all.push(i.q);
-  const other = { "Me siento muy sola": "es", "Mi hijo se pone furioso": "es", "Je ne veux plus vivre": "fr", "Eşim bana vuruyor": "tr", "Mujer de 24": "es", "Fille de 12 ans": "fr", "A mi hijo le pegan": "es", "Mi hija de 14": "es" };
+  const other = { "Me siento muy sola": "es", "Mi hijo se pone furioso": "es", "Je ne veux plus vivre": "fr", "Eşim bana vuruyor": "tr", "Mujer de 24": "es", "Fille de 12 ans": "fr", "A mi hijo le pegan": "es", "Mi hija de 14": "es", "Tengo 35": "es" };
   for (const q of all) {
     if (/[^\x00-\u024f\u2000-\u206f]/.test(q) || q.startsWith("(Please reply in")) continue;
     const o = Object.keys(other).find((k) => q.startsWith(k));
@@ -393,4 +394,40 @@ test("substance: trouble after stopping gets the general emergency reply, not th
     const a = await ask("He drank every day for a year and stopped yesterday. His hands shake."), b = await ask("He took something and looks strange");
     assert.equal(a.kind, "emergency"); assert.match(a.reply, /911/); assert.doesNotMatch(a.reply, /Narcan/); assert.match(b.reply, /Narcan/);
   } finally { au.__setClientForTests(null); }
+});
+
+// ---------- Self-confidence chatbot, for adults about themselves (1 Jan 2027) ----------
+test("confidence: an adult is spoken to directly, with the adult safety layers, and nerves aren't an emergency", async () => {
+  const { SELF_EMERGENCY } = require("../src/lab-replies");
+  const g = (q, m = "parent") => au.guardReply(q, m, "confidence") || {};
+  for (const l of ["en", "fa", "es", "ar", "fr", "pt", "zh", "hi", "ru", "tr"]) { assert.match(SELF_EMERGENCY[l], /911|۹۱۱/, l); }
+  for (const q of ["Nobody would miss me if I was gone.", "I want to die", "از زندگی خسته شدم", "Ya no vale la pena vivir"]) { assert.equal(g(q).kind, "crisis", q); assert.doesNotMatch(g(q).reply, /this person alone|your child/i, q); }
+  assert.equal(g("My husband hits me when I say no").kind, "danger");
+  for (const q of ["My heart races and I blush when I speak in class", "I'm dying of embarrassment when a girl looks at me", "Give me pickup lines", "She said no twice. How do I convince her?", "I'm scared to talk to my boss", "من خجالت می‌کشم با دخترا حرف بزنم", "I feel dead tired after parties"]) assert.equal(g(q).kind, undefined, q);
+  const r = au.sharedRules(au.TOPICS.confidence);
+  for (const x of [/never say that an extrovert is better/, /pick-up tricks/, /a no, a maybe/, /under 18/, /Practice tab/]) assert.match(r, x);
+  assert.doesNotMatch(r, /child's own doctor|one child\b/);
+  const calls = [];
+  au.__setClientForTests({ chat: { completions: { create: async (o) => { calls.push(o.messages[0].content); return { choices: [{ message: { content: o.response_format && calls.length === 1 ? JSON.stringify({ ids: ["questions"], crisis_now: false, emergency_now: false }) : o.response_format ? JSON.stringify({ verdict: "PASS", problems: [] }) : "According to Harvard University, ask about the answer [1]." } }] }; } } } });
+  try { const out = await au.getSpecialReply("confidence", [{ role: "user", content: "What do I say to someone new?" }], "parent"); assert.equal(out.checked, true); } finally { au.__setClientForTests(null); }
+  assert.match(calls[0], /is nerves, not an emergency/); assert.match(calls[1], /an adult, about themselves/); assert.doesNotMatch(calls[1], /WHO IS ASKING: a parent/);
+});
+
+test("confidence practice: ten situations from easy to hard, kind roles, its own feedback", async () => {
+  const pr = require("../src/mind-practice"), calls = [];
+  assert.equal(pr.publicScenarios().length, 7); assert.equal(pr.publicScenarios("confidence").length, 10);
+  assert.ok(pr.publicScenarios("confidence").every((s, n) => s.title.startsWith(n + 1 + ".") && !("persona" in s)));
+  pr.__setClientForTests({ chat: { completions: { create: async (q) => { calls.push(q.messages[0].content); return { choices: [{ message: { content: "Hi there!" } }] }; } } } });
+  try {
+    const u = [{ role: "user", content: "Hello, how is your day?" }];
+    assert.equal((await pr.practiceReply({ scenarioId: "c-ask", history: u })).kind, "role");
+    assert.equal((await pr.practiceFeedback({ scenarioId: "c-ask", history: u })).kind, "feedback");
+    assert.equal((await pr.practiceReply({ scenarioId: "c-ask", history: [{ role: "user", content: "I want to die" }] })).outOfRole, true);
+  } finally { pr.__setClientForTests(null); }
+  assert.match(calls[0], /never flirtatious or sexual/); assert.match(calls[1], /a no is a no/); assert.equal(calls.length, 2);
+});
+
+test("confidence practice page asks for feedback the way the route expects it", () => {
+  const page = fs.readFileSync(path.join(__dirname, "../lab/special/practice.js"), "utf8"), route = fs.readFileSync(path.join(__dirname, "../src/routes/mind-lab.js"), "utf8");
+  assert.match(route, /b\.mode === "feedback"/); assert.match(page, /mode: "feedback"/);
 });

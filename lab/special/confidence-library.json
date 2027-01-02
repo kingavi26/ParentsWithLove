@@ -1,0 +1,620 @@
+{
+ "items": [
+  {
+   "id": "C001",
+   "topic": "Where am I now?",
+   "mode": "parent",
+   "q": "Am I shy, introverted, or is it social anxiety?",
+   "a": "They overlap, but they aren't the same. Introverted means you get your energy from quiet; you may talk easily and still want to go home early. Shy means you'd like to talk and something holds you back. Social anxiety is a strong fear of being judged that lasts six months or more and makes you avoid things or suffer through them, according to the American Psychiatric Association [1]. Most shy people don't have it: in one study 18% did [2]. Ask yourself: \"If I weren't afraid, would I go?\" If the answer is yes, fear is deciding for you, and fear can get smaller. If it costs you work, study or friends, talk with a doctor or psychologist.",
+   "refs": [
+    "apasad",
+    "heiser"
+   ]
+  },
+  {
+   "id": "C002",
+   "topic": "Where am I now?",
+   "mode": "parent",
+   "q": "Is something wrong with me because I'm like this?",
+   "a": "No. Quiet is not a fault, and being shy isn't either. Many people with social anxiety see it as a personal flaw, when it's a known problem that can be treated, says the British guideline NICE [1]. You may still want something different for yourself, and that's a good reason to start. Try this sentence: \"Nothing is wrong with me. There's something I'd like to learn.\" Then pick one thing you'd do if you were a bit braver, something small, like saying good morning to a neighbor. That's your first step, and you can take it tomorrow.",
+   "refs": [
+    "nice159"
+   ]
+  },
+  {
+   "id": "C003",
+   "topic": "Where am I now?",
+   "mode": "parent",
+   "q": "Why am I like this?",
+   "a": "Usually for several reasons at once: the temperament you were born with, what people told you about yourself, and what you learned to avoid. The NHS says that low self-esteem often begins in childhood, with messages from parents, teachers and friends, and with very high standards [1]. That explains it; it doesn't decide your future. What keeps it alive today is mostly avoiding: it feels safe for an hour, and then the doubt is stronger [1]. So you don't have to solve your whole past first. You can write down one old sentence about yourself, such as \"I'm boring\", and ask: \"Who said that first? And is it still true?\"",
+   "refs": [
+    "nhslow"
+   ]
+  },
+  {
+   "id": "C004",
+   "topic": "Where am I now?",
+   "mode": "parent",
+   "q": "Can a person really change?",
+   "a": "Yes, to a fair degree, and by doing more than by wishing. In a study at the University of Zurich, 1,523 adults used a coaching app for three months. Those who wanted to be more sociable, for example, did change, and friends and family noticed it too, though less strongly [1]. In another study students who did small weekly challenges changed in the direction they wanted, and those who took on challenges and didn't do them could even slip back [2]. So choose steps so small that you really do them. Don't measure yourself against the loudest person in the room. Compare yourself with you, three months ago.",
+   "refs": [
+    "peach",
+    "hudson"
+   ]
+  },
+  {
+   "id": "C005",
+   "topic": "Where am I now?",
+   "mode": "parent",
+   "q": "How long will it take?",
+   "a": "Think in weeks and months, not in days. People who talked with a stranger every day already felt more confident after five days [1]. A change in how outgoing someone is was measured after about three months of small daily practice [2]. And therapy for social anxiety takes around four months [3]. It won't go in a straight line: after three good days comes a bad one, and that isn't failure. Keep a small log with two columns: \"What I did\" and \"What really happened\". After a month, read it from the beginning. Most people only see there how far they've come.",
+   "refs": [
+    "strangers",
+    "peach",
+    "nice159"
+   ]
+  },
+  {
+   "id": "C006",
+   "topic": "From fear to ease",
+   "mode": "parent",
+   "q": "Where do I start if talking to people scares me?",
+   "a": "At the bottom of a ladder. Write down ten situations, from easy to very hard, for example: nod to a neighbor, say thank you and look up, ask a shop assistant where something is, ask a colleague about the weekend, go to a small get-together. Start with the one that scares you a little, and repeat it until it gets boring. Then go up one. The NHS suggests self-help as a good first step [1], and avoiding makes a situation more frightening the longer it lasts [2]. Don't wait until the fear has gone. Go with it: \"I'm nervous, and I'm doing it anyway.\" Afterwards write down what really happened.",
+   "refs": [
+    "nhssad",
+    "qub"
+   ]
+  },
+  {
+   "id": "C007",
+   "topic": "From fear to ease",
+   "mode": "parent",
+   "q": "My mind goes blank when I talk to someone. What do I do?",
+   "a": "That happens when you're watching yourself from inside: \"How do I look? What do I say next?\" There's little room left for the other person. So turn your attention outward. Look at the color of their eyes, listen to their last words, and ask about exactly that. In a small Oxford study, teenagers with social anxiety felt calmer and judged themselves better when they looked outward and stopped protecting themselves [1]. And keep one sentence ready that always works: \"Sorry, I lost my thread. What were you saying?\" People say that every day. It sounds human, not stupid.",
+   "refs": [
+    "attention"
+   ]
+  },
+  {
+   "id": "C008",
+   "topic": "From fear to ease",
+   "mode": "parent",
+   "q": "Everybody notices when I blush or shake. How do I stop it?",
+   "a": "You feel it much more than others see it. In a well-known experiment, students wearing an embarrassing T-shirt thought about half the room had noticed; about a quarter had [1]. You can't forbid your body to blush, and fighting it makes you watch yourself even more. Try the opposite: let it be there and carry on with your sentence. If someone mentions it, smile: \"Yes, I go red easily. Anyway, tell me about your trip.\" Then it has lost its power. If you have chest pain, faint or can't get air, that's for a doctor, not for practice.",
+   "refs": [
+    "spot"
+   ]
+  },
+  {
+   "id": "C009",
+   "topic": "From fear to ease",
+   "mode": "parent",
+   "q": "I rehearse every sentence in my head before I speak. Is that bad?",
+   "a": "It's understandable, and it makes talking harder. Therapists call it a safety behavior: something that feels like protection and keeps the fear alive, because you never find out that it would've gone well without it. The Centre for Clinical Interventions in Australia teaches people to use such habits less and less [1]. Make it an experiment: in the next talk, say one sentence without testing it first. Before you go, write what you're afraid of: \"They'll laugh.\" Afterwards write what happened. Do the same with your other shields, such as looking at the phone or always standing at the edge.",
+   "refs": [
+    "cci"
+   ]
+  },
+  {
+   "id": "C010",
+   "topic": "From fear to ease",
+   "mode": "parent",
+   "q": "After every conversation I go over what I said for hours.",
+   "a": "So many people do that, and the review is nearly always unfair. Researchers found a \"liking gap\": after a talk, people usually underestimate how much the other person liked them [1]. Your memory picks the one awkward second and leaves out the rest. Give it a limit: five minutes, with a pen. Write one thing that went well, one thing you'd do differently, and then the sentence: \"Case closed.\" When it starts again at night, say: \"I've already done that review\", and turn to something for your hands or ears. If you can't sleep because of it for weeks, talk with a doctor.",
+   "refs": [
+    "likinggap"
+   ]
+  },
+  {
+   "id": "C011",
+   "topic": "From fear to ease",
+   "mode": "parent",
+   "q": "I always cancel at the last minute. How do I stop?",
+   "a": "The relief when you cancel is real, and that's exactly the trap: your mind learns that staying home saved you. The longer you avoid, the more frightening it gets [1]. Make going smaller instead of canceling it. Tell yourself: \"I'm going for twenty minutes. Then I may leave.\" Agree on a time with one person, lay out your clothes, and leave the house before the discussion in your head begins. Take one task along: find out one thing about one person. If you go home after twenty minutes, it counts as done. Most evenings you'll stay longer, but you don't have to.",
+   "refs": [
+    "qub"
+   ]
+  },
+  {
+   "id": "C012",
+   "topic": "From fear to ease",
+   "mode": "parent",
+   "q": "How do I look someone in the eye?",
+   "a": "You don't have to stare; nobody does. Look at the eyes or the bridge of the nose for one sentence, look away briefly as if you're thinking, and come back. It's easier while you're listening than while you're talking, so begin there. Practice with people where little is at stake: the cashier, the bus driver. Find out the color of their eyes, then you have a task and aren't thinking about yourself. Turning your attention outward also lowered anxiety in a small study [1]. In some families and cultures people look away out of respect. That's fine too. These exact steps are practical advice, not a tested method.",
+   "refs": [
+    "attention"
+   ]
+  },
+  {
+   "id": "C013",
+   "topic": "Talking with people",
+   "mode": "parent",
+   "q": "How do I start a conversation with someone I don't know?",
+   "a": "With something you both can see. \"This line never ends. Have you been here before?\" It doesn't have to be clever; it only has to open a door. You probably expect a no. In one study people thought 40% of strangers would be willing to talk, and 87% were [1]. Say it, smile, wait two seconds. If the answer is short and they turn away, say \"Have a good day\" and go; that isn't a judgment of you, they may be tired. If they answer, ask about what they just said. Do one a day this week. Aim at trying it, not at being liked.",
+   "refs": [
+    "strangers"
+   ]
+  },
+  {
+   "id": "C014",
+   "topic": "Talking with people",
+   "mode": "parent",
+   "q": "What do I say when I've run out of things to talk about?",
+   "a": "Go back instead of searching for something new. Take one word from the last answer: \"You said your sister lives in Chicago. What's she like?\" Harvard researchers found that people who ask such follow-up questions are liked more [1]. Add a little about yourself, so that it isn't an interview: \"I have a brother. He talks enough for both of us.\" And a pause isn't a disaster. Long awkward silences happen less often than people fear [2]. You can also end it kindly: \"It was good talking to you. I'm going to get something to drink.\" Ending well is a skill too.",
+   "refs": [
+    "questions",
+    "minimeta"
+   ]
+  },
+  {
+   "id": "C015",
+   "topic": "Talking with people",
+   "mode": "parent",
+   "q": "I think I'm boring. Who would want to talk to me?",
+   "a": "You're judging yourself without having asked anybody. After conversations people tend to believe the other one liked them less than was really the case [1]. And interesting people are often those who are interested: who ask, listen and remember. So give up the task of being fascinating. Take on a smaller one: find out what this person loves. \"What was the best part of your week?\" Then share one real thing from yours, even if it's small: a soup, a song, a dog you saw. \"Boring\" is a feeling you have about yourself. It isn't a fact about you.",
+   "refs": [
+    "likinggap"
+   ]
+  },
+  {
+   "id": "C016",
+   "topic": "Talking with people",
+   "mode": "parent",
+   "q": "How do I join a group that's already talking?",
+   "a": "Stand at the edge for a moment, listen for the topic, and look at the person who's speaking. When someone looks back, nod. Then add something small to what's being said, instead of starting something new: \"Wait, you drove there in one day?\" You don't need permission, and you don't need a great line. If nobody makes room after a minute or two, drift away to someone who stands alone; they'll often be grateful. People notice you less than it feels [1], so nobody's keeping score. Choose groups of three or more, standing loosely; two people leaning toward each other want to be alone. That's practical advice.",
+   "refs": [
+    "spot"
+   ]
+  },
+  {
+   "id": "C017",
+   "topic": "Talking with people",
+   "mode": "parent",
+   "q": "How do I say no without feeling guilty?",
+   "a": "Short, kind and without a long excuse. \"Thanks for asking. I can't this time.\" Stop there. The more you explain, the more there is to argue about. If they push: \"I understand. It's still a no.\" People with low self-esteem often say yes against their will and end up exhausted and resentful, says the NHS [1]. Training in saying what you want and don't want, respectfully, lowers anxiety and helps self-esteem [2]. The guilt will come at first; it doesn't prove you did something wrong. Start with something small today. And if somebody frightens or hurts you when you say no, that isn't a matter of practice: get help, in the US at 1-800-799-7233.",
+   "refs": [
+    "nhsesteem",
+    "assert"
+   ]
+  },
+  {
+   "id": "C018",
+   "topic": "Talking with people",
+   "mode": "parent",
+   "q": "How do I react when someone makes fun of me?",
+   "a": "You don't need a brilliant comeback. Breathe out, look at them and say calmly: \"Ouch.\" or \"What do you mean by that?\" Then wait. It hands the awkwardness back. If it was a friendly joke, you can laugh. If it goes on, say what you want: \"I don't like that. Please stop.\" Learning to speak up like this, firmly and with respect, helps against anxiety and for self-esteem [1]. Afterwards, tell someone who's on your side. If it happens again and again at work, write it down with dates and take it to somebody in charge. You don't have to win them over. You may also leave.",
+   "refs": [
+    "assert"
+   ]
+  },
+  {
+   "id": "C019",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "What's the difference between self-esteem and self-confidence?",
+   "a": "Self-esteem says: \"I'm worth something\", even on a day when everything goes wrong. Self-confidence says: \"I can do this\", and it belongs to a particular thing, such as driving, cooking or speaking in front of people. Psychologists call the second one self-efficacy, an idea of Albert Bandura's [1]. One can be high and the other low [2]: someone can give wonderful talks and still not like themselves. They also grow in different ways. Confidence grows most from doing the thing, step by step. Self-esteem grows from treating yourself fairly, whatever the result. Ask yourself: \"Do I doubt that I can do it, or that I'm worth it?\" Your answer shows where to begin.",
+   "refs": [
+    "efficacy",
+    "esteemvs"
+   ]
+  },
+  {
+   "id": "C020",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "How do I build self-confidence in something I'm bad at?",
+   "a": "By collecting small wins, not by waiting until you feel ready. The belief \"I can do this\" grows most from having done it; after that come watching someone like you do it, encouragement, and a calmer body [1]. So cut the task into pieces so small that you succeed at the first one today. Not \"speak English\", but \"order one coffee in English\". Watch someone who's only a little ahead of you, not the champion. Ask a friend to tell you one thing that was better than last time. And after each step say it out loud: \"I did that.\" If you fail, make the next step smaller. Don't stop.",
+   "refs": [
+    "esteemvs"
+   ]
+  },
+  {
+   "id": "C021",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "How do I raise my self-esteem?",
+   "a": "It can be done: 119 studies together show that adults can raise it [1]. What seems to work best are methods from cognitive behavioral therapy: questioning harsh beliefs about yourself and building fairer ones [2]. Try it for two weeks. Each evening write down three small things you did that cost you something or helped someone, such as \"I called the dentist.\" When the old voice says \"You're useless\", answer with evidence, not with praise: \"I made that call today.\" And do one thing a day that the old voice would forbid. Self-esteem doesn't come before acting. It mostly comes afterwards.",
+   "refs": [
+    "selfesteem",
+    "spsp"
+   ]
+  },
+  {
+   "id": "C022",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "What are the six pillars of self-esteem?",
+   "a": "They come from Nathaniel Branden, a psychotherapist who wrote about self-esteem for decades. In his book he names six daily practices: living consciously, accepting yourself, taking responsibility for yourself, standing up for yourself, living with a purpose, and personal integrity [1]. In plain words: be awake to what you're doing. Don't fight who you are today. Ask \"What can I do?\" Say what you think, kindly. Know what you're working toward. And keep your own word. It's one therapist's view, not a proven formula, but parts of it fit research: learning to speak up for yourself improves self-esteem [2]. Ask yourself tonight: \"Which of these six is weakest in me?\" Begin with that one.",
+   "refs": [
+    "branden",
+    "assert"
+   ]
+  },
+  {
+   "id": "C023",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "How do I use the six pillars in my daily life?",
+   "a": "One pillar a day, from Monday to Saturday. Monday, awareness: put the phone away for one meal and notice how you feel. Tuesday, acceptance: \"I was jealous today. That's human.\" Wednesday, responsibility: finish the sentence \"One thing I can do about this is ...\" Thursday, standing up: say one honest wish. Friday, purpose: one small step toward something you want. Saturday, integrity: keep one promise you made to yourself. Branden's book works with such unfinished sentences, which you complete quickly without judging them [1]. This week plan is ours, not his. On Sunday, write down what you did, not what you missed; the NHS suggests a growing list of good things about yourself as well [2].",
+   "refs": [
+    "branden",
+    "nhsesteem"
+   ]
+  },
+  {
+   "id": "C024",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "What does Dr. Branden say self-esteem really is?",
+   "a": "Two things together. First, trusting yourself to cope with life: to think, learn and decide. Second, respecting yourself as someone who may be happy [1]. So for him it isn't pride, and it isn't being better than others. Someone who shows off may have very little of it. He also says it grows from what you do each day, not from praise. That's why his six pillars are all things you practice [2]. Try both halves tonight: \"Today I coped with ...\" and \"Today I was fair to myself when ...\" If one of the two stays empty, you know where to begin. This is one therapist's view; other psychologists mostly mean only the second half.",
+   "refs": [
+    "brandenrev",
+    "branden"
+   ]
+  },
+  {
+   "id": "C025",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "How does Dr. Branden's sentence exercise work?",
+   "a": "You take the start of a sentence and write six to ten endings, fast, without judging them. He suggests doing it each morning for a week and then looking back at what you wrote [1]. Here are four beginnings in our own words: \"If I were a little kinder to myself today ...\", \"One thing I keep avoiding is ...\", \"If I said what I really think ...\", \"I'd be proud of myself if ...\" Don't search for clever endings; odd ones are welcome. On Sunday, underline one ending and turn it into a small step. We found no good trial of this exercise for self-esteem, so see it as a way to get to know yourself. If it brings up something heavy, take it to a psychologist.",
+   "refs": [
+    "brandensc"
+   ]
+  },
+  {
+   "id": "C026",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "How do I accept myself and still want to change?",
+   "a": "In Branden's thinking the one comes before the other: accepting yourself is one of his six pillars [1]. Accepting doesn't mean liking everything or giving up. It means you stop arguing with what's true today. \"I'm nervous with strangers. That's how it is right now. And I'd like to learn it.\" Notice the word \"and\", not \"but\". Research points the same way: programs that teach self-compassion, being as kind to yourself as to a friend, lower self-criticism on average [2]. So tonight, say one true thing about yourself without an insult in it. Then name one small thing you want to learn. Both may be true at once.",
+   "refs": [
+    "branden",
+    "selfcomp"
+   ]
+  },
+  {
+   "id": "C027",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "Why does keeping my word to myself matter?",
+   "a": "Because you're always watching yourself. Branden calls it personal integrity: what you do fits what you believe in. Taking responsibility for your own life is another of his pillars [1]. Each broken promise to yourself whispers \"I can't rely on me\", and each kept one says the opposite. So make the promises small: not \"I'll change my life\", but \"I'll greet the neighbor tomorrow.\" Write it down and tick it off. If you miss it, don't scold yourself. Ask: \"Was it too big?\" and make it smaller. Responsibility isn't blame, either. What others did to you isn't your fault; only the next step is yours. This is Branden's idea, not a tested treatment.",
+   "refs": [
+    "branden"
+   ]
+  },
+  {
+   "id": "C028",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "Which books can I read about this?",
+   "a": "Three that are widely used. The Six Pillars of Self-Esteem by Nathaniel Branden is about attitude: six daily practices, with sentences to complete [1]. The Overcoming Low Self-esteem Handbook by the clinical psychologist Melanie Fennell is a practical workbook with worksheets and diaries [2]; therapy built on her model raised self-esteem clearly in a few small studies. The Shyness and Social Anxiety Workbook by Martin Antony and Richard Swinson goes step by step through social fears [3]. Take one, not three, and do the exercises; reading alone changes little. We know these books from their publishers' descriptions, not from cover to cover. If you get stuck, take the book along to a psychologist.",
+   "refs": [
+    "branden",
+    "fennellbook",
+    "antonybook"
+   ]
+  },
+  {
+   "id": "C029",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "Do affirmations in front of the mirror help?",
+   "a": "For some people, and often not for those who need them most. In experiments, people with low self-esteem who repeated \"I'm a lovable person\" felt worse afterwards [1]. The sentence is so far from what they believe that their mind starts to argue. So choose something you can believe today. Not \"I'm great\", but \"I'm learning to talk to people\" or \"I got up and tried, although I was scared.\" Better still, collect facts: the NHS suggests a list of at least five good things about yourself that you keep adding to and keep where you see it [2].",
+   "refs": [
+    "wood",
+    "nhsesteem"
+   ]
+  },
+  {
+   "id": "C030",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "I'm so hard on myself. How do I stop?",
+   "a": "Notice the tone first. Would you speak like that to a friend who'd just made the same mistake? Probably you'd say: \"That was hard. You tried. What would help now?\" Say exactly that to yourself, out loud if you can. It feels strange at first, and it isn't an excuse. A review of 27 trials found that people who learned to be kinder to themselves felt better in many ways, also with less anxiety and self-criticism [1]. You can still want to do better. Kindness only changes who's walking beside you: a coach instead of a judge.",
+   "refs": [
+    "selfcomp"
+   ]
+  },
+  {
+   "id": "C031",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "I compare myself with everyone and always lose.",
+   "a": "Because it's an unfair match: you compare your inside with their outside. You know all your doubts and see only their best photo. Try two things this week. First, when you catch yourself comparing, say: \"I don't know their whole story.\" Second, compare yourself with you: what can you do today that you couldn't do a year ago? Put it on your list of good things, which the NHS also recommends [1]. If certain accounts or people make you feel small every time, take a break from them for two weeks and see what changes. That last part is general advice.",
+   "refs": [
+    "nhsesteem"
+   ]
+  },
+  {
+   "id": "C032",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "I can't accept a compliment. I always talk it away.",
+   "a": "Then your mind never gets the good news. When you answer \"Oh, it was nothing\", the praise bounces off, and you've also told the other person that they're wrong. Practice two words: \"Thank you.\" Then close your mouth and breathe. If you want more: \"Thank you, I worked hard on it.\" Write the compliment down in the evening, word for word. Learning to notice when something goes well is one of the steps the charity Mind suggests for self-esteem [1]. It'll feel like boasting for a while. It isn't. Boasting means making yourself bigger. This is only not making yourself smaller.",
+   "refs": [
+    "mindorg"
+   ]
+  },
+  {
+   "id": "C033",
+   "topic": "Self-esteem and self-confidence",
+   "mode": "parent",
+   "q": "Will I become arrogant if I have more self-confidence?",
+   "a": "Hardly, and it's a kind question to ask. Arrogance means placing yourself above others. Healthy self-esteem means standing beside them: \"I'm worth as much as you, no more and no less.\" People who feel secure usually have to prove less. In large studies, self-esteem even goes with better relationships later on [1], although researchers argue about what causes what [2]. Use this test: does your new confidence leave room for the other person? Do you ask, listen, apologize? Then you're fine. You can say \"I'm good at this\" and \"I was wrong\" on the same day.",
+   "refs": [
+    "harris",
+    "sorjonen"
+   ]
+  },
+  {
+   "id": "C034",
+   "topic": "More outgoing, in my own way",
+   "mode": "parent",
+   "q": "Can an introvert become an extrovert?",
+   "a": "You can become more outgoing; you probably won't turn into another person, and you don't need to. In a study of 1,523 adults, people who worked on a trait for three months, sociability for example, changed moderately, and it lasted at least three more months [1]. What helped in another study was doing small challenges every week, not just wanting it [2]. Keep the good things quiet people have: listening, thinking before speaking, loyalty. Set a goal you can see: \"I talk to one new person a week\", not \"I'm an extrovert now.\" That way you gain a skill and lose nothing of yourself.",
+   "refs": [
+    "peach",
+    "hudson"
+   ]
+  },
+  {
+   "id": "C035",
+   "topic": "More outgoing, in my own way",
+   "mode": "parent",
+   "q": "When I act outgoing I feel fake and exhausted afterwards.",
+   "a": "That's a real effect, not weakness. In one study a week of acting more outgoing made people happier on average, but strong introverts gained less, got tired and felt less like themselves [1]. Another study found that people felt better in their outgoing week [2], so it's worth trying, in your own dose. Plan short and real: one good talk instead of a whole evening of small talk, and then an hour alone without guilt. Don't play the entertainer. Be yourself, one step braver: \"I'm more of a listener, but I'd love to hear how that went.\" That isn't fake. It's you, out loud.",
+   "refs": [
+    "jacques",
+    "margolis"
+   ]
+  },
+  {
+   "id": "C036",
+   "topic": "More outgoing, in my own way",
+   "mode": "parent",
+   "q": "What small things can I do every day to be more outgoing?",
+   "a": "One a day, so small that you can't talk yourself out of it. Monday: say good morning first. Tuesday: ask a colleague one question about their weekend. Wednesday: give someone an honest compliment. Thursday: call instead of texting. Friday: speak first in a small meeting, even if it's just \"I agree with Sara.\" Saturday: thirty seconds with a stranger. Sunday: invite someone for a coffee. In a 15-week study, people who did such challenges changed, and the more they did, the more they changed [1]. Tick them off. If you skip a day, do an easier one the next day, not two.",
+   "refs": [
+    "hudson"
+   ]
+  },
+  {
+   "id": "C037",
+   "topic": "More outgoing, in my own way",
+   "mode": "parent",
+   "q": "How do I make friends as an adult?",
+   "a": "With repetition. One nice evening rarely makes a friend; seeing the same people every week does. Look for something with a fixed time and a small group: a class, a choir, a sports team, volunteering. Go four times before you decide. Then take the step most people wait for the other one to take: \"I'm getting a coffee after this. Want to come?\" In better studies on loneliness, working on harsh thoughts such as \"They don't want me there anyway\" helped even more than simply meeting people [1]. So answer that thought: \"I don't know that yet. I'll ask.\" The advice about groups is general experience.",
+   "refs": [
+    "masi"
+   ]
+  },
+  {
+   "id": "C038",
+   "topic": "Speaking well (the art of speaking)",
+   "mode": "parent",
+   "q": "How do I become a good speaker? Where do I begin?",
+   "a": "With your voice, your order and your practice, in that order. Week one: read one page aloud each day, slowly, to someone at the other end of the room. Week two: tell one small story a day in three sentences: what happened, what surprised you, how it ended. Week three: explain one thing you know in a minute, to a real person. Week four: speak in front of three people. In a small Brazilian study, students who trained voice, projection and social skills gave better presentations afterwards [1]. Feedback matters a lot, from a teacher, from others and from hearing yourself [2]. So ask one person: \"What was clear? What wasn't?\" The week plan is practical advice; nobody has tested exactly this one.",
+   "refs": [
+    "voicecourse",
+    "feedback3"
+   ]
+  },
+  {
+   "id": "C039",
+   "topic": "Speaking well (the art of speaking)",
+   "mode": "parent",
+   "q": "My voice is quiet and I mumble. What can I do?",
+   "a": "Give your voice a target. Look at a point across the room and send the sentence there, without shouting. Open your mouth more than feels normal and finish each last word; that's where mumbling starts. People hear confidence in a voice that's a little louder, with fewer pauses and a falling tone at the end [1]. Try it with one sentence: \"My name is Sara, and I'm from Tehran.\" Say it rising, like a question, and then falling, like a fact. Do you hear the difference? Five minutes a day is enough. If you've become hoarse or your voice has changed for weeks, have a doctor look at it.",
+   "refs": [
+    "voiceconf"
+   ]
+  },
+  {
+   "id": "C040",
+   "topic": "Speaking well (the art of speaking)",
+   "mode": "parent",
+   "q": "How do I stop saying \"um\" all the time?",
+   "a": "By letting yourself be silent. \"Um\" fills the second in which you're looking for the next word. Listeners tend to take speakers who say it often as less prepared and less sure [1]. So practice the pause: close your mouth, breathe, then go on. To you it feels like forever, to them it sounds thoughtful. Record one minute about your day, count the ums, and do it again with pauses. Don't fight every single one; everyone says it, and a few don't hurt. Ending each sentence before you begin the next helps most, in my view: one thought, a full stop, a breath, the next thought. That last tip is practical advice.",
+   "refs": [
+    "fillers"
+   ]
+  },
+  {
+   "id": "C041",
+   "topic": "Speaking well (the art of speaking)",
+   "mode": "parent",
+   "q": "I speak too fast when I'm nervous.",
+   "a": "Nearly everyone does. The research on speed is mixed: a bit faster can sound sure, but too fast and people can't follow you [1]. So you don't need to become slow, you need stops. Put a stop after each thought, and take a sip of water after the first minute. Mark the stops in your notes with a red line. Begin with a sentence you know by heart, and say it at half speed on purpose: \"Good morning. I'm glad you're here.\" The rest usually follows. And breathe out before you start, longer than you breathed in. That calms the body a little; it's general knowledge, not from this source.",
+   "refs": [
+    "speed"
+   ]
+  },
+  {
+   "id": "C042",
+   "topic": "Speaking well (the art of speaking)",
+   "mode": "parent",
+   "q": "How do I explain something so that people understand and listen?",
+   "a": "Say the most important thing first, in one sentence. Then give one example, and then stop. \"We should start earlier. Last week half of us sat in traffic. Could we begin at nine-thirty?\" Point, example, request. It works in meetings, at dinner and on the phone. Use short words and pictures people can see: not \"logistical difficulties\" but \"the truck was too big for the gate.\" Vary your volume; speakers who did that and spoke a little louder came across as more confident and were more convincing [1]. Then ask: \"Does that make sense?\" and really wait for the answer. The three-step order is practical advice.",
+   "refs": [
+    "howvoice"
+   ]
+  },
+  {
+   "id": "C043",
+   "topic": "Speaking well (the art of speaking)",
+   "mode": "parent",
+   "q": "Should I join a speaking club or take a course?",
+   "a": "If you can, yes. Alone you can train your voice, but you only lose the fear of people with people. A review of 26 studies with more than 2,000 people found that training clearly lowered the fear of speaking on average, though results varied a lot and the long-term effect is hardly known [1]. Look for a small group where everyone speaks each time and gets kind, concrete feedback. Ask for a trial visit and just watch the first time. Tell them: \"I'm here because I'm shy.\" You'll hardly be the only one. If a course promises to make you a new person in a weekend, keep your money.",
+   "refs": [
+    "psa25"
+   ]
+  },
+  {
+   "id": "C044",
+   "topic": "Speaking well (the art of speaking)",
+   "mode": "parent",
+   "q": "I have to give a talk and I'm terrified. What helps?",
+   "a": "You're in big company: it's the most common social fear, and about 21 to 33% of people have it [1]. What helps is practicing in steps, with real listeners. First alone and out loud, then for one person, then for three friends, then in the real room, as a Scottish NHS booklet suggests [2]. Learn only the first two sentences by heart; for the rest, use key words. Begin slowly, look at one friendly face, and speak to that person. If your voice shakes, carry on; it usually settles after a minute or so. And have a rescue sentence ready: \"Let me check my notes for a second.\"",
+   "refs": [
+    "fops",
+    "borders"
+   ]
+  },
+  {
+   "id": "C045",
+   "topic": "Speaking well (the art of speaking)",
+   "mode": "parent",
+   "q": "I never say anything in meetings. How do I start?",
+   "a": "Say something in the first five minutes. The longer you wait, the bigger it gets. It can be tiny: \"Good point\", or \"Can you say that again?\" Then your voice has been in the room, and the second time is easier. Prepare one question beforehand and write it down. Use a simple opening: \"I see one risk here\" or \"I'd add something to what Ali said.\" One sentence is enough; you don't have to fill a minute. Practicing step by step in front of others lowers the fear of speaking clearly [1]. If you get interrupted: \"I'd like to finish my sentence.\" Calm, and with a smile if you like.",
+   "refs": [
+    "vr"
+   ]
+  },
+  {
+   "id": "C046",
+   "topic": "Speaking well (the art of speaking)",
+   "mode": "parent",
+   "q": "How do I come across as confident in a job interview?",
+   "a": "Confident doesn't mean without fear. It means prepared and clear. Practice out loud with a friend, three short stories: a problem you solved, a mistake you learned from, something you're proud of. Each in about a minute: what it was, what you did, what came of it. Say \"I did\", not \"we sort of\". If you need time: \"Good question. Let me think for a moment.\" Ask them something too, and follow up on the answer; people who do that are liked more [1]. At the end: \"I'd really like to do this job.\" You're also finding out whether they suit you. The stories are general interview advice.",
+   "refs": [
+    "questions"
+   ]
+  },
+  {
+   "id": "C047",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "I've never really talked to a girl I like. How do I start?",
+   "a": "Like with any other person, and that's the secret: she's a person, not an exam. First practice with people where nothing is at stake, so that talking itself gets easier. Then begin with the situation: \"How do you know Nima?\" or \"Is that book good?\" Ask about her answer and tell her something about you; people who ask such follow-up questions are liked more, also in speed dating [1]. Set yourself a friendly goal: \"I'd like to find out what she enjoys\", not \"She has to like me.\" If she answers briefly, looks away or wants to leave, say kindly goodbye. You've done it. That was the step.",
+   "refs": [
+    "questions"
+   ]
+  },
+  {
+   "id": "C048",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "How do I ask someone out without making it awkward?",
+   "a": "Clearly, lightly and with an easy way out. \"I've enjoyed talking to you. Would you like to get a coffee on Saturday? If not, that's fine too.\" One activity, one day, one sentence. Don't hide it behind hints, and don't ask by way of friends. If it's a yes: \"Great, is four o'clock good?\" If it's a \"maybe\" or \"I'm busy\" without another suggestion, take it as a no and don't ask again. In work situations be extra careful, above all if one of you has power over the other. Protective habits such as joking it away keep the fear alive [1]. Saying it plainly is the brave version.",
+   "refs": [
+    "datesafety"
+   ]
+  },
+  {
+   "id": "C049",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "What if they say no?",
+   "a": "Then it hurts for a while, and you're still whole. Say: \"Thanks for being honest. Have a nice evening.\" And mean it. No arguing, no \"why\", no second try next week. That's respect, and it also lets you walk away with your head up. A no usually says little about your worth: it may be timing, someone else, or just not a match. Write down the brave part: \"I asked.\" Then do something good with people who like you. People who kept starting conversations expected less rejection after only a week [1]. You aren't collecting yeses. You're getting used to being someone who dares.",
+   "refs": [
+    "strangers"
+   ]
+  },
+  {
+   "id": "C050",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "Is practice by itself enough for dating?",
+   "a": "Maybe not. In an old study, 85 very anxious students went on six arranged practice dates and did no better than those who hadn't [1]. It was small, and it has hardly been repeated. What's probably missing is what happens in your head: if you watch yourself the whole time and write off every evening as luck, you learn nothing new from it. So before the date, write down your fear; during it, look outward and drop one protective habit; afterwards, compare. That way of testing fears comes from therapies for social anxiety that work well [2]. If fear still decides everything, a psychologist can go through exactly this with you.",
+   "refs": [
+    "practicedate",
+    "mayo14"
+   ]
+  },
+  {
+   "id": "C051",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "I'm lonely, and it feels too late for me.",
+   "a": "I'm glad you said it. It isn't too late: in the studies, self-esteem and relationships still influence each other at every age they looked at, up to 76 [1]. Loneliness whispers that everybody else is fine and nobody wants to hear from you. That whisper isn't a fact, and working on such thoughts is what helped lonely people most in the better trials [2]. Do one thing today: write to one person, even after years. \"I was thinking of you. How are you?\" Expect nothing. If you're sad most days, or you sometimes think that you don't want to live, please tell a doctor now, or call or text 988 in the US, day or night.",
+   "refs": [
+    "harris",
+    "masi"
+   ]
+  },
+  {
+   "id": "C052",
+   "topic": "When I need more than practice",
+   "mode": "parent",
+   "q": "When should I see a professional?",
+   "a": "When fear decides where you go, what you study, which job you take or whom you meet, and that has lasted for months. The NHS says to see a doctor if it has a big impact on your life [1]. Also if you drink or take something to face people, have panic attacks, feel low most days, or have practiced for some weeks and it isn't getting better. It's not a defeat; it's the faster road. You can say: \"I'm very afraid of being judged by people, and it's limiting my life. I'd like to be checked for social anxiety.\" If you think of hurting yourself, don't wait for an appointment: 988, or 911 in danger.",
+   "refs": [
+    "nhssad"
+   ]
+  },
+  {
+   "id": "C053",
+   "topic": "When I need more than practice",
+   "mode": "parent",
+   "q": "Which therapy helps best?",
+   "a": "For social anxiety disorder, the British guideline NICE puts individual cognitive behavioral therapy made for social anxiety first, up to 14 to 16 meetings over about four months [1]. In an analysis of 101 trials it had large effects, which can last after the therapy ends; self-help programs also helped compared with waiting [2]. You practice in real life, drop protective habits, and test what you fear. Ask a therapist: \"Do you treat social anxiety with cognitive behavioral therapy, and will we do exercises outside this room?\" There are medicines too; whether one suits you is a question for your doctor. If you have low self-esteem without that fear, similar methods exist.",
+   "refs": [
+    "nice159",
+    "mayo14"
+   ]
+  },
+  {
+   "id": "C054",
+   "topic": "When I need more than practice",
+   "mode": "parent",
+   "q": "A drink makes me relaxed with people. Is that okay?",
+   "a": "Be careful with that helper. In very shy people, a few drinks lowered anxiety only a little, and the next day they were more anxious [1]. About one in five people with social anxiety disorder also has a drinking problem [2]. And there's something else: if the evening goes well, the drink gets the credit, and you don't learn that you can do it yourself. Try one evening where the first hour is without alcohol, with a glass of something in your hand and one person you want to talk to. If it's hard to go without, or you need more than before, tell your doctor. No shame. In the US, 1-800-662-4357 helps too.",
+   "refs": [
+    "hangx",
+    "book"
+   ]
+  },
+  {
+   "id": "C055",
+   "topic": "For the psychologist",
+   "mode": "doctor",
+   "q": "How do I tell shyness, introversion and social anxiety disorder apart?",
+   "a": "By fear, avoidance, duration and impairment. In Heiser et al., 18% of shy people met criteria for social phobia against 3% of non-shy people, with a positive correlation between severity of shyness and diagnosis, and a moderate one with introversion [1]. The American Psychiatric Association stresses fear of scrutiny out of proportion, six months or more, with avoidance or intense distress [2]. Introversion alone is a preference without fear. Use the Mini-SPIN as NICE suggests, with 6 or more leading to full assessment [3]. Check depression, alcohol, autism, body dysmorphic disorder, trauma and avoidant personality. Evidence: moderate; the boundary is partly a matter of degree.",
+   "refs": [
+    "heiser",
+    "apasad",
+    "nice159"
+   ]
+  },
+  {
+   "id": "C056",
+   "topic": "For the psychologist",
+   "mode": "doctor",
+   "q": "What is the evidence for treating low self-esteem directly?",
+   "a": "Promising, limited by small trials. A meta-analysis of 119 studies found a significant overall effect of interventions in adults [1]. For CBT on Fennell's model, seven studies gave 1.12 for weekly sessions and 0.34 for one-day workshops, and it isn't clear that this differs from treating depression [2]. Self-compassion programs improved a range of outcomes in 27 randomized trials [3]. Repeating positive self-statements lowered mood in people with low self-esteem in two experiments [4]. Outcomes are mostly self-report. Strength: moderate that self-esteem can be changed, weak on which component does it.",
+   "refs": [
+    "selfesteem",
+    "fennell",
+    "selfcomp",
+    "wood"
+   ]
+  },
+  {
+   "id": "C057",
+   "topic": "For the psychologist",
+   "mode": "doctor",
+   "q": "Can extraversion be changed on purpose, and is it good for the person?",
+   "a": "Modestly, yes. In PEACH (n = 1,523) self-reported change in the wanted direction was d = 0.52 for those wishing to increase a trait, observer-rated 0.35, maintained at three months [1]. Hudson et al. found change proportional to challenges completed over 15 weeks, with possible backfiring when they weren't completed [2]. On well-being the data conflict: gains in a week of extraverted behavior in 131 students [3], but smaller benefit, fatigue and lower authenticity in strong introverts in another trial [4]. Mostly students and volunteers, self-report and short follow-up. Agree on behavioral goals chosen by the client, not on a new personality type. Strength: moderate for change, weak for lasting benefit.",
+   "refs": [
+    "peach",
+    "hudson",
+    "margolis",
+    "jacques"
+   ]
+  },
+  {
+   "id": "C058",
+   "topic": "For the psychologist",
+   "mode": "doctor",
+   "q": "Which active ingredients should I use for social anxiety?",
+   "a": "Those of the Clark and Wells model: shifting attention outward, dropping safety behaviors, behavioral experiments and video feedback. NICE recommends individual CBT of this or the Heimberg type first [1], and a network meta-analysis of 101 trials found large effects for individual CBT and smaller ones for self-help [2]. In 35 adolescents, external focus without safety behaviors gave lower anxiety and better self-appraisal than the reverse [3]; video feedback improved self-perception in face-to-face and internet formats [4]. Practice dates alone weren't superior to controls in an old trial. Ask about alcohol. Strength: strong for the package, moderate for single ingredients.",
+   "refs": [
+    "nice159",
+    "mayo14",
+    "attention",
+    "video"
+   ]
+  }
+ ]
+}

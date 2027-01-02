@@ -1,0 +1,145 @@
+{
+ "note": "Five minutes a day (Shahrokh, 1 Jan 2027). Locked until a professional approves.",
+ "days": [
+  {
+   "title": "Good morning first",
+   "do": "Say good morning or hello to one person before they say it to you. Look up while you say it.",
+   "say": "Good morning!",
+   "easier": "Nod and smile.",
+   "source": {
+    "id": "strangers",
+    "org": "Journal of Experimental Social Psychology (summary, Psychology Today)",
+    "title": "Talking to strangers: a week-long intervention reduces psychological barriers to social connection (Sandstrom et al., 2022)",
+    "url": "https://www.psychologytoday.com/us/blog/platonic-love/202304/why-you-should-talk-to-strangers",
+    "level": "Research study",
+    "point": "People who talked to strangers every day for five days felt less awkward and more confident, and still did a week later. They had expected 40% of strangers to be willing to talk; 87% were."
+   }
+  },
+  {
+   "title": "One real question",
+   "do": "Ask somebody one question about what they just said.",
+   "say": "How did that go?",
+   "easier": "Ask a family member first.",
+   "source": {
+    "id": "questions",
+    "org": "Harvard University",
+    "title": "It doesn't hurt to ask: question-asking increases liking (Huang et al., 2017)",
+    "url": "https://www.hks.harvard.edu/centers/cpl/publications/it-doesnt-hurt-ask-question-asking-increases-liking",
+    "level": "Research study",
+    "point": "Three studies of live conversations: people who ask more questions, above all follow-up questions about what the other person just said, are liked more. In speed dating they also got more second dates."
+   }
+  },
+  {
+   "title": "Color of the eyes",
+   "do": "In one short talk today, find out the color of the other person's eyes. Look outward, not at yourself.",
+   "say": "Thanks, have a good day.",
+   "easier": "Do it with a cashier.",
+   "source": {
+    "id": "attention",
+    "org": "University of Oxford (Leigh, Chiu & Clark, 2025)",
+    "title": "Examining two of the ingredients of cognitive therapy for adolescent social anxiety disorder",
+    "url": "https://www.psy.ox.ac.uk/publication/2084886",
+    "level": "Research study",
+    "point": "35 teenagers with social anxiety felt less anxious and judged themselves better in a conversation when they looked outward and dropped their protective habits than when they watched themselves and used them. A small study with teenagers."
+   }
+  },
+  {
+   "title": "What really happened",
+   "do": "Before one small brave thing, write what you're afraid of. Afterwards, write what really happened.",
+   "say": "I was afraid that ... In fact ...",
+   "easier": "Write only one line.",
+   "source": {
+    "id": "cci",
+    "org": "Centre for Clinical Interventions, Western Australia",
+    "title": "Social anxiety: self-help modules",
+    "url": "https://cci.health.wa.gov.au/Resources/For-Clinicians/Social-Anxiety",
+    "level": "Expert guidance",
+    "point": "Safety behaviors, such as staying quiet, rehearsing each sentence or hiding behind a phone, keep the fear going; the modules help people use them less and test their fears in real situations."
+   }
+  },
+  {
+   "title": "Three small facts",
+   "do": "This evening, write down three small things you did today that cost you something.",
+   "say": "I did that today.",
+   "easier": "Write one.",
+   "source": {
+    "id": "nhsesteem",
+    "org": "NHS (UK)",
+    "title": "Raise low self-esteem",
+    "url": "https://nhs.uk/mental-health/self-help/tips-and-support/raise-low-self-esteem/",
+    "level": "Expert guidance",
+    "point": "Write down at least five good things about yourself, add to the list and keep it where you see it."
+   }
+  },
+  {
+   "title": "Just thank you",
+   "do": "If someone says something nice, answer with two words and nothing more.",
+   "say": "Thank you.",
+   "easier": "Think of an old compliment and write it down.",
+   "source": {
+    "id": "mindorg",
+    "org": "Mind (UK)",
+    "title": "Tips to improve your self-esteem",
+    "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/self-esteem/tips-to-improve-your-self-esteem/",
+    "level": "Expert guidance",
+    "point": "Learn to notice when things go well. Small steps and physical activity can help, and it takes time."
+   }
+  },
+  {
+   "title": "Like a friend",
+   "do": "When you blame yourself today, say what you'd say to a good friend.",
+   "say": "That was hard. I tried. What would help now?",
+   "easier": "Put your hand on your chest and breathe out.",
+   "source": {
+    "id": "selfcomp",
+    "org": "Mindfulness",
+    "title": "Self-compassion interventions and psychosocial outcomes: a meta-analysis of RCTs (Ferrari et al., 2019)",
+    "url": "https://link.springer.com/10.1007/s12671-019-01134-6",
+    "level": "Research study",
+    "point": "27 randomized trials: learning to treat yourself as kindly as a good friend improved many things, such as mood, anxiety and self-criticism."
+   }
+  },
+  {
+   "title": "A small no",
+   "do": "Say no to one small thing you don't want to do. Short and kind, without an excuse.",
+   "say": "Thanks for asking. I can't this time.",
+   "easier": "Practice it once out loud, alone.",
+   "source": {
+    "id": "nhsesteem",
+    "org": "NHS (UK)",
+    "title": "Raise low self-esteem",
+    "url": "https://nhs.uk/mental-health/self-help/tips-and-support/raise-low-self-esteem/",
+    "level": "Expert guidance",
+    "point": "People with low self-esteem often say yes when they don't want to, and end up overburdened and resentful; learning to say no helps."
+   }
+  },
+  {
+   "title": "Five minutes out loud",
+   "do": "Read one page aloud, slowly, as if somebody sat at the other end of the room. Let each last sentence fall, like a fact.",
+   "say": "I have time.",
+   "easier": "Read three sentences.",
+   "source": {
+    "id": "voiceconf",
+    "org": "Journal of Nonverbal Behavior (Guyer et al., 2021)",
+    "title": "Paralinguistic features of confidence and their part in attitudes and persuasion: a review",
+    "url": "https://link.springer.com/10.1007/s10919-021-00374-2",
+    "level": "Research study",
+    "point": "People hear confidence in a voice that is somewhat louder, with fewer pauses, and with a falling tone at the end."
+   }
+  },
+  {
+   "title": "Invite one person",
+   "do": "Ask one person to do one small thing with you, with a day and a time.",
+   "say": "Coffee on Saturday at four? If not, that's fine too.",
+   "easier": "Write: I was thinking of you. How are you?",
+   "source": {
+    "id": "hudson",
+    "org": "British Psychological Society (Hudson et al., 2019)",
+    "title": "Merely desiring to alter your personality is not enough, and may backfire unless you take action",
+    "url": "https://bps.org.uk/research-digest/merely-desiring-alter-your-personality-not-enough-and-may-backfire-unless-you-take",
+    "level": "Research study",
+    "point": "377 students over 15 weeks: those who did small weekly challenges, such as saying hello to someone new, changed in the direction they wanted; the more they did, the more they changed. Accepting challenges and not doing them could backfire."
+   }
+  }
+ ]
+}
