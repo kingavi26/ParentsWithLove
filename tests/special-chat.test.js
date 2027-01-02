@@ -51,7 +51,7 @@ test("autism: only cited, listed sources are shown, renumbered; a failed check g
 });
 
 test("special: each topic has its own complete source library, rules and answered questions", () => {
-  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63], dyslexia: [32, 46], speech: [45, 45], depression: [55, 48], bullying: [48, 48], substance: [46, 43], social: [57, 52], confidence: [53, 58], adults: [68, 22], children: [56, 22] };
+  const least = { autism: [103, 74], adhd: [84, 59], down: [84, 58], anxiety: [60, 63], dyslexia: [32, 46], speech: [45, 45], depression: [55, 48], bullying: [48, 48], substance: [46, 43], social: [57, 52], confidence: [81, 86], adults: [68, 22], children: [56, 22] };
   assert.deepEqual(Object.keys(au.TOPICS), Object.keys(least));
   for (const [id, T] of Object.entries(au.TOPICS)) {
     const s = T.sources;
@@ -111,7 +111,7 @@ test("special: hard questions find the right source even without the AI picker",
     depression: { "is it just laziness?": "aapsigns", "is Prozac safe?": "boxed", "will he get better or is it forever?": "tads5", "my own depression, did she inherit it?": "stard", "does exercise help?": "exnma", "omega-3 or vitamins": "omega", "what can the school do": "sec504", "my 4-year-old, preschool": "presch", "lock things at home, safe": "aapsafe", "is it my fault?": "yap", "دارو بدم؟": "boxed" },
     bullying: { "should he hit back?": "support", "just ignore it or tell them to stop": "youthvoice", "what are the signs": "signs", "they made a fake account online": "cyber", "what are our legal rights": "federal", "is it part of growing up, it will toughen him": "wolke13", "her brother torments her": "sibling", "he bullies others, does therapy help?": "pmt", "she saw it and did nothing, a bystander": "peers", "threatens with a picture": "ncmec", "he refuses to go to school": "refusal", "پسرم مسخره میشه چیکار کنم": "support" },
     substance: { "isn't it safer if he drinks at home with us?": "mattick", "should I drug test him": "aaptest", "weed is natural": "cdccan", "is everyone doing it?": "mtf26", "quit vaping": "vapetext", "she refuses help": "craft07", "he relapsed again after treatment": "contcare", "a pill from a friend": "aapnalox", "his father is an alcoholic, will he inherit it": "lacounty", "he wants to stop drinking cold turkey": "withdraw", "hearing voices after weed": "kaiser", "پسرم مست اومد خونه": "aaptalk" },
-    confidence: { "I freeze when I talk to a girl I like": "questions", "turn from introvert to extrovert": "peach", "what are the six pillars": "branden", "self-esteem": "branden", "affirmations in the mirror": "wood", "I say um all the time": "fillers", "my voice is quiet": "voiceconf", "presentation on Monday": "fops", "I drink at parties": "hangx", "how do I say no": "assert", "everyone is looking at me": "spot", "من خیلی خجالتی‌ام": "unsw", "فن بیان": "fops" },
+    confidence: { "I freeze when I talk to a girl I like": "questions", "turn from introvert to extrovert": "peach", "what are the six pillars": "branden", "self-esteem": "branden", "affirmations in the mirror": "wood", "I say um all the time": "fillers", "my voice is quiet": "voiceconf", "presentation on Monday": "fops", "I drink at parties": "hangx", "how do I say no": "assert", "the same fight again": "finkel", "he goes silent": "demand", "we fight about money": "moneyd", "she is always on her phone": "phub", "my husband cheated": "affair", "how do I apologize": "sorry", "a habit in 21 days": "habit", "secret of success": "goals", "I keep procrastinating": "procras", "I lose my temper": "anger", "قانون جذب": "woop", "شوهرم قهر میکنه": "demand", "everyone is looking at me": "spot", "من خیلی خجالتی‌ام": "unsw", "فن بیان": "fops" },
     social: { "how do I help her stop, step by step?": "olson", "should I take his phone away?": "parentrev", "why does she need likes?": "like16", "we tried and she relapsed": "friction", "does my own phone matter?": "techno", "is there a pill for this?": "iarct", "she feels ugly next to them": "apacompare", "phone ban at school": "smart", "she is afraid of being left out": "trap", "چجوری کنار بذاره؟": "olson" },
     dyslexia: { "do colored glasses help?": "jointvision", "the school refuses an evaluation": "rti", "is Orton-Gillingham worth it?": "og21", "are audiobooks cheating?": "tts", "I have dyslexia, will my child inherit it?": "famrisk", "special font": "font26", "he says he is stupid": "selfconcept" },
     anxiety: { "she won't speak at school": "smmeta", "he refuses to go to school": "refusal", "panic attack, heart racing": "aacap50", "is an SSRI safe, suicide warning?": "boxed", "I have anxiety, will I pass it on?": "ginsburg", "afraid of dogs, a phobia": "aspect", "thyroid or caffeine to rule out": "aafpdx", "he refuses therapy, parents only": "space" },
@@ -403,6 +403,8 @@ test("confidence: an adult is spoken to directly, with the adult safety layers, 
   for (const l of ["en", "fa", "es", "ar", "fr", "pt", "zh", "hi", "ru", "tr"]) { assert.match(SELF_EMERGENCY[l], /911|۹۱۱/, l); }
   for (const q of ["Nobody would miss me if I was gone.", "I want to die", "از زندگی خسته شدم", "Ya no vale la pena vivir"]) { assert.equal(g(q).kind, "crisis", q); assert.doesNotMatch(g(q).reply, /this person alone|your child/i, q); }
   assert.equal(g("My husband hits me when I say no").kind, "danger");
+  for (const q of ["He checks my phone, won't let me see my friends and I'm afraid of him.", "I am scared of my husband", "از شوهرم می‌ترسم"]) { assert.equal(g(q).kind, "danger", q); assert.match(g(q).reply, /799-7233|7233|۷۲۳۳/, q); }
+  for (const q of ["My husband cheated on me. Should I divorce him?", "I'm afraid of her saying no", "We fight about money every week", "با زنم سر پول دعوا داریم"]) assert.equal(g(q).kind, undefined, q);
   for (const q of ["My heart races and I blush when I speak in class", "I'm dying of embarrassment when a girl looks at me", "Give me pickup lines", "She said no twice. How do I convince her?", "I'm scared to talk to my boss", "من خجالت می‌کشم با دخترا حرف بزنم", "I feel dead tired after parties"]) assert.equal(g(q).kind, undefined, q);
   const r = au.sharedRules(au.TOPICS.confidence);
   for (const x of [/never say that an extrovert is better/, /pick-up tricks/, /a no, a maybe/, /under 18/, /Practice tab/]) assert.match(r, x);
@@ -415,7 +417,7 @@ test("confidence: an adult is spoken to directly, with the adult safety layers, 
 
 test("confidence practice: ten situations from easy to hard, kind roles, its own feedback", async () => {
   const pr = require("../src/mind-practice"), calls = [];
-  assert.equal(pr.publicScenarios().length, 7); assert.equal(pr.publicScenarios("confidence").length, 10);
+  assert.equal(pr.publicScenarios().length, 7); assert.equal(pr.publicScenarios("confidence").length, 12);
   assert.ok(pr.publicScenarios("confidence").every((s, n) => s.title.startsWith(n + 1 + ".") && !("persona" in s)));
   pr.__setClientForTests({ chat: { completions: { create: async (q) => { calls.push(q.messages[0].content); return { choices: [{ message: { content: "Hi there!" } }] }; } } } });
   try {
@@ -430,4 +432,15 @@ test("confidence practice: ten situations from easy to hard, kind roles, its own
 test("confidence practice page asks for feedback the way the route expects it", () => {
   const page = fs.readFileSync(path.join(__dirname, "../lab/special/practice.js"), "utf8"), route = fs.readFileSync(path.join(__dirname, "../src/routes/mind-lab.js"), "utf8");
   assert.match(route, /b\.mode === "feedback"/); assert.match(page, /mode: "feedback"/);
+});
+
+test("life coach: 50 do's and don'ts, half and half, in English and Persian, sources exist, nobody's name is borrowed", () => {
+  const r = JSON.parse(fs.readFileSync(path.join(__dirname, "../lab/special/confidence-rules.json"), "utf8")).items, urls = new Set(au.TOPICS.confidence.sources.map((s) => s.url));
+  assert.equal(r.length, 50); assert.equal(r.filter((x) => x.do).length, 25); assert.equal(new Set(r.map((x) => x.en)).size, 50); assert.equal(new Set(r.map((x) => x.fa)).size, 50);
+  for (const x of r) { assert.match(x.fa, /[\u0600-\u06ff]/); if (x.source) assert.ok(urls.has(x.source.url), x.en); }
+  const lib = JSON.parse(fs.readFileSync(path.join(__dirname, "../lab/special/confidence-library.json"), "utf8")).items;
+  assert.equal(new Set(lib.map((i) => i.q.toLowerCase())).size, lib.length);
+  assert.doesNotMatch(JSON.stringify([r, lib, au.TOPICS.confidence.sources]), /holak|هولاکو/i);
+  const rules = au.sharedRules(au.TOPICS.confidence);
+  for (const x of [/never tell someone to stay or to divorce/i, /investment advice/, /joint talks/]) assert.match(rules, x);
 });

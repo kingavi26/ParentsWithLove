@@ -105,9 +105,10 @@
   var loaded = {};
   function view(v) {
     document.querySelectorAll(".mind-tab").forEach(function (t) { t.classList.toggle("is-on", t.dataset.view === v); });
-    ["chat", "practice", "questions", "daily", "sources", "reviews"].forEach(function (x) { if ($("v-" + x)) $("v-" + x).hidden = x !== v; });
+    ["chat", "practice", "rules", "questions", "daily", "sources", "reviews"].forEach(function (x) { if ($("v-" + x)) $("v-" + x).hidden = x !== v; });
     if (v === "questions" && !loaded.q) { loaded.q = true; loadQuestions(); }
     if (v === "practice" && window.LAB_PRACTICE) window.LAB_PRACTICE.load();
+    if (v === "rules" && window.LAB_RULES) window.LAB_RULES.load();
     if (v === "daily" && !loaded.d) { loaded.d = true; loadDaily(); }
     if (v === "reviews") loadReviews();
   }
