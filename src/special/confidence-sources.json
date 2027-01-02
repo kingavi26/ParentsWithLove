@@ -1441,6 +1441,19 @@
    "checked_on": "2027-01-01"
   },
   {
+   "id": "posture",
+   "topic": "Fear, and fear of rejection",
+   "level": "Research study",
+   "org": "University of Halle-Wittenberg, Bamberg and Ohio State (Körner et al., 2022)",
+   "title": "Does an upright posture help people feel confident?",
+   "url": "https://www.eurekalert.org/news-releases/952692",
+   "match": "posture|stand|upright|head up|body language|polite|confident|سرم|سر بالا|ایستادن|زبان بدن|قامت|مودب|مؤدب|با ادب|محکم|postura|posture",
+   "points": [
+    "About 130 experiments with nearly 10,000 people: an upright posture goes along with feeling more positive about oneself. An effect on hormones was not confirmed, and many studies had no control group."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
    "id": "branden",
    "topic": "Self-esteem",
    "level": "Book",
