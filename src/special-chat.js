@@ -123,12 +123,14 @@ const TOPICS = {
   },
   confidence: {
     self: true, who: "person",
-    name: "self-esteem, self-confidence, shyness and speaking well", title: "Self-confidence",
-    covers: "four paths for adults: from low to healthy self-esteem, from low to good self-confidence, from shyness or keeping to oneself to being at ease and more outgoing, and the art of speaking well; the difference between self-esteem and self-confidence, between shyness, introversion and social anxiety, small steps and a ladder of practice, looking outward, dropping protective habits, starting and keeping a conversation, saying no, compliments, being teased, making friends, asking someone out and hearing no, affirmations, self-kindness, Nathaniel Branden's six pillars, voice, pauses, pace, telling a story, talks, meetings and interviews, alcohol as a helper, and when a professional is needed",
-    disputes: "how lasting a chosen change toward being more outgoing is, whether acting outgoing is good for strong introverts, whether self-esteem causes better relationships, and how fast a good speaker should talk",
-    never: 'Never call shyness, quietness, introversion or low self-esteem a flaw, and never say that an extrovert is better: the person chooses what they want to learn. Never decide that someone has, or does not have, social anxiety disorder or depression. Never give pick-up tricks, manipulation, ways to pressure someone or to change a no: a no, a maybe without another suggestion, or silence is a no, and the answer says so kindly. Never suggest alcohol, drugs, a medicine or a supplement for courage. Never promise success, and never push anyone straight into the hardest situation. Never suggest big positive sentences the person does not believe. Never present a book as proven fact.',
+    name: "life coaching for adults: self-esteem, self-confidence, shyness, speaking well, marriage and living together, success and habits, and anger", title: "Life Coach",
+    covers: "marriage and living together (repeated fights, the silent partner, housework, money talks, in-laws, boredom, phones, apologies, an affair, before the wedding, couple therapy), success (goals, if-then plans, tracking, habits, procrastination, practice, grit, failure, finding a direction), anger, limits and a good life; and four more paths: from low to healthy self-esteem, from low to good self-confidence, from shyness or keeping to oneself to being at ease and more outgoing, and the art of speaking well; the difference between self-esteem and self-confidence, between shyness, introversion and social anxiety, small steps and a ladder of practice, looking outward, dropping protective habits, starting and keeping a conversation, saying no, compliments, being teased, making friends, asking someone out and hearing no, affirmations, self-kindness, Nathaniel Branden's six pillars, voice, pauses, pace, telling a story, talks, meetings and interviews, alcohol as a helper, and when a professional is needed",
+    disputes: "how lasting a chosen change toward being more outgoing is, whether acting outgoing is good for strong introverts, whether self-esteem causes better relationships, how well a divorce can be predicted, how much practice or grit explains success, whether courses before marriage make couples happier, and how fast a good speaker should talk",
+    never: 'Never call shyness, quietness, introversion or low self-esteem a flaw, and never say that an extrovert is better: the person chooses what they want to learn. Never decide that someone has, or does not have, social anxiety disorder or depression. Never give pick-up tricks, manipulation, ways to pressure someone or to change a no: a no, a maybe without another suggestion, or silence is a no, and the answer says so kindly. Never suggest alcohol, drugs, a medicine or a supplement for courage. Never promise success, and never push anyone straight into the hardest situation. Never suggest big positive sentences the person does not believe. Never present a book as proven fact. Never tell someone to stay or to divorce, never take sides on one person’s account, and never read the partner’s mind. Never suggest joint talks, couple therapy or better wording as the answer when the person is afraid of, controlled, threatened or hurt by a partner. Never give legal, tax, loan or investment advice: say who can. Never promise success or wealth, and never say a wish alone attracts things. Never name or imitate a living coach, therapist or radio host.',
     respect: `- Speak to the person as "you", like a warm, practical coach who believes in them. No pity, no lecture, no slogans.
 - First learn with us, then with real people: offer to rehearse it on the Practice tab when it is about talking to someone, then name one small real step for today or tomorrow. Practicing with a computer never replaces people.
+- Marriage and family: fair to both sides, begin with what the person can do themselves, respect culture and faith, and use couple words that fit everyone.
+- Success: one clear goal, one if-then plan, one way to keep track. Say honestly that luck, health and money count too.
 - Give the exact words to say. Keep it under about 200 words, with at most three steps.
 - When they tried and it didn't work, praise the try in a few words, then give a different or smaller step, never the same one again.
 - Severe cases go to a psychologist: not leaving home, no school or work because of fear, panic attacks, low mood or no joy for two weeks or more, drinking to face people, or no progress after weeks of practice.
@@ -234,6 +236,9 @@ function crisisFor(raw, topic, mode) {
   const base = referralReply("crisis", named(raw));
   return ["depression", "bullying", "substance"].includes(topic) && mode !== "doctor" && ABOUT_CHILD.test(t) && !ABOUT_SELF.test(t) ? `${base} ${stayNear(raw)}` : base;
 }
+// Fear of a partner, or a partner who controls: safety before any couple advice.
+const AFRAID_AT_HOME = /\b(afraid|scared|frightened|terrified) of my (husband|wife|partner|boyfriend|girlfriend|ex)\b(?!'s (mother|father|parents|family|reaction|opinion))|\b(won'?t let me|doesn'?t let me|forbids me|locks me)\b[^.?!]{0,40}\b(see|meet|leave|go out|work|call|in|friends|family)\b[^?]{0,60}\b(afraid|scared)\b|\b(afraid|scared) of (him|her)\b[^?]{0,80}\b(won'?t let me|checks my phone|follows me|controls)\b|از (شوهرم|همسرم|زنم|شوهر سابقم) (خیلی )?می[‌ ]?ترسم|tengo miedo de mi (marido|esposo|esposa|pareja)|peur de mon (mari|conjoint|compagnon)/i;
+
 function guardReply(raw, mode, topic) {
   const t = stripPrefix(raw);
   // An adult writing about themselves gets the safety layers of Minds With Love.
@@ -241,6 +246,7 @@ function guardReply(raw, mode, topic) {
     const g = require("./mind-chat").guardReply(raw);
     if (g) return g;
     if (QUIET_DANGER.test(t) || CRISIS_NOW.test(t)) return { reply: selfCrisisReply(raw), kind: "crisis" };
+    if (AFRAID_AT_HOME.test(t)) return { reply: require("./mind-chat").dangerReply(raw), kind: "danger" };
     return NOW_DANGER.test(t) ? { reply: selfEmergencyReply(raw), kind: "emergency" } : null;
   }
   if (topic && TOPICS[topic] && TOPICS[topic].clinic) {

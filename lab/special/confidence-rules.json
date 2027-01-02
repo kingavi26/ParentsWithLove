@@ -1,0 +1,413 @@
+{
+ "note": "50 do's and don'ts for a good marriage (Shahrokh, 1 Jan 2027). Written by us; where a source is named, its finding supports the idea. The rest is practical advice. Persian is AI-translated.",
+ "items": [
+  {
+   "do": true,
+   "en": "Begin a difficult talk softly: one feeling and one wish.",
+   "fa": "حرف سخت را نرم شروع کن: یک احساس و یک خواسته.",
+   "source": {
+    "org": "John Gottman (University of Washington)",
+    "title": "Dysfunctional marital conflict (1999)",
+    "url": "https://bpl.studentorg.berkeley.edu/docs/60-Dysfunctional%20marital%20conflict99.pdf"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't begin with \"you always\" or \"you never\".",
+   "fa": "با «تو همیشه» یا «تو هیچ‌وقت» شروع نکن.",
+   "source": {
+    "org": "The Gottman Institute",
+    "title": "Research FAQ: patterns that go with divorce",
+    "url": "https://www.gottman.com/research/research-faqs/"
+   }
+  },
+  {
+   "do": true,
+   "en": "Give many small kind moments; they carry you through the bad ones.",
+   "fa": "لحظه‌های کوچک و مهربان زیاد بساز؛ همین‌ها شما را از روزهای بد رد می‌کند.",
+   "source": {
+    "org": "John Gottman (University of Washington)",
+    "title": "Dysfunctional marital conflict (1999)",
+    "url": "https://bpl.studentorg.berkeley.edu/docs/60-Dysfunctional%20marital%20conflict99.pdf"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't roll your eyes, mock or look down on your partner.",
+   "fa": "پشت‌چشم نازک نکن، مسخره نکن و از بالا به همسرت نگاه نکن.",
+   "source": {
+    "org": "The Gottman Institute",
+    "title": "Research FAQ: patterns that go with divorce",
+    "url": "https://www.gottman.com/research/research-faqs/"
+   }
+  },
+  {
+   "do": true,
+   "en": "Talk about the problem, not about your partner's character.",
+   "fa": "دربارهٔ مشکل حرف بزن، نه دربارهٔ شخصیت همسرت.",
+   "source": {
+    "org": "The Gottman Institute",
+    "title": "Research FAQ: patterns that go with divorce",
+    "url": "https://www.gottman.com/research/research-faqs/"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't defend yourself at once. First find what's true in it.",
+   "fa": "فوری از خودت دفاع نکن. اول ببین کجای حرفش درست است.",
+   "source": {
+    "org": "The Gottman Institute",
+    "title": "Research FAQ: patterns that go with divorce",
+    "url": "https://www.gottman.com/research/research-faqs/"
+   }
+  },
+  {
+   "do": true,
+   "en": "Take a break when you're boiling, and say when you'll be back.",
+   "fa": "وقتی داغ کردی وقفه بگیر و بگو کِی برمی‌گردی.",
+   "source": {
+    "org": "Ohio State University (Kjærvik & Bushman, 2024)",
+    "title": "Breathe, don't vent: managing anger",
+    "url": "https://news.osu.edu/breathe-dont-vent-turning-down-the-heat-is-key-to-managing-anger/"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't punish with silence.",
+   "fa": "با قهر و سکوت تنبیه نکن.",
+   "source": {
+    "org": "Texas Christian University (Schrodt et al., 2014)",
+    "title": "Demand and withdraw: a meta-analysis of 74 studies",
+    "url": "https://www.sciencedaily.com/releases/2014/08/140804122903.htm"
+   }
+  },
+  {
+   "do": true,
+   "en": "Calm your body first: ten slow breaths.",
+   "fa": "اول بدنت را آرام کن: ده نفس آرام.",
+   "source": {
+    "org": "Ohio State University (Kjærvik & Bushman, 2024)",
+    "title": "Breathe, don't vent: managing anger",
+    "url": "https://news.osu.edu/breathe-dont-vent-turning-down-the-heat-is-key-to-managing-anger/"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't shout to \"get it out\". It doesn't make the anger smaller.",
+   "fa": "داد نزن که «خالی شوی». خشم را کم نمی‌کند.",
+   "source": {
+    "org": "Ohio State University (Kjærvik & Bushman, 2024)",
+    "title": "Breathe, don't vent: managing anger",
+    "url": "https://news.osu.edu/breathe-dont-vent-turning-down-the-heat-is-key-to-managing-anger/"
+   }
+  },
+  {
+   "do": true,
+   "en": "Be happy about your partner's good news and ask two questions.",
+   "fa": "از خبر خوب همسرت خوشحال شو و دو تا سؤال بپرس.",
+   "source": {
+    "org": "Journal of Personality and Social Psychology (Gable et al., 2004)",
+    "title": "What do you do when things go right? Sharing positive events",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15301629/"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't answer good news with a worry.",
+   "fa": "جواب خبر خوب را با نگرانی نده.",
+   "source": {
+    "org": "Journal of Personality and Social Psychology (Gable et al., 2004)",
+    "title": "What do you do when things go right? Sharing positive events",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15301629/"
+   }
+  },
+  {
+   "do": true,
+   "en": "Say thank you, and say what it shows about them: \"You're so thoughtful.\"",
+   "fa": "تشکر کن و بگو چه خوبی‌ای در او دیدی: «چقدر حواست جمع است.»",
+   "source": {
+    "org": "University of North Carolina (Algoe et al.)",
+    "title": "Putting the \"You\" in \"Thank You\"",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4988174"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't take everyday work for granted.",
+   "fa": "کارهای هر روزه را وظیفه حساب نکن.",
+   "source": {
+    "org": "Australian survey (PMC6426245)",
+    "title": "Fairness in housework and shared expenses, and satisfaction with the relationship",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6426245"
+   }
+  },
+  {
+   "do": true,
+   "en": "Write down all the housework together and hand over whole tasks.",
+   "fa": "همهٔ کارهای خانه را با هم بنویسید و هر کار را کامل به یکی بسپارید.",
+   "source": {
+    "org": "Australian survey (PMC6426245)",
+    "title": "Fairness in housework and shared expenses, and satisfaction with the relationship",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6426245"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't \"help\" at home as if it were the other one's job.",
+   "fa": "در خانه «کمک» نکن، انگار که کار آن یکی است؛ سهم خودت را انجام بده.",
+   "source": null
+  },
+  {
+   "do": true,
+   "en": "Talk about money once a month, calmly, with the numbers on the table.",
+   "fa": "ماهی یک بار، آرام و با عددها روی میز، دربارهٔ پول حرف بزنید.",
+   "source": {
+    "org": "Family Relations (Dew, Britt & Huston, 2012)",
+    "title": "Examining the relationship between financial issues and divorce",
+    "url": "https://scholarsarchive.byu.edu/facpub/4526"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't hide debts or large purchases.",
+   "fa": "بدهی یا خرید بزرگ را پنهان نکن.",
+   "source": null
+  },
+  {
+   "do": true,
+   "en": "Agree on an amount each may spend without asking.",
+   "fa": "مبلغی تعیین کنید که هر کدام بدون پرسیدن خرج کند.",
+   "source": null
+  },
+  {
+   "do": false,
+   "en": "Don't use money as power.",
+   "fa": "از پول برای زور گفتن استفاده نکن.",
+   "source": null
+  },
+  {
+   "do": true,
+   "en": "Put the phones away at the table, both of you.",
+   "fa": "سر میز، هر دو گوشی را کنار بگذارید.",
+   "source": {
+    "org": "Frontiers in Psychology (2025)",
+    "title": "A meta-analytic study of partner phubbing",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12106345/"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't scroll while your partner is talking to you.",
+   "fa": "وقتی همسرت حرف می‌زند، توی گوشی نباش.",
+   "source": {
+    "org": "Frontiers in Psychology (2025)",
+    "title": "A meta-analytic study of partner phubbing",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12106345/"
+   }
+  },
+  {
+   "do": true,
+   "en": "Do something new together every week, even something small.",
+   "fa": "هر هفته با هم یک کار تازه بکنید، حتی کوچک.",
+   "source": {
+    "org": "Journal of Personality and Social Psychology (Aron et al., 2000)",
+    "title": "Couples' shared participation in novel and arousing activities",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10707334/"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't wait for the spark. Plan an evening for the two of you.",
+   "fa": "منتظر هیجان ننشین. یک شب را برای دو نفرتان کنار بگذار.",
+   "source": {
+    "org": "Journal of Personality and Social Psychology (Aron et al., 2000)",
+    "title": "Couples' shared participation in novel and arousing activities",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10707334/"
+   }
+  },
+  {
+   "do": true,
+   "en": "Apologize by owning it: \"That was wrong of me.\"",
+   "fa": "با قبول اشتباه عذرخواهی کن: «اشتباه از من بود.»",
+   "source": {
+    "org": "Ohio State University (Lewicki et al., 2016)",
+    "title": "The 6 elements of an effective apology",
+    "url": "https://news.osu.edu/the-6-elements-of-an-effective-apology-according-to-science/"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't say \"sorry, but ...\".",
+   "fa": "نگو «ببخشید، ولی...».",
+   "source": {
+    "org": "Ohio State University (Lewicki et al., 2016)",
+    "title": "The 6 elements of an effective apology",
+    "url": "https://news.osu.edu/the-6-elements-of-an-effective-apology-according-to-science/"
+   }
+  },
+  {
+   "do": true,
+   "en": "Offer to make it right, and do it.",
+   "fa": "پیشنهاد جبران بده و انجامش بده.",
+   "source": {
+    "org": "Ohio State University (Lewicki et al., 2016)",
+    "title": "The 6 elements of an effective apology",
+    "url": "https://news.osu.edu/the-6-elements-of-an-effective-apology-according-to-science/"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't demand forgiveness right away.",
+   "fa": "همان لحظه بخشش نخواه.",
+   "source": {
+    "org": "Ohio State University (Lewicki et al., 2016)",
+    "title": "The 6 elements of an effective apology",
+    "url": "https://news.osu.edu/the-6-elements-of-an-effective-apology-according-to-science/"
+   }
+  },
+  {
+   "do": true,
+   "en": "See a fight as a fair friend of both of you would.",
+   "fa": "به دعوا مثل دوستی نگاه کن که خیر هر دو را می‌خواهد.",
+   "source": {
+    "org": "Northwestern University (Finkel et al., 2013)",
+    "title": "21 minutes to marital satisfaction",
+    "url": "https://news.northwestern.edu/stories/2013/02/21-minutes-to-marital-satisfaction"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't try to win. If one loses, both lose.",
+   "fa": "دنبال بردن نباش. یکی ببازد، هر دو باخته‌اید.",
+   "source": null
+  },
+  {
+   "do": true,
+   "en": "Stay with one subject in one talk.",
+   "fa": "در هر گفت‌وگو فقط سر یک موضوع بمان.",
+   "source": null
+  },
+  {
+   "do": false,
+   "en": "Don't bring up old stories in a new fight.",
+   "fa": "در دعوای تازه، قصه‌های قدیمی را بیرون نکش.",
+   "source": null
+  },
+  {
+   "do": true,
+   "en": "Listen to the end, then say back what you understood.",
+   "fa": "تا آخر گوش کن و بعد بگو چه فهمیدی.",
+   "source": null
+  },
+  {
+   "do": false,
+   "en": "Don't expect your partner to read your mind. Say what you need.",
+   "fa": "انتظار نداشته باش همسرت فکرت را بخواند. بگو چه می‌خواهی.",
+   "source": null
+  },
+  {
+   "do": true,
+   "en": "Say \"we\" to your families, and each talks to their own parents.",
+   "fa": "جلوی خانواده‌ها بگو «ما»، و هر کس با پدر و مادر خودش حرف بزند.",
+   "source": null
+  },
+  {
+   "do": false,
+   "en": "Don't complain about your partner to everyone.",
+   "fa": "پیش همه از همسرت گله نکن.",
+   "source": null
+  },
+  {
+   "do": true,
+   "en": "Praise your partner in front of others.",
+   "fa": "جلوی دیگران از همسرت تعریف کن.",
+   "source": null
+  },
+  {
+   "do": false,
+   "en": "Don't embarrass your partner in front of others.",
+   "fa": "همسرت را جلوی دیگران خجالت‌زده نکن.",
+   "source": null
+  },
+  {
+   "do": true,
+   "en": "Keep small rituals: a real goodbye, a real hello, tea together.",
+   "fa": "عادت‌های کوچک را نگه دار: خداحافظی واقعی، سلام واقعی، یک چای با هم.",
+   "source": null
+  },
+  {
+   "do": false,
+   "en": "Don't compare your partner or your marriage with others.",
+   "fa": "همسرت یا زندگی‌تان را با دیگران مقایسه نکن.",
+   "source": null
+  },
+  {
+   "do": true,
+   "en": "Keep your own friends and interests, and allow your partner theirs.",
+   "fa": "دوست‌ها و علاقه‌های خودت را نگه دار و برای همسرت هم بپذیر.",
+   "source": null
+  },
+  {
+   "do": false,
+   "en": "Don't check their phone or control whom they meet.",
+   "fa": "گوشی‌اش را نگرد و کنترل نکن با چه کسی رفت‌وآمد دارد.",
+   "source": null
+  },
+  {
+   "do": true,
+   "en": "Stay parents as a team: disagree in private, not in front of the child.",
+   "fa": "در تربیت بچه یک تیم باشید: اختلاف را تنهایی حل کنید، نه جلوی بچه.",
+   "source": null
+  },
+  {
+   "do": false,
+   "en": "Don't make your child a judge or a messenger.",
+   "fa": "بچه را قاضی یا پیغام‌رسان نکن.",
+   "source": null
+  },
+  {
+   "do": true,
+   "en": "Get help early. Couple therapy works better than waiting.",
+   "fa": "زود کمک بگیر. مشاورهٔ زوج از صبر کردن بهتر جواب می‌دهد.",
+   "source": {
+    "org": "Journal of Consulting and Clinical Psychology (Roddy et al., 2020)",
+    "title": "Meta-analysis of couple therapy",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32551734/"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't threaten divorce in a fight.",
+   "fa": "وسط دعوا با طلاق تهدید نکن.",
+   "source": null
+  },
+  {
+   "do": true,
+   "en": "Talk about children, money, faith and family before you marry.",
+   "fa": "قبل از ازدواج دربارهٔ بچه، پول، باورها و خانواده حرف بزنید.",
+   "source": null
+  },
+  {
+   "do": false,
+   "en": "Don't marry in the hope that the other one will change.",
+   "fa": "به امید عوض شدن طرف مقابل ازدواج نکن.",
+   "source": null
+  },
+  {
+   "do": true,
+   "en": "Say one good thing about your partner to them every day.",
+   "fa": "هر روز یک خوبی همسرت را به خودش بگو.",
+   "source": {
+    "org": "University of North Carolina (Algoe et al.)",
+    "title": "Putting the \"You\" in \"Thank You\"",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4988174"
+   }
+  },
+  {
+   "do": false,
+   "en": "Don't put up with violence, threats or fear. In the US call 1-800-799-7233, and 911 in danger.",
+   "fa": "خشونت، تهدید یا ترس را تحمل نکن. در آمریکا به 1-800-799-7233 زنگ بزن و در خطر به 911.",
+   "source": null
+  }
+ ]
+}

@@ -57,7 +57,9 @@ const CONFIDENCE = [
   { id: "c-like", title: "7. Talking to someone you like", other: "someone you'd like to get to know", setup: "At a friend's birthday you stand next to someone you find nice.", goal: "Start naturally, listen and ask, without trying to impress.", persona: "an adult guest at a birthday party, friendly and relaxed. You talk about how you know the host, music and food. You respond well to honest interest and less to showing off. Nothing flirtatious or sexual." },
   { id: "c-ask", title: "8. Asking someone out, and hearing yes or no", other: "someone you've talked to a few times", setup: "You've talked with someone a few times and would like to have coffee with them.", goal: "Ask clearly and lightly, and take the answer kindly, whatever it is.", persona: "an adult the person has talked to a few times. When they ask you out, either say yes simply or decline kindly ('That's sweet, but I'd rather not'); choose no about half the time. If they accept the no, be warm. If they push, repeat your no clearly and end the talk. Nothing flirtatious or sexual." },
   { id: "c-meeting", title: "9. Speaking up in a meeting", other: "the person leading the meeting", setup: "Your team plans a project, and you see a problem nobody has mentioned.", goal: "Say your point first, then one example, then what you suggest.", persona: "a busy but fair team leader. You ask one short question back and take a clear point seriously." },
-  { id: "c-talk", title: "10. One minute in front of people", other: "a kind listener in the audience", setup: "You tell a small group about something you love, in about a minute.", goal: "One clear first sentence, one story or example, one last sentence.", persona: "a kind, curious listener in a small audience. After the person's short talk, say in one sentence what you understood and ask one question." }
+  { id: "c-talk", title: "10. One minute in front of people", other: "a kind listener in the audience", setup: "You tell a small group about something you love, in about a minute.", goal: "One clear first sentence, one story or example, one last sentence.", persona: "a kind, curious listener in a small audience. After the person's short talk, say in one sentence what you understood and ask one question." },
+  { id: "c-money", title: "11. Talking about money", other: "your partner", setup: "Your partner bought something expensive without telling you. You want to talk about it.", goal: "Begin softly, say one feeling and one wish, and agree on one rule.", persona: "the person's spouse. You bought something for 600 dollars and didn't mention it. You are a little defensive at first, and you open up if they stay kind and concrete." },
+  { id: "c-sorry", title: "12. Saying sorry", other: "your partner", setup: "You were unfair to your partner in front of friends yesterday.", goal: "Own it without \"but\", and offer to make it right.", persona: "the person's spouse. You were hurt because they made fun of you in front of friends. You are quiet and disappointed, and you soften when they take responsibility without excuses. You don't have to forgive at once." }
 ].map((s) => ({ ...s, topic: "Confidence", group: "confidence" }));
 
 function scenarioById(id) { return [...SCENARIOS, ...CONFIDENCE].find((s) => s.id === id); }
@@ -71,7 +73,7 @@ function cleanHistory(h) {
 
 function rolePrompt(s) {
   if (s.group === "confidence") return `You are playing ${s.persona}
-This is a practice role-play on Parents With Love for a shy adult who is learning to talk with people. Situation: ${s.setup}
+This is a practice role-play on Parents With Love for an adult who is learning to talk with people, in daily life and at home. Situation: ${s.setup}
 Stay in character as ${s.other}. Reply in 1-2 short, natural, everyday sentences, in the language the person writes in. Be real and kind: never cruel, insulting, threatening or abusive, never flirtatious or sexual, and never mention being an AI. Don't carry the whole talk: leave something the person can ask about, and let them lead. If they write only a word, answer briefly and leave a small opening. Don't praise their social skills; that comes in the feedback.
 If the person says something that suggests real danger, self-harm or abuse, step out of the role and gently give 988 (US) or 911.`;
   return `You are playing ${s.persona}
@@ -87,7 +89,7 @@ const FEEDBACK_PROMPT = `You are a warm, practical communication coach. Give fee
 End with one short encouraging line. Never diagnose or label anyone.
 Judge what the person actually said. If they talked about a different subject than the situation (for example their workload instead of chores), give feedback on what they said and never tell them to switch to the situation's topic. Address the other person by the role they actually spoke to.`;
 
-const CONFIDENCE_FEEDBACK = `You are a warm, honest speaking coach for a shy adult. Give feedback on the person's side of a practice conversation, in the language they wrote in, in about 80-130 words, plain text, no headings or lists:
+const CONFIDENCE_FEEDBACK = `You are a warm, honest speaking coach. Give feedback on the person's side of a practice conversation, in the language they wrote in, in about 80-130 words, plain text, no headings or lists:
 1) One or two specific things they did well, quoting their words. Having tried counts.
 2) The ONE most useful next thing (for example asking about what the other person just said, adding one thing about themselves, a clear no without excuses, the main point first, ending kindly).
 3) A better sentence they could say next time, in quotes, in their own simple style.

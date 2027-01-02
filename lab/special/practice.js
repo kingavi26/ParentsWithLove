@@ -52,3 +52,36 @@
     }).catch(function () { scenarios = null; $("pr-list").textContent = "Couldn't load the situations. Please reload the page."; });
   } };
 })();
+
+// The 50 do's and don'ts for couples: English and Persian are written, the
+// other languages use the Translate button.
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); }, L = window.LAB_LANG, items = null;
+  function draw(lines) {
+    var fa = L.code() === "fa", list = $("ru-list"); list.textContent = "";
+    items.forEach(function (r, i) {
+      var li = document.createElement("li"), b = document.createElement("strong"), t = document.createElement("span");
+      li.dir = "auto"; li.className = r.do ? "au-do" : "au-dont";
+      b.textContent = (r.do ? "\u2713 " + L.t("doF", "Do") : "\u2717 " + L.t("dontF", "Don't")) + ": ";
+      t.textContent = lines ? lines[i] : fa ? r.fa : r.en; li.appendChild(b); li.appendChild(t);
+      if (r.source) { var a = document.createElement("a"); a.href = r.source.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.className = "mind-point"; a.dir = "ltr"; a.style.unicodeBidi = "isolate"; a.textContent = r.source.org.replace(/\s*\(.*\)$/, ""); li.appendChild(document.createTextNode(" ")); li.appendChild(a); }
+      list.appendChild(li);
+    });
+  }
+  function paint() {
+    if (!items) return;
+    draw(); var box = $("ru-tr"); box.textContent = "";
+    if (L.code() === "fa") return;
+    box.appendChild(L.translate(items.map(function (r, i) { return i + 1 + ". " + r.en; }).join("\n"), "en", function (text) {
+      var lines = String(text).split(/\n+/).map(function (x) { return x.replace(/^\s*[\d\u0660-\u0669\u06f0-\u06f9\u0966-\u096f]+\s*[.)\u3001:-]?\s*/, "").trim(); }).filter(Boolean);
+      draw(lines.length === items.length ? lines : null);
+    }));
+  }
+  L.onChange(paint);
+  window.LAB_RULES = { load: function () {
+    if (items) return;
+    fetch("/lab/confidence/rules.json", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (j) { items = j.items; paint(); })
+      .catch(function () { $("ru-list").textContent = "Couldn't load the list. Please reload the page."; });
+  } };
+})();

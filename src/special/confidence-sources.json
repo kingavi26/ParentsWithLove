@@ -1,5 +1,5 @@
 {
- "_about": "Checked sources of the self-confidence chatbot for adults: shyness, self-esteem, becoming more outgoing (Shahrokh, 1 Jan 2027). Read as abstracts, summaries or excerpts. The three books are known only from their publishers' and reviewers' descriptions.",
+ "_about": "Checked sources of the Life Coach chatbot for adults: self-esteem, self-confidence, shyness, speaking well, marriage, success (Shahrokh, 1 Jan 2027). Read as abstracts, summaries or excerpts. The three books are known only from their publishers' and reviewers' descriptions.",
  "entries": [
   {
    "id": "heiser",
@@ -616,6 +616,371 @@
    "match": "drink|alcohol|weed|pill|مشروب|الکل|مواد|beber|boire",
    "points": [
     "About one in five people with social anxiety disorder also has an alcohol use disorder; many drink to ease their fear."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "gott99",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "John Gottman (University of Washington)",
+   "title": "Dysfunctional marital conflict (1999)",
+   "url": "https://bpl.studentorg.berkeley.edu/docs/60-Dysfunctional%20marital%20conflict99.pdf",
+   "match": "fight|argu|conflict|marri|husband|wife|spouse|partner|دعوا|بحث|ازدواج|زناشویی|شوهر|زنم|همسر|discut|dispute|matrimoni|mariage",
+   "points": [
+    "In stable marriages there were about five friendly moments for each unfriendly one during a disagreement; in unstable marriages about 0.8 to 1.",
+    "In one study the way a talk about a conflict began decided in 96% of cases how it went on."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "fourh",
+   "topic": "Marriage and living together",
+   "level": "Expert guidance",
+   "org": "The Gottman Institute",
+   "title": "Research FAQ: patterns that go with divorce",
+   "url": "https://www.gottman.com/research/research-faqs/",
+   "match": "criti|contempt|silent|insult|eye roll|defens|divorce|blame|تحقیر|سرزنش|قهر|توهین|طلاق|divorcio|divorce|scheidung",
+   "points": [
+    "Four patterns that often go with divorce: criticism of the person, contempt, defensiveness and shutting the other out. The institute reports very accurate predictions of divorce; they come from its own studies."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "capital",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Journal of Personality and Social Psychology (Gable et al., 2004)",
+   "title": "What do you do when things go right? Sharing positive events",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15301629/",
+   "match": "good news|happy for|listen|close|marri|partner|husband|wife|خبر خوب|گوش|همسر|شوهر|زنم|صمیم|buenas noticias",
+   "points": [
+    "Couples were more satisfied when a partner usually answered good news with real interest and joy."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "thanku",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "University of North Carolina (Algoe et al.)",
+   "title": "Putting the \"You\" in \"Thank You\"",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4988174",
+   "match": "thank|gratitud|appreciat|taken for granted|قدردان|تشکر|قدر|gracias|merci",
+   "points": [
+    "Saying thank you does more for a couple when it praises the other person (\"you were so thoughtful\") and not only the benefit to oneself."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "finkel",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Northwestern University (Finkel et al., 2013)",
+   "title": "21 minutes to marital satisfaction",
+   "url": "https://news.northwestern.edu/stories/2013/02/21-minutes-to-marital-satisfaction",
+   "match": "fight|argu|same argument|marri|satisf|دعوا|بحث|تکراری|زناشویی|pelea|dispute",
+   "points": [
+    "120 couples: half wrote three times in a year, seven minutes each time, about a disagreement as a neutral person who wants the best for both would see it. Their satisfaction stopped falling; in the other half it went on falling."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "roddy",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Journal of Consulting and Clinical Psychology (Roddy et al., 2020)",
+   "title": "Meta-analysis of couple therapy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32551734/",
+   "match": "couple therap|counsel|therap|save (my|our) marriage|مشاور|زوج|درمان|نجات|terapia de pareja|thérapie de couple",
+   "points": [
+    "Couple therapy had a large effect on satisfaction, and couples who only waited hardly improved."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "ourrel",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "University of Miami (Doss et al., 2016)",
+   "title": "Randomized trial of the web-based OurRelationship program",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26999504/",
+   "match": "online|program|counsel|therap|afford|couple|آنلاین|مشاور|زوج|pareja",
+   "points": [
+    "An eight-hour online program for couples, with four short calls, improved satisfaction clearly compared with waiting."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "moneyd",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Family Relations (Dew, Britt & Huston, 2012)",
+   "title": "Examining the relationship between financial issues and divorce",
+   "url": "https://scholarsarchive.byu.edu/facpub/4526",
+   "match": "money|spend|debt|financ|salary|پول|خرج|بدهی|مالی|حقوق|dinero|argent",
+   "points": [
+    "4,574 couples: disagreements about money were the strongest kind of disagreement to go with later divorce, more than how well off they were. Another long study found them less decisive for divorce."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "demand",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Texas Christian University (Schrodt et al., 2014)",
+   "title": "Demand and withdraw: a meta-analysis of 74 studies",
+   "url": "https://www.sciencedaily.com/releases/2014/08/140804122903.htm",
+   "match": "silent|withdraw|nag|won't talk|shuts down|ignores|قهر|سکوت|حرف نمیزن|حرف نمی‌زن|غر|silencio|boude",
+   "points": [
+    "One pushes and the other goes silent: in 74 studies with more than 14,000 people this pattern went with lower satisfaction. Both can start it, so both can change it."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "fair",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Australian survey (PMC6426245)",
+   "title": "Fairness in housework and shared expenses, and satisfaction with the relationship",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6426245",
+   "match": "housework|chores|fair|clean|cook|share|کار خونه|کار خانه|ظرف|عدالت|منصف|نظافت|tareas|ménage",
+   "points": [
+    "More than 10,000 answers: feeling that housework and money are shared fairly goes with a better relationship. It was a one-time survey, so it can't show cause."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "aron",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Journal of Personality and Social Psychology (Aron et al., 2000)",
+   "title": "Couples' shared participation in novel and arousing activities",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10707334/",
+   "match": "bored|boring|routine|spark|date night|excit|تکراری|خسته‌کننده|یکنواخت|هیجان|aburrid|ennui",
+   "points": [
+    "In three experiments couples felt better about their relationship after only seven minutes of doing something new and lively together than after something ordinary."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "phub",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Frontiers in Psychology (2025)",
+   "title": "A meta-analytic study of partner phubbing",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12106345/",
+   "match": "phone|screen|scroll|social media|گوشی|موبایل|تلفن|móvil|téléphone",
+   "points": [
+    "52 studies with 19,698 people: ignoring a partner for the phone goes with less satisfaction and closeness and more conflict."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "sorry",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Ohio State University (Lewicki et al., 2016)",
+   "title": "The 6 elements of an effective apology",
+   "url": "https://news.osu.edu/the-6-elements-of-an-effective-apology-according-to-science/",
+   "match": "sorry|apolog|forgiv|hurt (him|her|my)|ببخش|معذرت|عذرخواهی|perdón|excus",
+   "points": [
+    "Two experiments with 755 people: the more parts an apology had, the better it worked. Owning the mistake mattered most, then offering to repair it; asking for forgiveness mattered least. They read work situations, not couples' talks."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "premar",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Brigham Young University (Fawcett et al., 2010)",
+   "title": "Do premarital education programs really work?",
+   "url": "https://scholarsarchive.byu.edu/facpub/4230",
+   "match": "before (the )?(wedding|marriage|marry)|engaged|premarital|fianc|right person|قبل از ازدواج|نامزد|خواستگار|عقد|عروسی|boda|mariage",
+   "points": [
+    "47 studies: courses before marriage help couples talk with each other better, but hardly showed an effect on how happy they were."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "affair",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Journal of Consulting and Clinical Psychology (Atkins et al., 2005)",
+   "title": "Infidelity and behavioral couple therapy: optimism in the face of betrayal",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15709841/",
+   "match": "affair|cheat|infidel|betray|trust|خیانت|اعتماد|infiel|infidél|tromp",
+   "points": [
+    "Couples in therapy after an affair that had come into the open started out worse and improved more than other couples. Only 19 such couples, so this is a small, early study."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "affair2",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Journal of Family Psychology (Atkins et al., 2010)",
+   "title": "Outcomes of couples with infidelity in couple therapy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20438197/",
+   "match": "affair|cheat|infidel|betray|خیانت|infiel|infidél|tromp",
+   "points": [
+    "145 couples with an affair in Germany and Austria were more distressed at first and kept improving up to six months after therapy."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "goals",
+   "topic": "Success, goals and habits",
+   "level": "Research study",
+   "org": "American Psychologist (Locke & Latham, 2002)",
+   "title": "Building a practically useful theory of goal setting: a 35-year odyssey",
+   "url": "https://goal-lab.psych.umn.edu/orgpsych/2020/readings/5.%20Motivation/Locke%20&%20Latham%20(2002).pdf",
+   "match": "goal|success|ambition|achiev|succe|هدف|موفق|پیشرفت|meta|éxito|objectif|réussi",
+   "points": [
+    "Clear, demanding goals led to better performance than \"do your best\", as long as the person could reach them and really wanted them."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "ifthen",
+   "topic": "Success, goals and habits",
+   "level": "Research study",
+   "org": "Advances in Experimental Social Psychology (Gollwitzer & Sheeran, 2006)",
+   "title": "Implementation intentions and goal achievement: a meta-analysis",
+   "url": "https://search.worldcat.org/title/Implementation-Intentions-and-Goal-Achievement:-A-Metaanalysis-of-Effects-and-Processes/oclc/4922448186",
+   "match": "plan|goal|follow through|start|willpower|success|برنامه|هدف|اراده|شروع|موفق|plan|volonté",
+   "points": [
+    "94 tests: people who made an if-then plan (\"if it is 7 o'clock, then I ...\") reached their goals clearly more often (effect 0.65)."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "intent",
+   "topic": "Success, goals and habits",
+   "level": "Research study",
+   "org": "Review on the gap between intention and action (PMC4500900)",
+   "title": "Intentions are not enough: if-then plans",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4500900",
+   "match": "motivat|willpower|want to but|discipline|lazy|انگیزه|اراده|تنبل|motivación",
+   "points": [
+    "A clearly stronger wish led only to a small to medium change in what people did (0.66 against 0.33)."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "monitor",
+   "topic": "Success, goals and habits",
+   "level": "Research study",
+   "org": "University of Sheffield (Harkin et al., 2016)",
+   "title": "Does monitoring goal progress promote goal attainment?",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/87431/1/bul%20harkin%20raw%20final.pdf",
+   "match": "track|progress|goal|journal|write down|success|پیگیری|هدف|ثبت|یادداشت|پیشرفت|موفق|progreso",
+   "points": [
+    "Experiments show: people who keep track of their progress reach their goals more often (effect 0.40)."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "woop",
+   "topic": "Success, goals and habits",
+   "level": "Research study",
+   "org": "Frontiers in Psychology (meta-analysis, PMC8149892)",
+   "title": "Mental contrasting with implementation intentions and goal attainment",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892",
+   "match": "positive thinking|visuali|dream|obstacle|manifest|قانون جذب|مثبت|تجسم|رویا|آرزو|مانع|soñar|rêve",
+   "points": [
+    "Picturing the wish and then the obstacle, and making an if-then plan for it, helped people reach goals. The number of studies is small."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "habit",
+   "topic": "Success, goals and habits",
+   "level": "Research study",
+   "org": "University of South Australia (Singh et al., 2024)",
+   "title": "Time to form a habit: a systematic review",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39685110/",
+   "match": "habit|routine|21 days|every day|exercise|عادت|۲۱ روز|هر روز|hábito|habitude",
+   "points": [
+    "20 studies with 2,601 people: a new health habit took about two months at the median (59 to 66 days), with a range from 4 to 335 days. Twenty-one days is a myth."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "grit",
+   "topic": "Success, goals and habits",
+   "level": "Research study",
+   "org": "Iowa State University (Credé et al., 2017)",
+   "title": "Much ado about grit: 88 studies, nearly 67,000 people",
+   "url": "https://news.iastate.edu/news/2016/05/18/grit-analysis",
+   "match": "grit|persever|give up|talent|success|پشتکار|تسلیم|استعداد|موفق|constancia|persévér",
+   "points": [
+    "Grit is almost the same as being conscientious, and study habits and skills matter more for performance. Keeping up the effort counts more than never changing one's interests."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "delib",
+   "topic": "Success, goals and habits",
+   "level": "Research study",
+   "org": "Psychological Science (Macnamara et al., 2014)",
+   "title": "Deliberate practice and performance: a meta-analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24986855/",
+   "match": "practice|talent|10,?000|expert|skill|learn|تمرین|استعداد|مهارت|یاد بگیر|práctica|talento",
+   "points": [
+    "Practice matters, but less than often claimed: it explained a part of the differences, and much was left to other things. Other researchers count more of it as due to practice."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "procras",
+   "topic": "Success, goals and habits",
+   "level": "Research study",
+   "org": "Frontiers in Psychology (Rozental et al., 2018)",
+   "title": "Targeting procrastination using psychological treatments: a meta-analysis",
+   "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.01588/full",
+   "match": "procrastinat|put(ting)? (it |things )?off|delay|lazy|later|عقب|امروز فردا|پشت گوش|تنبل|procrastin",
+   "points": [
+    "Psychological treatment helped a little on average (0.34), cognitive behavioral therapy more (0.55, but from only a few studies)."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "coachrct",
+   "topic": "Success, goals and habits",
+   "level": "Research study",
+   "org": "Hult International Business School (de Haan & Nilsson, 2023)",
+   "title": "What can we know about the effectiveness of coaching? Only randomized trials",
+   "url": "https://research.vu.nl/en/publications/what-can-we-know-about-the-effectiveness-of-coaching-a-meta-analy/",
+   "match": "coach|does this work|کوچ|مربی",
+   "points": [
+    "37 randomized studies with 2,528 people: coaching at work helped on average. These were human coaches, not chatbots."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "anger",
+   "topic": "Anger, people and a good life",
+   "level": "Research study",
+   "org": "Ohio State University (Kjærvik & Bushman, 2024)",
+   "title": "Breathe, don't vent: managing anger",
+   "url": "https://news.osu.edu/breathe-dont-vent-turning-down-the-heat-is-key-to-managing-anger/",
+   "match": "anger|angry|furious|temper|yell|shout|عصبان|خشم|داد می|داد بزن|کوره|enojo|colère",
+   "points": [
+    "More than 150 studies with over 10,000 people: calming the body, such as slow breathing, lowers anger. Letting off steam doesn't, and jogging made it worse."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "harvard",
+   "topic": "Anger, people and a good life",
+   "level": "Research study",
+   "org": "Harvard Gazette (Harvard Study of Adult Development)",
+   "title": "Work out daily? OK, but how socially fit are you?",
+   "url": "https://news.harvard.edu/gazette/story/2023/02/work-out-daily-ok-but-how-socially-fit-are-you",
+   "match": "happ|good life|meaning|lonel|success|friends|regret|خوشبخت|زندگی خوب|معنی|تنها|موفق|دوست|felicidad|bonheur",
+   "points": [
+    "A study running for about 85 years found that good relationships go with being happier and healthier for longer. It began with young men from Boston only."
    ],
    "checked_on": "2027-01-01"
   },
