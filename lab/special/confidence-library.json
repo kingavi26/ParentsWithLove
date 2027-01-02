@@ -9,7 +9,10 @@
    "refs": [
     "apasad",
     "heiser"
-   ]
+   ],
+   "topic_fa": "الان کجا هستم؟",
+   "q_fa": "من خجالتی‌ام، درون‌گرا هستم یا اضطراب اجتماعی دارم؟",
+   "a_fa": "این سه به هم نزدیک‌اند، ولی یکی نیستند. درون‌گرا یعنی از سکوت انرژی می‌گیرید؛ شاید راحت حرف بزنید و باز دلتان بخواهد زود برگردید خانه. خجالتی یعنی دلتان می‌خواهد حرف بزنید و چیزی جلویتان را می‌گیرد. اضطراب اجتماعی ترس شدید از قضاوت شدن است که شش ماه یا بیشتر می‌ماند و باعث می‌شود از موقعیت‌ها فرار کنید یا با رنج تحملشان کنید؛ این را انجمن روان‌پزشکی آمریکا می‌گوید [1]. بیشتر آدم‌های خجالتی این را ندارند: در یک پژوهش ۱۸ درصد داشتند [2]. از خودتان بپرسید: «اگر نمی‌ترسیدم، می‌رفتم؟» اگر جواب بله است، ترس دارد جای شما تصمیم می‌گیرد، و ترس می‌تواند کوچک‌تر شود. اگر به کار، درس یا دوستی‌تان ضرر می‌زند، با دکتر یا روان‌شناس حرف بزنید."
   },
   {
    "id": "C002",
@@ -19,7 +22,10 @@
    "a": "No. Quiet is not a fault, and being shy isn't either. Many people with social anxiety see it as a personal flaw, when it's a known problem that can be treated, says the British guideline NICE [1]. You may still want something different for yourself, and that's a good reason to start. Try this sentence: \"Nothing is wrong with me. There's something I'd like to learn.\" Then pick one thing you'd do if you were a bit braver, something small, like saying good morning to a neighbor. That's your first step, and you can take it tomorrow.",
    "refs": [
     "nice159"
-   ]
+   ],
+   "topic_fa": "الان کجا هستم؟",
+   "q_fa": "چون این‌طوری هستم، یعنی یک عیبی دارم؟",
+   "a_fa": "نه. ساکت بودن عیب نیست، خجالتی بودن هم نیست. راهنمای بریتانیایی نایس می‌گوید خیلی از کسانی که اضطراب اجتماعی دارند آن را عیب شخصی می‌دانند، در حالی که مشکل شناخته‌شده‌ای است و درمان دارد [1]. با این حال شاید چیز دیگری برای خودتان بخواهید، و همین دلیل خوبی برای شروع است. این جمله را امتحان کنید: «من عیبی ندارم. یک چیزی هست که دوست دارم یاد بگیرم.» بعد یک کار کوچک انتخاب کنید که اگر کمی شجاع‌تر بودید انجام می‌دادید، مثل صبح‌بخیر گفتن به همسایه. این قدم اول شماست و فردا می‌توانید برش دارید."
   },
   {
    "id": "C003",
@@ -29,7 +35,10 @@
    "a": "Usually for several reasons at once: the temperament you were born with, what people told you about yourself, and what you learned to avoid. The NHS says that low self-esteem often begins in childhood, with messages from parents, teachers and friends, and with very high standards [1]. That explains it; it doesn't decide your future. What keeps it alive today is mostly avoiding: it feels safe for an hour, and then the doubt is stronger [1]. So you don't have to solve your whole past first. You can write down one old sentence about yourself, such as \"I'm boring\", and ask: \"Who said that first? And is it still true?\"",
    "refs": [
     "nhslow"
-   ]
+   ],
+   "topic_fa": "الان کجا هستم؟",
+   "q_fa": "چرا من این‌طوری‌ام؟",
+   "a_fa": "معمولاً چند دلیل با هم دارد: خلقی که با آن به دنیا آمده‌اید، حرف‌هایی که دربارهٔ خودتان شنیده‌اید، و چیزهایی که یاد گرفته‌اید از آنها دوری کنید. سازمان سلامت بریتانیا می‌گوید عزت نفس پایین اغلب از کودکی شروع می‌شود، با پیام‌های پدر و مادر، معلم و دوستان، و با توقع‌های خیلی بالا [1]. این توضیح است، نه سرنوشت. چیزی که امروز زنده نگهش می‌دارد بیشتر فرار کردن است: یک ساعت خیالتان راحت می‌شود و بعد شک قوی‌تر برمی‌گردد [1]. پس لازم نیست اول همهٔ گذشته را حل کنید. یک جملهٔ قدیمی دربارهٔ خودتان بنویسید، مثلاً «من حوصله‌سربرم»، و بپرسید: «اولین بار چه کسی این را گفت؟ هنوز هم درست است؟»"
   },
   {
    "id": "C004",
@@ -40,7 +49,10 @@
    "refs": [
     "peach",
     "hudson"
-   ]
+   ],
+   "topic_fa": "الان کجا هستم؟",
+   "q_fa": "آدم واقعاً می‌تواند عوض شود؟",
+   "a_fa": "بله، تا حد خوبی، و با انجام دادن بیشتر از آرزو کردن. در پژوهشی در دانشگاه زوریخ ۱۵۲۳ بزرگ‌سال سه ماه با یک برنامهٔ مربیگری کار کردند. مثلاً آنهایی که می‌خواستند اجتماعی‌تر شوند واقعاً تغییر کردند، و دوست و خانواده هم دیدند، البته کمتر [1]. در پژوهش دیگری دانشجوهایی که هر هفته چالش‌های کوچک انجام دادند در جهت دلخواهشان تغییر کردند؛ کسانی که چالش برداشتند و انجام ندادند حتی ممکن بود عقب بروند [2]. پس قدم‌ها را آن‌قدر کوچک بردارید که واقعاً انجامشان بدهید. خودتان را با پرسروصداترین آدم اتاق مقایسه نکنید؛ با خودتان در سه ماه پیش مقایسه کنید."
   },
   {
    "id": "C005",
@@ -52,7 +64,10 @@
     "strangers",
     "peach",
     "nice159"
-   ]
+   ],
+   "topic_fa": "الان کجا هستم؟",
+   "q_fa": "چقدر طول می‌کشد؟",
+   "a_fa": "به هفته و ماه فکر کنید، نه به روز. کسانی که هر روز با یک غریبه حرف زدند بعد از پنج روز بااعتمادتر شده بودند [1]. تغییر در اجتماعی بودن بعد از حدود سه ماه تمرین کوچک روزانه دیده شد [2]. درمان اضطراب اجتماعی هم حدود چهار ماه طول می‌کشد [3]. مسیر صاف نیست: بعد از سه روز خوب یک روز بد می‌آید و این شکست نیست. یک دفتر کوچک با دو ستون داشته باشید: «چه کار کردم» و «واقعاً چه شد». بعد از یک ماه از اول بخوانیدش. بیشتر آدم‌ها تازه آنجا می‌بینند چقدر جلو آمده‌اند."
   },
   {
    "id": "C006",
@@ -63,7 +78,10 @@
    "refs": [
     "nhssad",
     "qub"
-   ]
+   ],
+   "topic_fa": "از ترس تا راحتی",
+   "q_fa": "اگر از حرف زدن با آدم‌ها می‌ترسم، از کجا شروع کنم؟",
+   "a_fa": "از پایین نردبان. ده موقعیت را از آسان به خیلی سخت بنویسید، مثلاً: سر تکان دادن برای همسایه، تشکر کردن و بالا را نگاه کردن، پرسیدن جای یک جنس از فروشنده، پرسیدن از آخر هفتهٔ همکار، رفتن به یک جمع کوچک. با آن که کمی می‌ترساندتان شروع کنید و تکرارش کنید تا خسته‌کننده شود. بعد یک پله بالاتر. سازمان سلامت بریتانیا خودیاری را قدم اول خوبی می‌داند [1]، و هر چه فرار طولانی‌تر شود موقعیت ترسناک‌تر می‌شود [2]. منتظر نمانید ترس برود؛ با آن بروید: «استرس دارم و باز هم انجامش می‌دهم.» بعد بنویسید واقعاً چه شد."
   },
   {
    "id": "C007",
@@ -73,7 +91,10 @@
    "a": "That happens when you're watching yourself from inside: \"How do I look? What do I say next?\" There's little room left for the other person. So turn your attention outward. Look at the color of their eyes, listen to their last words, and ask about exactly that. In a small Oxford study, teenagers with social anxiety felt calmer and judged themselves better when they looked outward and stopped protecting themselves [1]. And keep one sentence ready that always works: \"Sorry, I lost my thread. What were you saying?\" People say that every day. It sounds human, not stupid.",
    "refs": [
     "attention"
-   ]
+   ],
+   "topic_fa": "از ترس تا راحتی",
+   "q_fa": "وقتی با کسی حرف می‌زنم ذهنم خالی می‌شود. چه کار کنم؟",
+   "a_fa": "این وقتی پیش می‌آید که از درون خودتان را تماشا می‌کنید: «چه شکلی شده‌ام؟ بعدش چه بگویم؟» دیگر جایی برای طرف مقابل نمی‌ماند. پس توجه را بیرون ببرید. به رنگ چشم‌هایش نگاه کنید، کلمه‌های آخرش را بشنوید و دربارهٔ همان بپرسید. در یک پژوهش کوچک در آکسفورد، نوجوان‌هایی که اضطراب اجتماعی داشتند وقتی به بیرون نگاه کردند و دست از محافظت از خود برداشتند آرام‌تر شدند و خودشان را بهتر قضاوت کردند [1]. یک جملهٔ همیشه‌آماده هم داشته باشید: «ببخشید، رشتهٔ حرف از دستم رفت. چه می‌گفتید؟» مردم هر روز این را می‌گویند. انسانی است، نه احمقانه."
   },
   {
    "id": "C008",
@@ -83,7 +104,10 @@
    "a": "You feel it much more than others see it. In a well-known experiment, students wearing an embarrassing T-shirt thought about half the room had noticed; about a quarter had [1]. You can't forbid your body to blush, and fighting it makes you watch yourself even more. Try the opposite: let it be there and carry on with your sentence. If someone mentions it, smile: \"Yes, I go red easily. Anyway, tell me about your trip.\" Then it has lost its power. If you have chest pain, faint or can't get air, that's for a doctor, not for practice.",
    "refs": [
     "spot"
-   ]
+   ],
+   "topic_fa": "از ترس تا راحتی",
+   "q_fa": "وقتی سرخ می‌شوم یا می‌لرزم همه می‌فهمند. چطور جلویش را بگیرم؟",
+   "a_fa": "شما خیلی بیشتر از بقیه حسش می‌کنید. در آزمایش معروفی دانشجوهایی که تی‌شرت خجالت‌آوری پوشیده بودند فکر می‌کردند حدود نصف اتاق دیده؛ در واقع حدود یک‌چهارم دیده بود [1]. نمی‌توانید به بدنتان بگویید سرخ نشو، و جنگیدن با آن باعث می‌شود بیشتر خودتان را بپایید. برعکسش را امتحان کنید: بگذارید باشد و جمله‌تان را ادامه بدهید. اگر کسی چیزی گفت، لبخند بزنید: «آره، من زود سرخ می‌شوم. خب، از سفرت بگو.» آن‌وقت دیگر زورش را از دست داده. اگر درد سینه دارید، غش می‌کنید یا نفستان بالا نمی‌آید، آن کار دکتر است، نه تمرین."
   },
   {
    "id": "C009",
@@ -93,7 +117,10 @@
    "a": "It's understandable, and it makes talking harder. Therapists call it a safety behavior: something that feels like protection and keeps the fear alive, because you never find out that it would've gone well without it. The Centre for Clinical Interventions in Australia teaches people to use such habits less and less [1]. Make it an experiment: in the next talk, say one sentence without testing it first. Before you go, write what you're afraid of: \"They'll laugh.\" Afterwards write what happened. Do the same with your other shields, such as looking at the phone or always standing at the edge.",
    "refs": [
     "cci"
-   ]
+   ],
+   "topic_fa": "از ترس تا راحتی",
+   "q_fa": "قبل از حرف زدن هر جمله را در ذهنم تمرین می‌کنم. بد است؟",
+   "a_fa": "قابل فهم است، ولی حرف زدن را سخت‌تر می‌کند. درمانگرها به آن رفتار محافظتی می‌گویند: چیزی که حس امنیت می‌دهد و ترس را زنده نگه می‌دارد، چون هیچ‌وقت نمی‌فهمید بدون آن هم خوب پیش می‌رفت. یک مرکز درمانی در استرالیا یاد می‌دهد این عادت‌ها را کم‌کم کنار بگذارید [1]. از آن یک آزمایش بسازید: در گفت‌وگوی بعدی یک جمله را بدون امتحان کردن قبلی بگویید. قبلش بنویسید از چه می‌ترسید: «می‌خندند.» بعدش بنویسید چه شد. با سپرهای دیگرتان هم همین کار را بکنید، مثل نگاه کردن به گوشی یا همیشه گوشه ایستادن."
   },
   {
    "id": "C010",
@@ -103,7 +130,10 @@
    "a": "So many people do that, and the review is nearly always unfair. Researchers found a \"liking gap\": after a talk, people usually underestimate how much the other person liked them [1]. Your memory picks the one awkward second and leaves out the rest. Give it a limit: five minutes, with a pen. Write one thing that went well, one thing you'd do differently, and then the sentence: \"Case closed.\" When it starts again at night, say: \"I've already done that review\", and turn to something for your hands or ears. If you can't sleep because of it for weeks, talk with a doctor.",
    "refs": [
     "likinggap"
-   ]
+   ],
+   "topic_fa": "از ترس تا راحتی",
+   "q_fa": "بعد از هر گفت‌وگو ساعت‌ها حرف‌هایم را مرور می‌کنم.",
+   "a_fa": "خیلی‌ها این کار را می‌کنند، و این مرور تقریباً همیشه ناعادلانه است. پژوهشگرها چیزی به اسم «شکاف دوست‌داشته‌شدن» پیدا کردند: بعد از گفت‌وگو آدم‌ها معمولاً کمتر از واقعیت فکر می‌کنند که طرف از آنها خوشش آمده [1]. حافظه آن یک ثانیهٔ ناجور را برمی‌دارد و بقیه را جا می‌گذارد. برایش حد بگذارید: پنج دقیقه، با قلم. یک چیزی که خوب بود، یک چیزی که دفعهٔ بعد جور دیگر می‌کنید، و بعد این جمله: «پرونده بسته شد.» اگر شب دوباره شروع شد، بگویید «این مرور را انجام داده‌ام» و سراغ کاری برای دست‌ها یا گوش‌هایتان بروید. اگر هفته‌ها خوابتان را گرفته، با دکتر حرف بزنید."
   },
   {
    "id": "C011",
@@ -113,7 +143,10 @@
    "a": "The relief when you cancel is real, and that's exactly the trap: your mind learns that staying home saved you. The longer you avoid, the more frightening it gets [1]. Make going smaller instead of canceling it. Tell yourself: \"I'm going for twenty minutes. Then I may leave.\" Agree on a time with one person, lay out your clothes, and leave the house before the discussion in your head begins. Take one task along: find out one thing about one person. If you go home after twenty minutes, it counts as done. Most evenings you'll stay longer, but you don't have to.",
    "refs": [
     "qub"
-   ]
+   ],
+   "topic_fa": "از ترس تا راحتی",
+   "q_fa": "همیشه لحظهٔ آخر قرارها را لغو می‌کنم. چطور بس کنم؟",
+   "a_fa": "آن راحتیِ بعد از لغو کردن واقعی است، و تله هم همان است: ذهنتان یاد می‌گیرد که خانه ماندن نجاتتان داد. هر چه بیشتر فرار کنید، ترسناک‌تر می‌شود [1]. به‌جای لغو کردن، رفتن را کوچک‌تر کنید. به خودتان بگویید: «بیست دقیقه می‌روم. بعد اجازه دارم برگردم.» با یک نفر ساعت بگذارید، لباستان را از قبل آماده کنید و پیش از شروع بحث در ذهنتان از خانه بیرون بزنید. یک مأموریت هم داشته باشید: یک چیز دربارهٔ یک نفر بفهمم. اگر بعد از بیست دقیقه برگشتید، باز هم انجام شده حساب است. بیشتر شب‌ها بیشتر می‌مانید، ولی مجبور نیستید."
   },
   {
    "id": "C012",
@@ -123,7 +156,10 @@
    "a": "You don't have to stare; nobody does. Look at the eyes or the bridge of the nose for one sentence, look away briefly as if you're thinking, and come back. It's easier while you're listening than while you're talking, so begin there. Practice with people where little is at stake: the cashier, the bus driver. Find out the color of their eyes, then you have a task and aren't thinking about yourself. Turning your attention outward also lowered anxiety in a small study [1]. In some families and cultures people look away out of respect. That's fine too. These exact steps are practical advice, not a tested method.",
    "refs": [
     "attention"
-   ]
+   ],
+   "topic_fa": "از ترس تا راحتی",
+   "q_fa": "چطور توی چشم کسی نگاه کنم؟",
+   "a_fa": "لازم نیست زل بزنید؛ هیچ‌کس این کار را نمی‌کند. به اندازهٔ یک جمله به چشم‌ها یا بالای بینی نگاه کنید، کوتاه نگاهتان را بردارید، انگار فکر می‌کنید، و برگردید. وقتی گوش می‌دهید آسان‌تر از وقتی است که حرف می‌زنید، پس از آنجا شروع کنید. با کسانی تمرین کنید که چیز مهمی در میان نیست، مثل رانندهٔ اتوبوس. رنگ چشم‌هایشان را پیدا کنید؛ آن‌وقت کاری دارید و به خودتان فکر نمی‌کنید. بردن توجه به بیرون در یک پژوهش کوچک اضطراب را هم کم کرد [1]. در بعضی خانواده‌ها و فرهنگ‌ها نگاه برداشتن نشانهٔ احترام است؛ آن هم خوب است. این قدم‌های دقیق توصیهٔ عملی است، نه روش آزمایش‌شده."
   },
   {
    "id": "C013",
@@ -133,7 +169,10 @@
    "a": "With something you both can see. \"This line never ends. Have you been here before?\" It doesn't have to be clever; it only has to open a door. You probably expect a no. In one study people thought 40% of strangers would be willing to talk, and 87% were [1]. Say it, smile, wait two seconds. If the answer is short and they turn away, say \"Have a good day\" and go; that isn't a judgment of you, they may be tired. If they answer, ask about what they just said. Do one a day this week. Aim at trying it, not at being liked.",
    "refs": [
     "strangers"
-   ]
+   ],
+   "topic_fa": "حرف زدن با آدم‌ها",
+   "q_fa": "چطور با کسی که نمی‌شناسم سر حرف را باز کنم؟",
+   "a_fa": "با چیزی که هر دو می‌بینید. «این صف تمامی ندارد. قبلاً هم اینجا آمده‌اید؟» لازم نیست باهوشانه باشد؛ فقط باید یک در باز کند. شاید انتظار «نه» دارید. در یک پژوهش مردم فکر می‌کردند ۴۰ درصد غریبه‌ها حاضرند حرف بزنند؛ در عمل ۸۷ درصد حاضر بودند [1]. بگویید، لبخند بزنید و دو ثانیه صبر کنید. اگر جواب کوتاه بود و رو برگرداند، بگویید «روز خوبی داشته باشید» و بروید؛ این قضاوت شما نیست، شاید خسته است. اگر جواب داد، دربارهٔ همان بپرسید. این هفته روزی یکی. هدف امتحان کردن است، نه دوست‌داشته‌شدن."
   },
   {
    "id": "C014",
@@ -144,7 +183,10 @@
    "refs": [
     "questions",
     "minimeta"
-   ]
+   ],
+   "topic_fa": "حرف زدن با آدم‌ها",
+   "q_fa": "وقتی حرفی برای گفتن نمی‌ماند چه بگویم؟",
+   "a_fa": "به‌جای گشتن دنبال چیز تازه، برگردید عقب. یک کلمه از جواب آخر را بردارید: «گفتی خواهرت شیکاگو زندگی می‌کند. چه جور آدمی است؟» پژوهشگرهای هاروارد دیدند کسانی که این‌طور سؤال‌های دنباله‌دار می‌پرسند بیشتر دوست داشته می‌شوند [1]. کمی هم از خودتان بگویید تا بازجویی نشود: «من یک برادر دارم. به اندازهٔ هر دومان حرف می‌زند.» سکوت هم فاجعه نیست؛ سکوت‌های طولانی و ناجور کمتر از چیزی که می‌ترسیم پیش می‌آید [2]. می‌توانید قشنگ هم تمامش کنید: «خوشحال شدم حرف زدیم. من بروم یک نوشیدنی بردارم.» خوب تمام کردن هم یک مهارت است."
   },
   {
    "id": "C015",
@@ -154,7 +196,10 @@
    "a": "You're judging yourself without having asked anybody. After conversations people tend to believe the other one liked them less than was really the case [1]. And interesting people are often those who are interested: who ask, listen and remember. So give up the task of being fascinating. Take on a smaller one: find out what this person loves. \"What was the best part of your week?\" Then share one real thing from yours, even if it's small: a soup, a song, a dog you saw. \"Boring\" is a feeling you have about yourself. It isn't a fact about you.",
    "refs": [
     "likinggap"
-   ]
+   ],
+   "topic_fa": "حرف زدن با آدم‌ها",
+   "q_fa": "فکر می‌کنم حوصله‌سربرم. چه کسی می‌خواهد با من حرف بزند؟",
+   "a_fa": "دارید خودتان را قضاوت می‌کنید بدون اینکه از کسی پرسیده باشید. بعد از گفت‌وگو آدم‌ها معمولاً فکر می‌کنند طرف کمتر از واقعیت از آنها خوشش آمده [1]. آدم‌های جالب خیلی وقت‌ها همان‌هایی هستند که علاقه نشان می‌دهند: می‌پرسند، گوش می‌دهند و یادشان می‌ماند. پس مأموریتِ «باید جذاب باشم» را رها کنید و یکی کوچک‌تر بردارید: بفهمم این آدم عاشق چیست. «بهترین بخش هفته‌ات چه بود؟» بعد یک چیز واقعی از هفتهٔ خودتان بگویید، هر چند کوچک: یک سوپ، یک آهنگ، سگی که دیدید. «حوصله‌سربر» حسی است که دربارهٔ خودتان دارید، واقعیت نیست."
   },
   {
    "id": "C016",
@@ -164,7 +209,10 @@
    "a": "Stand at the edge for a moment, listen for the topic, and look at the person who's speaking. When someone looks back, nod. Then add something small to what's being said, instead of starting something new: \"Wait, you drove there in one day?\" You don't need permission, and you don't need a great line. If nobody makes room after a minute or two, drift away to someone who stands alone; they'll often be grateful. People notice you less than it feels [1], so nobody's keeping score. Choose groups of three or more, standing loosely; two people leaning toward each other want to be alone. That's practical advice.",
    "refs": [
     "spot"
-   ]
+   ],
+   "topic_fa": "حرف زدن با آدم‌ها",
+   "q_fa": "چطور وارد جمعی شوم که دارند حرف می‌زنند؟",
+   "a_fa": "کمی کنار بایستید، موضوع را بشنوید و به کسی که حرف می‌زند نگاه کنید. وقتی کسی نگاهتان کرد، سر تکان بدهید. بعد به‌جای موضوع تازه، چیز کوچکی به همان حرف اضافه کنید: «صبر کن، یک‌روزه تا آنجا رانندگی کردی؟» نه اجازه لازم دارید، نه جملهٔ عالی. اگر بعد از یکی دو دقیقه کسی جا باز نکرد، آرام سراغ کسی بروید که تنها ایستاده؛ خیلی وقت‌ها خوشحال می‌شود. آدم‌ها کمتر از چیزی که حس می‌کنید حواسشان به شماست [1]، پس کسی امتیاز نمی‌دهد. جمع‌های سه‌نفره یا بیشتر را که باز ایستاده‌اند انتخاب کنید؛ دو نفری که به هم خم شده‌اند می‌خواهند تنها باشند. این توصیهٔ عملی است."
   },
   {
    "id": "C017",
@@ -175,7 +223,10 @@
    "refs": [
     "nhsesteem",
     "assert"
-   ]
+   ],
+   "topic_fa": "حرف زدن با آدم‌ها",
+   "q_fa": "چطور بدون عذاب وجدان «نه» بگویم؟",
+   "a_fa": "کوتاه، مهربان و بدون توضیح طولانی. «ممنون که پرسیدی. این دفعه نمی‌توانم.» همان‌جا بس کنید. هر چه بیشتر توضیح بدهید، جای بیشتری برای چانه زدن هست. اگر اصرار کرد: «می‌فهمم. باز هم نه.» سازمان سلامت بریتانیا می‌گوید کسانی که عزت نفس پایین دارند اغلب برخلاف میلشان بله می‌گویند و خسته و دلخور می‌شوند [1]. یاد گرفتنِ محترمانه گفتنِ آنچه می‌خواهید و نمی‌خواهید اضطراب را کم می‌کند و به عزت نفس کمک می‌کند [2]. عذاب وجدان اولش می‌آید؛ ثابت نمی‌کند کار بدی کرده‌اید. امروز با یک چیز کوچک شروع کنید. اگر کسی وقتی نه می‌گویید شما را می‌ترساند یا آزار می‌دهد، آن دیگر تمرین نیست: کمک بگیرید، در آمریکا ۱-۸۰۰-۷۹۹-۷۲۳۳."
   },
   {
    "id": "C018",
@@ -185,7 +236,10 @@
    "a": "You don't need a brilliant comeback. Breathe out, look at them and say calmly: \"Ouch.\" or \"What do you mean by that?\" Then wait. It hands the awkwardness back. If it was a friendly joke, you can laugh. If it goes on, say what you want: \"I don't like that. Please stop.\" Learning to speak up like this, firmly and with respect, helps against anxiety and for self-esteem [1]. Afterwards, tell someone who's on your side. If it happens again and again at work, write it down with dates and take it to somebody in charge. You don't have to win them over. You may also leave.",
    "refs": [
     "assert"
-   ]
+   ],
+   "topic_fa": "حرف زدن با آدم‌ها",
+   "q_fa": "وقتی کسی مسخره‌ام می‌کند چه کار کنم؟",
+   "a_fa": "جواب درخشان لازم ندارید. نفس را بیرون بدهید، نگاهش کنید و آرام بگویید: «آخ.» یا «منظورت چیست؟» بعد صبر کنید. ناجور بودن را پس می‌دهید به خودش. اگر شوخی دوستانه بود، می‌توانید بخندید. اگر ادامه داد، بگویید چه می‌خواهید: «این را دوست ندارم. لطفاً بس کن.» یاد گرفتن این‌طور محکم و محترمانه حرف زدن به کم شدن اضطراب و به عزت نفس کمک می‌کند [1]. بعدش به کسی که طرف شماست بگویید. اگر سر کار بارها تکرار شد، با تاریخ بنویسید و پیش مسئولش ببرید. مجبور نیستید دلش را به دست بیاورید. رفتن هم حق شماست."
   },
   {
    "id": "C019",
@@ -196,7 +250,10 @@
    "refs": [
     "efficacy",
     "esteemvs"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "فرق عزت نفس و اعتمادبه‌نفس چیست؟",
+   "a_fa": "عزت نفس یا همان حرمت نفس می‌گوید: «من باارزشم»، حتی روزی که همه چیز خراب می‌شود. اعتمادبه‌نفس می‌گوید: «از پس این کار برمی‌آیم»، و به یک کار مشخص مربوط است، مثل رانندگی، آشپزی یا حرف زدن جلوی جمع. روان‌شناس‌ها به دومی خودکارآمدی می‌گویند، فکری از آلبرت بندورا [1]. یکی می‌تواند بالا باشد و دیگری پایین [2]: کسی عالی سخنرانی می‌کند و باز خودش را دوست ندارد. رشدشان هم فرق دارد. اعتمادبه‌نفس بیشتر از انجام دادن، قدم به قدم، رشد می‌کند. عزت نفس از منصفانه رفتار کردن با خودتان، نتیجه هر چه باشد. از خودتان بپرسید: «شک دارم که می‌توانم، یا شک دارم که می‌ارزم؟» جوابتان نقطهٔ شروع را نشان می‌دهد."
   },
   {
    "id": "C020",
@@ -206,7 +263,10 @@
    "a": "By collecting small wins, not by waiting until you feel ready. The belief \"I can do this\" grows most from having done it; after that come watching someone like you do it, encouragement, and a calmer body [1]. So cut the task into pieces so small that you succeed at the first one today. Not \"speak English\", but \"order one coffee in English\". Watch someone who's only a little ahead of you, not the champion. Ask a friend to tell you one thing that was better than last time. And after each step say it out loud: \"I did that.\" If you fail, make the next step smaller. Don't stop.",
    "refs": [
     "esteemvs"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "در کاری که بلد نیستم چطور اعتمادبه‌نفس پیدا کنم؟",
+   "a_fa": "با جمع کردن پیروزی‌های کوچک، نه با منتظر ماندن تا آماده شوید. باورِ «می‌توانم» بیشتر از همه از این می‌آید که انجامش داده باشید؛ بعد از آن دیدن کسی شبیه خودتان، تشویق، و بدن آرام‌تر [1]. پس کار را آن‌قدر ریز کنید که همین امروز در تکهٔ اولش موفق شوید. نه «انگلیسی حرف بزنم»، بلکه «یک قهوه به انگلیسی سفارش بدهم». کسی را نگاه کنید که فقط کمی جلوتر از شماست، نه قهرمان را. از دوستی بخواهید یک چیزی را بگوید که از دفعهٔ قبل بهتر بود. بعد از هر قدم بلند بگویید: «این را من انجام دادم.» اگر نشد، قدم بعدی را کوچک‌تر کنید. ول نکنید."
   },
   {
    "id": "C021",
@@ -217,7 +277,10 @@
    "refs": [
     "selfesteem",
     "spsp"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "چطور عزت نفسم را بالا ببرم؟",
+   "a_fa": "شدنی است: ۱۱۹ پژوهش روی هم نشان می‌دهد بزرگ‌سال‌ها می‌توانند بالا ببرندش [1]. چیزی که انگار بهتر از همه جواب می‌دهد روش‌های درمان شناختی‌رفتاری است: زیر سؤال بردن باورهای تند دربارهٔ خودتان و ساختن باورهای منصفانه‌تر [2]. دو هفته امتحان کنید. هر شب سه کار کوچک بنویسید که برایتان زحمت داشت یا به کسی کمک کرد، مثل «به دندان‌پزشک زنگ زدم». وقتی آن صدای قدیمی می‌گوید «به درد نمی‌خوری»، با مدرک جواب بدهید، نه با تعریف: «امروز آن تلفن را زدم.» و روزی یک کار بکنید که آن صدا ممنوعش می‌کرد. عزت نفس قبل از کار کردن نمی‌آید، بیشتر وقت‌ها بعدش می‌آید."
   },
   {
    "id": "C022",
@@ -228,7 +291,10 @@
    "refs": [
     "branden",
     "assert"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "شش ستون عزت نفس چیست؟",
+   "a_fa": "از ناتانیل برندن است، روان‌درمانگری که دهه‌ها دربارهٔ عزت نفس نوشت. در کتابش شش تمرین روزانه را نام می‌برد: آگاهانه زندگی کردن، پذیرفتن خود، مسئولیت خود را برداشتن، پای خود ایستادن، هدفمند زندگی کردن و یکی بودن حرف و عمل [1]. به زبان ساده: حواست به کاری که می‌کنی باشد. با کسی که امروز هستی نجنگ. بپرس «من چه کاری می‌توانم بکنم؟» نظرت را مهربان بگو. بدان به کجا می‌روی. و سر حرف خودت بمان. این دیدگاه یک درمانگر است، نه فرمول ثابت‌شده؛ ولی بخش‌هایی از آن با پژوهش می‌خواند: یاد گرفتنِ حرف خود را زدن عزت نفس را بهتر می‌کند [2]. امشب بپرسید: «کدام‌یک از این شش تا در من ضعیف‌تر است؟» از همان شروع کنید."
   },
   {
    "id": "C023",
@@ -239,7 +305,10 @@
    "refs": [
     "branden",
     "nhsesteem"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "شش ستون را چطور در زندگی روزمره به کار ببرم؟",
+   "a_fa": "از شنبه تا پنجشنبه، روزی یک ستون. روز اول، آگاهی: سر یک وعده غذا گوشی را کنار بگذارید و ببینید چه حسی دارید. روز دوم، پذیرش: «امروز حسودی کردم. انسانی است.» روز سوم، مسئولیت: این جمله را تمام کنید: «یک کاری که می‌توانم دربارهٔ این بکنم...» روز چهارم، پای خود ایستادن: یک خواستهٔ صادقانه را بگویید. روز پنجم، هدف: یک قدم کوچک به طرف چیزی که می‌خواهید. روز ششم، درستی: یک قول به خودتان را نگه دارید. کتاب برندن با همین جمله‌های ناتمام کار می‌کند که تند و بدون قضاوت کاملشان می‌کنید [1]. این برنامهٔ هفتگی مال ماست، نه او. جمعه بنویسید چه کردید، نه چه نکردید؛ سازمان سلامت بریتانیا هم نوشتن فهرستی از خوبی‌های خودتان را پیشنهاد می‌کند [2]."
   },
   {
    "id": "C024",
@@ -250,7 +319,10 @@
    "refs": [
     "brandenrev",
     "branden"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "دکتر برندن می‌گوید عزت نفس واقعاً چیست؟",
+   "a_fa": "دو چیز با هم. اول، اعتماد به خودتان که از پس زندگی برمی‌آیید: فکر کنید، یاد بگیرید و تصمیم بگیرید. دوم، احترام به خودتان، به‌عنوان کسی که حق دارد خوشحال باشد [1]. پس برای او غرور نیست و بهتر بودن از دیگران هم نیست. کسی که پز می‌دهد شاید خیلی کم از آن داشته باشد. او می‌گوید عزت نفس از کارهای هر روزتان رشد می‌کند، نه از تعریف شنیدن؛ برای همین شش ستونش همه تمرین است [2]. امشب هر دو نیمه را امتحان کنید: «امروز از پسِ ... برآمدم» و «امروز با خودم منصف بودم وقتی ...» اگر یکی خالی ماند، می‌دانید از کجا شروع کنید. این دیدگاه یک درمانگر است؛ روان‌شناس‌های دیگر بیشتر فقط نیمهٔ دوم را می‌گویند."
   },
   {
    "id": "C025",
@@ -260,7 +332,10 @@
    "a": "You take the start of a sentence and write six to ten endings, fast, without judging them. He suggests doing it each morning for a week and then looking back at what you wrote [1]. Here are four beginnings in our own words: \"If I were a little kinder to myself today ...\", \"One thing I keep avoiding is ...\", \"If I said what I really think ...\", \"I'd be proud of myself if ...\" Don't search for clever endings; odd ones are welcome. On Sunday, underline one ending and turn it into a small step. We found no good trial of this exercise for self-esteem, so see it as a way to get to know yourself. If it brings up something heavy, take it to a psychologist.",
    "refs": [
     "brandensc"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "تمرین جمله‌های دکتر برندن چطور است؟",
+   "a_fa": "شروع یک جمله را می‌گیرید و تند، بدون قضاوت، شش تا ده پایان برایش می‌نویسید. پیشنهاد او این است که یک هفته هر صبح این کار را بکنید و بعد نوشته‌هایتان را مرور کنید [1]. این چهار شروع به زبان خودمان است: «اگر امروز با خودم کمی مهربان‌تر بودم...»، «چیزی که مدام از آن فرار می‌کنم...»، «اگر چیزی را که واقعاً فکر می‌کنم می‌گفتم...»، «به خودم افتخار می‌کردم اگر...» دنبال جواب باهوشانه نگردید؛ جواب‌های عجیب هم خوش‌آمدند. آخر هفته زیر یکی خط بکشید و از آن یک قدم کوچک بسازید. آزمایش خوبی دربارهٔ اثرش بر عزت نفس پیدا نکردیم، پس آن را راهی برای شناختن خودتان ببینید. اگر چیز سنگینی بالا آمد، پیش روان‌شناس ببرید."
   },
   {
    "id": "C026",
@@ -271,7 +346,10 @@
    "refs": [
     "branden",
     "selfcomp"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "چطور خودم را بپذیرم و باز بخواهم عوض شوم؟",
+   "a_fa": "در فکر برندن یکی قبل از دیگری می‌آید: پذیرفتن خود یکی از شش ستون اوست [1]. پذیرفتن یعنی نه از همه چیز خوشتان بیاید و نه تسلیم شوید؛ یعنی با چیزی که امروز واقعیت دارد جروبحث نکنید. «من با غریبه‌ها استرس دارم. فعلاً همین است. و دوست دارم یادش بگیرم.» به کلمهٔ «و» دقت کنید، نه «ولی». پژوهش هم همین را نشان می‌دهد: برنامه‌هایی که یاد می‌دهند با خودتان مثل یک دوست مهربان باشید، به‌طور متوسط سرزنش خود را کم می‌کنند [2]. پس امشب یک چیز درست دربارهٔ خودتان بگویید که توهین در آن نباشد. بعد یک چیز کوچک را نام ببرید که می‌خواهید یاد بگیرید. هر دو می‌تواند با هم درست باشد."
   },
   {
    "id": "C027",
@@ -281,7 +359,10 @@
    "a": "Because you're always watching yourself. Branden calls it personal integrity: what you do fits what you believe in. Taking responsibility for your own life is another of his pillars [1]. Each broken promise to yourself whispers \"I can't rely on me\", and each kept one says the opposite. So make the promises small: not \"I'll change my life\", but \"I'll greet the neighbor tomorrow.\" Write it down and tick it off. If you miss it, don't scold yourself. Ask: \"Was it too big?\" and make it smaller. Responsibility isn't blame, either. What others did to you isn't your fault; only the next step is yours. This is Branden's idea, not a tested treatment.",
    "refs": [
     "branden"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "چرا مهم است به قولی که به خودم داده‌ام عمل کنم؟",
+   "a_fa": "چون همیشه خودتان دارید خودتان را تماشا می‌کنید. برندن اسمش را درستی شخصی می‌گذارد: کاری که می‌کنید با چیزی که باور دارید بخواند. برداشتن مسئولیت زندگی خود هم ستون دیگری است [1]. هر قولِ شکسته به خودتان آهسته می‌گوید «نمی‌شود روی من حساب کرد»، و هر قولِ نگه‌داشته برعکسش را. پس قول‌ها را کوچک کنید: نه «زندگی‌ام را عوض می‌کنم»، بلکه «فردا به همسایه سلام می‌کنم». بنویسید و تیک بزنید. اگر نشد، خودتان را دعوا نکنید؛ بپرسید «زیادی بزرگ بود؟» و کوچک‌ترش کنید. مسئولیت هم سرزنش نیست. کاری که دیگران با شما کرده‌اند تقصیر شما نیست؛ فقط قدم بعدی مال شماست. این فکر برندن است، نه درمان آزمایش‌شده."
   },
   {
    "id": "C028",
@@ -293,7 +374,10 @@
     "branden",
     "fennellbook",
     "antonybook"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "در این باره چه کتاب‌هایی بخوانم؟",
+   "a_fa": "سه کتاب که زیاد استفاده می‌شوند. «شش ستون عزت نفس» از ناتانیل برندن دربارهٔ نگرش است: شش تمرین روزانه با جمله‌های ناتمام [1]. «راهنمای غلبه بر عزت نفس پایین» از ملانی فنل، روان‌شناس بالینی، کتاب کار است با برگه و دفترچه [2]؛ درمانی که بر پایهٔ مدل او ساخته شده در چند پژوهش کوچک عزت نفس را روشن بالا برد. «کتاب کار خجالت و اضطراب اجتماعی» از مارتین آنتونی و ریچارد سوینسون قدم به قدم با ترس‌های اجتماعی پیش می‌رود [3]. یکی بردارید، نه سه تا، و تمرین‌ها را انجام بدهید؛ فقط خواندن چیز زیادی عوض نمی‌کند. ما این کتاب‌ها را از توضیح ناشرشان می‌شناسیم، نه با خواندن کامل. اگر گیر کردید، کتاب را با خودتان پیش روان‌شناس ببرید."
   },
   {
    "id": "C029",
@@ -304,7 +388,10 @@
    "refs": [
     "wood",
     "nhsesteem"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "جمله‌های مثبت جلوی آینه کمک می‌کند؟",
+   "a_fa": "به بعضی‌ها بله، و اغلب نه به کسانی که بیشتر از همه لازمش دارند. در آزمایش‌ها کسانی که عزت نفس پایین داشتند و «من دوست‌داشتنی‌ام» را تکرار کردند بعدش حالشان بدتر شد [1]. جمله آن‌قدر از باورشان دور است که ذهن شروع به جروبحث می‌کند. پس چیزی انتخاب کنید که امروز باورتان می‌شود. نه «من عالی‌ام»، بلکه «دارم حرف زدن با آدم‌ها را یاد می‌گیرم» یا «ترسیده بودم و باز بلند شدم و امتحان کردم». از آن بهتر، واقعیت جمع کنید: سازمان سلامت بریتانیا فهرستی با دست‌کم پنج خوبی خودتان پیشنهاد می‌کند که مدام به آن اضافه کنید و جلوی چشمتان بگذارید [2]."
   },
   {
    "id": "C030",
@@ -314,7 +401,10 @@
    "a": "Notice the tone first. Would you speak like that to a friend who'd just made the same mistake? Probably you'd say: \"That was hard. You tried. What would help now?\" Say exactly that to yourself, out loud if you can. It feels strange at first, and it isn't an excuse. A review of 27 trials found that people who learned to be kinder to themselves felt better in many ways, also with less anxiety and self-criticism [1]. You can still want to do better. Kindness only changes who's walking beside you: a coach instead of a judge.",
    "refs": [
     "selfcomp"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "خیلی با خودم سخت‌گیرم. چطور بس کنم؟",
+   "a_fa": "اول لحنش را بشنوید. با دوستی که همین اشتباه را کرده این‌طور حرف می‌زدید؟ احتمالاً می‌گفتید: «سخت بود. تلاشت را کردی. الان چه کمکت می‌کند؟» دقیقاً همین را به خودتان بگویید، اگر شد بلند. اولش عجیب است، و بهانه هم نیست. مرور ۲۷ آزمایش نشان داد کسانی که یاد گرفتند با خودشان مهربان‌تر باشند از خیلی جهت‌ها حالشان بهتر شد، از جمله اضطراب و سرزنش خود کمتر [1]. باز هم می‌توانید بخواهید بهتر شوید. مهربانی فقط عوض می‌کند چه کسی کنارتان راه می‌رود: یک مربی به‌جای یک قاضی."
   },
   {
    "id": "C031",
@@ -324,7 +414,10 @@
    "a": "Because it's an unfair match: you compare your inside with their outside. You know all your doubts and see only their best photo. Try two things this week. First, when you catch yourself comparing, say: \"I don't know their whole story.\" Second, compare yourself with you: what can you do today that you couldn't do a year ago? Put it on your list of good things, which the NHS also recommends [1]. If certain accounts or people make you feel small every time, take a break from them for two weeks and see what changes. That last part is general advice.",
    "refs": [
     "nhsesteem"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "خودم را با همه مقایسه می‌کنم و همیشه می‌بازم.",
+   "a_fa": "چون مسابقهٔ ناعادلانه‌ای است: درون خودتان را با بیرون آنها مقایسه می‌کنید. همهٔ شک‌های خودتان را می‌شناسید و از آنها فقط بهترین عکس را می‌بینید. این هفته دو کار بکنید. اول، وقتی مچ خودتان را گرفتید بگویید: «من همهٔ قصه‌اش را نمی‌دانم.» دوم، خودتان را با خودتان مقایسه کنید: امروز چه کاری بلدم که یک سال پیش بلد نبودم؟ آن را در فهرست خوبی‌هایتان بنویسید، فهرستی که سازمان سلامت بریتانیا هم توصیه می‌کند [1]. اگر بعضی صفحه‌ها یا آدم‌ها هر بار کوچکتان می‌کنند، دو هفته از آنها فاصله بگیرید و ببینید چه عوض می‌شود. این آخری توصیهٔ کلی است."
   },
   {
    "id": "C032",
@@ -334,7 +427,10 @@
    "a": "Then your mind never gets the good news. When you answer \"Oh, it was nothing\", the praise bounces off, and you've also told the other person that they're wrong. Practice two words: \"Thank you.\" Then close your mouth and breathe. If you want more: \"Thank you, I worked hard on it.\" Write the compliment down in the evening, word for word. Learning to notice when something goes well is one of the steps the charity Mind suggests for self-esteem [1]. It'll feel like boasting for a while. It isn't. Boasting means making yourself bigger. This is only not making yourself smaller.",
    "refs": [
     "mindorg"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "نمی‌توانم تعریف را قبول کنم. همیشه ردش می‌کنم.",
+   "a_fa": "آن‌وقت خبر خوب هیچ‌وقت به ذهنتان نمی‌رسد. وقتی می‌گویید «نه بابا، چیزی نبود»، تعریف برمی‌گردد، و تازه به طرف گفته‌اید اشتباه می‌کند. یک کلمه تمرین کنید: «ممنون.» بعد دهانتان را ببندید و نفس بکشید. اگر خواستید بیشتر: «ممنون، برایش زحمت کشیدم.» شب تعریف را کلمه به کلمه بنویسید. یاد گرفتنِ دیدنِ چیزهایی که خوب پیش می‌رود یکی از قدم‌هایی است که خیریهٔ سلامت روان «مایند» برای عزت نفس پیشنهاد می‌کند [1]. مدتی شبیه پز دادن به نظر می‌آید، ولی نیست. پز دادن یعنی خودت را بزرگ‌تر کنی؛ این فقط یعنی خودت را کوچک‌تر نکنی."
   },
   {
    "id": "C033",
@@ -345,7 +441,10 @@
    "refs": [
     "harris",
     "sorjonen"
-   ]
+   ],
+   "topic_fa": "عزت نفس و اعتمادبه‌نفس",
+   "q_fa": "اگر اعتمادبه‌نفسم بیشتر شود مغرور نمی‌شوم؟",
+   "a_fa": "بعید است، و همین سؤال نشان می‌دهد دلتان مهربان است. غرور یعنی خودت را بالاتر از دیگران بگذاری. عزت نفس سالم یعنی کنارشان بایستی: «من به اندازهٔ تو می‌ارزم، نه بیشتر و نه کمتر.» کسی که خیالش از خودش راحت است معمولاً کمتر لازم دارد چیزی را ثابت کند. در پژوهش‌های بزرگ، عزت نفس حتی با رابطه‌های بهتر در سال‌های بعد همراه است [1]، هر چند پژوهشگرها سر اینکه کدام علت کدام است بحث دارند [2]. با این بسنجید: آیا اعتماد تازه‌تان برای طرف مقابل هم جا می‌گذارد؟ می‌پرسید، گوش می‌دهید، عذر می‌خواهید؟ پس خیالتان راحت. در یک روز می‌شود هم گفت «من در این کار خوبم» و هم «اشتباه کردم»."
   },
   {
    "id": "C034",
@@ -356,7 +455,10 @@
    "refs": [
     "peach",
     "hudson"
-   ]
+   ],
+   "topic_fa": "اجتماعی‌تر، به سبک خودم",
+   "q_fa": "آدم درون‌گرا می‌تواند برون‌گرا شود؟",
+   "a_fa": "می‌توانید اجتماعی‌تر شوید؛ احتمالاً آدم دیگری نمی‌شوید، و لازم هم نیست. در پژوهشی با ۱۵۲۳ بزرگ‌سال، کسانی که سه ماه روی یک ویژگی کار کردند، مثلاً اجتماعی بودن، در حد متوسط تغییر کردند و دست‌کم سه ماه دیگر هم ماند [1]. چیزی که در پژوهش دیگری کمک کرد چالش‌های کوچک هفتگی بود، نه فقط خواستن [2]. خوبی‌های آدم‌های ساکت را نگه دارید: گوش دادن، فکر کردن قبل از حرف زدن، وفاداری. هدفی بگذارید که دیده شود: «هفته‌ای با یک آدم تازه حرف می‌زنم»، نه «از حالا برون‌گرا هستم». این‌طوری یک مهارت به دست می‌آورید و چیزی از خودتان را از دست نمی‌دهید."
   },
   {
    "id": "C035",
@@ -367,7 +469,10 @@
    "refs": [
     "jacques",
     "margolis"
-   ]
+   ],
+   "topic_fa": "اجتماعی‌تر، به سبک خودم",
+   "q_fa": "وقتی اجتماعی رفتار می‌کنم حس می‌کنم ساختگی است و بعدش از پا می‌افتم.",
+   "a_fa": "این اثر واقعی است، نه ضعف. در یک پژوهش، یک هفته اجتماعی‌تر رفتار کردن به‌طور متوسط آدم‌ها را خوشحال‌تر کرد، ولی درون‌گراهای قوی کمتر سود بردند، خسته شدند و کمتر حس کردند خودشان‌اند [1]. در پژوهش دیگری آدم‌ها در هفتهٔ اجتماعی‌شان حال بهتری داشتند [2]؛ پس امتحانش می‌ارزد، به اندازهٔ خودتان. کوتاه و واقعی برنامه بریزید: یک گفت‌وگوی خوب به‌جای یک شب حرف‌های سطحی، و بعد یک ساعت تنهایی بدون عذاب وجدان. نقش مجری را بازی نکنید. خودتان باشید، یک قدم شجاع‌تر: «من بیشتر شنونده‌ام، ولی خیلی دوست دارم بدانم چطور گذشت.» این ساختگی نیست؛ خود شمایید، با صدای بلند."
   },
   {
    "id": "C036",
@@ -377,7 +482,10 @@
    "a": "One a day, so small that you can't talk yourself out of it. Monday: say good morning first. Tuesday: ask a colleague one question about their weekend. Wednesday: give someone an honest compliment. Thursday: call instead of texting. Friday: speak first in a small meeting, even if it's just \"I agree with Sara.\" Saturday: thirty seconds with a stranger. Sunday: invite someone for a coffee. In a 15-week study, people who did such challenges changed, and the more they did, the more they changed [1]. Tick them off. If you skip a day, do an easier one the next day, not two.",
    "refs": [
     "hudson"
-   ]
+   ],
+   "topic_fa": "اجتماعی‌تر، به سبک خودم",
+   "q_fa": "هر روز چه کار کوچکی بکنم که اجتماعی‌تر شوم؟",
+   "a_fa": "روزی یکی، آن‌قدر کوچک که نتوانید از زیرش در بروید. شنبه: شما اول صبح‌بخیر بگویید. یکشنبه: از آخر هفتهٔ یک همکار بپرسید. دوشنبه: یک تعریف صادقانه. سه‌شنبه: به‌جای پیام، زنگ بزنید. چهارشنبه: در یک جلسهٔ کوچک اول حرف بزنید، حتی فقط «با سارا موافقم». پنجشنبه: سی ثانیه حرف با یک غریبه. جمعه: کسی را به قهوه دعوت کنید. در پژوهشی پانزده‌هفته‌ای کسانی که این‌طور چالش‌ها را انجام دادند تغییر کردند، و هر چه بیشتر انجام دادند بیشتر [1]. تیک بزنید. اگر یک روز جا افتاد، فردا یک آسان‌تر انجام بدهید، نه دو تا."
   },
   {
    "id": "C037",
@@ -387,7 +495,10 @@
    "a": "With repetition. One nice evening rarely makes a friend; seeing the same people every week does. Look for something with a fixed time and a small group: a class, a choir, a sports team, volunteering. Go four times before you decide. Then take the step most people wait for the other one to take: \"I'm getting a coffee after this. Want to come?\" In better studies on loneliness, working on harsh thoughts such as \"They don't want me there anyway\" helped even more than simply meeting people [1]. So answer that thought: \"I don't know that yet. I'll ask.\" The advice about groups is general experience.",
    "refs": [
     "masi"
-   ]
+   ],
+   "topic_fa": "اجتماعی‌تر، به سبک خودم",
+   "q_fa": "در بزرگ‌سالی چطور دوست پیدا کنم؟",
+   "a_fa": "با تکرار. یک شب خوب به‌ندرت دوست می‌سازد؛ هر هفته دیدن همان آدم‌ها می‌سازد. دنبال چیزی با ساعت ثابت و گروه کوچک بگردید: کلاس، گروه کُر، تیم ورزشی، کار داوطلبانه. چهار بار بروید و بعد تصمیم بگیرید. بعد آن قدمی را بردارید که بیشتر آدم‌ها منتظرند طرف مقابل بردارد: «بعدش می‌روم قهوه بخورم. می‌آیی؟» در پژوهش‌های بهتر دربارهٔ تنهایی، کار کردن روی فکرهای تند مثل «آنها که مرا نمی‌خواهند» حتی بیشتر از صرفاً دیدن آدم‌ها کمک کرد [1]. پس به آن فکر جواب بدهید: «هنوز نمی‌دانم. می‌پرسم.» توصیه دربارهٔ گروه‌ها تجربهٔ عمومی است."
   },
   {
    "id": "C038",
@@ -398,7 +509,10 @@
    "refs": [
     "voicecourse",
     "feedback3"
-   ]
+   ],
+   "topic_fa": "فن بیان",
+   "q_fa": "چطور سخنور خوبی شوم؟ از کجا شروع کنم؟",
+   "a_fa": "با صدا، نظم و تمرین، به همین ترتیب. هفتهٔ اول: روزی یک صفحه را آرام و بلند بخوانید، برای کسی که آن سر اتاق نشسته. هفتهٔ دوم: روزی یک قصهٔ کوچک در سه جمله: چه شد، چه غافلگیرتان کرد، چطور تمام شد. هفتهٔ سوم: چیزی را که بلدید در یک دقیقه برای یک آدم واقعی توضیح بدهید. هفتهٔ چهارم: جلوی سه نفر حرف بزنید. در یک پژوهش کوچک در برزیل دانشجوهایی که صدا، رساندن صدا و مهارت اجتماعی را تمرین کردند بعدش بهتر ارائه دادند [1]. بازخورد خیلی مهم است، از معلم، از دیگران و از شنیدن خودتان [2]. پس از یک نفر بپرسید: «کجا روشن بود؟ کجا نبود؟» برنامهٔ هفتگی توصیهٔ عملی است؛ کسی دقیقاً همین را آزمایش نکرده."
   },
   {
    "id": "C039",
@@ -408,7 +522,10 @@
    "a": "Give your voice a target. Look at a point across the room and send the sentence there, without shouting. Open your mouth more than feels normal and finish each last word; that's where mumbling starts. People hear confidence in a voice that's a little louder, with fewer pauses and a falling tone at the end [1]. Try it with one sentence: \"My name is Sara, and I'm from Tehran.\" Say it rising, like a question, and then falling, like a fact. Do you hear the difference? Five minutes a day is enough. If you've become hoarse or your voice has changed for weeks, have a doctor look at it.",
    "refs": [
     "voiceconf"
-   ]
+   ],
+   "topic_fa": "فن بیان",
+   "q_fa": "صدایم آرام است و جویده حرف می‌زنم. چه کار کنم؟",
+   "a_fa": "به صدایتان هدف بدهید. به نقطه‌ای آن طرف اتاق نگاه کنید و جمله را به آنجا بفرستید، بدون داد زدن. دهانتان را بیشتر از آنچه طبیعی به نظر می‌آید باز کنید و هر کلمهٔ آخر را کامل بگویید؛ جویدن از آنجا شروع می‌شود. مردم اعتمادبه‌نفس را در صدایی می‌شنوند که کمی بلندتر است، مکث کمتری دارد و آخر جمله پایین می‌آید [1]. با یک جمله امتحان کنید: «اسم من ساراست و اهل تهرانم.» یک بار مثل سؤال رو به بالا، یک بار مثل یک واقعیت رو به پایین. فرقش را می‌شنوید؟ روزی پنج دقیقه بس است. اگر هفته‌هاست صدایتان گرفته یا عوض شده، دکتر نگاهش کند."
   },
   {
    "id": "C040",
@@ -418,7 +535,10 @@
    "a": "By letting yourself be silent. \"Um\" fills the second in which you're looking for the next word. Listeners tend to take speakers who say it often as less prepared and less sure [1]. So practice the pause: close your mouth, breathe, then go on. To you it feels like forever, to them it sounds thoughtful. Record one minute about your day, count the ums, and do it again with pauses. Don't fight every single one; everyone says it, and a few don't hurt. Ending each sentence before you begin the next helps most, in my view: one thought, a full stop, a breath, the next thought. That last tip is practical advice.",
    "refs": [
     "fillers"
-   ]
+   ],
+   "topic_fa": "فن بیان",
+   "q_fa": "چطور این‌قدر «اِ...» نگویم؟",
+   "a_fa": "با اجازه دادن به سکوت. «اِ» همان ثانیه‌ای را پر می‌کند که دنبال کلمهٔ بعدی می‌گردید. شنونده‌ها معمولاً کسی را که زیاد «اِ» می‌گوید کمتر آماده و کمتر مطمئن می‌دانند [1]. پس مکث را تمرین کنید: دهان بسته، یک نفس، بعد ادامه. برای شما یک عمر است، برای آنها شبیه فکر کردن. یک دقیقه دربارهٔ روزتان ضبط کنید، «اِ»ها را بشمارید و با مکث دوباره بگویید. با تک‌تکشان نجنگید؛ همه می‌گویند و چند تا ضرری ندارد. به نظر من تمام کردن هر جمله قبل از شروع بعدی بیشتر از همه کمک می‌کند: یک فکر، نقطه، نفس، فکر بعدی. این نکتهٔ آخر توصیهٔ عملی است."
   },
   {
    "id": "C041",
@@ -428,7 +548,10 @@
    "a": "Nearly everyone does. The research on speed is mixed: a bit faster can sound sure, but too fast and people can't follow you [1]. So you don't need to become slow, you need stops. Put a stop after each thought, and take a sip of water after the first minute. Mark the stops in your notes with a red line. Begin with a sentence you know by heart, and say it at half speed on purpose: \"Good morning. I'm glad you're here.\" The rest usually follows. And breathe out before you start, longer than you breathed in. That calms the body a little; it's general knowledge, not from this source.",
    "refs": [
     "speed"
-   ]
+   ],
+   "topic_fa": "فن بیان",
+   "q_fa": "وقتی استرس دارم خیلی تند حرف می‌زنم.",
+   "a_fa": "تقریباً همه همین‌طورند. پژوهش دربارهٔ سرعت یک‌دست نیست: کمی تندتر می‌تواند مطمئن به نظر بیاید، ولی خیلی تند که باشد مردم جا می‌مانند [1]. پس لازم نیست آهسته شوید؛ ایست لازم دارید. بعد از هر فکر یک ایست، و بعد از دقیقهٔ اول یک جرعه آب. جای ایست‌ها را در یادداشتتان با خط قرمز بکشید. با جمله‌ای شروع کنید که از حفظید و عمداً با نصف سرعت بگوییدش: «صبح بخیر. خوشحالم که اینجایید.» بقیه معمولاً دنبالش می‌آید. قبل از شروع هم نفس را بیرون بدهید، طولانی‌تر از آنچه فرو دادید. بدن را کمی آرام می‌کند؛ این دانش عمومی است، نه از این منبع."
   },
   {
    "id": "C042",
@@ -438,7 +561,10 @@
    "a": "Say the most important thing first, in one sentence. Then give one example, and then stop. \"We should start earlier. Last week half of us sat in traffic. Could we begin at nine-thirty?\" Point, example, request. It works in meetings, at dinner and on the phone. Use short words and pictures people can see: not \"logistical difficulties\" but \"the truck was too big for the gate.\" Vary your volume; speakers who did that and spoke a little louder came across as more confident and were more convincing [1]. Then ask: \"Does that make sense?\" and really wait for the answer. The three-step order is practical advice.",
    "refs": [
     "howvoice"
-   ]
+   ],
+   "topic_fa": "فن بیان",
+   "q_fa": "چطور چیزی را توضیح بدهم که مردم بفهمند و گوش بدهند؟",
+   "a_fa": "مهم‌ترین چیز را اول و در یک جمله بگویید. بعد یک مثال، و بعد بس کنید. «باید زودتر شروع کنیم. هفتهٔ پیش نصفمان در ترافیک ماندیم. می‌شود نُه و نیم شروع کنیم؟» نکته، مثال، درخواست. در جلسه، سر شام و پای تلفن جواب می‌دهد. کلمه‌های کوتاه و تصویرهای دیدنی به کار ببرید: نه «مشکلات لجستیکی»، بلکه «کامیون از در رد نمی‌شد». بلندی صدا را تغییر بدهید؛ گوینده‌هایی که این کار را کردند و کمی بلندتر حرف زدند مطمئن‌تر به نظر آمدند و قانع‌کننده‌تر بودند [1]. بعد بپرسید «روشن بود؟» و واقعاً منتظر جواب بمانید. ترتیب سه‌مرحله‌ای توصیهٔ عملی است."
   },
   {
    "id": "C043",
@@ -448,7 +574,10 @@
    "a": "If you can, yes. Alone you can train your voice, but you only lose the fear of people with people. A review of 26 studies with more than 2,000 people found that training clearly lowered the fear of speaking on average, though results varied a lot and the long-term effect is hardly known [1]. Look for a small group where everyone speaks each time and gets kind, concrete feedback. Ask for a trial visit and just watch the first time. Tell them: \"I'm here because I'm shy.\" You'll hardly be the only one. If a course promises to make you a new person in a weekend, keep your money.",
    "refs": [
     "psa25"
-   ]
+   ],
+   "topic_fa": "فن بیان",
+   "q_fa": "به باشگاه سخنرانی یا کلاس بروم؟",
+   "a_fa": "اگر می‌توانید، بله. صدا را تنهایی می‌شود تمرین کرد، ولی ترس از آدم‌ها فقط با آدم‌ها می‌ریزد. مرور ۲۶ پژوهش با بیش از ۲۰۰۰ نفر نشان داد آموزش به‌طور متوسط ترس از حرف زدن جلوی جمع را روشن کم می‌کند، هر چند نتیجه‌ها خیلی متفاوت بود و از اثر درازمدت کم می‌دانیم [1]. دنبال گروه کوچکی بگردید که هر بار همه حرف بزنند و بازخورد مهربان و مشخص بگیرند. یک جلسهٔ آزمایشی بخواهید و بار اول فقط تماشا کنید. بگویید: «من آمده‌ام چون خجالتی‌ام.» بعید است تنها باشید. اگر کلاسی قول داد در یک آخر هفته آدم تازه‌ای می‌شوید، پولتان را نگه دارید."
   },
   {
    "id": "C044",
@@ -459,7 +588,10 @@
    "refs": [
     "fops",
     "borders"
-   ]
+   ],
+   "topic_fa": "فن بیان",
+   "q_fa": "باید سخنرانی کنم و وحشت کرده‌ام. چه کمکم می‌کند؟",
+   "a_fa": "همراه زیاد دارید: این رایج‌ترین ترس اجتماعی است و حدود ۲۱ تا ۳۳ درصد مردم دارندش [1]. چیزی که کمک می‌کند تمرین قدم به قدم با شنوندهٔ واقعی است. اول تنها و بلند، بعد برای یک نفر، بعد سه دوست، بعد در همان سالن؛ این پیشنهاد یک دفترچهٔ سازمان سلامت اسکاتلند است [2]. فقط دو جملهٔ اول را حفظ کنید؛ برای بقیه کلمهٔ کلیدی بنویسید. آرام شروع کنید، به یک چهرهٔ مهربان نگاه کنید و با همان حرف بزنید. اگر صدایتان لرزید، ادامه بدهید؛ معمولاً بعد از حدود یک دقیقه آرام می‌شود. یک جملهٔ نجات هم داشته باشید: «یک لحظه یادداشتم را نگاه کنم.»"
   },
   {
    "id": "C045",
@@ -469,7 +601,10 @@
    "a": "Say something in the first five minutes. The longer you wait, the bigger it gets. It can be tiny: \"Good point\", or \"Can you say that again?\" Then your voice has been in the room, and the second time is easier. Prepare one question beforehand and write it down. Use a simple opening: \"I see one risk here\" or \"I'd add something to what Ali said.\" One sentence is enough; you don't have to fill a minute. Practicing step by step in front of others lowers the fear of speaking clearly [1]. If you get interrupted: \"I'd like to finish my sentence.\" Calm, and with a smile if you like.",
    "refs": [
     "vr"
-   ]
+   ],
+   "topic_fa": "فن بیان",
+   "q_fa": "در جلسه‌ها هیچ‌وقت چیزی نمی‌گویم. چطور شروع کنم؟",
+   "a_fa": "در پنج دقیقهٔ اول چیزی بگویید. هر چه بیشتر صبر کنید بزرگ‌تر می‌شود. می‌تواند خیلی کوچک باشد: «نکتهٔ خوبی بود» یا «می‌شود دوباره بگویید؟» آن‌وقت صدایتان در اتاق بوده و بار دوم آسان‌تر است. از قبل یک سؤال آماده کنید و بنویسید. شروع ساده‌ای داشته باشید: «من اینجا یک خطر می‌بینم» یا «می‌خواهم به حرف علی چیزی اضافه کنم.» یک جمله بس است؛ لازم نیست یک دقیقه را پر کنید. تمرین قدم به قدم جلوی دیگران ترس از حرف زدن را روشن کم می‌کند [1]. اگر حرفتان را بریدند: «دوست دارم جمله‌ام را تمام کنم.» آرام، و اگر خواستید با لبخند."
   },
   {
    "id": "C046",
@@ -479,7 +614,10 @@
    "a": "Confident doesn't mean without fear. It means prepared and clear. Practice out loud with a friend, three short stories: a problem you solved, a mistake you learned from, something you're proud of. Each in about a minute: what it was, what you did, what came of it. Say \"I did\", not \"we sort of\". If you need time: \"Good question. Let me think for a moment.\" Ask them something too, and follow up on the answer; people who do that are liked more [1]. At the end: \"I'd really like to do this job.\" You're also finding out whether they suit you. The stories are general interview advice.",
    "refs": [
     "questions"
-   ]
+   ],
+   "topic_fa": "فن بیان",
+   "q_fa": "در مصاحبهٔ کاری چطور بااعتمادبه‌نفس به نظر بیایم؟",
+   "a_fa": "بااعتمادبه‌نفس یعنی آماده و روشن، نه بدون ترس. با یک دوست سه قصهٔ کوتاه را بلند تمرین کنید: مشکلی که حل کردید، اشتباهی که از آن یاد گرفتید، چیزی که به آن افتخار می‌کنید. هر کدام حدود یک دقیقه: چه بود، شما چه کردید، چه شد. بگویید «من انجام دادم»، نه «یه جورایی انجام دادیم». اگر وقت لازم داشتید: «سؤال خوبی است. بگذارید یک لحظه فکر کنم.» شما هم چیزی بپرسید و دنبالهٔ جواب را بگیرید؛ کسانی که این کار را می‌کنند بیشتر دوست داشته می‌شوند [1]. آخرش: «من واقعاً دوست دارم این کار را انجام بدهم.» شما هم دارید می‌فهمید آنها به دردتان می‌خورند یا نه. قصه‌ها توصیهٔ عمومی مصاحبه است."
   },
   {
    "id": "C047",
@@ -489,7 +627,10 @@
    "a": "Like with any other person, and that's the secret: she's a person, not an exam. First practice with people where nothing is at stake, so that talking itself gets easier. Then begin with the situation: \"How do you know Nima?\" or \"Is that book good?\" Ask about her answer and tell her something about you; people who ask such follow-up questions are liked more, also in speed dating [1]. Set yourself a friendly goal: \"I'd like to find out what she enjoys\", not \"She has to like me.\" If she answers briefly, looks away or wants to leave, say kindly goodbye. You've done it. That was the step.",
    "refs": [
     "questions"
-   ]
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "هیچ‌وقت درست با دختری که دوستش دارم حرف نزده‌ام. چطور شروع کنم؟",
+   "a_fa": "مثل هر آدم دیگری، و راز همین است: او یک آدم است، نه امتحان. اول با کسانی تمرین کنید که چیزی در میان نیست تا خود حرف زدن آسان‌تر شود. بعد با موقعیت شروع کنید: «نیما را از کجا می‌شناسی؟» یا «آن کتاب خوب است؟» دربارهٔ جوابش بپرسید و چیزی از خودتان هم بگویید؛ کسانی که این‌طور سؤال‌های دنباله‌دار می‌پرسند بیشتر دوست داشته می‌شوند، در قرارهای سریع هم همین‌طور [1]. هدف دوستانه‌ای بگذارید: «می‌خواهم بفهمم از چه خوشش می‌آید»، نه «باید از من خوشش بیاید». اگر کوتاه جواب داد، نگاهش را گرفت یا خواست برود، مهربان خداحافظی کنید. انجامش داده‌اید. قدم همین بود."
   },
   {
    "id": "C048",
@@ -499,7 +640,10 @@
    "a": "Clearly, lightly and with an easy way out. \"I've enjoyed talking to you. Would you like to get a coffee on Saturday? If not, that's fine too.\" One activity, one day, one sentence. Don't hide it behind hints, and don't ask by way of friends. If it's a yes: \"Great, is four o'clock good?\" If it's a \"maybe\" or \"I'm busy\" without another suggestion, take it as a no and don't ask again. In work situations be extra careful, above all if one of you has power over the other. Protective habits such as joking it away keep the fear alive [1]. Saying it plainly is the brave version.",
    "refs": [
     "datesafety"
-   ]
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "چطور کسی را به قرار دعوت کنم که ناجور نشود؟",
+   "a_fa": "روشن، سبک و با یک راه خروج آسان. «از حرف زدن با تو خوشم آمد. شنبه یک قهوه بخوریم؟ اگر نه، آن هم اشکالی ندارد.» یک کار، یک روز، یک جمله. پشت کنایه پنهانش نکنید و از طریق دوست‌ها نپرسید. اگر بله گفت: «عالی، ساعت چهار خوب است؟» اگر «شاید» یا «سرم شلوغ است» گفت و پیشنهاد دیگری نداد، نه حسابش کنید و دوباره نپرسید. در محیط کار خیلی مراقب باشید، مخصوصاً اگر یکی‌تان بر دیگری قدرت دارد. عادت‌های محافظتی، مثل تبدیل کردنش به شوخی، ترس را زنده نگه می‌دارد [1]. ساده گفتن همان نسخهٔ شجاعانه است."
   },
   {
    "id": "C049",
@@ -509,7 +653,10 @@
    "a": "Then it hurts for a while, and you're still whole. Say: \"Thanks for being honest. Have a nice evening.\" And mean it. No arguing, no \"why\", no second try next week. That's respect, and it also lets you walk away with your head up. A no usually says little about your worth: it may be timing, someone else, or just not a match. Write down the brave part: \"I asked.\" Then do something good with people who like you. People who kept starting conversations expected less rejection after only a week [1]. You aren't collecting yeses. You're getting used to being someone who dares.",
    "refs": [
     "strangers"
-   ]
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "اگر نه گفت چه؟",
+   "a_fa": "مدتی درد دارد و شما همچنان سالم و کاملید. بگویید: «ممنون که صادق بودی. شب خوبی داشته باشی.» و از ته دل بگویید. نه بحث، نه «چرا»، نه تلاش دوباره در هفتهٔ بعد. این احترام است، و به شما هم اجازه می‌دهد سربلند بروید. یک نه معمولاً چیز کمی دربارهٔ ارزش شما می‌گوید: شاید وقتش نیست، کس دیگری هست، یا به هم نمی‌خورید. قسمت شجاعانه را بنویسید: «من پرسیدم.» بعد با کسانی که دوستتان دارند کار خوبی بکنید. کسانی که مدام سر صحبت را باز کردند بعد از فقط یک هفته کمتر منتظر رد شدن بودند [1]. شما بله جمع نمی‌کنید؛ دارید عادت می‌کنید کسی باشید که جرئت می‌کند."
   },
   {
    "id": "C050",
@@ -520,7 +667,10 @@
    "refs": [
     "practicedate",
     "mayo14"
-   ]
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "برای قرار گذاشتن، فقط تمرین کافی است؟",
+   "a_fa": "شاید نه. در پژوهشی قدیمی ۸۵ دانشجوی خیلی مضطرب شش قرار تمرینی رفتند و نتیجه‌شان بهتر از کسانی نشد که نرفته بودند [1]. پژوهش کوچکی بود و تقریباً تکرار نشده. چیزی که کم است احتمالاً همان است که در سرتان می‌گذرد: اگر تمام مدت خودتان را بپایید و هر شب خوب را شانس حساب کنید، چیز تازه‌ای یاد نمی‌گیرید. پس قبل از قرار ترستان را بنویسید، در قرار به بیرون نگاه کنید و یک عادت محافظتی را کنار بگذارید، و بعدش مقایسه کنید. این راهِ آزمودن ترس از درمان‌هایی می‌آید که برای اضطراب اجتماعی خوب جواب می‌دهند [2]. اگر ترس هنوز همه چیز را تعیین می‌کند، روان‌شناس می‌تواند دقیقاً همین را با شما پیش ببرد."
   },
   {
    "id": "C051",
@@ -531,10 +681,199 @@
    "refs": [
     "harris",
     "masi"
-   ]
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "تنهایم و حس می‌کنم دیگر دیر شده.",
+   "a_fa": "خوشحالم که گفتید. دیر نیست: در پژوهش‌ها عزت نفس و رابطه‌ها در هر سنی که بررسی شد روی هم اثر داشتند، تا ۷۶ سالگی [1]. تنهایی در گوش آدم می‌گوید همه حالشان خوب است و هیچ‌کس نمی‌خواهد خبری از تو بشنود. این زمزمه واقعیت نیست، و کار کردن روی همین فکرها در آزمایش‌های بهتر بیشترین کمک را به آدم‌های تنها کرد [2]. امروز یک کار بکنید: به یک نفر پیام بدهید، حتی بعد از سال‌ها. «به یادت بودم. حالت چطور است؟» منتظر چیزی نباشید. اگر بیشتر روزها غمگینید یا گاهی فکر می‌کنید نمی‌خواهید زنده باشید، لطفاً همین حالا به دکتر بگویید یا در آمریکا هر ساعتی به ۹۸۸ زنگ یا پیام بزنید."
   },
   {
    "id": "C052",
+   "topic": "Charisma",
+   "mode": "parent",
+   "q": "What is charisma?",
+   "a": "The feeling people have when somebody is strong and kind at the same time. Researchers in Toronto found two parts in everyday charisma: influence, being able to guide others, and affability, making people feel at ease [1]. Others say that we always judge two things, warmth and ability, and that we notice warmth first [2]. Put simply: warmth, knowledge and confidence, all three together. Warmth alone is nice and easily overlooked. Confidence alone seems arrogant. Knowledge alone is a lecture. Think of a teacher you loved. What did she do exactly? She probably looked at you, knew her subject and was calm. That's what you can practice. You don't have to be loud for it.",
+   "refs": [
+    "gci",
+    "warmcomp"
+   ],
+   "topic_fa": "کاریزما",
+   "q_fa": "کاریزما چیست؟",
+   "a_fa": "حسی که وقتی کسی هم قوی است و هم مهربان به آدم دست می‌دهد. پژوهشگرهای تورنتو در کاریزمای روزمره دو بخش پیدا کردند: تأثیرگذاری، یعنی بتوانی دیگران را راه ببری، و خوش‌برخوردی، یعنی کنارت راحت باشند [1]. دیگران می‌گویند ما همیشه دو چیز را می‌سنجیم، گرمی و توانایی، و گرمی را زودتر می‌بینیم [2]. ساده‌اش: گرمی، دانش و اعتمادبه‌نفس، هر سه با هم. فقط گرمی، خوب است و راحت نادیده می‌ماند. فقط اعتمادبه‌نفس، مغرور به نظر می‌آید. فقط دانش، می‌شود درس دادن. به معلمی فکر کنید که عاشقش بودید. دقیقاً چه می‌کرد؟ احتمالاً نگاهتان می‌کرد، کارش را بلد بود و آرام بود. همین را می‌شود تمرین کرد. لازم نیست پرسروصدا باشید."
+  },
+  {
+   "id": "C053",
+   "topic": "Charisma",
+   "mode": "parent",
+   "q": "Can I learn charisma, or are you born with it?",
+   "a": "A good part can be learned. At the University of Lausanne 34 managers and 41 students were trained in things like telling stories, using comparisons, showing conviction, voice and gestures. Afterwards others rated them as clearly more charismatic [1]. Those were small studies about leading and giving speeches, so they don't prove that anybody can become a star. Some people surely have a head start. But nobody is born with good listening, a good story or a calm voice. Start with one of them, not with all. For this week: in each conversation, ask one real question and wait two seconds longer than usual after the answer. People will feel that you're there.",
+   "refs": [
+    "charis1"
+   ],
+   "topic_fa": "کاریزما",
+   "q_fa": "کاریزما را می‌شود یاد گرفت یا مادرزادی است؟",
+   "a_fa": "بخش خوبی‌اش یادگرفتنی است. در دانشگاه لوزان به ۳۴ مدیر و ۴۱ دانشجو چیزهایی مثل قصه گفتن، مثال و تشبیه، نشان دادن باور قلبی، صدا و حرکت دست آموزش دادند. بعد از آن دیگران آنها را روشن کاریزماتیک‌تر دیدند [1]. پژوهش‌های کوچکی دربارهٔ مدیریت و سخنرانی بود، پس ثابت نمی‌کند هر کسی ستاره می‌شود. بعضی‌ها حتماً جلوتر شروع می‌کنند. ولی هیچ‌کس با گوش دادن خوب، قصهٔ خوب یا صدای آرام به دنیا نمی‌آید. با یکی شروع کنید، نه همه. این هفته: در هر گفت‌وگو یک سؤال واقعی بپرسید و بعد از جواب دو ثانیه بیشتر از همیشه صبر کنید. آدم‌ها حس می‌کنند شما آنجایید."
+  },
+  {
+   "id": "C054",
+   "topic": "Charisma",
+   "mode": "parent",
+   "q": "How do I become more charismatic, step by step?",
+   "a": "One month, one thing a week. Week one, warmth: say people's names, smile when you recognize them, ask about something they told you last time. We notice warmth first [1]. Week two, presence: no phone in any conversation, and answer what was just said before you tell your own story. Week three, confidence: stand on both feet, speak a little more slowly, and let sentences end downward. Week four, knowledge and stories: prepare one thing you know well, and tell it with one picture and one example. Stories and comparisons were part of a training that made people more charismatic in others' eyes [2]. Each evening ask: \"Who felt better after talking with me?\" The four-week plan is ours and hasn't been tested.",
+   "refs": [
+    "warmcomp",
+    "charis1"
+   ],
+   "topic_fa": "کاریزما",
+   "q_fa": "قدم به قدم چطور کاریزماتیک‌تر شوم؟",
+   "a_fa": "یک ماه، هفته‌ای یک چیز. هفتهٔ اول، گرمی: اسم آدم‌ها را بگویید، وقتی می‌شناسیدشان لبخند بزنید و از چیزی بپرسید که دفعهٔ پیش گفتند. گرمی را اول می‌بینیم [1]. هفتهٔ دوم، حضور: در هیچ گفت‌وگویی گوشی نباشد، و قبل از قصهٔ خودتان به حرف او جواب بدهید. هفتهٔ سوم، اعتمادبه‌نفس: روی هر دو پا بایستید، کمی آرام‌تر حرف بزنید و آخر جمله را پایین بیاورید. هفتهٔ چهارم، دانش و قصه: یک چیز را که خوب بلدید با یک تصویر و یک مثال بگویید. قصه و تشبیه بخشی از آموزشی بود که آدم‌ها را در چشم دیگران کاریزماتیک‌تر کرد [2]. هر شب بپرسید: «امروز حال چه کسی بعد از حرف زدن با من بهتر شد؟» این برنامهٔ چهارهفته‌ای مال ماست و آزمایش نشده."
+  },
+  {
+   "id": "C055",
+   "topic": "Charisma",
+   "mode": "parent",
+   "q": "How can I seem confident without being arrogant?",
+   "a": "Put warmth first and ability second. When people judge others, warmth weighs more than competence [1], so a person who begins with their successes loses them quickly. First: \"How was the trip? You were worried about it.\" Then, when it fits, what you know, in two sentences. Confident people say \"I don't know\" without blushing, praise others by name and don't have to win every discussion. Arrogance makes others small, confidence makes them bigger. A good test: count how often you say \"I\" in five minutes, and how often you ask. And if you've talked too long, say it with a smile: \"I'm giving a lecture. What's it like for you?\"",
+   "refs": [
+    "warmcomp"
+   ],
+   "topic_fa": "کاریزما",
+   "q_fa": "چطور بااعتمادبه‌نفس باشم بدون اینکه مغرور به نظر بیایم؟",
+   "a_fa": "اول گرمی، بعد توانایی. وقتی مردم دیگران را می‌سنجند، گرمی سنگین‌تر از توانایی است [1]، پس کسی که با موفقیت‌هایش شروع می‌کند زود آنها را از دست می‌دهد. اول: «سفر چطور بود؟ نگرانش بودی.» بعد، وقتی جایش شد، آنچه بلدید در دو جمله. آدم‌های مطمئن بدون سرخ شدن می‌گویند «نمی‌دانم»، از دیگران با اسم تعریف می‌کنند و لازم نیست هر بحثی را ببرند. غرور دیگران را کوچک می‌کند، اعتمادبه‌نفس بزرگ‌تر. آزمون خوبی است: در پنج دقیقه بشمارید چند بار «من» می‌گویید و چند بار می‌پرسید. اگر زیادی حرف زدید، با لبخند بگویید: «دارم سخنرانی می‌کنم. برای تو چطور است؟»"
+  },
+  {
+   "id": "C056",
+   "topic": "Charisma",
+   "mode": "parent",
+   "q": "How do I give someone my full attention?",
+   "a": "Decide that for the next five minutes only this person exists. Phone in your pocket, body turned toward them, eyes on them without staring. Then show it in words. Nodding can be faked, says research from UCLA; real listening shows when you answer or ask about exactly what was said [1]. \"You said you nearly turned back. What made you stay?\" Don't jump in with your own story at once. Wait for the end of the sentence and one breath more. When your mind wanders, and it will, go back to their last word. Someone who feels really listened to becomes less anxious and feels closer [2]. I think this is the strongest and cheapest part of charisma, and shy people are often already good at it.",
+   "refs": [
+    "spokenl",
+    "listenr"
+   ],
+   "topic_fa": "کاریزما",
+   "q_fa": "چطور همهٔ حواسم را به کسی بدهم؟",
+   "a_fa": "تصمیم بگیرید پنج دقیقهٔ بعد فقط همین آدم وجود دارد. گوشی در جیب، بدن به طرف او، نگاه به او بدون زل زدن. بعد با کلمه نشانش بدهید. پژوهشی از دانشگاه یوسی‌ال‌ای می‌گوید سر تکان دادن را می‌شود الکی انجام داد؛ گوش دادن واقعی وقتی دیده می‌شود که دربارهٔ همان حرف جواب بدهید یا بپرسید [1]. «گفتی نزدیک بود برگردی. چه شد که ماندی؟» فوری با قصهٔ خودتان نپرید وسط. تا آخر جمله و یک نفس بیشتر صبر کنید. وقتی فکرتان پرید، که می‌پرد، به آخرین کلمه‌اش برگردید. کسی که حس کند واقعاً شنیده شده کمتر مضطرب است و خودش را نزدیک‌تر حس می‌کند [2]. به نظر من این قوی‌ترین و ارزان‌ترین بخش کاریزماست، و خجالتی‌ها خیلی وقت‌ها از قبل بلدش‌اند."
+  },
+  {
+   "id": "C057",
+   "topic": "Charisma",
+   "mode": "parent",
+   "q": "Can a quiet or shy person be charismatic?",
+   "a": "Yes. Charisma isn't volume. One half of it in everyday life is that people feel comfortable near you [1], and many quiet people can do that better than loud ones. What's often missing is the other half: being seen. So don't add noise, add a few clear moments. Look up and greet when you come in. Say one sentence early in the meeting. Finish your sentences instead of letting them trail off. Sit where people can see you. And give your opinion once, without \"maybe it's silly, but\". Calm with a clear sentence has great power. You don't have to become somebody else. You only have to stop hiding what's there.",
+   "refs": [
+    "gci"
+   ],
+   "topic_fa": "کاریزما",
+   "q_fa": "آدم ساکت یا خجالتی می‌تواند کاریزماتیک باشد؟",
+   "a_fa": "بله. کاریزما بلندی صدا نیست. نیمی از آن در زندگی روزمره این است که آدم‌ها کنارتان راحت باشند [1]، و خیلی از آدم‌های ساکت این را بهتر از پرسروصداها بلدند. چیزی که اغلب کم است نیمهٔ دیگر است: دیده شدن. پس سروصدا اضافه نکنید، چند لحظهٔ روشن اضافه کنید. وقتی وارد می‌شوید سرتان را بالا بگیرید و سلام کنید. اوایل جلسه یک جمله بگویید. جمله‌ها را تمام کنید و نگذارید محو شوند. جایی بنشینید که دیده شوید. نظرتان را یک بار بگویید، بدون «شاید مسخره باشد، ولی». آرامش با یک جملهٔ روشن قدرت زیادی دارد. لازم نیست کس دیگری شوید؛ فقط چیزی را که هست پنهان نکنید."
+  },
+  {
+   "id": "C058",
+   "topic": "Charisma",
+   "mode": "parent",
+   "q": "How do I tell a story so that people listen?",
+   "a": "Short, with one picture and one turn. Start in the middle: \"I'm standing in the elevator in my socks.\" Not: \"So, last Tuesday, or was it Wednesday ...\" Then what you wanted, what went wrong, and how it ended. A minute is enough. Stories and comparisons belong to the things that were taught in a charisma training that worked [1]. Show feelings, but don't explain them. Make a pause before the last sentence, it's worth gold. Collect one small story every evening for a week: what surprised me today? Tell each one to two different people; the second time it's always better. And stop when they laugh or nod. Don't explain the joke and don't add a second ending.",
+   "refs": [
+    "charis1"
+   ],
+   "topic_fa": "کاریزما",
+   "q_fa": "چطور قصه بگویم که مردم گوش بدهند؟",
+   "a_fa": "کوتاه، با یک تصویر و یک پیچ. از وسط شروع کنید: «با جوراب توی آسانسور ایستاده‌ام.» نه: «خب، سه‌شنبهٔ پیش، یا شاید چهارشنبه بود...» بعد بگویید چه می‌خواستید، چه خراب شد و چطور تمام شد. یک دقیقه بس است. قصه و تشبیه از چیزهایی بود که در آموزش کاریزمایی که جواب داد یاد دادند [1]. احساس را نشان بدهید، ولی توضیحش ندهید. قبل از جملهٔ آخر مکث کنید؛ طلاست. یک هفته هر شب یک قصهٔ کوچک جمع کنید: امروز چه غافلگیرم کرد؟ هر کدام را برای دو نفر بگویید؛ بار دوم همیشه بهتر است. وقتی خندیدند یا سر تکان دادند، بس کنید. نه توضیح بدهید، نه پایان دوم بسازید."
+  },
+  {
+   "id": "C059",
+   "topic": "Charisma",
+   "mode": "parent",
+   "q": "Can charisma be misused?",
+   "a": "Yes, and it's good to know that. Charisma makes people follow, and it says nothing about whether the direction is right. History has had charming people who did great harm. So check yourself: do people leave me bigger or smaller? Can they say no to me without paying for it? Would I be comfortable if they knew what I'm doing right now? Influence without the other half, real ease and good will, isn't what we mean here [1]. And protect yourself against others: a person who's dazzling and gets angry at every no, wants money or wants to cut you off from your friends is dangerous, not charismatic. Take time, and ask someone who isn't under the spell.",
+   "refs": [
+    "gci"
+   ],
+   "topic_fa": "کاریزما",
+   "q_fa": "از کاریزما می‌شود سوءاستفاده کرد؟",
+   "a_fa": "بله، و خوب است بدانیم. کاریزما باعث می‌شود مردم دنبال کسی بروند و نمی‌گوید جهت درست است یا نه. تاریخ آدم‌های دلربایی داشته که آسیب بزرگی زدند. پس خودتان را بسنجید: آدم‌ها از پیش من بزرگ‌تر می‌روند یا کوچک‌تر؟ می‌توانند به من نه بگویند بدون اینکه تاوانش را بدهند؟ اگر می‌دانستند دارم چه می‌کنم، راحت بودم؟ تأثیرگذاری بدون نیمهٔ دیگرش، یعنی راحتی واقعی و خیرخواهی، چیزی نیست که ما اینجا می‌گوییم [1]. مراقب دیگران هم باشید: کسی که می‌درخشد ولی با هر نه عصبانی می‌شود، پول می‌خواهد یا می‌خواهد شما را از دوستانتان جدا کند خطرناک است، نه کاریزماتیک. وقت بگذارید و از کسی بپرسید که زیر جادوی او نیست."
+  },
+  {
+   "id": "C060",
+   "topic": "Humor",
+   "mode": "parent",
+   "q": "Can I learn to be funny?",
+   "a": "Yes, to a degree. In a study from Zurich 110 adults took part in a humor course, and the result was that humor can be trained; people were also more satisfied with life afterwards [1]. You don't start with jokes but with looking. Write down one funny thing every evening: a sign with a mistake, something your child said, your own mishap. After two weeks you'll see such things during the day. Then tell one of them to somebody you like. Watch or read what makes you laugh yourself, and ask: where's the turn? Your humor needn't be loud. A dry sentence at the right moment is worth more than ten jokes. And laughing at other people's jokes is half of it.",
+   "refs": [
+    "habits7"
+   ],
+   "topic_fa": "شوخ‌طبعی و جوک",
+   "q_fa": "می‌شود یاد گرفت بامزه بود؟",
+   "a_fa": "بله، تا حدی. در پژوهشی در زوریخ ۱۱۰ بزرگ‌سال در یک دورهٔ شوخ‌طبعی شرکت کردند و نتیجه این بود که شوخ‌طبعی را می‌شود تمرین داد؛ بعد از دوره از زندگی هم راضی‌تر بودند [1]. از جوک شروع نکنید، از دیدن شروع کنید. هر شب یک چیز خنده‌دار بنویسید: تابلویی با غلط، حرف بچه‌تان، خرابکاری خودتان. بعد از دو هفته در طول روز هم می‌بینیدشان. بعد یکی را برای کسی که دوستش دارید بگویید. چیزی را که خودتان را می‌خنداند ببینید یا بخوانید و بپرسید: پیچش کجاست؟ شوخی لازم نیست بلند باشد. یک جملهٔ خشک سر وقت از ده جوک بهتر است. خندیدن به شوخی دیگران هم نصف کار است."
+  },
+  {
+   "id": "C061",
+   "topic": "Humor",
+   "mode": "parent",
+   "q": "How do I tell a joke properly?",
+   "a": "Four things. Short: throw out every word the joke doesn't need. In order: first the normal picture, then the surprise, and the surprising word comes last. Pause: one breath before the ending. And then silence: don't explain, don't laugh first. For example: \"I joined a club for shy people. (pause) I'll tell you about it as soon as somebody says something.\" Practice it aloud three times, then tell it to one person, not to a table of ten. Don't announce it with \"This is so funny\". A joke that works makes you look confident and capable, and even trying looks confident [1]. So you win something even if they only smile.",
+   "refs": [
+    "risky"
+   ],
+   "topic_fa": "شوخ‌طبعی و جوک",
+   "q_fa": "چطور یک جوک را درست تعریف کنم؟",
+   "a_fa": "چهار چیز. کوتاه: هر کلمه‌ای را که جوک لازم ندارد دور بریزید. ترتیب: اول تصویر عادی، بعد غافلگیری، و کلمهٔ غافلگیرکننده آخر بیاید. مکث: یک نفس قبل از پایان. و بعد سکوت: توضیح ندهید و خودتان اول نخندید. مثلاً: «عضو یک باشگاه آدم‌های خجالتی شدم. (مکث) هر وقت یکی حرف زد برایتان تعریف می‌کنم.» سه بار بلند تمرین کنید، بعد برای یک نفر بگویید، نه برای میز ده‌نفره. با «این خیلی خنده‌دار است» اعلامش نکنید. جوکی که می‌گیرد شما را مطمئن و توانا نشان می‌دهد، و حتی امتحان کردنش نشانهٔ اعتمادبه‌نفس است [1]. پس حتی اگر فقط لبخند زدند، چیزی برده‌اید."
+  },
+  {
+   "id": "C062",
+   "topic": "Humor",
+   "mode": "parent",
+   "q": "Which jokes should I never tell?",
+   "a": "Jokes that somebody has to pay for. About looks, weight, origin, religion, disability, illness, or someone's private life. Sexual jokes too, at work and with people you hardly know. Research is clear here: an inappropriate joke makes the teller seem less capable and costs respect [1]. And humor against others doesn't go with well-being the way friendly humor does [2]. A good rule: joke about situations, about things, about yourself in small doses. With friends you may tease about something they laugh about themselves. If one person doesn't laugh, stop, and don't say \"You can't take a joke.\" Say: \"Sorry, that wasn't good.\" That's stronger than any punch line.",
+   "refs": [
+    "risky",
+    "styles"
+   ],
+   "topic_fa": "شوخ‌طبعی و جوک",
+   "q_fa": "چه جوک‌هایی را هیچ‌وقت نگویم؟",
+   "a_fa": "جوک‌هایی که یکی باید تاوانش را بدهد: دربارهٔ قیافه، وزن، قومیت و لهجه، دین، معلولیت، بیماری یا زندگی خصوصی کسی. جوک جنسی هم نه، سر کار و با کسانی که کم می‌شناسید. پژوهش اینجا روشن است: جوک نابجا گوینده را کمتر توانا نشان می‌دهد و از احترامش کم می‌کند [1]. شوخیِ ضد دیگران هم مثل شوخی دوستانه با حال خوب همراه نیست [2]. قانون خوبی است: با موقعیت‌ها و چیزها شوخی کنید، و به اندازهٔ کم با خودتان. با دوست می‌شود سر چیزی شوخی کرد که خودش هم به آن می‌خندد. اگر یک نفر نخندید، بس کنید و نگویید «جنبه نداری». بگویید: «ببخشید، خوب نبود.» این از هر جوکی قوی‌تر است."
+  },
+  {
+   "id": "C063",
+   "topic": "Humor",
+   "mode": "parent",
+   "q": "My joke fell flat. What now?",
+   "a": "Nothing bad has happened. In the experiments a harmless joke that nobody laughed at hardly did any damage, and trying looked confident anyway; the inappropriate ones were harmful [1]. So smile and go on: \"In my head people were on the floor.\" Or: \"Thank you, I'm here all week.\" Then ask somebody a question and the moment is gone. Don't explain the joke, don't tell it again louder, and don't apologize three times. Later look at it calmly: too long? The wrong moment? Nobody knew what it was about? Change one thing and try it with someone else. All funny people have a big box of jokes that didn't work.",
+   "refs": [
+    "risky"
+   ],
+   "topic_fa": "شوخ‌طبعی و جوک",
+   "q_fa": "جوکم نگرفت. حالا چه؟",
+   "a_fa": "چیز بدی نشده. در آزمایش‌ها جوک بی‌ضرری که کسی به آن نخندید تقریباً آسیبی نزد و همان امتحان کردن باز هم نشانهٔ اعتمادبه‌نفس بود؛ جوک‌های نابجا ضرر داشتند [1]. پس لبخند بزنید و رد شوید: «توی سرم همه از خنده روی زمین بودند.» بعد از کسی چیزی بپرسید و لحظه گذشته است. توضیحش ندهید، بلندتر تکرارش نکنید و سه بار عذر نخواهید. بعداً آرام نگاهش کنید: زیادی طولانی بود؟ وقتش نبود؟ کسی نمی‌دانست دربارهٔ چیست؟ یک چیز را عوض کنید و برای کس دیگری بگویید. همهٔ آدم‌های بامزه یک جعبهٔ بزرگ جوکِ نگرفته دارند."
+  },
+  {
+   "id": "C064",
+   "topic": "Humor",
+   "mode": "parent",
+   "q": "Give me a few clean jokes to start with.",
+   "a": "Here are some we wrote ourselves. \"I've become so confident that I greet my neighbors. Through the door, but still.\" \"My phone and I are alike: after two hours at a party we're both at five percent.\" \"I wanted to be spontaneous today. I've put it in the calendar for Thursday.\" \"My cooking is honest: you can taste right away that I'm sorry.\" \"I told my mirror I'm a winner. It asked for a source.\" Choose the one that sounds like you and change it until it's about your life. Tell it with a pause before the end. Self-mockery is charming in small doses; if you always make yourself small, it stops being funny and starts to hurt you [1].",
+   "refs": [
+    "styles"
+   ],
+   "topic_fa": "شوخ‌طبعی و جوک",
+   "q_fa": "چند جوک تمیز برای شروع به من بده.",
+   "a_fa": "این‌ها را خودمان ساخته‌ایم. «آن‌قدر اعتمادبه‌نفس پیدا کرده‌ام که به همسایه‌ها سلام می‌کنم. البته از پشت در.» «من و گوشی‌ام خیلی شبیه همیم: بعد از دو ساعت مهمانی هر دو پنج درصد شارژ داریم.» «امروز می‌خواستم بی‌برنامه باشم. گذاشتمش برای پنجشنبه.» «آشپزی من صادقانه است: از مزه‌اش معلوم است که متأسفم.» «به آینه گفتم من برنده‌ام. گفت منبعت چیست؟» آن را که شبیه شماست انتخاب کنید و عوضش کنید تا دربارهٔ زندگی خودتان شود. قبل از آخرش مکث کنید. شوخی با خود به اندازهٔ کم دلنشین است؛ اگر همیشه خودتان را کوچک کنید دیگر خنده‌دار نیست و به خودتان آسیب می‌زند [1]."
+  },
+  {
+   "id": "C065",
+   "topic": "Humor",
+   "mode": "parent",
+   "q": "How can I joke about myself without putting myself down?",
+   "a": "Joke about what you did, not about what you're worth. \"I waved back at someone who was waving at the person behind me\" is funny and makes you human. \"I'm such a loser\" isn't a joke, it's a wound with a smile. Researchers tell apart humor that cheers you up and connects people from humor that puts someone down, yourself included; the first goes with well-being [1]. Here's a test: would you say the sentence about a good friend? If not, leave it. One joke about yourself per evening is plenty. Then talk about something you like. And if people around you always laugh at you and never with you, tell them: \"That's enough on that subject.\"",
+   "refs": [
+    "styles"
+   ],
+   "topic_fa": "شوخ‌طبعی و جوک",
+   "q_fa": "چطور با خودم شوخی کنم بدون اینکه خودم را کوچک کنم؟",
+   "a_fa": "با کاری که کردید شوخی کنید، نه با ارزشتان. «برای کسی دست تکان دادم که داشت برای نفر پشت سرم دست تکان می‌داد» خنده‌دار است و شما را انسانی نشان می‌دهد. «من چقدر بدبختم» شوخی نیست، زخمی است با لبخند. پژوهشگرها شوخی‌ای را که حالتان را خوب می‌کند و آدم‌ها را به هم وصل می‌کند از شوخی‌ای که کسی را، حتی خودتان را، پایین می‌آورد جدا می‌کنند؛ اولی با حال خوب همراه است [1]. آزمونش: این جمله را دربارهٔ یک دوست خوب می‌گفتید؟ اگر نه، نگویید. شبی یک شوخی با خودتان کافی است. بعد از چیزی بگویید که دوستش دارید. اگر اطرافیان همیشه به شما می‌خندند و نه با شما، بگویید: «دیگر دربارهٔ این بس است.»"
+  },
+  {
+   "id": "C066",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "We have the same fight again and again. How do we stop?",
@@ -542,50 +881,65 @@
    "refs": [
     "gott99",
     "finkel"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "مدام همان دعوا را تکرار می‌کنیم. چطور بس کنیم؟",
+   "a_fa": "شروعش را عوض کنید، چون بیشترش را همان تعیین می‌کند: در یک پژوهش در ۹۶ درصد موارد شروع گفت‌وگو مسیرش را معلوم کرد [1]. نه «تو هیچ‌وقت کمک نمی‌کنی!»، بلکه «امشب خیلی خسته‌ام. می‌شود ظرف‌ها را تو بشویی؟» یک احساس، یک خواسته، بدون «همیشه» و «هیچ‌وقت». بعد تمرین کوچکی از دانشگاه نورث‌وسترن را امتحان کنید. هفت دقیقه بنویسید: یک دوست بی‌طرف که خیر هر دوتان را می‌خواهد این دعوا را چطور می‌دید؟ زوج‌هایی که سالی سه بار این کار را کردند رضایتشان دیگر پایین نیامد، در حالی که در بقیه پایین‌تر رفت [2]. بعضی اختلاف‌ها هم تا آخر عمر می‌ماند. آن‌وقت هدف بردن نیست، مهربان حرف زدن دربارهٔ آن است."
   },
   {
-   "id": "C053",
+   "id": "C067",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "What ruins a marriage?",
    "a": "Less the fights than the way people fight. The Gottman Institute names four patterns that often go with divorce: attacking the person instead of the problem, contempt, always defending oneself, and shutting the other out [1]. In plain words: \"You're selfish\", rolling your eyes, \"It's your fault\", and walking off without a word. Contempt hurts most, in my reading, because it says: you're beneath me. Notice which one is yours, not which one is your partner's. Then replace it once today: a wish instead of an attack, or \"You have a point\" instead of a defense. No marriage is free of these. What counts is that there are many more good moments than bad ones.",
    "refs": [
     "fourh"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "چه چیزی زندگی مشترک را خراب می‌کند؟",
+   "a_fa": "کمتر خود دعوا و بیشتر طرز دعوا کردن. مؤسسهٔ گاتمن چهار الگو را نام می‌برد که اغلب همراه طلاق است: حمله به آدم به‌جای مشکل، تحقیر، همیشه از خود دفاع کردن، و بستن در به روی دیگری [1]. به زبان ساده: «تو خودخواهی»، پشت‌چشم نازک کردن، «تقصیر توست»، و رفتن بدون یک کلمه. به نظر من تحقیر از همه بدتر درد دارد، چون می‌گوید تو پایین‌تر از منی. ببینید کدام مال شماست، نه کدام مال همسرتان. بعد امروز یک بار جایش را عوض کنید: خواسته به‌جای حمله، یا «حق با توست» به‌جای دفاع. هیچ زندگی‌ای از این‌ها خالی نیست. مهم این است که لحظه‌های خوب خیلی بیشتر از بد باشد."
   },
   {
-   "id": "C054",
+   "id": "C068",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "How many good moments does one bad one need?",
    "a": "About five. John Gottman found that stable couples had some five friendly moments for each unfriendly one, even in the middle of a disagreement; in unstable couples it was less than one [1]. Don't count them, though; that would turn love into bookkeeping. Collect small ones instead: a hand on the shoulder, a joke, \"You're right about that\", a cup of tea, a real kiss when you leave. They take ten seconds. And after a fight, give the first one yourself, without waiting: \"That was hard. I still like you.\" The number comes from watching couples; it describes good marriages and isn't a recipe that has been tested.",
    "refs": [
     "gott99"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "برای یک لحظهٔ بد چند لحظهٔ خوب لازم است؟",
+   "a_fa": "حدود پنج تا. جان گاتمن دید زوج‌های پایدار حتی وسط اختلاف در برابر هر لحظهٔ تند حدود پنج لحظهٔ دوستانه دارند؛ در زوج‌های ناپایدار کمتر از یکی بود [1]. ولی نشماریدشان، وگرنه عشق می‌شود دفتر حساب. به‌جایش لحظه‌های کوچک جمع کنید: دستی روی شانه، یک شوخی، «در این یکی حق با توست»، یک چای، یک بوسهٔ واقعی وقت رفتن. ده ثانیه طول می‌کشد. بعد از دعوا هم اولی را شما بدهید، بدون منتظر ماندن: «سخت بود. من هنوز دوستت دارم.» این عدد از تماشای زوج‌ها آمده؛ زندگی‌های خوب را توصیف می‌کند و نسخهٔ آزمایش‌شده نیست."
   },
   {
-   "id": "C055",
+   "id": "C069",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "My husband goes silent whenever I want to talk.",
    "a": "Then you probably push harder, and he goes further away. In 74 studies this pattern, one pushing and one withdrawing, went with less satisfaction, and both sides keep it going [1]. So each can also stop it. You could begin smaller and give him time: \"I'd like ten minutes about the holidays. Is after dinner good, or tomorrow?\" He could say: \"I'm too full right now. I'll come back at eight\", and then really come back. Silence isn't always indifference; some people are flooded and need a break. But if the silence is used to punish you for days, or if you're afraid of his reaction, please talk to a professional or someone you trust.",
    "refs": [
     "demand"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "هر وقت می‌خواهم حرف بزنم شوهرم ساکت می‌شود.",
+   "a_fa": "آن‌وقت شما احتمالاً بیشتر فشار می‌آورید و او دورتر می‌رود. در ۷۴ پژوهش این الگو، یکی فشار و یکی عقب‌نشینی، با رضایت کمتر همراه بود و هر دو نفر آن را ادامه می‌دهند [1]. پس هر کدام هم می‌تواند متوقفش کند. شما کوچک‌تر شروع کنید و به او وقت بدهید: «ده دقیقه دربارهٔ تعطیلات حرف بزنیم؟ بعد از شام خوب است یا فردا؟» او می‌تواند بگوید: «الان سرم پر است. ساعت هشت برمی‌گردم»، و واقعاً برگردد. سکوت همیشه بی‌تفاوتی نیست؛ بعضی‌ها لبریز می‌شوند و وقفه لازم دارند. ولی اگر سکوت برای تنبیه چندروزهٔ شماست، یا از واکنشش می‌ترسید، لطفاً با متخصص یا کسی که به او اعتماد دارید حرف بزنید."
   },
   {
-   "id": "C056",
+   "id": "C070",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "How do I react when my partner has good news?",
    "a": "Put the phone down and be happy with them. It sounds small, and it isn't: couples in which a partner answers good news with real interest are more satisfied [1]. Not \"Nice, dear\", and not \"Won't that be too much work?\" Ask two questions instead: \"Really? How did they tell you? What did you feel?\" Let them tell the best part twice. Your worries can wait until tomorrow. If you're tired or a little jealous, be honest and still warm: \"I had a rough day, but I want to hear this.\" Try it tonight, even with something small, such as a parking space or a joke that worked.",
    "refs": [
     "capital"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "وقتی همسرم خبر خوب دارد چه واکنشی نشان بدهم؟",
+   "a_fa": "گوشی را زمین بگذارید و با او خوشحال شوید. کوچک به نظر می‌آید و نیست: زوج‌هایی که به خبر خوب همدیگر با علاقهٔ واقعی جواب می‌دهند راضی‌ترند [1]. نه «آفرین عزیزم»، و نه «کارت زیاد نمی‌شود؟» به‌جایش سؤال کنید: «واقعاً؟ چطور بهت گفتند؟ چه حسی داشتی؟» بگذارید بهترین قسمتش را دو بار تعریف کند. نگرانی‌هایتان تا فردا صبر می‌کند. اگر خسته‌اید یا کمی حسودی‌تان شده، صادق و باز هم گرم باشید: «روز سختی داشتم، ولی دلم می‌خواهد این را بشنوم.» همین امشب امتحان کنید، حتی با چیز کوچکی مثل یک جای پارک یا شوخی‌ای که گرفت."
   },
   {
-   "id": "C057",
+   "id": "C071",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "I do everything and nobody thanks me.",
@@ -593,30 +947,39 @@
    "refs": [
     "fair",
     "thanku"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "همهٔ کارها با من است و هیچ‌کس تشکر نمی‌کند.",
+   "a_fa": "این آدم را فرسوده می‌کند، و دو بخش دارد. اولی عدالت است. وقتی آدم‌ها حس کنند کار خانه و پول منصفانه تقسیم شده، از رابطه راضی‌ترند [1]. پس کارهای نامرئی را دیدنی کنید: با هم همهٔ کارهای یک هفته را بنویسید، فکر کردن و برنامه‌ریزی را هم. بعد کار کامل را بسپارید: «از این به بعد خرید با توست، با فهرستش.» دومی دیده شدن است. بدون سرزنش بگویید: «لازم دارم بشنوم که می‌بینی.» و خودتان با یک تشکر واقعی شروع کنید. وقتی دربارهٔ خود آدم باشد بهتر جواب می‌دهد: «به فکرش بودی. چقدر حواست جمع است» [2]."
   },
   {
-   "id": "C058",
+   "id": "C072",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "We always fight about money.",
    "a": "You're in good company, and it's worth solving: in a study of more than 4,500 couples, disagreements about money went with divorce more than any other kind, no matter how much they had [1]. Money often stands for something else, such as safety, freedom or respect. So begin with that question: \"What was money like in your family?\" Then fix half an hour a month with both of you, tea on the table, and three numbers: what came in, what went out, what's next. Agree on an amount each may spend without asking. And no money talk after ten at night. With debts you can't manage, go to a nonprofit credit counselor together. That's practical advice; we don't give financial advice.",
    "refs": [
     "moneyd"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "همیشه سر پول دعوا داریم.",
+   "a_fa": "تنها نیستید، و حل کردنش می‌ارزد: در پژوهشی با بیش از ۴۵۰۰ زوج، اختلاف سر پول بیشتر از هر اختلاف دیگری با طلاق همراه بود، هر چقدر هم که پول داشتند [1]. پول اغلب جای چیز دیگری نشسته، مثل امنیت، آزادی یا احترام. پس با این سؤال شروع کنید: «در خانوادهٔ شما پول چطور بود؟» بعد ماهی نیم ساعت ثابت بگذارید، هر دو، با چای، و سه عدد: چه آمد، چه رفت، چه در پیش است. مبلغی تعیین کنید که هر کدام بدون پرسیدن خرج کند. بعد از ده شب هم حرف پول نه. اگر بدهی‌ای دارید که از پسش برنمی‌آیید، با هم پیش یک مشاور اعتباری غیرانتفاعی بروید. این توصیهٔ عملی است؛ ما مشاورهٔ مالی نمی‌دهیم."
   },
   {
-   "id": "C059",
+   "id": "C073",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "How do I apologize so that it really helps?",
    "a": "Own it, without a \"but\". In experiments at Ohio State University, admitting one's own mistake mattered most in an apology, and offering to repair it came second. Asking for forgiveness mattered least [1]. So: \"I shouted at you in front of your mother. That was wrong of me. I'll call her tomorrow and tell her so.\" Not: \"I'm sorry if you felt hurt.\" Then be quiet and let the other person be angry for a while; they don't owe you a quick \"It's fine.\" The people in the study read about situations at work, so for couples this is a good guess, not proof. What counts in the end is that it doesn't happen again.",
    "refs": [
     "sorry"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "چطور عذرخواهی کنم که واقعاً اثر کند؟",
+   "a_fa": "قبولش کنید، بدون «ولی». در آزمایش‌های دانشگاه ایالتی اوهایو قبول اشتباه مهم‌ترین بخش عذرخواهی بود و پیشنهاد جبران دوم شد. درخواست بخشش از همه کم‌اهمیت‌تر بود [1]. پس: «جلوی مادرت سرت داد زدم. کار من اشتباه بود. فردا به او زنگ می‌زنم و همین را می‌گویم.» نه: «ببخشید اگر ناراحت شدی.» بعد ساکت باشید و بگذارید مدتی عصبانی بماند؛ بدهکار یک «عیبی ندارد» فوری نیست. آدم‌های آن پژوهش موقعیت‌های کاری را خوانده بودند، پس برای زوج‌ها این حدس خوبی است، نه اثبات. آخرش مهم این است که دوباره تکرار نشود."
   },
   {
-   "id": "C060",
+   "id": "C074",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "Our marriage has become boring.",
@@ -624,20 +987,26 @@
    "refs": [
     "aron",
     "phub"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "زندگی مشترکمان یکنواخت شده.",
+   "a_fa": "پس همسر تازه لازم ندارید، یک کار تازه با هم لازم دارید. در سه آزمایش، زوج‌ها بعد از فقط هفت دقیقه کار تازه و پرجنب‌وجوش حس بهتری به هم داشتند تا بعد از یک کار معمولی [1]. لازم نیست گران باشد: غذایی از کشوری که نمی‌شناسید، یک جلسه رقص، دو ایستگاه زودتر پیاده شدن، یک بازی از کودکی‌تان. هر کدام پنج فکر روی کاغذ بنویسید و آخر هفته یکی را قرعه بکشید. آن شب گوشی‌ها در کشو باشد؛ نادیده گرفته شدن به خاطر گوشی با صمیمیت کمتر همراه است [2]. یکنواختی بعد از سال‌ها عادی است. ثابت نمی‌کند عشق رفته."
   },
   {
-   "id": "C061",
+   "id": "C075",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "My wife is always on her phone.",
    "a": "That hurts, and research takes it seriously: across 52 studies, being ignored for a phone went with less satisfaction and more conflict [1]. Say what you miss, not what she does wrong. \"I miss you at dinner. Could we both put the phones away for half an hour?\" The word \"both\" is important, so start with yours. Choose two phone-free places, for example the table and the first ten minutes after coming home. And ask once with real curiosity: \"What do you find there?\" Perhaps it's rest, perhaps friends, perhaps loneliness. If it's about secrets and broken trust, that's another conversation, and maybe one for a couple therapist.",
    "refs": [
     "phub"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "همسرم همیشه سرش توی گوشی است.",
+   "a_fa": "درد دارد، و پژوهش جدی‌اش می‌گیرد: در ۵۲ پژوهش، نادیده گرفته شدن به خاطر گوشی با رضایت کمتر و دعوای بیشتر همراه بود [1]. بگویید دلتان برای چه تنگ شده، نه اینکه او چه کار بدی می‌کند. «سر شام دلم برایت تنگ می‌شود. می‌شود هر دو نیم ساعت گوشی را کنار بگذاریم؟» کلمهٔ «هر دو» مهم است، پس با گوشی خودتان شروع کنید. دو جای بدون گوشی تعیین کنید، مثلاً سر میز و ده دقیقهٔ اولِ رسیدن به خانه. یک بار هم با کنجکاوی واقعی بپرسید: «آنجا چه پیدا می‌کنی؟» شاید استراحت، شاید دوست، شاید تنهایی. اگر پای راز و اعتماد شکسته در میان است، آن گفت‌وگوی دیگری است و شاید کار مشاور زوج."
   },
   {
-   "id": "C062",
+   "id": "C076",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "My partner cheated on me. Is it over?",
@@ -645,10 +1014,13 @@
    "refs": [
     "affair",
     "affair2"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "همسرم به من خیانت کرده. تمام شد؟",
+   "a_fa": "نه لزوماً، و لازم نیست امروز تصمیم بگیرید. اول خودتان: جایی بخوابید که امن باشد، به یک آدم مطمئن بگویید و در روزهای اول تصمیم بزرگ نگیرید. در یک پژوهش کوچک، زوج‌هایی که خیانتشان رو شده بود بدحال‌تر وارد درمان شدند و بعد بیشتر از زوج‌های دیگر بهتر شدند [1]. گروه بزرگ‌تری در آلمان و اتریش هم بعد از درمان همچنان بهتر شد [2]. این فقط وقتی شدنی است که آن رابطه تمام شده باشد و سؤال‌ها جواب صادقانه بگیرند. ماندن می‌تواند درست باشد، رفتن هم می‌تواند درست باشد، و هیچ‌کدام شما را ضعیف نمی‌کند. اگر فکرهای تاریک دارید یا روز را نمی‌توانید بگذرانید، لطفاً به متخصص زنگ بزنید؛ در آمریکا ۹۸۸ شب و روز جواب می‌دهد."
   },
   {
-   "id": "C063",
+   "id": "C077",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "When should we go to a couple therapist?",
@@ -656,40 +1028,105 @@
    "refs": [
     "roddy",
     "ourrel"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "کِی پیش مشاور زوج برویم؟",
+   "a_fa": "زودتر از بیشتر آدم‌ها. دلیل‌های خوب: ماه‌هاست همان دعوا، سکوت بیشتر از حرف، خیانت، یا این فکر که «دیگر برایم مهم نیست». درمان زوج به‌طور متوسط اثر بزرگی بر رضایت دارد و زوج‌هایی که فقط صبر کردند تقریباً بهتر نشدند [1]. اگر پول یا راه دور مشکل است، برنامه‌های آنلاین آزمایش‌شده هم هست: هشت ساعت و چند تماس کوتاه هم به زوج‌ها روشن کمک کرد [2]. دعوت کنید، تهدید نکنید: «می‌خواهم دوباره خوب باشیم. سه بار با من می‌آیی؟» اگر گفت نه، تنها بروید. یک استثنا: اگر از همسرتان می‌ترسید یا آزار می‌بینید، با جلسهٔ مشترک شروع نکنید. اول برای خودتان کمک بگیرید، در آمریکا ۱-۸۰۰-۷۹۹-۷۲۳۳."
   },
   {
-   "id": "C064",
+   "id": "C078",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "What should we talk about before we get married?",
    "a": "About everyday life, not only about love. Children: how many, and who stays home? Money: debts, saving, who decides? Work, faith, where to live, how close to the parents, who cleans? And: \"What did fights look like in your family?\" Ask until you've heard one answer you don't like, and see how the two of you deal with it. That tells you more than ten agreements. Courses before marriage help couples to talk better with each other; that they make people happier hasn't been shown well [1]. And watch one thing: may you say no without being punished for it? If not, wait with the wedding and talk to someone you trust.",
    "refs": [
     "premar"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "قبل از ازدواج دربارهٔ چه چیزهایی حرف بزنیم؟",
+   "a_fa": "دربارهٔ زندگی هر روز، نه فقط عشق. بچه: چند تا، و چه کسی خانه می‌ماند؟ پول: بدهی، پس‌انداز، چه کسی تصمیم می‌گیرد؟ کار، باورها، محل زندگی، فاصله با پدر و مادرها، نظافت؟ و: «در خانوادهٔ شما دعوا چه شکلی بود؟» آن‌قدر بپرسید تا یک جواب بشنوید که دوست ندارید، و ببینید دو نفری با آن چه می‌کنید. این بیشتر از ده توافق به شما می‌گوید. کلاس‌های پیش از ازدواج کمک می‌کند زوج‌ها بهتر حرف بزنند؛ اینکه خوشبخت‌ترشان کند خوب نشان داده نشده [1]. و یک چیز را بپایید: می‌توانید نه بگویید بدون اینکه تنبیه شوید؟ اگر نه، عروسی را عقب بیندازید و با کسی که به او اعتماد دارید حرف بزنید."
   },
   {
-   "id": "C065",
+   "id": "C079",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "My in-laws interfere in everything.",
    "a": "The rule that helps most couples: first you two agree, then each talks to their own parents. So not \"Your mother is impossible\", but \"I need us to decide this alone. Can you tell her?\" Then your partner says kindly and briefly: \"Mom, we know you mean well. We've decided it this way.\" No long reasons, or there'll be a debate. Give the parents something that's theirs, such as Sunday lunch or a day with the children; people who have a place push less. And thank them for what they really do. We have no good study for exactly this advice, so take it as experience. If you begin attacking each other over it, use a soft beginning: it decides most of how the talk goes [1].",
    "refs": [
     "gott99"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "خانوادهٔ همسرم در همه چیز دخالت می‌کنند.",
+   "a_fa": "قانونی که به بیشتر زوج‌ها کمک می‌کند: اول شما دو نفر توافق کنید، بعد هر کس با پدر و مادر خودش حرف بزند. پس نه «مادرت غیرقابل‌تحمل است»، بلکه «لازم دارم این را خودمان تصمیم بگیریم. می‌شود به او بگویی؟» بعد همسرتان کوتاه و مهربان بگوید: «مامان، می‌دانیم خیر ما را می‌خواهی. ما این‌طور تصمیم گرفته‌ایم.» بدون دلیل‌های طولانی، وگرنه بحث می‌شود. چیزی هم به آنها بدهید که مال خودشان باشد، مثل ناهار جمعه یا یک روز با بچه‌ها؛ کسی که جایی دارد کمتر فشار می‌آورد. برای کار واقعی‌شان هم تشکر کنید. پژوهش خوبی دقیقاً برای این توصیه نداریم، پس تجربه حسابش کنید. اگر سرش به هم حمله می‌کنید، نرم شروع کنید: شروع بیشتر مسیر را معلوم می‌کند [1]."
   },
   {
-   "id": "C066",
+   "id": "C080",
    "topic": "Marriage and living together",
    "mode": "parent",
    "q": "Should I stay or get divorced?",
    "a": "Nobody can answer that for you from outside, and we won't pretend to. But we can sort it with you. If there's violence, threats, or fear, your safety comes first, in the US at 1-800-799-7233. If there isn't, ask yourself three things. Have we really tried, with help, and not just waited? Couple therapy helps many couples a lot [1]. Is there still respect, or only contempt? And would I want this marriage for my child? Write the answers down on a good day and on a bad day, and compare. Before you decide, talk to a therapist about yourself and to a lawyer about your rights. Then it's a decision and not an escape.",
    "refs": [
     "roddy"
-   ]
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "بمانم یا طلاق بگیرم؟",
+   "a_fa": "این را هیچ‌کس از بیرون نمی‌تواند جواب بدهد و ما هم وانمود نمی‌کنیم. ولی می‌توانیم با شما مرتبش کنیم. اگر خشونت، تهدید یا ترس هست، اول امنیت شما، در آمریکا ۱-۸۰۰-۷۹۹-۷۲۳۳. اگر نیست، سه چیز از خودتان بپرسید. واقعاً تلاش کرده‌ایم، با کمک، و نه فقط صبر؟ درمان زوج به خیلی از زوج‌ها کمک زیادی می‌کند [1]. هنوز احترام هست یا فقط تحقیر؟ و این زندگی را برای بچهٔ خودم می‌خواستم؟ جواب‌ها را یک بار در روز خوب و یک بار در روز بد بنویسید و مقایسه کنید. پیش از تصمیم، دربارهٔ خودتان با درمانگر و دربارهٔ حقوقتان با وکیل حرف بزنید. آن‌وقت تصمیم است، نه فرار."
   },
   {
-   "id": "C067",
+   "id": "C081",
+   "topic": "Marriage and living together",
+   "mode": "parent",
+   "q": "My partner keeps bringing up old stories.",
+   "a": "It happens in many couples, and it makes every fight bigger. Researchers in Waterloo found that bringing up old hurts in a new argument goes with poorer relationships, and that merely thinking of them does too [1]. So two things are needed. In the fight: one subject only. \"That's important to me too. Tonight the vacation, tomorrow at six that.\" And then really talk about it tomorrow. Because an old story that keeps coming back usually isn't finished. Ask: \"What do you still need from me?\" Perhaps it's an apology without a \"but\", perhaps the certainty that it won't happen again. Listen to the end without correcting the details. If it's a big wound, such as an affair or a lie, a couple therapist is the right place for it.",
+   "refs": [
+    "sinking"
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "همسرم مدام قصه‌های قدیمی را پیش می‌کشد.",
+   "a_fa": "در خیلی از زوج‌ها پیش می‌آید و هر دعوا را بزرگ‌تر می‌کند. پژوهشگرهای دانشگاه واترلو دیدند پیش کشیدن زخم‌های قدیمی در دعوای تازه با رابطهٔ ضعیف‌تر همراه است، و حتی فقط فکر کردن به آنها هم همین‌طور [1]. پس دو چیز لازم است. در دعوا: فقط یک موضوع. «آن هم برایم مهم است. امشب تعطیلات، فردا ساعت شش آن.» و فردا واقعاً درباره‌اش حرف بزنید، چون قصه‌ای که مدام برمی‌گردد معمولاً تمام نشده. بپرسید: «هنوز از من چه لازم داری؟» شاید یک عذرخواهی بدون «ولی»، شاید اطمینان از اینکه تکرار نمی‌شود. تا آخر گوش بدهید و جزئیات را تصحیح نکنید. اگر زخم بزرگی است، مثل خیانت یا دروغ، جای درستش پیش مشاور زوج است."
+  },
+  {
+   "id": "C082",
+   "topic": "Marriage and living together",
+   "mode": "parent",
+   "q": "My partner doesn't understand me.",
+   "a": "Few things hurt more, and few matter more. In seven studies conflict harmed a relationship only when people felt that their partner didn't understand them [1]. So the goal of a talk isn't to agree, it's that both can say: \"Yes, that's how it is for me.\" Try this for ten minutes: one speaks, the other only repeats what they heard. \"You were alone with the children and felt forgotten. Did I get that right?\" Then you swap. No advice, no defense. And say clearly what you need, because waiting for the other to guess makes things harder [2]. Not \"You should know that\" but \"Please just hold me for a minute.\" If it feels wooden at first, that's fine. So does dancing.",
+   "refs": [
+    "underst",
+    "mindr"
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "همسرم مرا نمی‌فهمد.",
+   "a_fa": "کمتر چیزی این‌قدر درد دارد، و کمتر چیزی این‌قدر مهم است. در هفت پژوهش، دعوا فقط وقتی به رابطه آسیب زد که آدم‌ها حس می‌کردند همسرشان آنها را نمی‌فهمد [1]. پس هدف گفت‌وگو موافقت نیست؛ این است که هر دو بتوانند بگویند: «آره، برای من همین‌طور است.» ده دقیقه امتحان کنید: یکی حرف بزند، دیگری فقط بگوید چه شنید. «با بچه‌ها تنها بودی و حس کردی فراموش شده‌ای. درست فهمیدم؟» بعد جا عوض کنید. نه نصیحت، نه دفاع. و روشن بگویید چه لازم دارید، چون منتظر ماندن تا دیگری حدس بزند کار را سخت‌تر می‌کند [2]. نه «خودت باید بدانی»، بلکه «فقط یک دقیقه بغلم کن.» اگر اولش خشک و مصنوعی است، عیبی ندارد. رقص هم اولش همین است."
+  },
+  {
+   "id": "C083",
+   "topic": "Marriage and living together",
+   "mode": "parent",
+   "q": "I'm jealous and I check their phone.",
+   "a": "You want to feel safe, and checking makes you less safe. In a study of 322 young adults over two years, jealousy went with more watching of the partner, and with less satisfaction a year later [1]. You'll always find something that could mean something. Say what's underneath: \"I'm afraid of losing you. When you come home late without a message, my head starts.\" Then ask for one thing that helps, such as a short text, and give something back: you stop checking. Look also at where the fear comes from; maybe from an earlier betrayal. If there's a real reason for distrust, talk about it openly or with a therapist. And if someone checks your phone, forbids you friends or frightens you, that isn't love. In the US call 1-800-799-7233.",
+   "refs": [
+    "snoop"
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "حسودم و گوشی‌اش را چک می‌کنم.",
+   "a_fa": "می‌خواهید خیالتان راحت شود، و چک کردن ناراحت‌ترش می‌کند. در پژوهشی دوساله با ۳۲۲ جوان، حسادت با پاییدنِ بیشترِ همسر همراه بود، و یک سال بعد با رضایت کمتر [1]. همیشه چیزی پیدا می‌کنید که شاید معنایی داشته باشد. بگویید زیرش چیست: «می‌ترسم از دستت بدهم. وقتی دیر و بی‌خبر می‌آیی، ذهنم راه می‌افتد.» بعد یک چیز بخواهید که کمک کند، مثل یک پیام کوتاه، و چیزی هم پس بدهید: دیگر چک نمی‌کنید. ببینید ترس از کجا می‌آید؛ شاید از خیانتی قدیمی. اگر دلیل واقعی برای بی‌اعتمادی هست، آشکار یا پیش مشاور حرفش را بزنید. و اگر کسی گوشی شما را چک می‌کند، دوست‌هایتان را ممنوع می‌کند یا شما را می‌ترساند، آن عشق نیست. در آمریکا به ۱-۸۰۰-۷۹۹-۷۲۳۳ زنگ بزنید."
+  },
+  {
+   "id": "C084",
+   "topic": "Marriage and living together",
+   "mode": "parent",
+   "q": "Is it bad if we argue in front of the children?",
+   "a": "A small disagreement that ends kindly isn't a disaster; children may see that people can disagree and make up. It's different when it's loud, frequent, hostile, or about the child. Even small children sense it, and when they're drawn in they can feel confused, scared or to blame [1]. So: no big topics in front of them, and never \"Tell your father ...\" or \"Who's right, me or Mom?\" If it happened, repair it where they can see it: \"We were too loud. That wasn't your fault. We've made up.\" And agree on a word for \"not now\", such as \"Later, kitchen.\" If there's hitting, threats or fear at home, that isn't arguing. Then get help for yourself and the children today.",
+   "refs": [
+    "triang"
+   ],
+   "topic_fa": "زناشویی",
+   "q_fa": "بد است جلوی بچه‌ها بحث کنیم؟",
+   "a_fa": "اختلاف کوچکی که مهربان تمام شود فاجعه نیست؛ بچه‌ها می‌توانند ببینند آدم‌ها مخالفت می‌کنند و آشتی می‌کنند. وقتی بلند، زیاد و خصمانه باشد یا دربارهٔ خود بچه باشد فرق می‌کند. حتی بچه‌های کوچک حسش می‌کنند، و وقتی وسط کشیده شوند شاید گیج شوند، بترسند یا خود را مقصر بدانند [1]. پس موضوع‌های بزرگ جلوی آنها نه، و هیچ‌وقت «به بابات بگو...» یا «حق با کیست، من یا مامان؟» اگر پیش آمد، جایی جبرانش کنید که ببینند: «صدایمان خیلی بلند شد. تقصیر تو نبود. آشتی کردیم.» کلمه‌ای هم برای «الان نه» بگذارید، مثلاً «بعداً، آشپزخانه». اگر در خانه کتک، تهدید یا ترس هست، آن دیگر بحث نیست. همین امروز برای خودتان و بچه‌ها کمک بگیرید."
+  },
+  {
+   "id": "C085",
    "topic": "Success, goals and habits",
    "mode": "parent",
    "q": "What is the secret of success?",
@@ -698,10 +1135,13 @@
     "goals",
     "ifthen",
     "monitor"
-   ]
+   ],
+   "topic_fa": "موفقیت، هدف و عادت",
+   "q_fa": "راز موفقیت چیست؟",
+   "a_fa": "یک راز وجود ندارد، ولی چند چیز ساده هست که جواب می‌دهد. هدف روشن و سخت به‌جای «تلاشم را می‌کنم» [1]. برنامه‌ای با وقت و جا: در ۹۴ آزمون، کسانی که برنامهٔ «اگر... آن‌وقت...» داشتند روشن بیشتر به هدفشان رسیدند [2]. و ثبت کردن پیشرفت [3]. پس امروز یک جمله بنویسید: «تا اول فروردین ... را دارم، و هر روز کاری ساعت هفت ... می‌کنم.» جلوی چشمتان بگذارید. راستش موفقیت به سلامت، پول، خانواده و شانس هم بستگی دارد، و هر کس این را نگوید دارد چیزی می‌فروشد. این دلیل تسلیم شدن نیست. دلیل این است که اگر برای شما بیشتر طول کشید، خودتان را تحقیر نکنید."
   },
   {
-   "id": "C068",
+   "id": "C086",
    "topic": "Success, goals and habits",
    "mode": "parent",
    "q": "I make plans and never follow them.",
@@ -709,130 +1149,474 @@
    "refs": [
     "intent",
     "ifthen"
-   ]
+   ],
+   "topic_fa": "موفقیت، هدف و عادت",
+   "q_fa": "برنامه می‌ریزم و هیچ‌وقت انجامش نمی‌دهم.",
+   "a_fa": "پس مشکل شخصیت شما نیست؛ فاصلهٔ خواستن و انجام دادن است و همه دارندش. حتی خواستن خیلی قوی‌تر رفتار را فقط کمی عوض می‌کند [1]. چیزی که کمک می‌کند این است که از قبل تصمیم بگیرید کِی و کجا. «اگر قهوه‌ام را ریختم، آن‌وقت ده دقیقه می‌نویسم.» در ۹۴ آزمون این جمله‌ها روشن کمک کرد [2]. سه قانون: یک برنامه، نه پنج تا. آن‌قدر کوچک که در روز بد هم بشود. و وصلش کنید به کاری که همین حالا هم می‌کنید. زمین خوردن را هم برنامه‌ریزی کنید: «اگر یک روز نشد، آن‌وقت فردا صبح دو دقیقه انجام می‌دهم.» امشب با یک جمله شروع کنید. کدام قهوه، کدام میز، کدام ده دقیقه؟"
   },
   {
-   "id": "C069",
+   "id": "C087",
    "topic": "Success, goals and habits",
    "mode": "parent",
    "q": "How long does it take to build a habit?",
    "a": "About two months for many people, and for some much longer. The story of the 21 days is a myth: in a review from Australia the middle values were 59 to 66 days, and the range went from 4 to 335 [1]. So if it still feels hard after three weeks, nothing is wrong with you. Make it small, same time, same place, after something you already do: two minutes of stretching after brushing your teeth. Put a cross on the calendar for each day. A missed day is just a missed day. Two missed days are a sign to make the habit smaller. Those studies were about health habits, so for other things the time may be different.",
    "refs": [
     "habit"
-   ]
+   ],
+   "topic_fa": "موفقیت، هدف و عادت",
+   "q_fa": "ساختن یک عادت چقدر طول می‌کشد؟",
+   "a_fa": "برای خیلی‌ها حدود دو ماه، و برای بعضی‌ها خیلی بیشتر. قصهٔ ۲۱ روز افسانه است: در یک مرور از استرالیا عدد میانه ۵۹ تا ۶۶ روز بود و دامنه از ۴ تا ۳۳۵ روز [1]. پس اگر بعد از سه هفته هنوز سخت است، شما عیبی ندارید. کوچکش کنید، همان وقت، همان جا، بعد از کاری که همیشه می‌کنید: دو دقیقه کشش بعد از مسواک. برای هر روز در تقویم یک ضربدر بزنید. یک روزِ جاافتاده فقط یک روز است. دو روز پشت هم نشانهٔ این است که عادت را کوچک‌تر کنید. آن پژوهش‌ها دربارهٔ عادت‌های سلامتی بود، پس برای چیزهای دیگر شاید زمانش فرق کند."
   },
   {
-   "id": "C070",
+   "id": "C088",
    "topic": "Success, goals and habits",
    "mode": "parent",
    "q": "Why do I put everything off?",
    "a": "Mostly because the task feels unpleasant, and putting it off brings relief for a moment. It's less about laziness than about a feeling you want to avoid. So shrink the feeling. Set a timer for five minutes and do only the first move: open the file, write one bad sentence, put the letter on the table. You may stop afterwards; usually you won't. Say \"I'll start badly\" instead of \"I have to do it well.\" And take the phone into another room. If it has been ruining your work or studies for a long time, treatment can help: a little on average, and cognitive behavioral therapy somewhat more [1]. Procrastination can also be a sign of depression or ADHD, so it's worth asking a doctor.",
    "refs": [
     "procras"
-   ]
+   ],
+   "topic_fa": "موفقیت، هدف و عادت",
+   "q_fa": "چرا همه چیز را عقب می‌اندازم؟",
+   "a_fa": "بیشتر چون آن کار حس ناخوشایندی دارد و عقب انداختنش یک لحظه راحتی می‌آورد. کمتر تنبلی است و بیشتر فرار از یک حس. پس آن حس را کوچک کنید. ساعت را روی پنج دقیقه بگذارید و فقط حرکت اول را بکنید: فایل را باز کنید، یک جملهٔ بد بنویسید، نامه را روی میز بگذارید. بعدش اجازه دارید بس کنید؛ معمولاً نمی‌کنید. به‌جای «باید خوب انجامش بدهم» بگویید «بد شروع می‌کنم». گوشی هم اتاق دیگر. اگر مدت‌هاست کار یا درستان را خراب می‌کند، درمان می‌تواند کمک کند: به‌طور متوسط کمی، و درمان شناختی‌رفتاری کمی بیشتر [1]. عقب انداختن گاهی نشانهٔ افسردگی یا کم‌توجهی (ای‌دی‌اچ‌دی) است، پس پرسیدن از دکتر می‌ارزد."
   },
   {
-   "id": "C071",
+   "id": "C089",
    "topic": "Success, goals and habits",
    "mode": "parent",
    "q": "Does positive thinking bring success?",
    "a": "Only dreaming doesn't get you there. What has been tested is a mix: picture your wish, then honestly look at the obstacle inside you, and make a plan for exactly that moment. That helped people reach their goals, although there aren't many studies yet [1]. It goes like this. Wish: \"I want to speak in the meeting.\" Best result: \"I'd be proud.\" Obstacle: \"I'll think it's stupid.\" Plan: \"If I think it's stupid, then I'll say the first sentence anyway.\" It takes five minutes and a piece of paper. We found no scientific support for the \"law of attraction\", the idea that wishes alone attract things. Be hopeful, and make a plan.",
    "refs": [
     "woop"
-   ]
+   ],
+   "topic_fa": "موفقیت، هدف و عادت",
+   "q_fa": "فکر مثبت موفقیت می‌آورد؟",
+   "a_fa": "فقط رویا دیدن شما را نمی‌رساند. چیزی که آزمایش شده یک ترکیب است: آرزویتان را تصور کنید، بعد صادقانه مانع درون خودتان را ببینید و دقیقاً برای همان لحظه برنامه بریزید. این به آدم‌ها کمک کرد به هدفشان برسند، هر چند پژوهش هنوز زیاد نیست [1]. این‌طوری: آرزو: «می‌خواهم در جلسه حرف بزنم.» بهترین نتیجه: «به خودم افتخار می‌کنم.» مانع: «فکر می‌کنم حرفم احمقانه است.» برنامه: «اگر فکر کردم احمقانه است، آن‌وقت جملهٔ اول را باز هم می‌گویم.» پنج دقیقه و یک کاغذ لازم دارد. برای «قانون جذب»، یعنی اینکه آرزو به‌تنهایی چیزها را جذب کند، پشتوانهٔ علمی پیدا نکردیم. امیدوار باشید، و برنامه هم بریزید."
   },
   {
-   "id": "C072",
+   "id": "C090",
    "topic": "Success, goals and habits",
    "mode": "parent",
    "q": "Is it talent or hard work?",
    "a": "Both, and more besides. A large analysis found that practice matters, but explains less of the differences between people than is often claimed [1]. Other researchers give practice more weight. So the \"10,000 hours\" aren't a law. That's good news in two ways. You don't have to be born for something to become good at it, and you aren't a failure if somebody else gets there faster. What counts is how you practice: one weak spot at a time, with feedback, and a little harder than is comfortable. Not \"play the song again\" but \"these four bars, slowly, ten times.\" Ask somebody better than you: \"What's the one thing I should work on?\"",
    "refs": [
     "delib"
-   ]
+   ],
+   "topic_fa": "موفقیت، هدف و عادت",
+   "q_fa": "استعداد مهم است یا زحمت؟",
+   "a_fa": "هر دو، و چیزهای دیگر هم. یک تحلیل بزرگ نشان داد تمرین مهم است، ولی کمتر از آنچه اغلب گفته می‌شود تفاوت آدم‌ها را توضیح می‌دهد [1]. پژوهشگرهای دیگر به تمرین وزن بیشتری می‌دهند. پس «ده هزار ساعت» قانون نیست. این از دو جهت خبر خوبی است. لازم نیست برای کاری به دنیا آمده باشید تا در آن خوب شوید، و اگر کس دیگری زودتر رسید شکست‌خورده نیستید. مهم این است که چطور تمرین می‌کنید: هر بار یک نقطه‌ضعف، با بازخورد، و کمی سخت‌تر از حد راحتی. نه «آهنگ را دوباره بزنم»، بلکه «همین چهار میزان، آرام، ده بار.» از کسی بهتر از خودتان بپرسید: «آن یک چیزی که باید رویش کار کنم چیست؟»"
   },
   {
-   "id": "C073",
+   "id": "C091",
    "topic": "Success, goals and habits",
    "mode": "parent",
    "q": "How do I know when to give up?",
    "a": "Giving up a goal isn't the same as giving up on yourself. Research on grit is calmer than the books about it: it's nearly the same as being conscientious. Keeping up the effort counts for more than never changing your interests [1]. So you may change direction. Ask yourself: do I still want the goal, or do I only want not to have failed? Has anything moved in the last three months? What does it cost my health and my family? Then set a date: \"Until May 1st I'll do everything I can. Then I'll decide with my sister.\" If you stop, take one thing you've learned along. Don't decide on the worst day.",
    "refs": [
     "grit"
-   ]
+   ],
+   "topic_fa": "موفقیت، هدف و عادت",
+   "q_fa": "از کجا بفهمم کِی باید ول کنم؟",
+   "a_fa": "رها کردن یک هدف با رها کردن خودتان یکی نیست. پژوهش دربارهٔ پشتکار آرام‌تر از کتاب‌هایش است: تقریباً همان وظیفه‌شناسی است، و ادامه دادنِ تلاش مهم‌تر از این است که هیچ‌وقت علاقه‌تان عوض نشود [1]. پس اجازه دارید جهت را عوض کنید. از خودتان بپرسید: هنوز این هدف را می‌خواهم، یا فقط نمی‌خواهم شکست خورده باشم؟ در سه ماه گذشته چیزی تکان خورده؟ هزینه‌اش برای سلامتی و خانواده‌ام چقدر است؟ بعد یک تاریخ بگذارید: «تا اول اردیبهشت هر چه بتوانم می‌کنم. بعد با خواهرم تصمیم می‌گیرم.» اگر بس کردید، یک چیزی را که یاد گرفته‌اید با خودتان ببرید. در بدترین روز تصمیم نگیرید."
   },
   {
-   "id": "C074",
+   "id": "C092",
    "topic": "Success, goals and habits",
    "mode": "parent",
    "q": "I failed. How do I get back up?",
    "a": "First, let it hurt for a day. Then separate two sentences: \"It failed\" and \"I'm a failure.\" Only the first one is true. Take a sheet with three columns: what was up to me, what wasn't, what I'll do differently. Keep the first column honest and short. Then a very small next step, one you can finish tomorrow, because the belief \"I can do it\" grows most from having done something [1]. Tell one person who likes you. Talk to yourself as you would to a friend in the same place. And if you can't feel any joy for two weeks, can't sleep or feel worthless, please see a doctor. Then it's more than a setback.",
    "refs": [
     "esteemvs"
-   ]
+   ],
+   "topic_fa": "موفقیت، هدف و عادت",
+   "q_fa": "شکست خوردم. چطور دوباره بلند شوم؟",
+   "a_fa": "اول بگذارید یک روز درد داشته باشد. بعد دو جمله را از هم جدا کنید: «نشد» و «من شکست‌خورده‌ام.» فقط اولی درست است. یک کاغذ با سه ستون: چه چیزی دست من بود، چه چیزی نبود، دفعهٔ بعد چه را عوض می‌کنم. ستون اول را صادقانه و کوتاه بنویسید. بعد یک قدم خیلی کوچک که فردا تمام شود، چون باورِ «می‌توانم» بیشتر از همه از انجام دادن می‌آید [1]. به یک نفر که دوستتان دارد بگویید. با خودتان مثل دوستی در همین جا حرف بزنید. و اگر دو هفته هیچ شادی‌ای حس نمی‌کنید، خوابتان نمی‌برد یا حس بی‌ارزشی دارید، لطفاً پیش دکتر بروید. آن‌وقت دیگر فقط یک زمین خوردن نیست."
   },
   {
-   "id": "C075",
+   "id": "C093",
    "topic": "Success, goals and habits",
    "mode": "parent",
    "q": "How do I find out what I want in life?",
    "a": "Less by thinking, more by trying. Write down three days from the past year on which you forgot the time. What were you doing, and with whom? Then ask: what would I miss if it were gone? Choose one thing and test it for a month in a small way: a course, a volunteer afternoon, a talk with somebody who does it. It's fine if the answer changes. And keep people in the plan. A Harvard study that has followed people for about 85 years found that good relationships go with a happier and healthier life [1]; a career alone doesn't replace them. Finish this sentence tonight, ten times: \"I feel alive when ...\"",
    "refs": [
     "harvard"
-   ]
+   ],
+   "topic_fa": "موفقیت، هدف و عادت",
+   "q_fa": "چطور بفهمم از زندگی چه می‌خواهم؟",
+   "a_fa": "کمتر با فکر کردن، بیشتر با امتحان کردن. سه روز از سال گذشته را بنویسید که در آن زمان را فراموش کردید. چه می‌کردید و با چه کسی؟ بعد بپرسید: اگر نبود، دلم برای چه تنگ می‌شد؟ یکی را انتخاب کنید و یک ماه کوچک امتحانش کنید: یک کلاس، یک بعدازظهر کار داوطلبانه، حرف زدن با کسی که این کار را می‌کند. اگر جواب عوض شد، عیبی ندارد. آدم‌ها را هم در برنامه نگه دارید. پژوهشی از هاروارد که حدود ۸۵ سال آدم‌ها را دنبال کرده دید رابطه‌های خوب با زندگی شادتر و سالم‌تر همراه است [1]؛ شغل به‌تنهایی جایشان را نمی‌گیرد. امشب این جمله را ده بار تمام کنید: «وقتی حس می‌کنم زنده‌ام که...»"
   },
   {
-   "id": "C076",
+   "id": "C094",
    "topic": "Success, goals and habits",
    "mode": "parent",
    "q": "Does a life coach really help, and can a chatbot be one?",
    "a": "Coaching by people helps on average: a review of 37 randomized studies about coaching at work found clear benefits [1]. For a chatbot like this one that hasn't been shown. So use it for what it's good for: sorting your thoughts, finding words, rehearsing a talk, choosing a small step. It tells you where its answers come from. But it doesn't know your face, your history or your family, and it can be wrong. A good friend, a human coach or a psychologist sees things it can't. A coach also isn't a therapist: with lasting sadness, panic, addiction or violence, go to a professional. And the step itself is always yours.",
    "refs": [
     "coachrct"
-   ]
+   ],
+   "topic_fa": "موفقیت، هدف و عادت",
+   "q_fa": "لایف کوچ واقعاً کمک می‌کند؟ چت‌بات هم می‌تواند لایف کوچ باشد؟",
+   "a_fa": "مربیگری آدم‌ها به‌طور متوسط کمک می‌کند: مرور ۳۷ پژوهش تصادفی دربارهٔ مربیگری در کار فایده‌های روشنی پیدا کرد [1]. برای چت‌باتی مثل این، چنین چیزی نشان داده نشده. پس برای کاری استفاده‌اش کنید که به آن می‌خورد: مرتب کردن فکر، پیدا کردن جمله، تمرین یک گفت‌وگو، انتخاب یک قدم کوچک. به شما می‌گوید جوابش از کجا آمده. ولی چهره، گذشته و خانواده‌تان را نمی‌شناسد و ممکن است اشتباه کند. دوست خوب، مربی انسانی یا روان‌شناس چیزهایی می‌بیند که این نمی‌بیند. کوچ درمانگر هم نیست: برای غم ماندگار، وحشت‌زدگی، اعتیاد یا خشونت سراغ متخصص بروید. و خود قدم همیشه مال شماست."
   },
   {
-   "id": "C077",
+   "id": "C095",
    "topic": "Anger, people and a good life",
    "mode": "parent",
    "q": "I lose my temper quickly. What can I do in that moment?",
    "a": "Cool down the body first, then talk. An analysis of more than 150 studies found that calming things such as slow breathing lower anger, while letting off steam doesn't; jogging even made it worse [1]. So not a pillow to punch, but ten slow breaths out, cold air at the window, shoulders down. Say one sentence before you go: \"I'm too angry to be fair. I'll be back in twenty minutes.\" And come back, otherwise it's running away. Later ask yourself what was under it: was I hurt, tired, ashamed? If you break things, hurt somebody or are afraid you will, get help now, not someday. That isn't weakness. It protects the people you love.",
    "refs": [
     "anger"
-   ]
+   ],
+   "topic_fa": "خشم، آدم‌ها و زندگی خوب",
+   "q_fa": "زود عصبانی می‌شوم. همان لحظه چه کار کنم؟",
+   "a_fa": "اول بدن را خنک کنید، بعد حرف بزنید. تحلیل بیش از ۱۵۰ پژوهش نشان داد کارهای آرام‌کننده مثل نفس آهسته خشم را کم می‌کند، ولی خالی کردن خشم نه؛ دویدن حتی بدترش کرد [1]. پس نه مشت زدن به بالش، بلکه ده بازدم آرام، هوای خنک کنار پنجره، شانه‌ها پایین. قبل از رفتن یک جمله بگویید: «آن‌قدر عصبانی‌ام که نمی‌توانم منصف باشم. بیست دقیقهٔ دیگر برمی‌گردم.» و برگردید، وگرنه فرار است. بعداً از خودتان بپرسید زیرش چه بود: رنجیده بودم، خسته، شرمنده؟ اگر چیزی می‌شکنید، به کسی آسیب می‌زنید یا می‌ترسید بزنید، همین حالا کمک بگیرید، نه یک روزی. این ضعف نیست؛ از کسانی که دوستشان دارید محافظت می‌کند."
   },
   {
-   "id": "C078",
+   "id": "C096",
    "topic": "Anger, people and a good life",
    "mode": "parent",
    "q": "What makes a good life in the end?",
    "a": "People, more than anything else we can measure. The Harvard study, which has followed lives for about 85 years, found that good relationships go with being happier and staying healthier [1]. It doesn't need to be many people. One or two you could call at night are a treasure. So treat friendship like something that needs care: write to one person today without any reason. \"I thought of you. How are you?\" Keep one fixed meeting a week, a walk or a coffee. And repair something small that's been lying between you and somebody for too long. The study began with young men from Boston, so it doesn't hold for everyone in the same way.",
    "refs": [
     "harvard"
-   ]
+   ],
+   "topic_fa": "خشم، آدم‌ها و زندگی خوب",
+   "q_fa": "آخرش چه چیزی زندگی را خوب می‌کند؟",
+   "a_fa": "آدم‌ها، بیشتر از هر چیز دیگری که می‌توانیم بسنجیم. پژوهش هاروارد که حدود ۸۵ سال زندگی‌ها را دنبال کرده دید رابطه‌های خوب با شادتر بودن و سالم‌تر ماندن همراه است [1]. لازم نیست آدم‌های زیادی باشند. یکی دو نفر که بشود نصف شب به آنها زنگ زد گنج است. پس با دوستی مثل چیزی رفتار کنید که مراقبت لازم دارد: امروز بی‌دلیل به یک نفر پیام بدهید. «به یادت بودم. حالت چطور است؟» هفته‌ای یک دیدار ثابت نگه دارید، پیاده‌روی یا قهوه. و چیز کوچکی را که زیادی بین شما و کسی مانده درست کنید. این پژوهش با مردهای جوان بوستون شروع شد، پس برای همه به یک اندازه صدق نمی‌کند."
   },
   {
-   "id": "C079",
+   "id": "C097",
    "topic": "Anger, people and a good life",
    "mode": "parent",
    "q": "How do I set a limit without losing the person?",
    "a": "Say what you'll do, not what they must do. \"If you shout, I'll hang up, and we can talk tomorrow.\" Then really do it, calmly. Without that it's a threat, and nobody believes the second one. Begin with the relationship: \"I like you, and I don't want to lend money anymore.\" One sentence of reason is enough. Training in saying such things clearly and respectfully lowers anxiety and is good for self-esteem and for relationships too [1]. Expect some grumbling in the beginning; people were used to the old you. Those who like you will get used to the new one. And someone who threatens or frightens you because of a limit needs distance, not a better sentence.",
    "refs": [
     "assert"
-   ]
+   ],
+   "topic_fa": "خشم، آدم‌ها و زندگی خوب",
+   "q_fa": "چطور مرز بگذارم بدون اینکه طرف را از دست بدهم؟",
+   "a_fa": "بگویید شما چه می‌کنید، نه او چه باید بکند. «اگر داد بزنی، تلفن را قطع می‌کنم و فردا حرف می‌زنیم.» بعد واقعاً و آرام همین کار را بکنید. بدون آن فقط تهدید است و دفعهٔ دوم کسی باورش نمی‌کند. با رابطه شروع کنید: «دوستت دارم، و دیگر نمی‌خواهم پول قرض بدهم.» یک جمله دلیل بس است. یاد گرفتنِ روشن و محترمانه گفتنِ این چیزها اضطراب را کم می‌کند و برای عزت نفس و رابطه‌ها هم خوب است [1]. اولش منتظر کمی غر زدن باشید؛ به شمای قدیمی عادت کرده بودند. کسانی که دوستتان دارند به شمای تازه عادت می‌کنند. و کسی که به خاطر یک مرز تهدید می‌کند یا می‌ترساند، فاصله لازم دارد، نه جملهٔ بهتر."
   },
   {
-   "id": "C080",
+   "id": "C098",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "What do I talk about with someone I like?",
+   "a": "About them, a little about you, and about what's around you. Start with the place: \"How do you know Sara?\" Then ask about the answer, not about the next point on a list. Research has found that people who ask such follow-up questions are liked more, in speed dating too [1]. Now and then give something back, or it turns into an interview. People who share something personal are liked more, as long as it fits the moment [2]. \"I moved here last year and I still get lost.\" Good topics: food, music, trips, family stories, what makes them laugh. Leave former partners, money and complaints for later. And let pauses happen. Two people who can be quiet for a moment are already doing well.",
+   "refs": [
+    "questions",
+    "disclose"
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "با کسی که از او خوشم می‌آید دربارهٔ چه حرف بزنم؟",
+   "a_fa": "دربارهٔ او، کمی دربارهٔ خودتان، و دربارهٔ چیزهای دور و بر. با مکان شروع کنید: «سارا را از کجا می‌شناسی؟» بعد دربارهٔ جواب بپرسید، نه دربارهٔ مورد بعدی فهرستتان. پژوهش نشان داده کسانی که این‌طور سؤال‌های دنباله‌دار می‌پرسند بیشتر دوست داشته می‌شوند، در قرارهای سریع هم [1]. گاهی هم چیزی پس بدهید، وگرنه مصاحبه می‌شود. کسانی که چیزی شخصی تعریف می‌کنند بیشتر دوست داشته می‌شوند، به شرطی که به لحظه بخورد [2]. «پارسال آمدم اینجا و هنوز گم می‌شوم.» موضوع‌های خوب: غذا، موسیقی، سفر، قصه‌های خانوادگی، چیزی که او را می‌خنداند. رابطه‌های قبلی، پول و گله بماند برای بعد. و بگذارید سکوت هم باشد. دو نفری که می‌توانند لحظه‌ای ساکت باشند از همین حالا خوب پیش می‌روند."
+  },
+  {
+   "id": "C099",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "How do I approach a woman I don't know without bothering her?",
+   "a": "First look at the situation. Headphones, a book, a fast walk, working: then she wants her peace, so leave it. In a class, at a party, in a line, it's easier. Come from the side, not from behind, keep an arm's length away, and say something short about what you both see: \"Is this the line for coffee, or did I join a demonstration?\" Then watch. If she turns to you, asks something back and smiles with her eyes, stay two minutes. If she answers with one word or looks away, say \"Have a nice day\" and go. Friendliness isn't interest yet; men tend to read more into it than women mean [1]. Leaving kindly is a skill too, and it makes the next time easier.",
+   "refs": [
+    "misper"
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "چطور سراغ خانمی بروم که نمی‌شناسم، بدون اینکه مزاحمش شوم؟",
+   "a_fa": "اول موقعیت را ببینید. هدفون، کتاب، راه رفتن تند، سر کار: یعنی آرامش می‌خواهد، پس بگذارید باشد. در کلاس، مهمانی یا صف آسان‌تر است. از کنار بیایید، نه از پشت، یک دست فاصله نگه دارید و چیز کوتاهی دربارهٔ چیزی که هر دو می‌بینید بگویید: «این صف قهوه است، یا من وارد تظاهرات شدم؟» بعد نگاه کنید. اگر رو به شما کرد، چیزی پرسید و با چشم‌هایش لبخند زد، دو دقیقه بمانید. اگر یک‌کلمه‌ای جواب داد یا نگاهش را گرفت، بگویید «روز خوبی داشته باشید» و بروید. خوش‌رفتاری هنوز علاقه نیست؛ مردها معمولاً بیشتر از منظور زن‌ها از آن برداشت می‌کنند [1]. مهربان رفتن هم مهارت است و دفعهٔ بعد را آسان‌تر می‌کند."
+  },
+  {
+   "id": "C100",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "How do I know if she likes me or is just friendly?",
+   "a": "You can't know for sure by looking, and that's normal. In one study men on average thought women were more interested than the women said [1]. Women can misread things too. Better signs than a smile: she asks you questions, remembers what you said, suggests a time herself, and you laugh together. Laughing together went with interest on both sides in another study [2]. Still, signs are only hints. The honest way is one light question: \"I like talking with you. Would you have coffee with me on Thursday?\" A yes sounds like a yes and usually comes with a time. \"Maybe sometime\" without a suggestion is a no. Then you know, and you've been brave.",
+   "refs": [
+    "misper",
+    "laughs"
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "از کجا بفهمم از من خوشش می‌آید یا فقط مهربان است؟",
+   "a_fa": "با نگاه کردن نمی‌شود مطمئن شد، و این طبیعی است. در یک پژوهش مردها به‌طور متوسط فکر می‌کردند زن‌ها بیشتر از آنچه خودشان گفتند علاقه دارند [1]. زن‌ها هم ممکن است اشتباه بخوانند. نشانه‌های بهتر از لبخند: از شما سؤال می‌پرسد، حرفتان یادش می‌ماند، خودش وقتی پیشنهاد می‌دهد، و با هم می‌خندید. با هم خندیدن در پژوهش دیگری با علاقهٔ دو طرف همراه بود [2]. با این حال نشانه فقط نشانه است. راه صادقانه یک سؤال سبک است: «از حرف زدن با تو خوشم می‌آید. پنجشنبه با من قهوه می‌خوری؟» بله شبیه بله است و معمولاً با یک ساعت می‌آید. «شاید یک وقتی» بدون پیشنهاد یعنی نه. آن‌وقت می‌دانید، و شجاع بوده‌اید."
+  },
+  {
+   "id": "C101",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "How do I make someone I like laugh?",
+   "a": "By looking for something funny together, not by performing. In a study with pairs of strangers it wasn't the jokes alone that went with interest, but laughing at the same time [1]. So look around: the waiter who brings the wrong order for the third time, the song, your own clumsiness. \"I practiced this sentence in the car. It was better there.\" That's warm and honest. Keep away from jokes about looks, origin, religion or sex, and never tease about something the other can't change. If a joke falls flat, smile: \"That one still needs work.\" And laugh at their jokes only when they're funny. People notice the difference, and a real laugh is a gift.",
+   "refs": [
+    "laughs"
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "چطور کسی را که دوستش دارم بخندانم؟",
+   "a_fa": "با پیدا کردن چیز خنده‌دار کنار هم، نه با نمایش دادن. در پژوهشی با زوج‌های غریبه، فقط خود شوخی‌ها نبود که با علاقه همراه بود، بلکه همزمان خندیدن بود [1]. پس دور و بر را ببینید: گارسونی که بار سوم سفارش را اشتباه می‌آورد، آهنگ، دست‌وپاچلفتی بودن خودتان. «این جمله را توی ماشین تمرین کردم. آنجا بهتر بود.» این گرم و صادقانه است. از شوخی دربارهٔ قیافه، قومیت، دین یا مسائل جنسی دور بمانید و هیچ‌وقت سر چیزی که طرف نمی‌تواند عوضش کند سربه‌سرش نگذارید. اگر شوخی نگرفت، لبخند بزنید: «این یکی هنوز کار دارد.» و به شوخی او فقط وقتی بخندید که خنده‌دار است. آدم‌ها فرقش را می‌فهمند، و خندهٔ واقعی هدیه است."
+  },
+  {
+   "id": "C102",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "What should I text, and how often?",
+   "a": "Text to meet, not instead of meeting. Online it's easy to form too rosy a picture of someone, and the first meeting can then disappoint [1]. So write something that only fits this person: \"I passed a bakery and thought of your war with cinnamon.\" Ask one question at a time. Write about as much as they do. If they write two lines, you don't send ten. After a few days of good messages: \"I'd rather hear that story over coffee. Saturday at eleven?\" If there's no answer, one friendly message after a few days is fine. After that, stop. No \"???\", no reproaches. Silence is also an answer. No study gives the perfect number of messages, so this is practical advice.",
+   "refs": [
+    "firstmeet"
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "چه پیامی بدهم و هر چند وقت یک بار؟",
+   "a_fa": "پیام بدهید که ببینیدش، نه به‌جای دیدنش. در اینترنت آسان است که تصویر زیادی قشنگی از کسی بسازیم، و دیدار اول بعدش ناامیدکننده شود [1]. پس چیزی بنویسید که فقط به همین آدم بخورد: «از جلوی یک نانوایی رد شدم و یاد جنگ تو با دارچین افتادم.» هر بار یک سؤال. به اندازهٔ او بنویسید؛ اگر دو خط می‌نویسد، ده خط نفرستید. بعد از چند روز پیام خوب: «ترجیح می‌دهم این قصه را سر قهوه بشنوم. شنبه یازده؟» اگر جواب نیامد، یک پیام دوستانه بعد از چند روز عیبی ندارد. بعد از آن بس کنید. نه «؟؟؟»، نه گله. سکوت هم جواب است. هیچ پژوهشی تعداد درست پیام را نمی‌گوید، پس این توصیهٔ عملی است."
+  },
+  {
+   "id": "C103",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "What do I do on a first date?",
+   "a": "Keep it short, public and easy: a coffee or a walk, an hour. Then nobody is trapped. Arrive on time, put the phone away, and have three questions in your pocket: \"What did you love as a child?\" \"What would you do with a free month?\" \"What are people surprised to learn about you?\" In experiments, strangers who took turns answering more and more personal questions felt closer than those who made small talk [1]. So you answer as well. Say what you notice: \"You light up when you talk about your grandmother.\" You don't need to pay, shine or impress. At the end be clear: \"I enjoyed this. I'd like to see you again.\" And then listen to the answer.",
+   "refs": [
+    "thirtysix"
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "در قرار اول چه کار کنم؟",
+   "a_fa": "کوتاه، در جای عمومی و ساده: یک قهوه یا پیاده‌روی، یک ساعت. آن‌وقت هیچ‌کس گیر نمی‌افتد. سر وقت برسید، گوشی را کنار بگذارید و سه سؤال در جیب داشته باشید: «بچه که بودی عاشق چه بودی؟» «با یک ماه آزاد چه می‌کردی؟» «مردم از فهمیدن چه چیزی دربارهٔ تو تعجب می‌کنند؟» در آزمایش‌ها، غریبه‌هایی که نوبتی به سؤال‌های کم‌کم شخصی‌تر جواب دادند خودشان را نزدیک‌تر حس کردند تا کسانی که حرف‌های سطحی زدند [1]. پس شما هم جواب بدهید. چیزی را که می‌بینید بگویید: «وقتی از مادربزرگت حرف می‌زنی چهره‌ات روشن می‌شود.» لازم نیست پول بدهید، بدرخشید یا تحت تأثیر بگذارید. آخرش روشن باشید: «به من خوش گذشت. دوست دارم دوباره ببینمت.» و بعد جواب را بشنوید."
+  },
+  {
+   "id": "C104",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "Why do I always end up as just a friend?",
+   "a": "Maybe because you never said that you want more. Friendliness and interest look alike from the outside, and both sides guess wrong quite often [1]. So don't wait for months while hoping. Say it early, lightly and once: \"I like you, and not only as a friend. Would you go out with me?\" If the answer is no, that's a clear answer and not an insult. Then ask yourself honestly: can I be a friend without secretly waiting? If not, take some distance kindly. Nobody owes you love because you were nice to them, and friendship isn't a consolation prize. And practice showing interest in small ways: look a second longer, give one honest compliment, suggest a time for two.",
+   "refs": [
+    "misper"
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "چرا همیشه فقط یک دوست می‌مانم؟",
+   "a_fa": "شاید چون هیچ‌وقت نگفته‌اید بیشتر می‌خواهید. دوستی و علاقه از بیرون شبیه هم‌اند و هر دو طرف زیاد اشتباه حدس می‌زنند [1]. پس ماه‌ها در دل امید نبندید. زود، سبک و یک بار بگویید: «از تو خوشم می‌آید، و نه فقط به‌عنوان دوست. با من بیرون می‌آیی؟» اگر جواب نه بود، جواب روشنی است، نه توهین. بعد صادقانه بپرسید: می‌توانم دوست بمانم بدون اینکه پنهانی منتظر باشم؟ اگر نه، مهربان کمی فاصله بگیرید. هیچ‌کس به خاطر خوبی شما بدهکار عشق نیست، و دوستی هم جایزهٔ دلخوش‌کنک نیست. نشان دادن علاقه را هم با چیزهای کوچک تمرین کنید: یک ثانیه بیشتر نگاه کنید، یک تعریف صادقانه بکنید، وقتی برای دو نفر پیشنهاد بدهید."
+  },
+  {
+   "id": "C105",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "How do I give a compliment without being creepy?",
+   "a": "Praise what someone chose or does, not their body. \"You explain things so that even I get it.\" \"That's a great color on you.\" \"I like how you talk to your dog.\" One sentence, a smile, and then go on with the conversation. Expect nothing in return. It gets creepy when it's about body parts, when it's repeated, when it's whispered very close, or when you wait for a reward. People feel better in the company of someone who is warm, and warmth is what we notice first in others [1]. If a compliment makes the other person stiff, change the subject and give a bit more room. And try one a day with people you don't want anything from. That takes away the pressure.",
+   "refs": [
+    "warmcomp"
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "چطور تعریف کنم که آزاردهنده نباشد؟",
+   "a_fa": "از چیزی تعریف کنید که انتخاب کرده یا انجام می‌دهد، نه از بدنش. «طوری توضیح می‌دهی که حتی من هم می‌فهمم.» «این رنگ چقدر بهت می‌آید.» «از طرز حرف زدنت با سگت خوشم می‌آید.» یک جمله، یک لبخند، و بعد ادامهٔ گفت‌وگو. منتظر چیزی نباشید. وقتی آزاردهنده می‌شود که دربارهٔ اندام باشد، تکرار شود، خیلی نزدیک و درِ گوشی گفته شود یا منتظر پاداش باشید. آدم‌ها کنار کسی که گرم است راحت‌ترند، و گرمی اولین چیزی است که در دیگران می‌بینیم [1]. اگر تعریف طرف را خشک کرد، موضوع را عوض کنید و کمی بیشتر جا بدهید. روزی یک تعریف هم از کسانی بکنید که از آنها چیزی نمی‌خواهید؛ فشارش را برمی‌دارد."
+  },
+  {
+   "id": "C106",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "Do I have to be rich or good-looking?",
+   "a": "No. Looks open some doors in the first seconds, and it would be a lie to deny that. But what people feel after ten minutes comes from other things: warmth, interest, humor, whether they feel at ease with you. Charisma in everyday life consists largely of exactly this, making people comfortable and having a bit of presence [1]. Much of it can be practiced. So take care of what's in your hands: clean clothes that fit, a shower, good sleep, standing upright. Then turn to the other person. And someone who only wants your wallet isn't a win anyway. Ask yourself the other question too: \"Do I enjoy being with them?\" You're not the only one being looked at here.",
+   "refs": [
+    "gci"
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "باید پولدار یا خوش‌قیافه باشم؟",
+   "a_fa": "نه. قیافه در ثانیه‌های اول درهایی را باز می‌کند و انکارش دروغ است. ولی چیزی که آدم‌ها بعد از ده دقیقه حس می‌کنند از جای دیگری می‌آید: گرمی، علاقه، شوخی، اینکه کنارتان راحت‌اند یا نه. کاریزما در زندگی روزمره تا حد زیادی همین است، راحت کردن آدم‌ها و کمی حضور داشتن [1]. خیلی‌اش را می‌شود تمرین کرد. پس به چیزی برسید که دست شماست: لباس تمیز و اندازه، دوش، خواب خوب، صاف ایستادن. بعد رو به طرف مقابل کنید. کسی هم که فقط کیف پولتان را می‌خواهد بُرد نیست. آن سؤال دیگر را هم بپرسید: «به من کنار او خوش می‌گذرد؟» فقط شما نیستید که اینجا دیده می‌شوید."
+  },
+  {
+   "id": "C107",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "I'm a woman. How do I show a man that I'm interested?",
+   "a": "Exactly the way you'd wish a man would do it: clearly and lightly. Look at him a moment longer, ask about what he said, sit where he can talk to you. Hints get lost or misread; in studies people are often wrong about who's interested [1]. So a sentence helps more than ten signals: \"I'd like to go on talking. Shall we have coffee on Sunday?\" Asking doesn't make you less worthy, and his answer doesn't measure you. If he's shy, he may be relieved. And the same rule holds for you: a no or a \"maybe someday\" is a no. If a man gets pushy because you were friendly, you don't owe him an explanation. \"No, thank you\" is a whole sentence. Then go where people are.",
+   "refs": [
+    "misper"
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "من خانمم. چطور به مردی نشان بدهم که علاقه دارم؟",
+   "a_fa": "دقیقاً همان‌طور که دوست دارید یک مرد این کار را بکند: روشن و سبک. یک لحظه بیشتر نگاهش کنید، از حرفش بپرسید، جایی بنشینید که بتواند با شما حرف بزند. کنایه گم می‌شود یا اشتباه خوانده می‌شود؛ در پژوهش‌ها آدم‌ها دربارهٔ اینکه چه کسی علاقه دارد زیاد اشتباه می‌کنند [1]. پس یک جمله از ده نشانه بیشتر کمک می‌کند: «دوست دارم ادامه بدهیم. یکشنبه قهوه بخوریم؟» پرسیدن از ارزشتان کم نمی‌کند و جواب او اندازهٔ شما نیست. اگر خجالتی باشد، شاید نفس راحتی بکشد. همان قانون برای شما هم هست: نه یا «شاید یک روزی» یعنی نه. اگر مردی چون خوش‌برخورد بودید سمج شد، توضیحی بدهکار نیستید. «نه، ممنون» یک جملهٔ کامل است. بعد جایی بروید که آدم هست."
+  },
+  {
+   "id": "C108",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "How do I tell someone kindly that I'm not interested?",
+   "a": "Short, warm and clear. \"It was nice getting to know you. I don't feel it's a match for me. I wish you all the best.\" Don't write \"I'm busy at the moment\" if you mean no; that gives hope and hurts longer. You don't have to give reasons. Training in saying things clearly and respectfully lowers anxiety and is good for self-esteem [1]. If the other person wants to argue: \"I understand that it's disappointing. My answer stays the same.\" Then you may stop answering. If someone threatens you, waits at your door or keeps writing from new numbers, don't explain any more. Save the messages, tell people close to you, and get help from the police or a hotline.",
+   "refs": [
+    "assert"
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "چطور مهربان به کسی بگویم علاقه ندارم؟",
+   "a_fa": "کوتاه، گرم و روشن. «از آشنایی با تو خوشحال شدم. حس نمی‌کنم به هم بخوریم. برایت بهترین‌ها را می‌خواهم.» اگر منظورتان نه است، ننویسید «این روزها سرم شلوغ است»؛ امید می‌دهد و بیشتر درد دارد. لازم نیست دلیل بیاورید. یاد گرفتنِ روشن و محترمانه گفتن اضطراب را کم می‌کند و برای عزت نفس خوب است [1]. اگر خواست بحث کند: «می‌فهمم که ناامیدکننده است. جوابم همان است.» بعد می‌توانید جواب ندهید. اگر کسی تهدید می‌کند، جلوی در منتظر می‌ماند یا از شماره‌های تازه پیام می‌دهد، دیگر توضیح ندهید. پیام‌ها را نگه دارید، به نزدیکانتان بگویید و از پلیس یا خط کمک یاری بگیرید."
+  },
+  {
+   "id": "C109",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "How do I stay safe when I meet someone from the internet?",
+   "a": "Meet in a public place the first few times, by day if you can. Come and leave by your own means, and tell a friend who, where and until when. Have a short video call beforehand; anyone who always finds an excuse not to may not be who they say. We easily make too beautiful a picture of someone we only know from messages [1]. Never send money, gift cards, codes or intimate pictures, however sad the story is. Someone who speaks of great love after three days and has an emergency after ten is nearly always a fraud. Watch your drink. And trust the uneasy feeling: \"I'm going home now\" needs no reason. These are practical safety rules, not findings from that study.",
+   "refs": [
+    "firstmeet"
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "وقتی با کسی از اینترنت قرار می‌گذارم چطور امن بمانم؟",
+   "a_fa": "چند بار اول در جای عمومی و اگر شد روز قرار بگذارید. خودتان بروید و خودتان برگردید و به یک دوست بگویید با چه کسی، کجا و تا کِی. قبلش یک تماس تصویری کوتاه داشته باشید؛ کسی که همیشه بهانه می‌آورد شاید همانی نباشد که می‌گوید. از کسی که فقط پیامش را می‌شناسیم راحت تصویر زیادی قشنگی می‌سازیم [1]. هیچ‌وقت پول، کارت هدیه، کد یا عکس خصوصی نفرستید، هر چقدر هم قصه غمگین باشد. کسی که بعد از سه روز از عشق بزرگ حرف می‌زند و بعد از ده روز گرفتاری فوری دارد تقریباً همیشه کلاهبردار است. حواستان به نوشیدنی‌تان باشد. و به حس ناآرامتان اعتماد کنید: «من الان می‌روم خانه» دلیل نمی‌خواهد. این‌ها قانون‌های عملی ایمنی است، نه یافتهٔ آن پژوهش."
+  },
+  {
+   "id": "C110",
+   "topic": "Dating and closeness",
+   "mode": "parent",
+   "q": "How do I get from being shy to a first date, step by step?",
+   "a": "In about eight weeks, at your own pace. Weeks one and two: say hello to three people a day, and one sentence to a stranger. People who did that for five days felt more confident [1]. Weeks three and four: one short talk a day with follow-up questions, with men and women, without any plans. Weeks five and six: go to the same class or club twice; people get to know each other by seeing each other again. Week seven: rehearse on our Practice tab how to ask someone out, and how to take a no. Week eight: ask one person, in one sentence. If a week was too hard, repeat it. The plan is ours and hasn't been tested as a whole. And the goal isn't a yes. The goal is that you asked.",
+   "refs": [
+    "strangers"
+   ],
+   "topic_fa": "حرف زدن با کسی که دوستش دارم، و قرار",
+   "q_fa": "قدم به قدم چطور از خجالت به اولین قرار برسم؟",
+   "a_fa": "در حدود هشت هفته، با سرعت خودتان. هفتهٔ یک و دو: روزی به سه نفر سلام و یک جمله با یک غریبه. کسانی که پنج روز این کار را کردند بااعتمادتر شدند [1]. هفتهٔ سه و چهار: روزی یک گفت‌وگوی کوتاه با سؤال‌های دنباله‌دار، با زن و مرد، بدون هیچ نقشه‌ای. هفتهٔ پنج و شش: دو بار به همان کلاس یا باشگاه بروید؛ آدم‌ها با دوباره دیدن همدیگر آشنا می‌شوند. هفتهٔ هفت: در بخش تمرین ما دعوت کردن و شنیدن «نه» را تمرین کنید. هفتهٔ هشت: از یک نفر در یک جمله بپرسید. اگر هفته‌ای سخت بود، تکرارش کنید. این برنامه مال ماست و کاملش آزمایش نشده. هدف هم بله گرفتن نیست؛ هدف این است که پرسیدید."
+  },
+  {
+   "id": "C111",
+   "topic": "Fear, and fear of rejection",
+   "mode": "parent",
+   "q": "How do I overcome fear?",
+   "a": "Not by waiting until it's gone, but by meeting it in small doses. Facing what we fear is one of the best-tested treatments for anxiety [1]. Three steps. First, write down exactly what you expect: \"If I call, she'll laugh at me.\" Second, choose a version that scares you about three out of ten, and do it. Third, compare: what really happened? That comparison is the medicine, because your mind learns that the catastrophe didn't come. Then change something: another day, another place, another person. Leave one of your shields at home. Fear may come back sometimes; that isn't a relapse, it's a reason to repeat the exercise. With panic attacks, trauma or a fear that rules your life, do this with a therapist.",
+   "refs": [
+    "expo"
+   ],
+   "topic_fa": "ترس، و ترس از رد شدن",
+   "q_fa": "چطور بر ترس غلبه کنم؟",
+   "a_fa": "نه با منتظر ماندن تا برود، بلکه با روبه‌رو شدن به اندازهٔ کم. روبه‌رو شدن با چیزی که از آن می‌ترسیم یکی از آزموده‌ترین درمان‌های اضطراب است [1]. سه قدم. اول دقیقاً بنویسید منتظر چه هستید: «اگر زنگ بزنم، به من می‌خندد.» دوم نسخه‌ای را انتخاب کنید که ترسش حدود سه از ده است، و انجامش بدهید. سوم مقایسه کنید: واقعاً چه شد؟ همین مقایسه دوای کار است، چون ذهنتان یاد می‌گیرد که فاجعه نیامد. بعد چیزی را عوض کنید: روز دیگر، جای دیگر، آدم دیگر. یکی از سپرهایتان را هم خانه بگذارید. ترس گاهی برمی‌گردد؛ این شکست نیست، دلیلی برای تکرار تمرین است. اگر حملهٔ وحشت‌زدگی، ضربهٔ روحی یا ترسی دارید که زندگی‌تان را اداره می‌کند، این کار را با درمانگر انجام بدهید."
+  },
+  {
+   "id": "C112",
+   "topic": "Fear, and fear of rejection",
+   "mode": "parent",
+   "q": "What do I do when fear hits me right now?",
+   "a": "Name it and give your body something slow to do. \"This is fear. It's unpleasant, and it passes.\" Breathe out longer than you breathe in, five times. Feel both feet on the floor. Then look outward and count three blue things. Don't fight the feeling and don't wait for zero; you can speak with a racing heart. Calming the body also lowers anger, in many studies [1], and I'd expect something similar for fear, though that's general knowledge. Then do the smallest next piece: say hello, press the button, raise your hand. If you leave, come back today, even for a minute, so that the last memory isn't running away. Chest pain, fainting or trouble breathing belong to a doctor first.",
+   "refs": [
+    "anger"
+   ],
+   "topic_fa": "ترس، و ترس از رد شدن",
+   "q_fa": "همین حالا که ترس می‌آید سراغم چه کار کنم؟",
+   "a_fa": "اسمش را بگویید و به بدنتان کاری آرام بدهید. «این ترس است. ناخوشایند است و می‌گذرد.» پنج بار نفس را طولانی‌تر از آنچه فرو می‌دهید بیرون بدهید. هر دو پا را روی زمین حس کنید. بعد به بیرون نگاه کنید و سه چیز آبی بشمارید. با حس نجنگید و منتظر صفر شدنش نمانید؛ با قلبی که تند می‌زند هم می‌شود حرف زد. آرام کردن بدن در پژوهش‌های زیادی خشم را هم کم کرد [1]، و برای ترس هم انتظار مشابهی دارم، هر چند این دانش عمومی است. بعد کوچک‌ترین تکهٔ بعدی را انجام بدهید: سلام کنید، دکمه را بزنید، دستتان را بالا ببرید. اگر رفتید، همین امروز برگردید، حتی یک دقیقه، تا آخرین خاطره فرار نباشد. درد سینه، غش یا تنگی نفس اول کار دکتر است."
+  },
+  {
+   "id": "C113",
+   "topic": "Fear, and fear of rejection",
+   "mode": "parent",
+   "q": "How do I overcome the fear of rejection?",
+   "a": "Make a no smaller, and hear more of them. Smaller, because we expect it to be worse than it is: in one study people thought they'd feel far worse after a breakup than they did [1]. And because a no says \"not this, not now\", not \"you're worthless\". It hurts longest when we take it as the truth about ourselves [2]. So prepare one sentence for afterwards: \"It didn't fit. I asked, and that was brave.\" Then practice with things that don't matter: ask for a discount, a better table, a stranger's opinion. Always make it easy for the other person to refuse. You'll hear yes more often than you think, and each no will get quieter. Change your goal as well: not \"They must like me\", but \"I'll ask one person this week.\" That's entirely in your hands.",
+   "refs": [
+    "breakup",
+    "selfdef"
+   ],
+   "topic_fa": "ترس، و ترس از رد شدن",
+   "q_fa": "چطور بر ترس از رد شدن غلبه کنم؟",
+   "a_fa": "«نه» را کوچک‌تر کنید و بیشتر بشنویدش. کوچک‌تر، چون فکر می‌کنیم بدتر از واقعیت است: در یک پژوهش آدم‌ها فکر می‌کردند بعد از جدایی حالشان خیلی بدتر از آن می‌شود که واقعاً شد [1]. و چون «نه» می‌گوید «این نه، الان نه»، نه اینکه «تو بی‌ارزشی». وقتی بیشتر طول می‌کشد که آن را حقیقتِ وجود خودمان بدانیم [2]. پس برای بعدش یک جمله آماده کنید: «به هم نخورد. من پرسیدم و این شجاعت بود.» بعد با چیزهای بی‌اهمیت تمرین کنید: تخفیف بخواهید، میز بهتر، نظر یک غریبه. همیشه رد کردن را برای طرف آسان کنید. بیشتر از آنچه فکر می‌کنید بله می‌شنوید و هر «نه» آرام‌تر می‌شود. هدف را هم عوض کنید: نه «باید از من خوشش بیاید»، بلکه «این هفته از یک نفر می‌پرسم.» این کاملاً دست خودتان است."
+  },
+  {
+   "id": "C114",
+   "topic": "Fear, and fear of rejection",
+   "mode": "parent",
+   "q": "Why did they say no? Is something wrong with me?",
+   "a": "Turn it around for a moment. It may well be that quite a few people like you without your knowing it; after a talk, people usually like us more than we think [1]. Now imagine that some of them ask you out, and you say no, kindly, because you don't feel it. Is something wrong with them? No. They may be lovely. They just aren't right for you, and you have every right to say so. The person who says no to you has the same right, for the same reason. So it isn't personal. It's an ordinary thing that happens to everyone, in both directions: there are many people in the world you wouldn't choose, and some who wouldn't choose you. So have the courage to ask. At worst they say no, and nothing is taken from you. Say \"Okay, all the best\" with a smile, and another day ask someone else.",
+   "refs": [
+    "likinggap"
+   ],
+   "topic_fa": "ترس، و ترس از رد شدن",
+   "q_fa": "چرا گفت نه؟ عیب از من است؟",
+   "a_fa": "یک لحظه برعکسش را تصور کنید. ممکن است خیلی‌ها از شما خوششان بیاید و شما خبر نداشته باشید؛ بعد از یک گفت‌وگو، آدم‌ها معمولاً بیشتر از آنچه فکر می‌کنیم از ما خوششان آمده [1]. حالا فرض کنید چند نفرشان به شما پیشنهاد بدهند که با هم بیرون بروید، و شما با مهربانی بگویید نه، چون حسی به آن‌ها ندارید. عیب از آن‌هاست؟ نه. شاید آدم‌های خیلی خوبی باشند. فقط مناسب شما نیستند، و شما کاملاً حق دارید نه بگویید. کسی هم که به شما نه می‌گوید همین حق را دارد، به همین دلیل. پس این یک چیز شخصی نیست. یک چیز عادی است که برای همه پیش می‌آید، از هر دو طرف: خیلی‌ها در دنیا هستند که شما انتخابشان نمی‌کنید، و بعضی‌ها هم شما را انتخاب نمی‌کنند. پس جرئتش را داشته باشید و بپرسید. فوقش می‌گوید نه، و چیزی از شما کم نمی‌شود. با لبخند بگویید «باشه، موفق باشید»، و یک روز دیگر از کس دیگری بپرسید."
+  },
+  {
+   "id": "C115",
+   "topic": "Fear, and fear of rejection",
+   "mode": "parent",
+   "q": "Why do so many men not dare to talk to a woman they like?",
+   "a": "Because several fears come together, and because few people have practiced. In a large American survey only 29% of unmarried men between 22 and 35 felt confident approaching someone they liked; among women it was 21% [1]. So it isn't a men's flaw, it's a human one. When 648 singles were asked for their reasons, poor flirting skills and fear of getting hurt were near the top, and younger people often said that they didn't feel desirable [2]. Many men also say that they don't want to seem creepy or a nuisance. That worry is a kind one; it only needs a skill beside it: start small, watch, and leave gladly. Ask yourself which sentence is yours: \"She'll say no\", \"I don't know what to say\", \"I'm not good enough\" or \"I'll bother her\"? Each has its own exercise here.",
+   "refs": [
+    "ifs26",
+    "single648"
+   ],
+   "topic_fa": "ترس، و ترس از رد شدن",
+   "q_fa": "چرا خیلی از مردها جرئت نمی‌کنند با خانمی که دوستش دارند حرف بزنند؟",
+   "a_fa": "چون چند ترس با هم می‌آید، و چون کمتر کسی تمرین کرده. در یک نظرسنجی بزرگ آمریکایی فقط ۲۹ درصد مردهای ازدواج‌نکردهٔ ۲۲ تا ۳۵ ساله در نزدیک شدن به کسی که دوستش داشتند مطمئن بودند؛ در زن‌ها ۲۱ درصد [1]. پس این عیب مردها نیست، انسانی است. وقتی از ۶۴۸ آدم مجرد دلیلشان را پرسیدند، بلد نبودنِ سر صحبت باز کردن و ترس از ضربه خوردن از بالاترین‌ها بود، و جوان‌ترها بیشتر می‌گفتند حس نمی‌کنند خواستنی باشند [2]. خیلی از مردها هم می‌گویند نمی‌خواهند مزاحم یا آزاردهنده به نظر بیایند. این نگرانیِ مهربانی است؛ فقط یک مهارت کنارش لازم دارد: کوچک شروع کن، نگاه کن و با روی خوش برو. ببینید کدام جمله مال شماست: «نه می‌گوید»، «نمی‌دانم چه بگویم»، «به اندازهٔ کافی خوب نیستم» یا «مزاحمش می‌شوم»؟ هر کدام اینجا تمرین خودش را دارد."
+  },
+  {
+   "id": "C116",
+   "topic": "Fear, and fear of rejection",
+   "mode": "parent",
+   "q": "I'm afraid she'll think I'm creepy.",
+   "a": "That you ask yourself this is a good sign. People usually feel bothered by three things: no way out, not noticing signals, and going on after a no. So do the opposite. Speak to her where others are around and she can leave at any time. Say one sentence about the place and keep your distance. If she looks away, answers in one word or turns her body away, say \"Have a nice day\" and go. That's exactly what makes you pleasant. Keep in mind that saying no is uncomfortable, and that people who ask often don't notice it, above all at work, as research from Cornell shows [1]. So build the exit in: \"If you'd rather read, no problem.\" One ask, one answer, done. A kind man who leaves cheerfully after a no isn't creepy. He's remembered as easy company.",
+   "refs": [
+    "hardno"
+   ],
+   "topic_fa": "ترس، و ترس از رد شدن",
+   "q_fa": "می‌ترسم فکر کند آدم آزاردهنده‌ای هستم.",
+   "a_fa": "همین که این را از خودتان می‌پرسید نشانهٔ خوبی است. آدم‌ها معمولاً از سه چیز آزرده می‌شوند: راه خروج نداشتن، ندیدن نشانه‌ها، و ادامه دادن بعد از «نه». پس برعکسش را بکنید. جایی با او حرف بزنید که دیگران هم هستند و هر لحظه می‌تواند برود. یک جمله دربارهٔ همان جا بگویید و فاصله را نگه دارید. اگر نگاهش را گرفت، یک‌کلمه‌ای جواب داد یا بدنش را برگرداند، بگویید «روز خوبی داشته باشید» و بروید. دقیقاً همین شما را خوشایند می‌کند. یادتان باشد نه گفتن سخت است، و کسی که می‌پرسد خیلی وقت‌ها متوجهش نمی‌شود، مخصوصاً سر کار؛ پژوهش دانشگاه کرنل این را نشان می‌دهد [1]. پس راه خروج را خودتان بسازید: «اگر ترجیح می‌دهید بخوانید، راحت باشید.» یک بار پرسیدن، یک جواب، تمام. مرد مهربانی که بعد از «نه» با روی خوش می‌رود آزاردهنده نیست؛ آدم راحتی به یاد می‌ماند."
+  },
+  {
+   "id": "C117",
+   "topic": "Fear, and fear of rejection",
+   "mode": "parent",
+   "q": "Isn't it safer not to ask at all?",
+   "a": "Safer today, and often more painful later. When people were asked about a dating experience they regretted, they named a missed chance more than three times as often as a rejection [1]. A no hurts for some days and then it's clear. A \"what if\" can stay for years. That doesn't mean you have to ask everyone, or that you should push. It means that one friendly question is usually the smaller risk. Picture yourself in a year: which would you rather tell, \"I asked and she said no\" or \"I never said anything\"? If it's the first, set a day. \"On Thursday after class I'll ask.\" Keep it to one sentence and have the kind goodbye ready. And if you decide not to ask because the situation is wrong, because she's with someone or works for you, that isn't cowardice. That's good sense.",
+   "refs": [
+    "missed"
+   ],
+   "topic_fa": "ترس، و ترس از رد شدن",
+   "q_fa": "امن‌تر نیست که اصلاً نپرسم؟",
+   "a_fa": "برای امروز امن‌تر، و خیلی وقت‌ها بعداً دردناک‌تر. وقتی از آدم‌ها تجربهٔ عاشقانه‌ای را پرسیدند که از آن پشیمان‌اند، فرصتِ از دست رفته را بیشتر از سه برابرِ رد شدن نام بردند [1]. یک «نه» چند روز درد دارد و بعد روشن است. یک «اگر گفته بودم» می‌تواند سال‌ها بماند. معنی‌اش این نیست که باید از همه بپرسید یا فشار بیاورید؛ یعنی یک سؤال دوستانه معمولاً خطر کوچک‌تری است. خودتان را یک سال بعد تصور کنید: دوست دارید کدام را تعریف کنید، «پرسیدم و گفت نه» یا «هیچ‌وقت چیزی نگفتم»؟ اگر اولی است، یک روز تعیین کنید: «پنجشنبه بعد از کلاس می‌پرسم.» یک جمله باشد و خداحافظی مهربان هم آماده. و اگر تصمیم گرفتید نپرسید چون موقعیت درست نیست، مثلاً با کسی است یا کارمند شماست، این ترس نیست، عقل است."
+  },
+  {
+   "id": "C118",
+   "topic": "Fear, and fear of rejection",
+   "mode": "parent",
+   "q": "They said no and it hurts so much. How do I get over it?",
+   "a": "First: yes, it hurts, and you don't have to be cool about it. Give the sadness an evening. Call someone who likes you. Then watch the sentence you make of it. \"She didn't want me\" is about one evening and two people. \"Nobody will ever want me\" is about your whole self, and that's the sentence that makes a rejection hurt longer, as Stanford researchers found [1]. Cross it out and write the fact. People also recover faster than they expect: in a study of breakups, the real pain was clearly smaller than the predicted one [2]. What doesn't help: reading old messages, checking their profile, asking for reasons. Put it away for thirty days. Do one thing each day that has nothing to do with it. If after two weeks you still can't feel any joy, or you think of hurting yourself, get help: a doctor, or 988 in the US, any time.",
+   "refs": [
+    "selfdef",
+    "breakup"
+   ],
+   "topic_fa": "ترس، و ترس از رد شدن",
+   "q_fa": "گفت نه و خیلی درد دارد. چطور ردش کنم؟",
+   "a_fa": "اول: بله، درد دارد و لازم نیست ادای آدم‌های بی‌خیال را دربیاورید. یک شب به غم وقت بدهید. به کسی که دوستتان دارد زنگ بزنید. بعد مراقب جمله‌ای باشید که از آن می‌سازید. «او مرا نخواست» دربارهٔ یک شب و دو نفر است. «هیچ‌کس هیچ‌وقت مرا نمی‌خواهد» دربارهٔ همهٔ وجود شماست، و همین جمله است که درد رد شدن را طولانی می‌کند؛ پژوهشگرهای استنفورد این را دیدند [1]. رویش خط بکشید و واقعیت را بنویسید. آدم‌ها زودتر از آنچه فکر می‌کنند هم خوب می‌شوند: در پژوهشی دربارهٔ جدایی، درد واقعی روشن کمتر از درد پیش‌بینی‌شده بود [2]. چیزهایی که کمک نمی‌کند: خواندن پیام‌های قدیمی، سر زدن به صفحه‌اش، پرسیدن دلیل. سی روز کنارشان بگذارید. هر روز یک کار بکنید که هیچ ربطی به او ندارد. اگر بعد از دو هفته هنوز هیچ شادی‌ای حس نمی‌کنید یا به آسیب زدن به خودتان فکر می‌کنید، کمک بگیرید: دکتر، یا در آمریکا هر ساعتی ۹۸۸."
+  },
+  {
+   "id": "C119",
+   "topic": "Fear, and fear of rejection",
+   "mode": "parent",
+   "q": "How do I get used to hearing no? Give me a plan.",
+   "a": "Four weeks, one small request a day, always polite and always easy to refuse. Week one, things: \"Is there a discount?\" \"May I have the table by the window?\" Week two, strangers: ask for directions, for an opinion on two jars of jam, for a pen. Week three, people you know: a favor, a coffee, feedback on your work. Week four, what matters to you: a raise, a date, an apology. Before each one, write down your guess: yes or no? You'll probably be wrong in a good way. In studies with more than 14,000 strangers, people got far more yeses than they'd expected [1]. Partly that's because no is awkward to say, so add: \"No is fine too.\" Count the askings, not the yeses. After each no say \"Thank you anyway\" and smile. The plan is ours and hasn't been tested. Never ask the same person again and again.",
+   "refs": [
+    "askyes"
+   ],
+   "topic_fa": "ترس، و ترس از رد شدن",
+   "q_fa": "چطور به «نه» شنیدن عادت کنم؟ یک برنامه بده.",
+   "a_fa": "چهار هفته، روزی یک درخواست کوچک، همیشه مؤدبانه و همیشه با رد کردنِ آسان. هفتهٔ اول، چیزها: «تخفیف دارد؟» «می‌شود میز کنار پنجره را داشته باشم؟» هفتهٔ دوم، غریبه‌ها: آدرس بپرسید، نظرشان را دربارهٔ دو شیشه مربا، یا یک خودکار بخواهید. هفتهٔ سوم، آشناها: یک لطف، یک قهوه، نظر دربارهٔ کارتان. هفتهٔ چهارم، چیزی که برایتان مهم است: اضافه‌حقوق، یک قرار، یک عذرخواهی. قبل از هر کدام حدستان را بنویسید: بله یا نه؟ احتمالاً به شکل خوبی اشتباه می‌کنید. در پژوهش‌هایی با بیش از ۱۴ هزار غریبه، آدم‌ها خیلی بیشتر از انتظارشان بله شنیدند [1]. بخشی‌اش برای این است که نه گفتن سخت است، پس اضافه کنید: «نه هم اشکالی ندارد.» تعداد پرسیدن‌ها را بشمارید، نه بله‌ها را. بعد از هر «نه» بگویید «به هر حال ممنون» و لبخند بزنید. این برنامه مال ماست و آزمایش نشده. هیچ‌وقت بارها از یک نفر نپرسید."
+  },
+  {
+   "id": "C120",
+   "topic": "Fear, and fear of rejection",
+   "mode": "parent",
+   "q": "I'm so afraid of failing that I never begin.",
+   "a": "Then \"not beginning\" has become your protection, and it costs you more than a failure would. Make failing allowed by making the first try tiny and secret: one page nobody reads, one call to a friend as a rehearsal, one evening class. Say beforehand: \"This is version one. It may be bad.\" The belief that you can do something grows most from having done it [1], and you can't get that by thinking. Then ask yourself three questions: What's the worst that's likely, not the worst imaginable? How would I repair it? What does it cost me if nothing changes for a year? Write the answers down; on paper fear usually shrinks. Set an if-then sentence for tomorrow: \"If it's nine o'clock, then I'll do five minutes.\" In 94 tests such plans clearly helped people begin and carry on [2]. And praise the beginning, not the result.",
+   "refs": [
+    "esteemvs",
+    "ifthen"
+   ],
+   "topic_fa": "ترس، و ترس از رد شدن",
+   "q_fa": "آن‌قدر از شکست می‌ترسم که هیچ‌وقت شروع نمی‌کنم.",
+   "a_fa": "پس «شروع نکردن» شده سپر شما، و بیشتر از یک شکست برایتان خرج دارد. شکست را مجاز کنید، با کوچک و پنهانی کردن تلاش اول: یک صفحه که کسی نمی‌خواند، یک تماس تمرینی با دوست، یک جلسه کلاس. از قبل بگویید: «این نسخهٔ اول است. اجازه دارد بد باشد.» باورِ «می‌توانم» بیشتر از همه از انجام دادن می‌آید [1]، و با فکر کردن به دست نمی‌آید. بعد سه سؤال از خودتان بپرسید: بدترین چیزی که احتمالش هست چیست، نه بدترین چیز قابل تصور؟ چطور جبرانش می‌کنم؟ اگر یک سال هیچ چیز عوض نشود چه هزینه‌ای می‌دهم؟ جواب‌ها را بنویسید؛ ترس روی کاغذ معمولاً کوچک می‌شود. برای فردا یک جملهٔ «اگر... آن‌وقت...» بگذارید: «اگر ساعت نُه شد، آن‌وقت پنج دقیقه انجام می‌دهم.» در ۹۴ آزمون این‌طور برنامه‌ها روشن به شروع کردن و ادامه دادن کمک کرد [2]. و شروع را تحسین کنید، نه نتیجه را."
+  },
+  {
+   "id": "C121",
    "topic": "When I need more than practice",
    "mode": "parent",
    "q": "When should I see a professional?",
    "a": "When fear decides where you go, what you study, which job you take or whom you meet, and that has lasted for months. The NHS says to see a doctor if it has a big impact on your life [1]. Also if you drink or take something to face people, have panic attacks, feel low most days, or have practiced for some weeks and it isn't getting better. It's not a defeat; it's the faster road. You can say: \"I'm very afraid of being judged by people, and it's limiting my life. I'd like to be checked for social anxiety.\" If you think of hurting yourself, don't wait for an appointment: 988, or 911 in danger.",
    "refs": [
     "nhssad"
-   ]
+   ],
+   "topic_fa": "وقتی بیشتر از تمرین لازم دارم",
+   "q_fa": "کِی باید پیش متخصص بروم؟",
+   "a_fa": "وقتی ترس تعیین می‌کند کجا بروید، چه بخوانید، چه شغلی بگیرید یا چه کسی را ببینید، و ماه‌هاست همین‌طور است. سازمان سلامت بریتانیا می‌گوید اگر اثر بزرگی بر زندگی‌تان دارد پیش دکتر بروید [1]. همین‌طور اگر برای روبه‌رو شدن با آدم‌ها مشروب یا چیزی مصرف می‌کنید، حملهٔ وحشت‌زدگی دارید، بیشتر روزها غمگینید، یا چند هفته تمرین کرده‌اید و بهتر نمی‌شود. این شکست نیست، راه سریع‌تر است. می‌توانید بگویید: «خیلی از قضاوت مردم می‌ترسم و زندگی‌ام را محدود کرده. می‌خواهم از نظر اضطراب اجتماعی بررسی شوم.» اگر به آسیب زدن به خودتان فکر می‌کنید، منتظر نوبت نمانید: ۹۸۸، یا در خطر ۹۱۱."
   },
   {
-   "id": "C081",
+   "id": "C122",
    "topic": "When I need more than practice",
    "mode": "parent",
    "q": "Which therapy helps best?",
@@ -840,10 +1624,13 @@
    "refs": [
     "nice159",
     "mayo14"
-   ]
+   ],
+   "topic_fa": "وقتی بیشتر از تمرین لازم دارم",
+   "q_fa": "کدام درمان بهتر کمک می‌کند؟",
+   "a_fa": "برای اختلال اضطراب اجتماعی، راهنمای بریتانیایی نایس درمان شناختی‌رفتاری فردیِ مخصوص اضطراب اجتماعی را اول می‌گذارد، تا ۱۴ تا ۱۶ جلسه در حدود چهار ماه [1]. در تحلیل ۱۰۱ آزمایش اثرش بزرگ بود و می‌تواند بعد از پایان درمان هم بماند؛ برنامه‌های خودیاری هم بهتر از صبر کردن بود [2]. در زندگی واقعی تمرین می‌کنید، عادت‌های محافظتی را کنار می‌گذارید و ترستان را می‌آزمایید. از درمانگر بپرسید: «اضطراب اجتماعی را با درمان شناختی‌رفتاری درمان می‌کنید و بیرون از این اتاق هم تمرین داریم؟» دارو هم هست؛ اینکه به شما می‌خورد یا نه سؤالی برای دکترتان است. اگر عزت نفس پایین دارید ولی این ترس را ندارید، روش‌های مشابهی هست."
   },
   {
-   "id": "C082",
+   "id": "C123",
    "topic": "When I need more than practice",
    "mode": "parent",
    "q": "A drink makes me relaxed with people. Is that okay?",
@@ -851,10 +1638,146 @@
    "refs": [
     "hangx",
     "book"
-   ]
+   ],
+   "topic_fa": "وقتی بیشتر از تمرین لازم دارم",
+   "q_fa": "یک نوشیدنی الکلی مرا کنار آدم‌ها آرام می‌کند. اشکالی دارد؟",
+   "a_fa": "مراقب این کمک‌کننده باشید. در آدم‌های خیلی خجالتی چند نوشیدنی اضطراب را فقط کمی پایین آورد و روز بعد مضطرب‌تر بودند [1]. حدود یک نفر از هر پنج نفرِ دارای اختلال اضطراب اجتماعی مشکل الکل هم دارد [2]. چیز دیگری هم هست: اگر شب خوب بگذرد، افتخارش به نوشیدنی می‌رسد و شما یاد نمی‌گیرید که خودتان هم می‌توانید. یک شب ساعت اول را بدون الکل امتحان کنید، با یک لیوان چیز دیگر در دست و یک نفر که می‌خواهید با او حرف بزنید. اگر بدون آن سخت است یا بیشتر از قبل لازم دارید، به دکترتان بگویید. خجالت ندارد. در آمریکا ۱-۸۰۰-۶۶۲-۴۳۵۷ هم کمک می‌کند."
   },
   {
-   "id": "C083",
+   "id": "C124",
+   "topic": "Making friends, for children and teens",
+   "mode": "kid",
+   "q": "How do I talk to a new kid at school?",
+   "a": "Walk up, smile, and say your name. \"Hi, I'm Dara. Are you new? Where were you before?\" Then listen and look for one thing you both like. \"You play soccer? Me too! What position?\" In a course from UCLA that helps teens make friends, this is called trading information: you ask, you tell, until you find something in common [1]. Then say what you could do together: \"We play at lunch. Want to come?\" If the other kid says only a little, they may be nervous as well. Try again tomorrow. Practice the first sentence at home with your mom, your dad or your brother. After three times it's much easier.",
+   "refs": [
+    "peersu"
+   ],
+   "topic_fa": "دوست پیدا کردن، برای بچه‌ها و نوجوان‌ها",
+   "q_fa": "توی مدرسه چطور با بچهٔ تازه‌وارد حرف بزنم؟",
+   "a_fa": "برو جلو، لبخند بزن و اسمت را بگو. «سلام، من دارا هستم. تازه آمده‌ای؟ قبلاً کجا بودی؟» بعد گوش کن و دنبال یک چیزی بگرد که هر دو دوست دارید. «فوتبال بازی می‌کنی؟ من هم! چه پُستی؟» در دوره‌ای از دانشگاه یوسی‌ال‌ای که به نوجوان‌ها کمک می‌کند دوست پیدا کنند، به این می‌گویند ردوبدل کردن اطلاعات: می‌پرسی، می‌گویی، تا یک چیز مشترک پیدا شود [1]. بعد بگو با هم چه کار می‌شود کرد: «ما زنگ ناهار بازی می‌کنیم. می‌آیی؟» اگر کم حرف زد، شاید او هم استرس دارد. فردا دوباره امتحان کن. جملهٔ اول را در خانه با مامان، بابا یا برادرت تمرین کن. بعد از سه بار خیلی آسان‌تر می‌شود."
+  },
+  {
+   "id": "C125",
+   "topic": "Making friends, for children and teens",
+   "mode": "kid",
+   "q": "How do I join a game or a group?",
+   "a": "Don't run in and don't shout \"Can I play?\" right away. First stand close and watch for a minute. What are they playing? Who needs a player? Then say something nice about the game: \"Great goal!\" Wait for a little break and ask: \"Do you need one more?\" If they say yes, play by their rules; don't change the game on the first day. If they say no, say \"Okay, maybe later\" and go to somebody else. It doesn't mean you're bad. Joining and leaving a group is something you can learn, and teens practice it in a tested course [1]. You could practice here with our AI first, and then tomorrow at school with one real kid.",
+   "refs": [
+    "peersu"
+   ],
+   "topic_fa": "دوست پیدا کردن، برای بچه‌ها و نوجوان‌ها",
+   "q_fa": "چطور وارد یک بازی یا گروه شوم؟",
+   "a_fa": "با دویدن و داد زدنِ «من هم بازی!» نرو وسط. اول یک دقیقه نزدیک بایست و نگاه کن. چه بازی می‌کنند؟ چه کسی یار لازم دارد؟ بعد از بازی تعریف کن: «چه گل قشنگی!» صبر کن تا یک وقفهٔ کوچک بشود و بپرس: «یک نفر دیگر لازم دارید؟» اگر گفتند بله، با قانون‌های خودشان بازی کن؛ روز اول بازی را عوض نکن. اگر گفتند نه، بگو «باشه، شاید بعداً» و سراغ کس دیگری برو. معنی‌اش این نیست که تو بدی. وارد شدن و بیرون آمدن از گروه را می‌شود یاد گرفت، و نوجوان‌ها در یک دورهٔ آزمایش‌شده تمرینش می‌کنند [1]. می‌توانی اول اینجا با هوش مصنوعی ما تمرین کنی و فردا در مدرسه با یک بچهٔ واقعی."
+  },
+  {
+   "id": "C126",
+   "topic": "Making friends, for children and teens",
+   "mode": "kid",
+   "q": "What if they say no when I want to play?",
+   "a": "That hurts. Everybody hears a no sometimes, even the popular kids. It can have many reasons: the teams are full, they're in the middle of something, they're having a bad day. Say: \"Okay. Maybe next time.\" Then look for somebody who's alone or a smaller group. You need only one or two good friends, not everybody [1]. Afterwards tell someone at home: \"They said no today and I was sad.\" If the same kids always shut you out, laugh at you or hurt you, that isn't a normal no. That's bullying, and it isn't your fault. Tell your parents or a teacher the same day, and tell them again if nothing changes.",
+   "refs": [
+    "childfr"
+   ],
+   "topic_fa": "دوست پیدا کردن، برای بچه‌ها و نوجوان‌ها",
+   "q_fa": "اگر وقتی می‌خواهم بازی کنم بگویند نه، چه؟",
+   "a_fa": "درد دارد. همه گاهی نه می‌شنوند، حتی بچه‌های محبوب. دلیلش می‌تواند خیلی چیزها باشد: تیم‌ها پر است، وسط کاری‌اند، یا روز بدی دارند. بگو: «باشه. شاید دفعهٔ بعد.» بعد دنبال کسی بگرد که تنهاست، یا یک گروه کوچک‌تر. یکی دو تا دوست خوب کافی است، نه همه [1]. بعدش در خانه به کسی بگو: «امروز گفتند نه و من ناراحت شدم.» اگر همان بچه‌ها همیشه راهت نمی‌دهند، به تو می‌خندند یا اذیتت می‌کنند، آن یک نهِ معمولی نیست. آن قلدری است و تقصیر تو نیست. همان روز به پدر و مادر یا معلمت بگو، و اگر چیزی عوض نشد دوباره بگو."
+  },
+  {
+   "id": "C127",
+   "topic": "Making friends, for children and teens",
+   "mode": "kid",
+   "q": "How do I become better friends with someone?",
+   "a": "With time and with doing things together. A researcher found that it takes about 50 hours to become friends and more than 200 to become close ones [1]. He asked grown-ups and students, but it's probably similar for you. So don't be sad if you aren't best friends after a week! Ask for small things: \"Want to walk home together?\" \"Want to come over on Saturday? My dad says it's okay.\" Remember what the other one likes, and ask about it. Keep secrets, unless someone is in danger. Share, take turns choosing the game, and say sorry when you were unfair. And don't count who has more friends. One who laughs with you is worth a lot.",
+   "refs": [
+    "hours"
+   ],
+   "topic_fa": "دوست پیدا کردن، برای بچه‌ها و نوجوان‌ها",
+   "q_fa": "چطور با کسی دوست صمیمی‌تر شوم؟",
+   "a_fa": "با وقت، و با کار کردن کنار هم. پژوهشگری دید حدود ۵۰ ساعت طول می‌کشد تا دو نفر دوست شوند و بیشتر از ۲۰۰ ساعت تا دوست صمیمی شوند [1]. او از بزرگ‌ترها و دانشجوها پرسید، ولی احتمالاً برای تو هم همین‌طورهاست. پس اگر بعد از یک هفته بهترین دوست هم نیستید، ناراحت نباش! چیزهای کوچک بخواه: «با هم تا خانه برویم؟» «شنبه می‌آیی خانهٔ ما؟ بابام اجازه داده.» یادت بماند از چه خوشش می‌آید و درباره‌اش بپرس. رازدار باش، مگر وقتی کسی در خطر است. تقسیم کن، نوبتی بازی را انتخاب کنید و وقتی بی‌انصافی کردی بگو ببخشید. و نشمار چه کسی دوست بیشتری دارد. یک نفر که با تو می‌خندد خیلی می‌ارزد."
+  },
+  {
+   "id": "C128",
+   "topic": "Making friends, for children and teens",
+   "mode": "kid",
+   "q": "I only know how to talk on my phone. How do I talk in real life?",
+   "a": "You already know how to talk, now you practice doing it with your face and voice. Begin small. Say good morning to the bus driver. Ask the kid next to you: \"Did you get number four?\" Call your grandma instead of texting her. Then make one plan a week without phones: a ball, a board game, baking, a walk with the dog. Time together made friendships grow in a study, above all time just for fun [1]. In the beginning there'll be quiet moments. That's normal, nobody has to talk all the time. And if you feel bored, don't grab the phone right away. Ask somebody: \"Want to do something?\" That's how many of the best afternoons start.",
+   "refs": [
+    "hours"
+   ],
+   "topic_fa": "دوست پیدا کردن، برای بچه‌ها و نوجوان‌ها",
+   "q_fa": "فقط بلدم با گوشی حرف بزنم. در واقعیت چطور حرف بزنم؟",
+   "a_fa": "تو حرف زدن را بلدی، حالا با صورت و صدایت تمرینش می‌کنی. کوچک شروع کن. به رانندهٔ سرویس صبح‌بخیر بگو. از بغل‌دستی‌ات بپرس: «سؤال چهار را نوشتی؟» به مامان‌بزرگ به‌جای پیام، زنگ بزن. بعد هفته‌ای یک برنامهٔ بدون گوشی بگذار: توپ، بازی فکری، کیک پختن، گردش با سگ. در یک پژوهش وقت گذراندن کنار هم دوستی‌ها را بزرگ کرد، مخصوصاً وقتی فقط برای تفریح بود [1]. اولش لحظه‌های ساکت هم هست. طبیعی است، لازم نیست کسی مدام حرف بزند. و وقتی حوصله‌ات سر رفت، فوری گوشی را برندار. از یکی بپرس: «کاری بکنیم؟» خیلی از بهترین بعدازظهرها همین‌طور شروع می‌شوند."
+  },
+  {
+   "id": "C129",
+   "topic": "Making friends, for children and teens",
+   "mode": "kid",
+   "q": "How can I be funny without hurting anyone?",
+   "a": "Make jokes about things, not about kids. Animals, food, your own mix-ups. \"My sandwich fell down. It wanted to see the world.\" Learning to use humor well is even a lesson in a course about making friends [1]. Watch the faces: if everybody laughs, also the one it's about, it's good. If one looks sad, stop right away and say: \"Sorry, I didn't mean it.\" Never joke about how someone looks, talks, what they wear, where they come from or what they can't do. And don't make jokes all the time. Ask questions, too. Would you like a joke for tomorrow? \"Why did the pencil go to bed? It was already drawn out.\" You can surely make up a better one!",
+   "refs": [
+    "peersu"
+   ],
+   "topic_fa": "دوست پیدا کردن، برای بچه‌ها و نوجوان‌ها",
+   "q_fa": "چطور بامزه باشم بدون اینکه کسی ناراحت شود؟",
+   "a_fa": "با چیزها شوخی کن، نه با بچه‌ها. حیوان‌ها، غذا، قاطی کردن‌های خودت. «ساندویچم افتاد زمین. می‌خواست دنیا را ببیند.» خوب شوخی کردن حتی یکی از درس‌های دورهٔ دوست پیدا کردن است [1]. به صورت‌ها نگاه کن: اگر همه می‌خندند، همان کسی که درباره‌اش گفتی هم، خوب است. اگر یکی ناراحت شد، فوری بس کن و بگو: «ببخشید، منظوری نداشتم.» هیچ‌وقت با قیافهٔ کسی، طرز حرف زدنش، لباسش، اینکه از کجا آمده یا کاری که بلد نیست شوخی نکن. همیشه هم جوک نگو؛ سؤال هم بپرس. یک جوک برای فردا می‌خواهی؟ «چرا مداد رفت بخوابد؟ چون خیلی خط‌خطی بود.» مطمئنم خودت بهترش را می‌سازی!"
+  },
+  {
+   "id": "C130",
+   "topic": "Making friends, for children and teens",
+   "mode": "kid",
+   "q": "Somebody teases me. What do I say?",
+   "a": "Stay calm, look at them, and say something short: \"Whatever.\" or \"Is that supposed to be funny?\" Then walk away, to friends or to a grown-up. Long answers, crying in front of them or hitting back often make it go on. Short answers to teasing are also practiced in the UCLA friendship course [1]. But remember: that's for a silly remark. If someone does it again and again, hits you, threatens you, writes mean things online or wants pictures of you, you don't have to handle it alone. That isn't telling tales, that's getting help. Tell your parents or your teacher today, and show them the messages. You haven't done anything wrong.",
+   "refs": [
+    "peersu"
+   ],
+   "topic_fa": "دوست پیدا کردن، برای بچه‌ها و نوجوان‌ها",
+   "q_fa": "یکی مسخره‌ام می‌کند. چه بگویم؟",
+   "a_fa": "آرام باش، نگاهش کن و یک چیز کوتاه بگو: «خب که چی.» یا «قرار بود خنده‌دار باشد؟» بعد برو پیش دوست‌هایت یا یک بزرگ‌تر. جواب طولانی، گریه کردن جلویش یا کتک زدن معمولاً باعث می‌شود ادامه بدهد. جواب کوتاه به مسخره کردن را در دورهٔ دوستی یوسی‌ال‌ای هم تمرین می‌کنند [1]. ولی یادت باشد: این برای یک حرف الکی است. اگر کسی بارها این کار را می‌کند، کتکت می‌زند، تهدیدت می‌کند، در اینترنت چیزهای بد می‌نویسد یا عکست را می‌خواهد، لازم نیست تنهایی درستش کنی. این خبرچینی نیست، کمک گرفتن است. همین امروز به پدر و مادر یا معلمت بگو و پیام‌ها را نشانشان بده. تو هیچ کار بدی نکرده‌ای."
+  },
+  {
+   "id": "C131",
+   "topic": "Making friends, for children and teens",
+   "mode": "kid",
+   "q": "How can I help my child make friends without embarrassing them?",
+   "a": "Practice at home, open doors, and then step back. The Child Mind Institute suggests rehearsing short everyday conversations [1]. Take roles at dinner: you're the new kid, your child says hello. Then swap. Keep it to five minutes and laugh a lot. Invite one child, not five, for two hours with a plan: pizza, a craft, a ball. Harvard Health advises helping without hovering [2], so be in the next room. Afterwards ask: \"What was fun?\" and not \"Did you talk enough?\" Praise the trying: \"You asked him first. That took courage.\" One or two good friends are enough. And call a friend yourself now and then, where your child can hear it.",
+   "refs": [
+    "childfr",
+    "harvfr"
+   ],
+   "topic_fa": "دوست پیدا کردن، برای بچه‌ها و نوجوان‌ها",
+   "q_fa": "چطور به بچه‌ام کمک کنم دوست پیدا کند بدون اینکه خجالتش بدهم؟",
+   "a_fa": "در خانه تمرین کنید، درها را باز کنید و بعد عقب بایستید. مؤسسهٔ چایلد مایند پیشنهاد می‌کند گفت‌وگوهای کوتاه روزمره را تمرین کنید [1]. سر شام نقش بازی کنید: شما بچهٔ تازه‌وارد باشید و بچه‌تان سلام کند. بعد جا عوض کنید. پنج دقیقه، با کلی خنده. یک بچه دعوت کنید، نه پنج تا، برای دو ساعت و با برنامه: پیتزا، کاردستی، توپ. نشریهٔ سلامت هاروارد می‌گوید کمک کنید بدون اینکه بالای سرشان باشید [2]؛ پس در اتاق کناری باشید. بعدش بپرسید: «چه چیزی خوش گذشت؟»، نه «به اندازهٔ کافی حرف زدی؟» تلاش را تحسین کنید: «تو اول پرسیدی. جرئت می‌خواست.» یکی دو دوست خوب کافی است. خودتان هم گاهی جلوی بچه به یک دوست زنگ بزنید."
+  },
+  {
+   "id": "C132",
+   "topic": "Making friends, for children and teens",
+   "mode": "kid",
+   "q": "My teenager only sits at the screen and has no friends. What do I do?",
+   "a": "Begin with curiosity, not with taking things away. \"Who do you play with there? Would you like to meet somebody in real life?\" Perhaps there are friends behind the screen, perhaps fear. Then look for a group around something they already love: a chess club, robotics, climbing, volunteering with animals. Talking is easier when your hands are busy. Offer to drive, and agree on trying it three times. Teens in the UCLA program learn to find common interests and join a conversation, with their parents as coaches [1]. Programs for 8- to 14-year-olds can help with friendships [2]. If your teen has withdrawn for weeks, looks sad, doesn't want to go to school or talks about not wanting to live, see the doctor soon; in the US call or text 988 at any time.",
+   "refs": [
+    "peersu",
+    "peerrev"
+   ],
+   "topic_fa": "دوست پیدا کردن، برای بچه‌ها و نوجوان‌ها",
+   "q_fa": "نوجوانم فقط پای صفحه است و دوستی ندارد. چه کار کنم؟",
+   "a_fa": "با کنجکاوی شروع کنید، نه با گرفتن. «آنجا با کی بازی می‌کنی؟ دوست داری کسی را در واقعیت ببینی؟» شاید پشت صفحه دوست‌هایی هست، شاید ترس. بعد دنبال گروهی دور چیزی بگردید که از قبل دوست دارد: شطرنج، رباتیک، صخره‌نوردی، کار با حیوان‌ها. وقتی دست‌ها مشغول است حرف زدن آسان‌تر است. رساندنش با شما، و قرار بگذارید سه بار امتحان کند. در برنامهٔ یوسی‌ال‌ای نوجوان‌ها یاد می‌گیرند علاقهٔ مشترک پیدا کنند و وارد گفت‌وگو شوند، و پدر و مادر مربی‌شان هستند [1]. برنامه‌های ۸ تا ۱۴ ساله‌ها می‌تواند به دوستی کمک کند [2]. اگر هفته‌هاست گوشه‌گیر شده، غمگین است، نمی‌خواهد مدرسه برود یا از نخواستن زندگی حرف می‌زند، زود پیش دکتر بروید؛ در آمریکا هر ساعتی به ۹۸۸ زنگ یا پیام بزنید."
+  },
+  {
+   "id": "C133",
+   "topic": "Making friends, for children and teens",
+   "mode": "kid",
+   "q": "My child is very shy. Will it pass, and when do we need help?",
+   "a": "Many shy children warm up in their own time, and being quiet isn't a flaw. Help with small steps: arrive early so that it's still calm, stand next to your child in the beginning, practice the first sentence, and don't say \"She's shy\" in front of her. Say: \"She likes to look first.\" Don't speak for her at once; count to five. If social situations stay very hard, training helps: in 33 trials, children with social difficulties got on better with others afterwards [1]. Ask the doctor if she doesn't speak at school at all, avoids school, has no friend for a long time and is unhappy about it, or if it's suddenly new. Trouble with friends can have a cause that can be treated, such as ADHD or anxiety [2].",
+   "refs": [
+    "sstmeta",
+    "harvfr"
+   ],
+   "topic_fa": "دوست پیدا کردن، برای بچه‌ها و نوجوان‌ها",
+   "q_fa": "بچه‌ام خیلی خجالتی است. خوب می‌شود؟ کِی کمک لازم داریم؟",
+   "a_fa": "خیلی از بچه‌های خجالتی با زمان خودشان یخشان باز می‌شود، و ساکت بودن عیب نیست. با قدم‌های کوچک کمک کنید: زود برسید که هنوز خلوت است، اولش کنارش بایستید، جملهٔ اول را تمرین کنید و جلوی خودش نگویید «خجالتی است». بگویید: «دوست دارد اول نگاه کند.» فوری به‌جایش جواب ندهید؛ تا پنج بشمارید. اگر موقعیت‌های اجتماعی خیلی سخت ماند، آموزش کمک می‌کند: در ۳۳ آزمایش، بچه‌هایی که مشکل اجتماعی داشتند بعدش با دیگران بهتر کنار آمدند [1]. از دکتر بپرسید اگر در مدرسه اصلاً حرف نمی‌زند، از مدرسه فرار می‌کند، مدت‌هاست دوستی ندارد و از این ناراحت است، یا اگر ناگهان تازه شروع شده. مشکل دوستی گاهی علتی دارد که درمان دارد، مثل کم‌توجهی (ای‌دی‌اچ‌دی) یا اضطراب [2]."
+  },
+  {
+   "id": "C134",
    "topic": "For the psychologist",
    "mode": "doctor",
    "q": "How do I tell shyness, introversion and social anxiety disorder apart?",
@@ -863,10 +1786,13 @@
     "heiser",
     "apasad",
     "nice159"
-   ]
+   ],
+   "topic_fa": "برای روان‌شناس",
+   "q_fa": "خجالت، درون‌گرایی و اختلال اضطراب اجتماعی را چطور از هم جدا کنم؟",
+   "a_fa": "با ترس، اجتناب، مدت و افت کارکرد. در پژوهش هایزر و همکاران ۱۸ درصد افراد خجالتی معیارهای فوبیای اجتماعی را داشتند در برابر ۳ درصد افراد غیرخجالتی؛ شدت خجالت با تشخیص همبستگی مثبت و با درون‌گرایی همبستگی متوسط داشت [1]. انجمن روان‌پزشکی آمریکا بر ترس نامتناسب از زیر نظر بودن، شش ماه یا بیشتر، همراه با اجتناب یا رنج شدید تأکید می‌کند [2]. درون‌گرایی به‌تنهایی ترجیحی بدون ترس است. طبق نایس از Mini-SPIN استفاده کنید؛ نمرهٔ ۶ یا بیشتر یعنی ارزیابی کامل [3]. افسردگی، الکل، اوتیسم، اختلال بدشکلی بدن، تروما و شخصیت اجتنابی را بررسی کنید. قدرت شواهد: متوسط؛ مرز تا حدی موضوعِ درجه است."
   },
   {
-   "id": "C084",
+   "id": "C135",
    "topic": "For the psychologist",
    "mode": "doctor",
    "q": "What is the evidence for treating low self-esteem directly?",
@@ -876,10 +1802,13 @@
     "fennell",
     "selfcomp",
     "wood"
-   ]
+   ],
+   "topic_fa": "برای روان‌شناس",
+   "q_fa": "شواهد درمان مستقیم عزت نفس پایین چیست؟",
+   "a_fa": "امیدبخش، ولی محدود به آزمایش‌های کوچک. فراتحلیل ۱۱۹ پژوهش اثر کلی معناداری در بزرگ‌سالان یافت [1]. برای درمان شناختی‌رفتاری بر پایهٔ مدل فنل، هفت پژوهش اثر ۱٫۱۲ برای جلسه‌های هفتگی و ۰٫۳۴ برای کارگاه یک‌روزه داد، و روشن نیست که با درمان افسردگی فرق داشته باشد [2]. برنامه‌های شفقت به خود در ۲۷ کارآزمایی تصادفی پیامدهای گوناگونی را بهتر کرد [3]. تکرار جمله‌های مثبت در دو آزمایش خلق افراد با عزت نفس پایین را بدتر کرد [4]. پیامدها بیشتر خودگزارشی است. قدرت: متوسط برای اینکه عزت نفس تغییرپذیر است، ضعیف برای اینکه کدام جزء اثر دارد."
   },
   {
-   "id": "C085",
+   "id": "C136",
    "topic": "For the psychologist",
    "mode": "doctor",
    "q": "Can extraversion be changed on purpose, and is it good for the person?",
@@ -889,10 +1818,13 @@
     "hudson",
     "margolis",
     "jacques"
-   ]
+   ],
+   "topic_fa": "برای روان‌شناس",
+   "q_fa": "برون‌گرایی را می‌شود عمداً تغییر داد؟ برای فرد خوب است؟",
+   "a_fa": "در حد متوسط، بله. در PEACH (۱۵۲۳ نفر) تغییر خودگزارشی در جهت دلخواه برای کسانی که می‌خواستند ویژگی‌ای را بالا ببرند ۰٫۵۲ بود و به گزارش ناظر ۰٫۳۵، و تا سه ماه ماند [1]. هادسون و همکاران تغییری متناسب با چالش‌های انجام‌شده در ۱۵ هفته یافتند، با احتمال نتیجهٔ معکوس وقتی انجام نمی‌شد [2]. دربارهٔ بهزیستی داده‌ها ناهمخوان است: سود در یک هفته رفتار برون‌گرا در ۱۳۱ دانشجو [3]، ولی سود کمتر، خستگی و اصالت پایین‌تر در درون‌گراهای قوی در کارآزمایی دیگر [4]. بیشتر دانشجو و داوطلب، خودگزارشی و پیگیری کوتاه. بر هدف‌های رفتاری که مراجع انتخاب می‌کند توافق کنید، نه بر تیپ شخصیتی تازه. قدرت: متوسط برای تغییر، ضعیف برای سود ماندگار."
   },
   {
-   "id": "C086",
+   "id": "C137",
    "topic": "For the psychologist",
    "mode": "doctor",
    "q": "Which active ingredients should I use for social anxiety?",
@@ -902,7 +1834,10 @@
     "mayo14",
     "attention",
     "video"
-   ]
+   ],
+   "topic_fa": "برای روان‌شناس",
+   "q_fa": "برای اضطراب اجتماعی از کدام اجزای مؤثر استفاده کنم؟",
+   "a_fa": "اجزای مدل کلارک و ولز: بردن توجه به بیرون، کنار گذاشتن رفتارهای ایمنی، آزمایش رفتاری و بازخورد ویدیویی. نایس ابتدا درمان شناختی‌رفتاری فردی از این نوع یا نوع هایمبرگ را توصیه می‌کند [1]، و فراتحلیل شبکه‌ای ۱۰۱ کارآزمایی اثر بزرگ برای درمان فردی و کوچک‌تر برای خودیاری یافت [2]. در ۳۵ نوجوان، توجه بیرونی بدون رفتار ایمنی اضطراب کمتر و خودارزیابی بهتری از حالت عکسش داد [3]؛ بازخورد ویدیویی ادراک از خود را در شکل حضوری و اینترنتی بهتر کرد [4]. قرارهای تمرینی به‌تنهایی در کارآزمایی قدیمی برتر از گروه‌های کنترل نبود. از الکل بپرسید. قدرت: قوی برای کل بسته، متوسط برای تک‌تک اجزا."
   }
  ]
 }

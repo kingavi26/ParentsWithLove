@@ -985,6 +985,462 @@
    "checked_on": "2027-01-01"
   },
   {
+   "id": "charis1",
+   "topic": "Charisma",
+   "level": "Research study",
+   "org": "University of Lausanne (Antonakis et al., 2011)",
+   "title": "Can charisma be taught? Tests of two interventions",
+   "url": "https://serval.unil.ch/notice/serval:BIB_FDC9DF7BA052",
+   "match": "charism|leader|inspir|impress|کاریزما|جذاب|رهبر|carisma|charisme",
+   "points": [
+    "Two studies with 34 managers and 41 students: after training, others rated them as clearly more charismatic (average effect 0.62). Small studies, about leadership and speeches.",
+    "The training used things one can practice: stories and comparisons, showing conviction, voice, face and gestures."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "gci",
+   "topic": "Charisma",
+   "level": "Research study",
+   "org": "University of Toronto (Tskhay et al., 2018)",
+   "title": "Charisma in everyday life: the General Charisma Inventory",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28737418/",
+   "match": "charism|presence|magnet|likab|کاریزما|جذاب|گیرا|حضور|carisma|charisme",
+   "points": [
+    "Everyday charisma has two parts: influence (being able to guide others) and affability (making people feel comfortable and at ease)."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "warmcomp",
+   "topic": "Charisma",
+   "level": "Expert guidance",
+   "org": "Harvard Magazine (research of Susan Fiske, Amy Cuddy and Peter Glick)",
+   "title": "The psyche on automatic: warmth and competence",
+   "url": "https://www.harvardmagazine.com/2010/11/the-psyche-on-automatic",
+   "match": "charism|warm|competen|first impression|knowledge|confiden|کاریزما|گرم|دانش|اولین برخورد|برداشت اول|carisma|impresión",
+   "points": [
+    "People judge others by two questions: are you warm, and are you capable? Warmth is noticed first and weighs more."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "polchar",
+   "topic": "Charisma",
+   "level": "Research study",
+   "org": "Study of politicians and charisma (PMC7643026)",
+   "title": "Warmth and strength as two separate roads to charisma",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7643026",
+   "match": "charism|confiden|warm|power|کاریزما|گرم|قدرت|اعتماد|carisma",
+   "points": [
+    "How warm and attractive, and how capable and strong, a politician seemed each went with seeming charismatic, independently of each other."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "cabane",
+   "topic": "Charisma",
+   "level": "Book",
+   "org": "Olivia Fox Cabane (Portfolio, 2012)",
+   "title": "The Charisma Myth",
+   "url": "https://en.wikipedia.org/wiki/The_Charisma_Myth",
+   "match": "charism|presence|book|کاریزما|کتاب|حضور|carisma",
+   "points": [
+    "Her view: charisma is made of presence, power and warmth, and can be learned. A coach's book, not a study."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "listenr",
+   "topic": "Charisma",
+   "level": "Research study",
+   "org": "University of Haifa and Cardiff University (Itzchakov, Haddock & Smith, 2025)",
+   "title": "How do people perceive listeners?",
+   "url": "https://orca.cardiff.ac.uk/id/eprint/176969/1/itzchakov-et-al-how-do-people-perceive-listeners.pdf",
+   "match": "listen|attention|interested|charism|like me|گوش|توجه|کاریزما|escuch|écout",
+   "points": [
+    "Earlier research it reviews: being listened to well makes a speaker less anxious and less lonely, and lets them feel safer and closer."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "spokenl",
+   "topic": "Charisma",
+   "level": "Research study",
+   "org": "UCLA Anderson Review (research of Hanne Collins)",
+   "title": "The listening gap",
+   "url": "https://anderson-review.ucla.edu/the-listening-gap-speakers-assume-theyre-heard-the-spoken-to-often-feign-attentiveness/",
+   "match": "listen|nod|attention|eye contact|گوش|سر تکون|توجه|escuch|écout",
+   "points": [
+    "Nodding and eye contact can be faked. Good listening shows in words: answering or asking about what was just said."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "risky",
+   "topic": "Humor",
+   "level": "Research study",
+   "org": "Wharton School and Harvard (Bitterly, Brooks & Schweitzer, 2017)",
+   "title": "Risky business: when humor increases and decreases status",
+   "url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2017/03/2016-54537-001.pdf",
+   "match": "joke|funny|humou?r|laugh|جوک|شوخی|بامزه|خنده|طنز|chiste|blague|broma",
+   "points": [
+    "Eight experiments: a joke that works makes the teller seem confident and capable; an inappropriate one makes them seem less capable and costs respect. Trying alone already looks confident."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "habits7",
+   "topic": "Humor",
+   "level": "Research study",
+   "org": "University of Zurich (Ruch et al., 2018)",
+   "title": "Training the sense of humor with the 7 Humor Habits Program",
+   "url": "https://www.degruyterbrill.com/document/doi/10.1515/humor-2017-0099/pdf",
+   "match": "joke|funny|humou?r|learn|جوک|شوخی|بامزه|طنز|یاد|chiste|blague|broma",
+   "points": [
+    "110 adults: humor can be trained, and satisfaction with life rose after the course. How to keep the effect needs more research."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "styles",
+   "topic": "Humor",
+   "level": "Research study",
+   "org": "HUMOR journal (study of Comedy Bootcamp, 2022)",
+   "title": "Four humor styles: with people, for oneself, against people, against oneself",
+   "url": "https://www.degruyterbrill.com/document/doi/10.1515/humor-2022-0007/html?lang=en",
+   "match": "joke|tease|sarcas|humou?r|make fun|جوک|شوخی|مسخره|متلک|طنز|broma|moquer",
+   "points": [
+    "Humor can connect people or cheer oneself up, or it can put others or oneself down. The first two go with well-being, teasing and ridicule don't."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "laughs",
+   "topic": "Dating and closeness",
+   "level": "Research study",
+   "org": "University of Kansas (Hall, 2015)",
+   "title": "Laughter, then love: why humor is important in romantic attraction",
+   "url": "https://news.ku.edu/news/article/2015/08/27/first-comes-laughter-then-love-study-finds-out-why-humor-important-romantic-attraction",
+   "match": "laugh|funny|joke|girl|guy|flirt|like me|date|خنده|شوخی|دختر|پسر|قرار|جنس مخالف|chica|chico|fille",
+   "points": [
+    "51 pairs of students who didn't know each other: laughing together went with interest on both sides, more than one person being funny."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "disclose",
+   "topic": "Dating and closeness",
+   "level": "Research study",
+   "org": "Psychological Bulletin (Collins & Miller, 1994)",
+   "title": "Self-disclosure and liking: a meta-analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/7809308/",
+   "match": "talk about|open up|share|about myself|girl|guy|date|دختر|پسر|قرار|جنس مخالف|از خودم|درددل|chica|cita|fille",
+   "points": [
+    "People who share something personal are liked more, and we come to like those we have opened up to. How much and what kind matters."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "thirtysix",
+   "topic": "Dating and closeness",
+   "level": "Expert guidance",
+   "org": "Greater Good Science Center, UC Berkeley (Aron's experiments)",
+   "title": "36 questions for increasing closeness",
+   "url": "https://ggia.berkeley.edu/practice/36_questions_for_increasing_closeness",
+   "match": "closer|deep|question|date|first date|talk about|صمیمی|نزدیک|قرار|سؤال|سوال|جنس مخالف|cita|rendez",
+   "points": [
+    "Strangers who took turns answering slowly more personal questions for 45 minutes felt closer than pairs who made small talk."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "misper",
+   "topic": "Dating and closeness",
+   "level": "Research study",
+   "org": "University of Texas at Austin (Buss lab, 2012)",
+   "title": "The misperception of sexual interest",
+   "url": "https://labs.la.utexas.edu/buss/files/2015/09/The-Misperception-of-Sexual-Interest.pdf",
+   "match": "does (she|he) like|signals?|interested|friendly|friend zone|hint|دوستم داره|خوشش میاد|نشونه|علامت|دختر|پسر|جنس مخالف|señal|signes",
+   "points": [
+    "In speed meetings men on average thought women were more interested than the women said they were. So friendliness is easily taken for more."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "firstmeet",
+   "topic": "Dating and closeness",
+   "level": "Research study",
+   "org": "University of Illinois (Sharabi)",
+   "title": "From online dating to the first date: a study of 186 people",
+   "url": "https://ideals.illinois.edu/items/89239/bitstreams/228848/data.pdf",
+   "match": "online|app|tinder|text|chat|message|first date|اینترنت|اپ|چت|پیام|دایرکت|قرار اول|mensaje|aplicación|message",
+   "points": [
+    "Online one easily forms too rosy a picture of the other, and a first meeting can then disappoint."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "hours",
+   "topic": "Making friends, for children and teens",
+   "level": "Research study",
+   "org": "University of Kansas (Hall, 2018)",
+   "title": "How many hours does it take to make a friend?",
+   "url": "https://news.ku.edu/news/article/2018/03/06/study-reveals-number-hours-it-takes-make-friend",
+   "match": "friend|hours|hang out|new (school|city)|lonely|دوست پیدا|رفیق|دوست صمیمی|amig|ami",
+   "points": [
+    "About 50 hours together turned an acquaintance into a casual friend, and more than 200 hours into a close one. Hanging out counted more than working together. Students and adults were studied, not children."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "childfr",
+   "topic": "Making friends, for children and teens",
+   "level": "Expert guidance",
+   "org": "Child Mind Institute",
+   "title": "Kids who need a little help to make friends",
+   "url": "https://childmind.org/article/kids-who-need-a-little-help-to-make-friends/",
+   "match": "friend|kid|child|son|daughter|school|play|دوست|بچه|پسرم|دخترم|مدرسه|بازی|amig|hij[oa]|enfant",
+   "points": [
+    "Children can rehearse short everyday conversations (\"social scripts\") with a parent. One or two good friends are enough."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "harvfr",
+   "topic": "Making friends, for children and teens",
+   "level": "Expert guidance",
+   "org": "Harvard Health Publishing",
+   "title": "Helping children make friends: what parents can do",
+   "url": "https://www.health.harvard.edu/blog/helping-children-make-friends-what-parents-can-do-202303062899",
+   "match": "friend|kid|child|son|daughter|school|دوست|بچه|پسرم|دخترم|مدرسه|amig|hij[oa]|enfant",
+   "points": [
+    "Practice friendship skills at home and support without hovering. If it stays hard, something else may be behind it, such as ADHD, so ask the doctor."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "peersu",
+   "topic": "Making friends, for children and teens",
+   "level": "Expert guidance",
+   "org": "UCLA PEERS Clinic (Elizabeth Laugeson)",
+   "title": "PEERS for Adolescents: topics of instruction",
+   "url": "https://teams.semel.ucla.edu/node/527",
+   "match": "teen|friend|join|group|tease|humor|school|نوجوان|دوست|گروه|مدرسه|مسخره|adolescent|amig",
+   "points": [
+    "A tested course teaches teens to trade information to find common interests, to join and leave conversations, to use humor, and to handle teasing and no. Parents coach them each week."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "peerrev",
+   "topic": "Making friends, for children and teens",
+   "level": "Research study",
+   "org": "Adolescent Research Review (Pollak et al., 2022)",
+   "title": "Programs promoting peer relationships among children and adolescents: 65 papers",
+   "url": "https://link.springer.com/article/10.1007/s40894-022-00195-4",
+   "match": "friend|peer|program|school|lonely|دوست|همسال|مدرسه|تنها|amig",
+   "points": [
+    "Programs for children of 8 to 14 can help with friendships: for children in general through well-being and self-image, for those with a diagnosis through social skills and practice."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "sstmeta",
+   "topic": "Making friends, for children and teens",
+   "level": "Research study",
+   "org": "Meta-analysis of 33 randomized trials, 2,163 children and teens (PMC8524357)",
+   "title": "Social skills training for children and adolescents with social difficulties",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8524357",
+   "match": "social skills|training|autis|adhd|friend|مهارت اجتماعی|آموزش|دوست|habilidades sociales",
+   "points": [
+    "Training improved how children and teens with social difficulties get on with others, whatever their diagnosis."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "triang",
+   "topic": "Marriage and living together",
+   "level": "Expert guidance",
+   "org": "University of Missouri Extension",
+   "title": "Children caught in the middle of their parents' conflict",
+   "url": "https://extension.missouri.edu/publications/gh6135",
+   "match": "in front of the (kids|children)|kids|children|take sides|messenger|بچه|جلوی|قاضی|hijos|enfants",
+   "points": [
+    "Even small children sense their parents' conflict. Drawn into it, they can feel confused, scared or to blame."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "finsec",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Journal of Financial Therapy (2018)",
+   "title": "Financial infidelity in couple relationships",
+   "url": "https://journals.newprairiepress.org/jft/article/5697/galley/5650/download/",
+   "match": "secret|hide|hiding|lied|debt|money|پنهان|مخفی|بدهی|پول|دروغ|dinero|argent|secreto",
+   "points": [
+    "About one in four kept a money secret from their partner. People who had been through such a secret were less satisfied with their marriage and with life."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "mindr",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Baylor University (Sanford et al., 2015)",
+   "title": "Withdrawing, or expecting a partner to read one's mind",
+   "url": "https://news.web.baylor.edu/news/story/2015/couples-conflicts-withdrawal-or-expecting-your-romantic-partner-mind-read-harms",
+   "match": "should know|read my mind|guess|notice|silent|hint|باید بفهمه|باید بدونه|حدس|قهر|خودش بفهم|adivin|devin",
+   "points": [
+    "Withdrawing in a conflict went with less satisfaction. Waiting for the other to guess what is wrong made it harder to solve anything."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "underst",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "UC Berkeley (Gordon & Chen, 2016)",
+   "title": "Do you get where I'm coming from? Feeling understood in conflict",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26523997/",
+   "match": "understand|listen|fight|argu|conflict|doesn't get me|درک|نمی‌فهم|نمیفهم|گوش|دعوا|entien|compren",
+   "points": [
+    "Seven studies: conflict harmed satisfaction only when people didn't feel understood by their partner."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "sinking",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "University of Waterloo",
+   "title": "Past misdeeds haunt relationships when they feel recent",
+   "url": "https://uwaterloo.ca/news/news/past-misdeeds-haunt-relationships-when-they-feel-recent",
+   "match": "past|old|brings up|again|years ago|گذشته|قدیمی|نبش قبر|یادش|pasado|passé",
+   "points": [
+    "Bringing up old hurts in a new argument, or only thinking of them, went with poorer relationships."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "snoop",
+   "topic": "Marriage and living together",
+   "level": "Research study",
+   "org": "Two-year study of 322 young adults (PMC12445260)",
+   "title": "Jealousy, watching a partner online, and satisfaction",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12445260",
+   "match": "jealous|check (his|her|their) phone|spy|snoop|trust|حسود|چک|گوشی|شک|اعتماد|celos|jalou",
+   "points": [
+    "Jealousy over social media went with more watching of the partner, and with less satisfaction a year later."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "ifs26",
+   "topic": "Fear, and fear of rejection",
+   "level": "Research study",
+   "org": "Institute for Family Studies and Wheatley Institute (2026)",
+   "title": "State of Our Unions 2026: the dating recession",
+   "url": "https://ifstudies.org/report-brief/state-of-our-unions-2026-the-dating-recession",
+   "match": "why (don't|do|are|can't)|approach|afraid to talk|girl|women|men|dare|چرا|جرئت|دختر|خانم|جنس مخالف|رد شدن|chica|fille",
+   "points": [
+    "5,275 unmarried Americans aged 22 to 35: only 29% of men and 21% of women felt confident approaching someone they liked. Many also named too little money, lack of confidence and bad experiences as reasons for not dating."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "single648",
+   "topic": "Fear, and fear of rejection",
+   "level": "Research study",
+   "org": "Frontiers in Psychology (Apostolou et al., 2020)",
+   "title": "Singles' reasons for being single",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7218110",
+   "match": "why|single|alone|flirt|hurt|approach|چرا|مجرد|تنها|دختر|ضربه|رد شدن|solter|célibat",
+   "points": [
+    "648 American singles: among the most important reasons were poor flirting skills, freedom, fear of getting hurt, other priorities and being too picky. Younger people more often named poor skills and not feeling desirable."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "missed",
+   "topic": "Fear, and fear of rejection",
+   "level": "Research study",
+   "org": "Samantha Joel and colleagues (Open Science Framework)",
+   "title": "Nothing ventured, nothing gained: rejection or a missed chance",
+   "url": "https://osf.io/sqyza",
+   "match": "reject|regret|chance|dare|ask (him|her|them|someone) out|رد شدن|پشیمون|پشیمان|فرصت|جرئت|نه بگه|rechaz|rejet|regret",
+   "points": [
+    "Asked for a dating experience they regretted, people named a missed chance more than three times as often as a rejection."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "breakup",
+   "topic": "Fear, and fear of rejection",
+   "level": "Research study",
+   "org": "Northwestern University (Eastwick, Finkel et al., 2008)",
+   "title": "Mispredicting distress after a breakup",
+   "url": "https://www.eurekalert.org/news-releases/474731",
+   "match": "reject|hurt|breakup|break up|left me|رد شدن|درد|جدا|ولم کرد|شکست عشق|rechaz|rupture|ruptura",
+   "points": [
+    "People expected to feel much worse after a breakup than they really did. The more in love they were, the more they overestimated it."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "selfdef",
+   "topic": "Fear, and fear of rejection",
+   "level": "Research study",
+   "org": "Stanford University (Howe & Dweck)",
+   "title": "Why some people have more difficulty recovering from rejection",
+   "url": "https://news.stanford.edu/?p=39",
+   "match": "reject|hurt|what's wrong with me|not good enough|رد شدن|عیب|به درد نمی‌خورم|نه شنیدن|rechaz|rejet",
+   "points": [
+    "A rejection hurts longer when people take it as the truth about who they are, and that happens more to those who believe that people can't change."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "askyes",
+   "topic": "Fear, and fear of rejection",
+   "level": "Research study",
+   "org": "Cornell University (review by Vanessa Bohns)",
+   "title": "Underestimating how often others say yes",
+   "url": "https://ecommons.cornell.edu/entities/publication/2c50b460-fb5c-4490-9047-9bb02b9f6f25",
+   "match": "ask|favor|help|request|reject|say no|بخوام|درخواست|کمک|رد شدن|نه بگن|pedir|demander",
+   "points": [
+    "In studies with more than 14,000 strangers, people who asked for something got a yes far more often than they expected; they were wrong by 48% on average. One reason is that saying no is awkward, so make a no easy."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "hardno",
+   "topic": "Fear, and fear of rejection",
+   "level": "Research study",
+   "org": "Cornell University (Bohns & DeVincent)",
+   "title": "Rejecting unwanted romantic advances is more difficult than suitors realize",
+   "url": "https://archive.ilr.cornell.edu/news/about-ilr/romantic-rejection-research",
+   "match": "creepy|colleague|coworker|work|say no|bother|مزاحم|همکار|سر کار|ناراحت|acos|harcel",
+   "points": [
+    "People who ask someone out, above all at work, often don't notice how uncomfortable it is for the other person to say no."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
+   "id": "expo",
+   "topic": "Fear, and fear of rejection",
+   "level": "Research study",
+   "org": "UCLA (Craske et al., 2014)",
+   "title": "Maximizing exposure therapy",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24864005",
+   "match": "fear|afraid|scared|panic|phobia|overcome|ترس|بترسم|می‌ترسم|میترسم|وحشت|غلبه|miedo|peur",
+   "points": [
+    "Facing what one fears is an effective treatment for anxiety, though not for everyone, and fear can come back. It works best when one finds out that what was feared doesn't happen, in different places and without safety props."
+   ],
+   "checked_on": "2027-01-01"
+  },
+  {
    "id": "branden",
    "topic": "Self-esteem",
    "level": "Book",

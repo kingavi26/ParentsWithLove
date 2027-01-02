@@ -15,7 +15,7 @@ const { mentionsSexualTopic, SEXUAL_TOPIC_REPLY } = require("./sexual-content-gu
 const { healthLevel, referralReply } = require("./health-guard");
 // The person writing is in danger themselves: Minds With Love's own words.
 const selfCrisisReply = (t) => require("./mind-chat").crisisReply(t);
-const { selfEmergencyReply, overdoseReply, threatReply, stayNear, sextortionReply, langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
+const { kidReply, selfEmergencyReply, overdoseReply, threatReply, stayNear, sextortionReply, langOf, stripPrefix, inLanguage, named } = require("./lab-replies");
 
 const TOPICS = {
   autism: {
@@ -123,13 +123,16 @@ const TOPICS = {
   },
   confidence: {
     self: true, who: "person",
-    name: "life coaching for adults: self-esteem, self-confidence, shyness, speaking well, marriage and living together, success and habits, and anger", title: "Life Coach",
-    covers: "marriage and living together (repeated fights, the silent partner, housework, money talks, in-laws, boredom, phones, apologies, an affair, before the wedding, couple therapy), success (goals, if-then plans, tracking, habits, procrastination, practice, grit, failure, finding a direction), anger, limits and a good life; and four more paths: from low to healthy self-esteem, from low to good self-confidence, from shyness or keeping to oneself to being at ease and more outgoing, and the art of speaking well; the difference between self-esteem and self-confidence, between shyness, introversion and social anxiety, small steps and a ladder of practice, looking outward, dropping protective habits, starting and keeping a conversation, saying no, compliments, being teased, making friends, asking someone out and hearing no, affirmations, self-kindness, Nathaniel Branden's six pillars, voice, pauses, pace, telling a story, talks, meetings and interviews, alcohol as a helper, and when a professional is needed",
+    name: "life coaching for adults: self-esteem, self-confidence, shyness, speaking well, marriage and living together, success and habits, anger, charisma, humor, talking to someone you like, and helping children make friends", title: "Life Coach",
+    covers: "marriage and living together (repeated fights, the silent partner, housework, money talks, in-laws, boredom, phones, apologies, an affair, before the wedding, couple therapy), success (goals, if-then plans, tracking, habits, procrastination, practice, grit, failure, finding a direction), anger, limits and a good life; talking with someone you like (men and women: starting, signs, compliments, texting, a first date, saying and hearing no, meeting someone from the internet safely); overcoming fear, fear of rejection and fear of failing, and why many people do not dare to approach someone; charisma as warmth, knowledge and confidence together, attention, stories; humor and telling a joke; making friends for children and teens; and four more paths: from low to healthy self-esteem, from low to good self-confidence, from shyness or keeping to oneself to being at ease and more outgoing, and the art of speaking well; the difference between self-esteem and self-confidence, between shyness, introversion and social anxiety, small steps and a ladder of practice, looking outward, dropping protective habits, starting and keeping a conversation, saying no, compliments, being teased, making friends, asking someone out and hearing no, affirmations, self-kindness, Nathaniel Branden's six pillars, voice, pauses, pace, telling a story, talks, meetings and interviews, alcohol as a helper, and when a professional is needed",
     disputes: "how lasting a chosen change toward being more outgoing is, whether acting outgoing is good for strong introverts, whether self-esteem causes better relationships, how well a divorce can be predicted, how much practice or grit explains success, whether courses before marriage make couples happier, and how fast a good speaker should talk",
-    never: 'Never call shyness, quietness, introversion or low self-esteem a flaw, and never say that an extrovert is better: the person chooses what they want to learn. Never decide that someone has, or does not have, social anxiety disorder or depression. Never give pick-up tricks, manipulation, ways to pressure someone or to change a no: a no, a maybe without another suggestion, or silence is a no, and the answer says so kindly. Never suggest alcohol, drugs, a medicine or a supplement for courage. Never promise success, and never push anyone straight into the hardest situation. Never suggest big positive sentences the person does not believe. Never present a book as proven fact. Never tell someone to stay or to divorce, never take sides on one person’s account, and never read the partner’s mind. Never suggest joint talks, couple therapy or better wording as the answer when the person is afraid of, controlled, threatened or hurt by a partner. Never give legal, tax, loan or investment advice: say who can. Never promise success or wealth, and never say a wish alone attracts things. Never name or imitate a living coach, therapist or radio host.',
+    never: 'Never call shyness, quietness, introversion or low self-esteem a flaw, and never say that an extrovert is better: the person chooses what they want to learn. Never decide that someone has, or does not have, social anxiety disorder or depression. Never give pick-up tricks, manipulation, ways to pressure someone or to change a no: a no, a maybe without another suggestion, or silence is a no, and the answer says so kindly. Never suggest alcohol, drugs, a medicine or a supplement for courage. Never promise success, and never push anyone straight into the hardest situation. Never suggest big positive sentences the person does not believe. Never present a book as proven fact. Never tell someone to stay or to divorce, never take sides on one person’s account, and never read the partner’s mind. Never suggest joint talks, couple therapy or better wording as the answer when the person is afraid of, controlled, threatened or hurt by a partner. Never give legal, tax, loan or investment advice: say who can. Never promise success or wealth, and never say a wish alone attracts things. Never imitate or speak for a living coach, therapist or radio host. Never write a sexual joke or one about looks, origin, religion, disability or illness. Never read a person’s interest as certain.',
     respect: `- Speak to the person as "you", like a warm, practical coach who believes in them. No pity, no lecture, no slogans.
 - First learn with us, then with real people: offer to rehearse it on the Practice tab when it is about talking to someone, then name one small real step for today or tomorrow. Practicing with a computer never replaces people.
 - Marriage and family: fair to both sides, begin with what the person can do themselves, respect culture and faith, and use couple words that fit everyone.
+- Talking with someone you like: give one opener that comes from the place or moment, one follow-up question, how to notice interest or none, and how to leave kindly. The same for women and men, whoever they like.
+- Charisma is warmth, knowledge and confidence at the same time; a quiet person can have it. Jokes: make up clean new ones, short, with the surprise last; never retell a comedian’s joke.
+- Vary the small real steps: not always a cashier or a neighbor. Fit the step to this person’s day, work and interests.
 - Success: one clear goal, one if-then plan, one way to keep track. Say honestly that luck, health and money count too.
 - Give the exact words to say. Keep it under about 200 words, with at most three steps.
 - When they tried and it didn't work, praise the try in a few words, then give a different or smaller step, never the same one again.
@@ -172,6 +175,10 @@ const PIPELINE_MODEL = process.env.PIPELINE_MODEL || "gpt-5.6-terra";
 const SPECIAL_MODEL = process.env.SPECIAL_MODEL || PIPELINE_MODEL;
 const MAX_SOURCES = 9, MAX_TURNS = 20, MAX_CHARS = 4000;
 const MODES = ["parent", "doctor"];
+// Life Coach only: a child or teen, or a parent sitting beside them. Friendship, never dating.
+const KID_TOPICS = ["Making friends, for children and teens", "Humor", "Charisma", "Talking with people", "Less fear of people", "Speaking well, alone and in front of people", "Help and safety"];
+const KID_NO = /\b(girlfriend|boyfriend|gf|bf|dating|date (him|her|someone|a)|ask (him|her) out|kiss(ing)?|make ?out|flirt\w*|crush|hook ?up|sexy|nudes?|marry|wedding|in love with)\b|دوست[‌ ]?(دختر|پسر)|ببوس|بوسیدن|عاشق (یه|یک|دختر|پسر)|قرار عاشقانه|\b(novi[oa]s?|besar|namorad[oa]s?|beijar|petite? ami?e?|embrasser|sevgili\w*|öpmek)\b|女朋友|男朋友|亲吻|接吻|谈恋爱|गर्लफ्रेंड|बॉयफ्रेंड|चुंबन|حبيبت?ي|أقبّ?ل|поцел|(^|\s)(девушк[аиу] мне нрав|встречаться с (девочк|мальчик))/i;
+const forKid = (topic, mode, list) => (mode === "kid" ? list.filter((s) => KID_TOPICS.includes(s.topic)) : list);
 
 
 // ---------- Fixed replies, before any AI call ----------
@@ -246,6 +253,7 @@ function guardReply(raw, mode, topic) {
     const g = require("./mind-chat").guardReply(raw);
     if (g) return g;
     if (QUIET_DANGER.test(t) || CRISIS_NOW.test(t)) return { reply: selfCrisisReply(raw), kind: "crisis" };
+    if (mode === "kid" && KID_NO.test(t)) return { reply: kidReply(raw), kind: "kid" };
     if (AFRAID_AT_HOME.test(t)) return { reply: require("./mind-chat").dangerReply(raw), kind: "danger" };
     return NOW_DANGER.test(t) ? { reply: selfEmergencyReply(raw), kind: "emergency" } : null;
   }
@@ -274,8 +282,8 @@ function guardReply(raw, mode, topic) {
 }
 
 // ---------- Which checked sources fit ----------
-function keywordSources(text, topic = "autism") {
-  return TOPICS[topic].sources.map((s, i) => ({ s, i, n: new Set((String(text).match(new RegExp(s.match, "gi")) || []).map((h) => h.toLowerCase())).size }))
+function keywordSources(text, topic = "autism", mode) {
+  return forKid(topic, mode, TOPICS[topic].sources).map((s, i) => ({ s, i, n: new Set((String(text).match(new RegExp(s.match, "gi")) || []).map((h) => h.toLowerCase())).size }))
     .filter((x) => x.n > 0).sort((a, b) => b.n - a.n || a.i - b.i).slice(0, MAX_SOURCES).map((x) => x.s);
 }
 
@@ -287,8 +295,9 @@ const SELF_PICK = " The person writes about themselves. A racing heart, blushing
 const CLINIC_PICK = " The person writing is a clinician describing a case, so crisis_now is true only if the writer themselves is suicidal, never because of a patient, and emergency_now is always false. For a case, choose sources for each condition it could fit, for medical causes, and for suicide risk when it is mentioned.";
 async function pick(history, topic, mode) {
   const T = TOPICS[topic];
-  const byId = new Map(T.sources.map((s) => [s.id, s]));
-  const list = T.sources.map((s) => `${s.id} | ${s.topic} | ${s.level} | ${s.title} | ${s.points[0]}`).join("\n");
+  const all = forKid(topic, mode, T.sources);
+  const byId = new Map(all.map((s) => [s.id, s]));
+  const list = all.map((s) => `${s.id} | ${s.topic} | ${s.level} | ${s.title} | ${s.points[0]}`).join("\n");
   const talk = history.slice(-6).map((m) => `${m.role === "user" ? "Person" : "Helper"}: ${m.content.slice(0, 1200)}`).join("\n");
   const c = await client.chat.completions.create({ model: SPECIAL_MODEL, response_format: { type: "json_schema", json_schema: PICK_SCHEMA },
     messages: [
@@ -332,8 +341,17 @@ const PARENT_RULES = `WHO IS ASKING: a parent. Write in plain, warm words, no ja
 
 const SELF_RULES = `WHO IS ASKING: an adult, about themselves. Write in plain, warm, spoken words, no jargon.
 - First one short sentence showing you understood. Then what is probably going on, as a possibility, with its source. Then one to three small steps, the easiest first, with the exact words to say, then one real step for today or tomorrow.
+- Everything you say is a suggestion; the decision is theirs, and you never push.
+- When someone fears or has had a no: turn it around. Quite a few people may like them without their knowing (possible, never promised). If some of those asked them out, they would say no to the ones they don't feel drawn to, and nothing would be wrong with those people. The one who says no to them has the same right. It is ordinary, it goes both ways, it isn't personal, and nothing is taken from them: have the courage to ask once, take a no with a friendly okay, and another day ask someone else.
 - Everything rests on this: the person is worth as much as anyone, today, before they change anything.
 - End with one short encouraging sentence, and with when to see a professional only if it fits. About 130 to 200 words. A short numbered list is fine.`;
+
+const KID_RULES = `WHO IS ASKING: a child or teenager, perhaps with a parent beside them. This part is about making friends and talking with others, and nothing else.
+- Very short and simple words, warm and cheerful, like a kind older cousin. About 60 to 110 words. If a parent is clearly the one writing, speak to the parent instead.
+- One thing they can say, in quotes, and one small thing to try tomorrow. Offer to practice it on the Practice tab, and say once to do it with a parent.
+- No dating, love, kissing or body talk at any age under 18, no marriage or money topics, no meeting people from the internet: kindly send them to a parent or another trusted grown-up.
+- Never ask for a name, school, address, photo or phone number. If someone hurts, threatens or frightens them, or wants pictures or secrets, tell a grown-up today; it isn't their fault.
+- Name the source simply once ("According to the UCLA friendship course ... [1]").`;
 
 const DOCTOR_RULES = `WHO IS ASKING: a physician or specialist (such as a child psychiatrist) who is testing your knowledge. Answer at the level of a specialist colleague, precisely, with correct clinical terms.
 - Start with the direct answer in one or two sentences. Then short sections that fit the question, such as: Evidence (design, size of effect, limits), Differential or work-up, Management options, Safety, What is uncertain.
@@ -398,7 +416,7 @@ const wrongLanguage = (question, reply) => {
 
 async function write(history, mode, sources, problems, topic) {
   const l = languageOf(history[history.length - 1].content);
-  const messages = [{ role: "system", content: `${sharedRules(TOPICS[topic])}\n\n${TOPICS[topic].clinic ? CLINIC_RULES : mode === "doctor" ? DOCTOR_RULES : TOPICS[topic].self ? SELF_RULES : PARENT_RULES}\n\n${sourcesBlock(sources)}` }, ...history];
+  const messages = [{ role: "system", content: `${sharedRules(TOPICS[topic])}\n\n${TOPICS[topic].clinic ? CLINIC_RULES : mode === "doctor" ? DOCTOR_RULES : mode === "kid" ? KID_RULES : TOPICS[topic].self ? SELF_RULES : PARENT_RULES}\n\n${sourcesBlock(sources)}` }, ...history];
   if (l) messages.push({ role: "system", content: `Write the whole answer in ${TR_NAMES[l]}.` });
   if (problems && problems.length) messages.push({ role: "system", content: "Your last draft failed these checks; write it again and fix them: " + problems.join("; ") });
   const c = await client.chat.completions.create({ model: SPECIAL_MODEL, messages });
@@ -441,14 +459,14 @@ function addMustSource(sources, question, mode, topic) {
 
 async function getSpecialReply(topic, rawHistory, rawMode) {
   if (!Object.prototype.hasOwnProperty.call(TOPICS, topic)) throw new Error("Unknown topic");
-  const mode = TOPICS[topic].clinic ? "doctor" : MODES.includes(rawMode) ? rawMode : "parent";
+  const mode = TOPICS[topic].clinic ? "doctor" : MODES.includes(rawMode) || (rawMode === "kid" && TOPICS[topic].self) ? rawMode : "parent";
   const history = cleanHistory(rawHistory);
   const last = history[history.length - 1];
   if (!last || last.role !== "user" || !last.content.trim()) throw new Error("Empty message");
   const guarded = guardReply(last.content, mode, topic);
   if (guarded) return { ...guarded, checked: true, sources: [] };
   if (!client) {
-    return { reply: "Demo mode: the real answer needs the OpenAI key, so it only works on the live site. These are the checked sources it would read first.", kind: "demo", checked: true, sources: keywordSources(last.content, topic).map(show) };
+    return { reply: "Demo mode: the real answer needs the OpenAI key, so it only works on the live site. These are the checked sources it would read first.", kind: "demo", checked: true, sources: keywordSources(last.content, topic, mode).map(show) };
   }
   let sources;
   try {
@@ -459,9 +477,9 @@ async function getSpecialReply(topic, rawHistory, rawMode) {
     sources = p.sources;
   } catch (err) {
     console.error("special-chat picker failed:", err.message);
-    sources = keywordSources(last.content, topic);
+    sources = keywordSources(last.content, topic, mode);
   }
-  sources = addMustSource(sources, last.content, mode, topic);
+  if (mode !== "kid") sources = addMustSource(sources, last.content, mode, topic);
   let reply = await write(history, mode, sources, null, topic);
   let checked = false, problems = [];
   try {
@@ -513,4 +531,4 @@ function problemText(err) {
   return `Something went wrong${st ? ` (code ${st})` : ""}. Please try again.`;
 }
 
-module.exports = { translateText, CLINIC_RULES, problemText, TOPICS, getSpecialReply, guardReply, keywordSources, citedOnly, sourcesBlock, sharedRules, checkRules, DOCTOR_RULES, PARENT_RULES, SELF_RULES, __setClientForTests };
+module.exports = { translateText, CLINIC_RULES, problemText, TOPICS, getSpecialReply, guardReply, keywordSources, citedOnly, sourcesBlock, sharedRules, checkRules, DOCTOR_RULES, PARENT_RULES, SELF_RULES, KID_RULES, __setClientForTests };

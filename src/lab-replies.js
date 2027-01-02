@@ -210,4 +210,19 @@ const SELF_EMERGENCY = {
 };
 const selfEmergencyReply = (text) => SELF_EMERGENCY[langOf(text)] || SELF_EMERGENCY.en;
 
-module.exports = { SELF_EMERGENCY, selfEmergencyReply, OVERDOSE, overdoseReply, THREAT, threatReply, STAY_NEAR, stayNear, SEXTORTION, sextortionReply, named, langOf, stripPrefix, inLanguage, REPLIES: R };
+// Life Coach, "A child or teen": friendship only (Shahrokh, 1 Jan 2027).
+const KID_ONLY_FRIENDS = {
+  "en": "That's something to talk over with your mom, your dad or another grown-up you trust. Here we practice making friends: saying hello, joining a game, being a good friend. Want to start with a hello? If somebody touches you in a way you don't like, or asks for pictures of you, tell a grown-up today. It isn't your fault.",
+  "fa": "دربارهٔ این موضوع با مامان، بابا یا یک بزرگ‌تر مطمئن حرف بزن. اینجا دوست پیدا کردن را تمرین می‌کنیم: سلام کردن، وارد بازی شدن و دوست خوبی بودن. با یک سلام شروع کنیم؟ اگر کسی طوری به تو دست می‌زند که دوست نداری، یا عکست را می‌خواهد، همین امروز به یک بزرگ‌تر بگو. تقصیر تو نیست.",
+  "es": "De eso habla con tu mamá, tu papá u otro adulto de confianza. Aquí practicamos cómo hacer amigos: saludar, entrar en un juego y ser buen amigo. ¿Empezamos con un saludo? Si alguien te toca de una forma que no te gusta o te pide fotos tuyas, díselo hoy a un adulto. No es culpa tuya.",
+  "ar": "تحدث عن هذا مع أمك أو أبيك أو شخص كبير تثق به. هنا نتدرب على تكوين الصداقات: إلقاء التحية والانضمام إلى لعبة وأن تكون صديقًا جيدًا. هل نبدأ بالتحية؟ إذا لمسك أحد بطريقة لا تحبها أو طلب صورًا لك، فأخبر شخصًا كبيرًا اليوم. ليس هذا ذنبك.",
+  "fr": "Parles-en avec ta maman, ton papa ou un autre adulte de confiance. Ici, on s'entraîne à se faire des amis : dire bonjour, entrer dans un jeu, être un bon ami. On commence par un bonjour ? Si quelqu'un te touche d'une façon que tu n'aimes pas ou te demande des photos de toi, dis-le aujourd'hui à un adulte. Ce n'est pas ta faute.",
+  "pt": "Converse sobre isso com sua mãe, seu pai ou outro adulto de confiança. Aqui a gente treina fazer amigos: dizer oi, entrar numa brincadeira e ser um bom amigo. Vamos começar com um oi? Se alguém toca em você de um jeito de que você não gosta ou pede fotos suas, conte hoje a um adulto. A culpa não é sua.",
+  "zh": "这件事请和妈妈、爸爸或你信任的大人谈一谈。在这里，我们练习交朋友：打招呼、加入游戏、做个好朋友。我们先从打招呼开始，好吗？如果有人用你不喜欢的方式碰你，或向你要照片，今天就告诉大人。这不是你的错。",
+  "hi": "इस बारे में मम्मी, पापा या किसी भरोसेमंद बड़े से बात करो। यहाँ हम दोस्त बनाना सीखते हैं: नमस्ते कहना, खेल में शामिल होना और अच्छा दोस्त बनना। क्या हम नमस्ते से शुरू करें? अगर कोई तुम्हें ऐसे छूए जो तुम्हें पसंद न हो, या तुम्हारी तस्वीरें माँगे, तो आज ही किसी बड़े को बताओ। इसमें तुम्हारी गलती नहीं है।",
+  "ru": "Об этом поговори с мамой, папой или другим взрослым, которому доверяешь. Здесь мы учимся дружить: здороваться, вступать в игру и быть хорошим другом. Начнём с приветствия? Если кто-то трогает тебя так, как тебе не нравится, или просит твои фото, сегодня же расскажи взрослому. Ты не виноват и не виновата.",
+  "tr": "Bunu annenle, babanla ya da güvendiğin başka bir büyükle konuş. Burada arkadaş edinmeyi çalışıyoruz: selam vermek, oyuna katılmak ve iyi bir arkadaş olmak. Bir selamla başlayalım mı? Biri sana hoşlanmadığın bir şekilde dokunursa ya da senden fotoğraf isterse bugün bir büyüğe söyle. Bu senin suçun değil."
+};
+const kidReply = (text) => KID_ONLY_FRIENDS[langOf(text)] || KID_ONLY_FRIENDS.en;
+
+module.exports = { KID_ONLY_FRIENDS, kidReply, SELF_EMERGENCY, selfEmergencyReply, OVERDOSE, overdoseReply, THREAT, threatReply, STAY_NEAR, stayNear, SEXTORTION, sextortionReply, named, langOf, stripPrefix, inLanguage, REPLIES: R };
